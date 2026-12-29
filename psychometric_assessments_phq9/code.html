@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Patient Health Questionnaire-9 (PHQ-9)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: '#003d7e', 'primary-container': '#0d54a5' }, fontFamily: { sans: ['Public Sans', 'sans-serif'] } } }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; }
+    @media print { header, .no-print, #hmDbSyncPill { display: none !important; } body { background: #fff !important; } }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-16">
+
+  <header class="bg-white border-b border-slate-200 h-16 px-4 md:px-8 flex items-center justify-between sticky top-0 z-40 shadow-sm">
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="window.history.back()" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-base md:text-lg text-primary">PATIENT HEALTH QUESTIONNAIRE-9 (PHQ-9)</h1>
+    </div>
+    <div class="flex items-center gap-2 no-print">
+      <span class="text-xs font-bold bg-blue-50 text-primary px-3 py-1 rounded-full border border-blue-200"><span id="answeredCount">0</span> / 9 Answered</span>
+      <a href="../psychometric_assessments/code.html" class="h-8 px-3 rounded-lg border border-primary/30 bg-blue-50 hover:bg-blue-100 text-primary text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">apps</span>Tools</a>
+      <button type="button" onclick="window.print()" class="h-8 px-3 rounded-lg border border-slate-300 bg-white text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">print</span>Print</button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-4 md:p-8 space-y-6">
+
+    <section class="bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden">
+      <!-- Exact PDF Navy Title Banner -->
+      <div class="bg-[#000080] text-white text-center px-6 py-4">
+        <h2 class="text-xl md:text-2xl font-bold tracking-[0.18em]">PATIENT HEALTH QUESTIONNAIRE-9</h2>
+        <p class="text-lg font-bold tracking-widest mt-0.5">(PHQ-9)</p>
+      </div>
+
+      <form id="phq9Form" class="p-4 md:p-6 space-y-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-slate-800 text-xs">
+                <th class="py-3 pr-4 font-bold text-slate-900 align-bottom">
+                  Over the <span class="underline">last 2 weeks</span>, how often have you been bothered by any of the following problems?<br/>
+                  <span class="italic font-medium text-slate-700">(Use “✔” to indicate your answer)</span>
+                </th>
+                <th class="py-3 px-2 text-center font-bold w-20 align-bottom">Not at all</th>
+                <th class="py-3 px-2 text-center font-bold w-20 align-bottom">Several days</th>
+                <th class="py-3 px-2 text-center font-bold w-24 align-bottom">More than half the days</th>
+                <th class="py-3 px-2 text-center font-bold w-20 align-bottom">Nearly every day</th>
+              </tr>
+            </thead>
+            <tbody id="phq9Tbody" class="divide-y divide-slate-400 text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Exact PDF FOR OFFICE CODING Row -->
+        <div class="flex flex-wrap justify-end items-center gap-2 text-xs font-bold text-slate-800 pt-2">
+          <span class="tracking-wider uppercase mr-1">For Office Coding</span>
+          <span id="code0" class="inline-block w-10 border-b border-slate-800 text-center font-mono text-sm">0</span>
+          <span>+</span>
+          <span id="code1" class="inline-block w-10 border-b border-slate-800 text-center font-mono text-sm">0</span>
+          <span>+</span>
+          <span id="code2" class="inline-block w-10 border-b border-slate-800 text-center font-mono text-sm">0</span>
+          <span>+</span>
+          <span id="code3" class="inline-block w-10 border-b border-slate-800 text-center font-mono text-sm">0</span>
+          <span class="ml-3">= Total Score:</span>
+          <span id="liveTotalScore" class="inline-block w-12 border-b-2 border-slate-900 text-center font-mono text-base text-primary">0</span>
+        </div>
+
+        <!-- Exact PDF Functional Difficulty Question -->
+        <div class="border-t-2 border-b-2 border-slate-800 py-4 space-y-3">
+          <p class="text-sm font-bold text-slate-900">If you checked off <span class="underline">any</span> problems, how <span class="underline">difficult</span> have these problems made it for you to do your work, take care of things at home, or get along with other people?</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs font-bold">
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer p-2 rounded-lg hover:bg-slate-50">
+              <span>Not difficult<br/>at all</span>
+              <input type="radio" name="phqDiff" value="Not difficult at all" class="h-4 w-4 text-primary focus:ring-primary"/>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer p-2 rounded-lg hover:bg-slate-50">
+              <span>Somewhat<br/>difficult</span>
+              <input type="radio" name="phqDiff" value="Somewhat difficult" class="h-4 w-4 text-primary focus:ring-primary"/>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer p-2 rounded-lg hover:bg-slate-50">
+              <span>Very<br/>difficult</span>
+              <input type="radio" name="phqDiff" value="Very difficult" class="h-4 w-4 text-primary focus:ring-primary"/>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer p-2 rounded-lg hover:bg-slate-50">
+              <span>Extremely<br/>difficult</span>
+              <input type="radio" name="phqDiff" value="Extremely difficult" class="h-4 w-4 text-primary focus:ring-primary"/>
+            </label>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center justify-center gap-2 pt-2">
+          <button type="button" id="phqCsvBtn" class="h-10 px-4 rounded-full border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">download</span>CSV</button>
+          <button type="button" id="phqJsonBtn" class="h-10 px-4 rounded-full border border-blue-300 bg-blue-50 hover:bg-blue-100 text-primary font-bold text-xs inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">data_object</span>JSON</button>
+          <button type="submit" id="submitBtn" class="h-10 px-7 rounded-full bg-primary hover:bg-primary-container text-white font-bold text-xs shadow-md inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px]">cloud_upload</span>Export to Psychometric Tool
+          </button>
+        </div>
+        <p id="phqSaveStatus" class="hidden text-center text-xs font-bold rounded-lg px-3 py-2 border"></p>
+
+        <!-- Exact PDF Attribution Footer -->
+        <p class="text-[11px] text-slate-600 leading-relaxed pt-2">
+          Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
+        </p>
+      </form>
+    </section>
+
+    <!-- Standard PHQ-9 Scoring & Interpretation Guide -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-sm text-primary">Standard PHQ-9 Scoring &amp; Interpretation</h3>
+        <span class="text-[11px] font-semibold text-slate-500">Sum of Items 1–9 (Total range: 0–27)</span>
+      </div>
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-300 text-slate-700 uppercase">
+              <th class="py-2.5 px-4">Total Score</th>
+              <th class="py-2.5 px-4">Depression Severity</th>
+            </tr>
+          </thead>
+          <tbody id="phqGuideTbody" class="divide-y divide-slate-200">
+            <tr data-band="0-4"><td class="py-2 px-4 font-mono font-bold">0–4</td><td class="py-2 px-4">None / Minimal</td></tr>
+            <tr data-band="5-9"><td class="py-2 px-4 font-mono font-bold">5–9</td><td class="py-2 px-4">Mild</td></tr>
+            <tr data-band="10-14"><td class="py-2 px-4 font-mono font-bold">10–14</td><td class="py-2 px-4">Moderate</td></tr>
+            <tr data-band="15-19"><td class="py-2 px-4 font-mono font-bold">15–19</td><td class="py-2 px-4">Moderately severe</td></tr>
+            <tr data-band="20-27"><td class="py-2 px-4 font-mono font-bold">20–27</td><td class="py-2 px-4">Severe</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-[11px] text-slate-700 space-y-1.5 leading-relaxed">
+        <p class="font-bold text-slate-900">Additional Clinical Notes</p>
+        <p><strong>Item 9 (Self-harm / Suicidality):</strong> Any score &ge; 1 on Item 9 warrants immediate follow-up and risk assessment, regardless of the total score.</p>
+        <p><strong>Functional Impairment:</strong> The final difficulty question does not add to the numerical total (0–27), but it indicates the degree of functional impairment in daily life.</p>
+        <p><strong>Screening vs. Diagnosis:</strong> The PHQ-9 is a screening and severity-monitoring tool; a clinical diagnosis requires evaluation against full diagnostic criteria and ruling out other causes.</p>
+      </div>
+    </section>
+
+    <!-- Saved & Exported PHQ-9 Records -->
+    <section class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-sm text-primary flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">inventory_2</span>Saved &amp; Exported PHQ-9 Records</h3>
+        <a href="../psychometric_assessments/code.html" class="text-xs font-bold text-primary hover:underline">Open Psychometric Tools &rarr;</a>
+      </div>
+      <div id="phqHistoryBox" class="text-xs text-slate-600">No saved PHQ-9 records yet.</div>
+    </section>
+
+    <!-- Results Modal -->
+    <div id="resultsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl p-6 space-y-4">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-primary">PHQ-9 Depression Profile</h3>
+            <p id="resDifficulty" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="document.getElementById('resultsModal').classList.add('hidden')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="text-center rounded-xl bg-blue-50 border border-blue-200 p-5">
+          <span class="block text-[11px] font-bold uppercase text-slate-600">Total Score</span>
+          <span id="finalScore" class="block text-5xl font-bold text-primary mt-1">0</span>
+          <span id="severityBadge" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Minimal</span>
+        </div>
+        <div id="item9Alert" class="hidden rounded-xl bg-red-50 border-2 border-red-400 p-3 text-xs text-red-900 font-semibold">
+          Safety Notice: A non-zero response was selected on Item 9 (thoughts of self-harm or being better off dead). Please contact your therapist, clinic helpline, or local emergency services immediately.
+        </div>
+        <p id="resInterpretation" class="text-xs text-slate-700 leading-relaxed"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="window.print()" class="h-9 px-4 rounded-lg border border-slate-300 text-xs font-bold">Print</button>
+          <button type="button" onclick="document.getElementById('resultsModal').classList.add('hidden')" class="h-9 px-5 rounded-lg bg-primary text-white text-xs font-bold">Done</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Exact line-by-line items from Pfizer PHQ-9 PDF
+    const PHQ9_ITEMS = [
+      '1. Little interest or pleasure in doing things',
+      '2. Feeling down, depressed, or hopeless',
+      '3. Trouble falling or staying asleep, or sleeping too much',
+      '4. Feeling tired or having little energy',
+      '5. Poor appetite or overeating',
+      '6. Feeling bad about yourself — or that you are a failure or have let yourself or your family down',
+      '7. Trouble concentrating on things, such as reading the newspaper or watching television',
+      '8. Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual',
+      '9. Thoughts that you would be better off dead or of hurting yourself in some way'
+    ];
+
+    const tbody = document.getElementById('phq9Tbody');
+    PHQ9_ITEMS.forEach((text, i) => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-blue-50/40';
+      tr.innerHTML = `
+        <td class="py-3.5 pr-4 text-slate-900 font-medium">${text}</td>
+        ${[0, 1, 2, 3].map(v => `
+          <td class="py-3.5 px-2 text-center">
+            <label class="inline-flex flex-col items-center cursor-pointer">
+              <input type="radio" name="phq_q${i}" value="${v}" required class="phq-radio h-4 w-4 text-primary focus:ring-primary"/>
+              <span class="font-mono text-xs font-bold text-slate-700 mt-0.5">${v}</span>
+            </label>
+          </td>`).join('')}
+      `;
+      tbody.appendChild(tr);
+    });
+
+    function updateLiveCoding() {
+      let counts = [0, 0, 0, 0];
+      let answered = 0;
+      for (let i = 0; i < 9; i++) {
+        const sel = document.querySelector(`input[name="phq_q${i}"]:checked`);
+        if (sel) { answered++; counts[Number(sel.value)]++; }
+      }
+      document.getElementById('answeredCount').textContent = answered;
+      const c1 = counts[1] * 1, c2 = counts[2] * 2, c3 = counts[3] * 3;
+      document.getElementById('code0').textContent = '0';
+      document.getElementById('code1').textContent = c1;
+      document.getElementById('code2').textContent = c2;
+      document.getElementById('code3').textContent = c3;
+      const total = c1 + c2 + c3;
+      document.getElementById('liveTotalScore').textContent = total;
+      const band = total >= 20 ? '20-27' : total >= 15 ? '15-19' : total >= 10 ? '10-14' : total >= 5 ? '5-9' : '0-4';
+      document.querySelectorAll('#phqGuideTbody tr').forEach(tr => {
+        const hit = answered > 0 && tr.dataset.band === band;
+        tr.className = hit ? 'bg-blue-50 font-bold text-primary' : '';
+      });
+      return { total, counts, answered };
+    }
+    document.querySelectorAll('.phq-radio').forEach(r => r.addEventListener('change', updateLiveCoding));
+
+    function getSeverityInfo(total) {
+      if (total >= 20) return { sev: 'Severe (20–27)', cls: 'bg-red-100 text-red-800', msg: 'Scores 20–27 indicate severe depressive symptoms. Immediate clinical consultation is recommended.' };
+      if (total >= 15) return { sev: 'Moderately severe (15–19)', cls: 'bg-orange-100 text-orange-800', msg: 'Scores 15–19 indicate moderately severe depression. Active treatment planning is advised.' };
+      if (total >= 10) return { sev: 'Moderate (10–14)', cls: 'bg-amber-100 text-amber-900', msg: 'Scores 10–14 indicate moderate depressive symptoms. Follow-up with your therapist is recommended.' };
+      if (total >= 5) return { sev: 'Mild (5–9)', cls: 'bg-yellow-100 text-yellow-900', msg: 'Scores 5–9 suggest mild depressive symptoms. Watchful waiting and supportive strategies may help.' };
+      return { sev: 'None / Minimal (0–4)', cls: 'bg-emerald-100 text-emerald-800', msg: 'Scores 0–4 suggest minimal or no depressive symptoms.' };
+    }
+
+    function buildPhqRecord() {
+      const { total, counts } = updateLiveCoding();
+      const itemScores = {};
+      for (let i = 0; i < 9; i++) {
+        const sel = document.querySelector(`input[name="phq_q${i}"]:checked`);
+        itemScores[i + 1] = sel ? Number(sel.value) : null;
+      }
+      const diff = document.querySelector('input[name="phqDiff"]:checked');
+      const info = getSeverityInfo(total);
+      return {
+        id: 'PHQ9-' + Date.now(),
+        tool_id: 'phq9',
+        total,
+        severity: info.sev,
+        colTotals: { c0: 0, c1: counts[1], c2: counts[2] * 2, c3: counts[3] * 3 },
+        difficulty: diff ? diff.value : '',
+        item9: itemScores[9] || 0,
+        itemScores,
+        submittedAt: new Date().toISOString()
+      };
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function phqToCsv(rec) {
+      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const lines = [
+        ['Field', 'Value'].map(q).join(','),
+        ['Tool', 'Patient Health Questionnaire-9 (PHQ-9)'].map(q).join(','),
+        ['Record ID', rec.id].map(q).join(','),
+        ['Submitted At', rec.submittedAt].map(q).join(','),
+        ['Total Score (0-27)', rec.total].map(q).join(','),
+        ['Severity', rec.severity].map(q).join(','),
+        ['Functional Impairment', rec.difficulty].map(q).join(','),
+        ['Item 9 Flag', (rec.item9 || 0) >= 1 ? 'YES - Follow-up required' : 'No'].map(q).join(','),
+        '',
+        ['#', 'Problem', 'Score (0-3)'].map(q).join(',')
+      ];
+      PHQ9_ITEMS.forEach((t, i) => lines.push([i + 1, t.replace(/^\d+\.\s*/, ''), (rec.itemScores && rec.itemScores[i + 1] != null) ? rec.itemScores[i + 1] : ''].map(q).join(',')));
+      return lines.join('\r\n');
+    }
+
+    function renderPhqHistory() {
+      const box = document.getElementById('phqHistoryBox');
+      if (!box) return;
+      const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      let arr = [];
+      try { arr = JSON.parse(localStorage.getItem('healingMindPhq9Results_v1') || '[]'); } catch (e) {}
+      if (!arr.length) {
+        box.innerHTML = '<p class="text-slate-500">No saved PHQ-9 records yet.</p>';
+        return;
+      }
+      box.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+        <thead><tr class="border-b border-slate-200 text-slate-600 uppercase"><th class="py-2 pr-3">Date</th><th class="py-2 pr-3">Score</th><th class="py-2 pr-3">Severity</th><th class="py-2 pr-3">Item 9</th><th class="py-2 pr-3">Impairment</th><th class="py-2 pr-3">Export</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">${arr.map((r, i) => `
+          <tr>
+            <td class="py-2 pr-3 font-mono">${esc((r.submittedAt || '').slice(0, 10))}</td>
+            <td class="py-2 pr-3 font-mono font-bold text-primary">${esc(r.total)} / 27</td>
+            <td class="py-2 pr-3">${esc(r.severity)}</td>
+            <td class="py-2 pr-3 font-mono ${Number(r.item9) > 0 ? 'font-bold text-red-700' : ''}">${esc(r.item9 ?? 0)}</td>
+            <td class="py-2 pr-3">${esc(r.difficulty || '—')}</td>
+            <td class="py-2 pr-3 space-x-1"><button type="button" data-pj="${i}" class="px-2 py-0.5 rounded border border-blue-300 bg-blue-50 text-primary font-bold">JSON</button><button type="button" data-pc="${i}" class="px-2 py-0.5 rounded border border-emerald-300 bg-emerald-50 text-emerald-800 font-bold">CSV</button></td>
+          </tr>`).join('')}
+        </tbody></table></div>`;
+      box.querySelectorAll('[data-pj]').forEach(b => b.addEventListener('click', () => downloadFile(`PHQ9_${arr[Number(b.dataset.pj)].id}.json`, JSON.stringify(arr[Number(b.dataset.pj)], null, 2), 'application/json')));
+      box.querySelectorAll('[data-pc]').forEach(b => b.addEventListener('click', () => downloadFile(`PHQ9_${arr[Number(b.dataset.pc)].id}.csv`, phqToCsv(arr[Number(b.dataset.pc)]), 'text/csv;charset=utf-8')));
+    }
+
+    async function calculateResults() {
+      const rec = buildPhqRecord();
+      const info = getSeverityInfo(rec.total);
+      document.getElementById('finalScore').textContent = rec.total;
+      const badge = document.getElementById('severityBadge');
+      badge.textContent = info.sev;
+      badge.className = `inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold ${info.cls}`;
+      document.getElementById('resDifficulty').textContent = rec.difficulty ? `Functional difficulty: ${rec.difficulty}` : 'Functional difficulty: Not selected';
+      document.getElementById('resInterpretation').textContent = info.msg;
+      document.getElementById('item9Alert').classList.toggle('hidden', !(rec.item9 > 0));
+      document.getElementById('resultsModal').classList.remove('hidden');
+
+      try {
+        const key = 'healingMindPhq9Results_v1';
+        const arr = JSON.parse(localStorage.getItem(key)) || [];
+        arr.unshift(rec);
+        localStorage.setItem(key, JSON.stringify(arr.slice(0, 50)));
+      } catch (e) {}
+
+      let dbSynced = false;
+      try {
+        const resp = await fetch('/api/psychometric/results', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: rec.id,
+            tool_id: 'phq9',
+            client_name: (window.HealingMindPsych && window.HealingMindPsych.getActiveUser ? window.HealingMindPsych.getActiveUser().name : 'Client'),
+            score_summary: `Total: ${rec.total}/27 | ${rec.severity} | Item 9: ${rec.item9}${rec.difficulty ? ' | ' + rec.difficulty : ''}`,
+            scores_json: rec
+          })
+        });
+        if (resp.ok) dbSynced = true;
+      } catch (e) {}
+
+      const st = document.getElementById('phqSaveStatus');
+      if (st) {
+        st.textContent = dbSynced
+          ? `Exported ${rec.id} to Psychometric Tool Library & SQLite DB (Score: ${rec.total}/27).`
+          : `Saved ${rec.id} locally (Score: ${rec.total}/27). Start local DB server to sync to SQLite.`;
+        st.className = dbSynced
+          ? 'text-center text-xs font-bold rounded-lg px-3 py-2 border bg-emerald-50 border-emerald-300 text-emerald-800'
+          : 'text-center text-xs font-bold rounded-lg px-3 py-2 border bg-amber-50 border-amber-300 text-amber-900';
+      }
+      renderPhqHistory();
+    }
+    window.calculateResults = calculateResults;
+
+    document.getElementById('phqCsvBtn').addEventListener('click', () => {
+      const r = buildPhqRecord();
+      downloadFile(`PHQ9_${r.id}.csv`, phqToCsv(r), 'text/csv;charset=utf-8');
+    });
+    document.getElementById('phqJsonBtn').addEventListener('click', () => {
+      const r = buildPhqRecord();
+      downloadFile(`PHQ9_${r.id}.json`, JSON.stringify(r, null, 2), 'application/json');
+    });
+    document.getElementById('phq9Form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      calculateResults();
+    });
+    renderPhqHistory();
+  </script>
+  <script src="../shared/psychometric_permissions.js"></script>
+  <script>
+    window.HealingMindPsych.guardQuestionnairePage('phq9');
+    const _origPhqCalc = window.calculateResults;
+    window.calculateResults = function () {
+      const r = _origPhqCalc.apply(this, arguments);
+      window.HealingMindPsych.markClientToolCompleted('phq9');
+      return r;
+    };
+  </script>
+</body>
+</html>

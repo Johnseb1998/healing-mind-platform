@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Developmental Screening Test (DST) - Healing Mind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#003d7e', 'primary-container': '#0d54a5', surface: '#ffffff', background: '#f4f7fc' },
+          fontFamily: { sans: ['Public Sans', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; }
+    @media print {
+      header, .no-print, #hmDbSyncPill { display: none !important; }
+      body { background: #fff !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      .print-break { break-inside: avoid; }
+    }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-slate-900 min-h-screen pb-16">
+
+  <header class="bg-white border-b border-slate-200 h-16 px-4 md:px-8 flex items-center justify-between sticky top-0 z-40 shadow-sm">
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="window.history.back()" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div>
+        <h1 class="font-bold text-base md:text-lg text-primary leading-tight">DEVELOPMENTAL SCREENING TEST (DST)</h1>
+        <p class="text-[11px] text-slate-500 font-semibold">88 Milestones (3M – 15Y) &bull; Exact Line-by-Line Clinical Form</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 no-print">
+      <a href="../psychometric_assessments/code.html" class="h-9 px-3.5 rounded-lg border border-primary/30 bg-blue-50 hover:bg-blue-100 text-primary text-xs font-bold inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">apps</span>Psychometric Tools
+      </a>
+      <button type="button" onclick="window.print()" class="h-9 px-3.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">print</span>Print
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
+
+    <!-- Patient / Scoring Header (Matches PDF Page 1 Top Block Verbatim) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-6 space-y-4">
+      <h2 class="text-center text-xl font-bold text-primary tracking-wide">DEVELOPMENTAL SCREENING TEST (DST)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-xs">
+        <label class="flex items-center gap-2"><span class="w-32 font-bold text-slate-700">Name:</span><input id="dstName" type="text" class="flex-1 h-9 rounded-lg border-slate-300 text-xs"/></label>
+        <label class="flex items-center gap-2"><span class="w-32 font-bold text-slate-700">Date of birth:</span><input id="dstDob" type="date" class="flex-1 h-9 rounded-lg border-slate-300 text-xs"/></label>
+        <label class="flex items-center gap-2"><span class="w-32 font-bold text-slate-700">Sex:</span>
+          <select id="dstSex" class="flex-1 h-9 rounded-lg border-slate-300 text-xs">
+            <option value="">Select</option><option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </label>
+        <label class="flex items-center gap-2"><span class="w-32 font-bold text-slate-700">Age:</span><input id="dstAge" type="text" placeholder="Auto-calculated from DOB & Date" class="flex-1 h-9 rounded-lg border-slate-300 bg-slate-50 text-xs font-semibold"/></label>
+        <label class="flex items-center gap-2"><span class="w-32 font-bold text-slate-700">Hospital number:</span><input id="dstHospNo" type="text" class="flex-1 h-9 rounded-lg border-slate-300 text-xs"/></label>
+        <label class="flex items-center gap-2"><span class="w-32 font-bold text-slate-700">Date:</span><input id="dstDate" type="date" class="flex-1 h-9 rounded-lg border-slate-300 text-xs"/></label>
+        <div class="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+          <span class="font-bold text-blue-900">Developmental age:</span>
+          <span id="dstDevAgeOut" class="font-mono font-bold text-primary ml-auto">—</span>
+        </div>
+        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+          <span class="font-bold text-emerald-900">Developmental Quotient (DQ):</span>
+          <span id="dstDqOut" class="font-mono font-bold text-emerald-800 ml-auto">—</span>
+        </div>
+      </div>
+
+      <!-- Live Summary Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 text-xs">
+        <span class="text-slate-600">Check each milestone achieved. <strong>*</strong> items indicate verbal/literacy-dependent milestones as marked in the original DST sheet.</span>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <span class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-slate-700">Checked: <span id="dstCheckedCount">0</span> / 88</span>
+          <button type="button" id="dstClearBtn" class="h-8 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-bold text-slate-700">Clear All</button>
+          <button type="button" id="dstExportCsvBtn" class="h-8 px-3 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 font-bold text-emerald-800 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">download</span>CSV</button>
+          <button type="button" id="dstExportJsonBtn" class="h-8 px-3 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 font-bold text-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">data_object</span>JSON</button>
+          <button type="button" id="dstSubmitBtn" class="h-8 px-4 rounded-lg bg-primary hover:bg-primary-container text-white font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">cloud_upload</span>Export to Psychometric Tool</button>
+        </div>
+      </div>
+      <p id="dstExportStatus" class="hidden text-xs font-bold rounded-lg px-3 py-2 border"></p>
+    </section>
+
+    <!-- Exact DST Table (Page 1 & Page 2 Line-by-Line) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-900 text-white uppercase text-[11px] tracking-wider">
+            <tr>
+              <th class="py-3 px-3 w-20 border-r border-slate-700">Months</th>
+              <th class="py-3 px-4 border-r border-slate-700">Milestones</th>
+              <th class="py-3 px-3 w-24 text-center border-r border-slate-700">Months</th>
+              <th class="py-3 px-3 w-28 text-center border-r border-slate-700">Days</th>
+              <th class="py-3 px-3 w-24 text-center">Achieved</th>
+            </tr>
+          </thead>
+          <tbody id="dstTbody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Result Modal -->
+    <div id="dstResultModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 p-6 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-bold text-primary">DST Screening Summary</h3>
+            <p id="dstResMeta" class="text-xs text-slate-500 mt-0.5">--</p>
+          </div>
+          <button type="button" onclick="document.getElementById('dstResultModal').classList.add('hidden')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="rounded-xl bg-blue-50 border border-blue-200 p-4">
+            <span class="block text-[10px] font-bold uppercase text-blue-700">Developmental Age (DA)</span>
+            <span id="dstModalDa" class="block text-xl font-bold text-primary mt-1">—</span>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+            <span class="block text-[10px] font-bold uppercase text-emerald-700">DQ = (DA / CA) × 100</span>
+            <span id="dstModalDq" class="block text-2xl font-bold text-emerald-800 mt-1">—</span>
+          </div>
+        </div>
+        <p id="dstModalInterp" class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed"></p>
+        <div class="flex flex-wrap justify-end gap-2 no-print">
+          <button type="button" onclick="window.exportDstCsv()" class="h-9 px-3.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold">Download CSV</button>
+          <button type="button" onclick="window.exportDstJson()" class="h-9 px-3.5 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-primary text-xs font-bold">Download JSON</button>
+          <button type="button" onclick="window.print()" class="h-9 px-4 rounded-lg border border-slate-300 text-xs font-bold">Print Sheet</button>
+          <a href="../psychometric_assessments/code.html" class="h-9 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center">Open Psychometric Tools</a>
+          <button type="button" onclick="document.getElementById('dstResultModal').classList.add('hidden')" class="h-9 px-5 rounded-lg bg-primary text-white text-xs font-bold">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DST Scoring Manual & Interpretation Guide -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3 text-xs text-slate-700">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-sm text-primary">DST Scoring Manual &amp; Interpretation Guide</h3>
+        <span class="text-[11px] font-semibold text-slate-500">88 Milestones &bull; 18 Age Levels (3M–15Y)</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5">
+          <p class="font-bold text-slate-900">1. Step-by-Step Scoring Procedure</p>
+          <p><strong>Chronological Age (CA):</strong> Calculated from <em>Date of birth</em> to <em>Date of testing</em> (in months).</p>
+          <p><strong>Basal Age:</strong> Highest age band where <strong>all</strong> milestones are achieved (passed).</p>
+          <p><strong>Credit Above Basal:</strong> Each milestone passed above the basal band adds proportional month/day credit within that age span.</p>
+          <p><strong>Developmental Age (DA):</strong> Basal Age + total credits earned above basal.</p>
+          <p><strong>Developmental Quotient (DQ):</strong> <code class="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-mono">DQ = (DA / CA) &times; 100</code></p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5">
+          <p class="font-bold text-slate-900">2. Screening Interpretation Bands</p>
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead><tr class="border-b border-slate-300 text-slate-600"><th class="py-1 pr-2">DQ Range</th><th class="py-1">Screening Interpretation</th></tr></thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="py-1 pr-2 font-mono font-bold text-emerald-800">&ge; 85</td><td class="py-1">Within normal developmental range</td></tr>
+              <tr><td class="py-1 pr-2 font-mono font-bold text-amber-800">70–84</td><td class="py-1">Borderline developmental delay (monitor &amp; stimulate)</td></tr>
+              <tr><td class="py-1 pr-2 font-mono font-bold text-red-800">&lt; 70</td><td class="py-1">Significant delay indicated (full diagnostic evaluation)</td></tr>
+            </tbody>
+          </table>
+          <p class="text-[11px] text-slate-500 pt-1"><strong>Asterisk (*) Note:</strong> Milestones marked with <strong>*</strong> depend on verbal/literacy exposure as noted in the DST sheet. DST is a screening tool — confirm clinically with comprehensive evaluation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved & Exported DST Records -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-sm text-primary flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">inventory_2</span>Saved &amp; Exported DST Records (Psychometric Tool History)
+        </h3>
+        <a href="../psychometric_assessments/code.html" class="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1">View in Psychometric Tool Library <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+      </div>
+      <div id="dstHistoryBox" class="text-xs text-slate-600">No saved DST records yet.</div>
+    </section>
+
+  </main>
+
+  <script>
+    // Exact line-by-line transcription of DST PDF (Pages 1 & 2, 88 milestones)
+    const DST_SECTIONS = [
+      { level: '3M', baseMonths: 0, spanMonths: 3, items: [
+        { text: 'Birth cry present', m: 0, d: 13 },
+        { text: 'Equal bilateral movements', m: 0, d: 26 },
+        { text: 'Responds to bell', m: 0, d: 39 },
+        { text: 'Vocalises sounds', m: 0, d: 52 },
+        { text: 'Smiles spontaneously', m: 0, d: 65 },
+        { text: 'Eyes follow moving object', m: 0, d: 78 },
+        { text: 'Head steady', m: 0, d: 90 }
+      ]},
+      { level: '6M', baseMonths: 3, spanMonths: 3, items: [
+        { text: 'Reaches for objects', m: 0, d: 15 },
+        { text: 'Laughs aloud', m: 0, d: 30 },
+        { text: 'Recognises mother', m: 0, d: 45 },
+        { text: 'Vocalises for pleasure/babbles', m: 0, d: 60 },
+        { text: 'Carries objects to mouth', m: 0, d: 75 },
+        { text: 'Rolls over', m: 0, d: 90 }
+      ]},
+      { level: '9M', baseMonths: 6, spanMonths: 3, items: [
+        { text: 'Imitates speech sounds', m: 0, d: 23 },
+        { text: 'Sits by self', m: 0, d: 46 },
+        { text: 'Thumb finger grasp', m: 0, d: 68 },
+        { text: 'Shows curiosity', m: 0, d: 90 }
+      ]},
+      { level: '1Y', baseMonths: 9, spanMonths: 3, items: [
+        { text: "Say 3 words, 'dada', 'mama', etc", m: 0, d: 23 },
+        { text: 'Stands alone well', m: 0, d: 46 },
+        { text: 'Follows simple instructions', m: 0, d: 68 },
+        { text: 'Cooperates for dressing', m: 0, d: 90 }
+      ]},
+      { level: '1½ Y', baseMonths: 12, spanMonths: 6, items: [
+        { text: 'Many intelligible words', m: 1, d: 15 },
+        { text: 'Walks, runs well', m: 3, d: 0 },
+        { text: 'Indicates wants', m: 4, d: 15 },
+        { text: 'Scribbles spontaneously', m: 6, d: 0 }
+      ]},
+      { level: '2Y', baseMonths: 18, spanMonths: 6, items: [
+        { text: 'Says sentences of 2/3 words*', m: 1, d: 15 },
+        { text: 'Points out objects in pictures', m: 3, d: 0 },
+        { text: 'Shows body parts', m: 4, d: 15 },
+        { text: 'Participates in play', m: 6, d: 0 }
+      ]},
+      { level: '3Y', baseMonths: 24, spanMonths: 12, items: [
+        { text: 'Copies O', m: 2, d: 0 },
+        { text: 'Relates experiences', m: 4, d: 0 },
+        { text: 'Knows names, uses of common objects', m: 6, d: 0 },
+        { text: "Begins to ask 'Why?'", m: 8, d: 0 },
+        { text: 'Takes food by self', m: 10, d: 0 },
+        { text: 'Toilet control present', m: 12, d: 0 }
+      ]},
+      { level: '4Y', baseMonths: 36, spanMonths: 12, items: [
+        { text: 'Buttons up', m: 2, d: 12 },
+        { text: "Comprehends 'hunger', 'cold'", m: 4, d: 24 },
+        { text: 'Plays cooperatively with children', m: 7, d: 6 },
+        { text: 'Repeats 3 digits', m: 9, d: 18 },
+        { text: 'Relates stories', m: 12, d: 0 }
+      ]},
+      { level: '5Y', baseMonths: 48, spanMonths: 12, items: [
+        { text: 'Defines words*', m: 2, d: 0 },
+        { text: 'Makes simple drawing', m: 4, d: 0 },
+        { text: 'Dresses with no supervision', m: 6, d: 0 },
+        { text: 'Describes actions in pictures *', m: 8, d: 0 },
+        { text: 'Gives sensible answers to questions *', m: 10, d: 0 },
+        { text: 'Goes about neighbourhood', m: 12, d: 0 }
+      ]},
+      { level: '6Y', baseMonths: 60, spanMonths: 12, items: [
+        { text: 'Can name primary colours', m: 2, d: 12 },
+        { text: 'Plays games governed by rules', m: 4, d: 24 },
+        { text: 'Writes simple words', m: 7, d: 6 },
+        { text: 'Gains admission to school', m: 9, d: 18 },
+        { text: 'Enjoys constructive play', m: 12, d: 0 }
+      ]},
+      { level: '7Y', baseMonths: 72, spanMonths: 12, items: [
+        { text: 'Adapts to home, school', m: 2, d: 12 },
+        { text: 'Tells differences of objects', m: 4, d: 24 },
+        { text: 'Spells, reads, writes simple words', m: 7, d: 6 },
+        { text: 'Enjoys group play', m: 9, d: 18 },
+        { text: 'Knows comparative value of coins', m: 12, d: 0 }
+      ]},
+      { level: '8Y', baseMonths: 84, spanMonths: 12, items: [
+        { text: 'Combs hair by self', m: 3, d: 0 },
+        { text: 'Makes small purchases', m: 6, d: 0 },
+        { text: 'Competition in school/play', m: 9, d: 0 },
+        { text: 'Tells time', m: 12, d: 0 }
+      ]},
+      { level: '9Y', baseMonths: 96, spanMonths: 12, items: [
+        { text: 'Tells day, month year*', m: 2, d: 0 },
+        { text: 'Reads on own initiative *', m: 4, d: 0 },
+        { text: 'Recognises property rights', m: 6, d: 0 },
+        { text: 'Favourite of fairy tales*', m: 8, d: 0 },
+        { text: 'Muscle coordination games (marbles)', m: 10, d: 0 },
+        { text: 'Bathes self unaided', m: 12, d: 0 }
+      ]},
+      { level: '10Y', baseMonths: 108, spanMonths: 12, items: [
+        { text: 'Cooperates keenly with companions', m: 2, d: 0 },
+        { text: 'Has various hobbies, collections', m: 4, d: 0 },
+        { text: 'Goes about home town freely', m: 7, d: 0 },
+        { text: 'Sex differences in play become marked', m: 9, d: 0 },
+        { text: 'Can stay away from home (camps)', m: 12, d: 0 }
+      ]},
+      { level: '11Y', baseMonths: 120, spanMonths: 12, items: [
+        { text: 'Writes occasional short letters*', m: 3, d: 0 },
+        { text: 'Comprehends social situations', m: 6, d: 0 },
+        { text: 'Physical feats liked', m: 9, d: 0 },
+        { text: 'Able to discuss problems*', m: 12, d: 0 }
+      ]},
+      { level: '12Y', baseMonths: 132, spanMonths: 12, items: [
+        { text: 'Enjoys books, newspapers, magazines*', m: 4, d: 0 },
+        { text: 'More independent in spending', m: 8, d: 0 },
+        { text: 'Capable of self criticism', m: 12, d: 0 }
+      ]},
+      { level: '13Y', baseMonths: 144, spanMonths: 12, items: [
+        { text: 'Shows foresight, planning, judgement', m: 2, d: 12 },
+        { text: 'Learns from experience', m: 4, d: 24 },
+        { text: 'Plays difficult games', m: 7, d: 6 },
+        { text: 'Interested in dressing up', m: 9, d: 18 },
+        { text: 'Understands abstract ideas (justice)', m: 12, d: 0 }
+      ]},
+      { level: '15Y', baseMonths: 156, spanMonths: 24, items: [
+        { text: 'Makes sensible plans for future (job)', m: 4, d: 0, labelD: '' },
+        { text: 'Follows current events*', m: 9, d: 0, labelD: '' },
+        { text: 'Buys own clothing', m: 14, d: 0, labelM: '1 year 2m', labelD: '' },
+        { text: 'Systematises own work', m: 19, d: 0, labelM: '1 year 7m', labelD: '' },
+        { text: 'Purchases for others', m: 24, d: 0, labelM: '2 years', labelD: '' }
+      ]}
+    ];
+
+    const tbody = document.getElementById('dstTbody');
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById('dstDate').value = today;
+
+    let itemIdx = 0;
+    DST_SECTIONS.forEach((sec, sIdx) => {
+      sec.items.forEach((it, i) => {
+        const tr = document.createElement('tr');
+        tr.className = sIdx % 2 === 0 ? 'bg-white hover:bg-blue-50/40' : 'bg-slate-50/50 hover:bg-blue-50/40';
+        const levelCell = i === sec.items.length - 1
+          ? `<td class="py-2 px-3 font-bold text-primary border-r border-slate-200 align-bottom">${sec.level}</td>`
+          : `<td class="py-2 px-3 border-r border-slate-200"></td>`;
+        const mLabel = it.labelM !== undefined ? it.labelM : (it.m > 0 ? it.m : '');
+        const dLabel = it.labelD !== undefined ? it.labelD : (it.d > 0 ? it.d : '');
+        tr.innerHTML = `
+          ${levelCell}
+          <td class="py-2 px-4 border-r border-slate-200 font-medium text-slate-800">${it.text}</td>
+          <td class="py-2 px-3 text-center border-r border-slate-200 font-mono text-slate-700">${mLabel}</td>
+          <td class="py-2 px-3 text-center border-r border-slate-200 font-mono text-slate-700">${dLabel}</td>
+          <td class="py-2 px-3 text-center">
+            <input type="checkbox" class="dst-chk h-4 w-4 rounded border-slate-400 text-primary focus:ring-primary cursor-pointer" data-sec="${sIdx}" data-idx="${i}" data-id="${itemIdx++}"/>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    });
+
+    function getChronologicalMonths() {
+      const dob = document.getElementById('dstDob').value;
+      const dt = document.getElementById('dstDate').value;
+      if (!dob || !dt) return null;
+      const d1 = new Date(dob);
+      const d2 = new Date(dt);
+      if (isNaN(d1) || isNaN(d2) || d2 < d1) return null;
+      const totalDays = (d2 - d1) / 86400000;
+      return totalDays / 30.4375;
+    }
+
+    function fmtMonths(months) {
+      if (months === null || isNaN(months)) return '—';
+      const totalDays = Math.round(months * 30);
+      const y = Math.floor(totalDays / 360);
+      const remM = Math.floor((totalDays % 360) / 30);
+      const d = totalDays % 30;
+      const parts = [];
+      if (y) parts.push(`${y}Y`);
+      if (remM || (!y && !d)) parts.push(`${remM}M`);
+      if (d) parts.push(`${d}D`);
+      return `${parts.join(' ')} (${months.toFixed(1)} mo)`;
+    }
+
+    function calculateDST() {
+      const chks = Array.from(document.querySelectorAll('.dst-chk'));
+      const checkedCount = chks.filter(c => c.checked).length;
+      document.getElementById('dstCheckedCount').textContent = checkedCount;
+
+      const ca = getChronologicalMonths();
+      document.getElementById('dstAge').value = ca !== null ? fmtMonths(ca) : '';
+
+      if (checkedCount === 0) {
+        document.getElementById('dstDevAgeOut').textContent = '—';
+        document.getElementById('dstDqOut').textContent = '—';
+        return { da: 0, ca, dq: null, checkedCount };
+      }
+
+      // Compute credit-based DA: highest basal (all items passed) + proportional credits above basal
+      let basalIdx = -1;
+      DST_SECTIONS.forEach((sec, sIdx) => {
+        const secChks = chks.filter(c => Number(c.dataset.sec) === sIdx);
+        const allDone = secChks.every(c => c.checked);
+        if (allDone && basalIdx === sIdx - 1) basalIdx = sIdx;
+      });
+      let daMonths = basalIdx >= 0 ? DST_SECTIONS[basalIdx].baseMonths + DST_SECTIONS[basalIdx].spanMonths : 0;
+      for (let sIdx = basalIdx + 1; sIdx < DST_SECTIONS.length; sIdx++) {
+        const sec = DST_SECTIONS[sIdx];
+        const secChks = chks.filter(c => Number(c.dataset.sec) === sIdx);
+        const passed = secChks.filter(c => c.checked).length;
+        if (passed > 0) {
+          daMonths += (passed / sec.items.length) * sec.spanMonths;
+        }
+      }
+
+      document.getElementById('dstDevAgeOut').textContent = fmtMonths(daMonths);
+      const dq = ca && ca > 0 ? Math.round((daMonths / ca) * 100) : null;
+      document.getElementById('dstDqOut').textContent = dq !== null ? `${dq}` : 'Enter DOB';
+      return { da: daMonths, ca, dq, checkedCount };
+    }
+
+    document.querySelectorAll('.dst-chk').forEach(c => c.addEventListener('change', calculateDST));
+    document.getElementById('dstDob').addEventListener('change', calculateDST);
+    document.getElementById('dstDate').addEventListener('change', calculateDST);
+    document.getElementById('dstClearBtn').addEventListener('click', () => {
+      document.querySelectorAll('.dst-chk').forEach(c => { c.checked = false; });
+      calculateDST();
+    });
+
+    function buildDstPayload() {
+      const res = calculateDST();
+      const chks = Array.from(document.querySelectorAll('.dst-chk'));
+      const milestones = [];
+      let n = 0;
+      DST_SECTIONS.forEach((sec, sIdx) => {
+        sec.items.forEach((it, i) => {
+          const chk = chks.find(c => Number(c.dataset.sec) === sIdx && Number(c.dataset.idx) === i);
+          const mLabel = it.labelM !== undefined ? it.labelM : (it.m > 0 ? String(it.m) : '');
+          const dLabel = it.labelD !== undefined ? it.labelD : (it.d > 0 ? String(it.d) : '');
+          milestones.push({
+            index: ++n,
+            level: sec.level,
+            milestone: it.text,
+            months: mLabel,
+            days: dLabel,
+            achieved: !!(chk && chk.checked)
+          });
+        });
+      });
+      return {
+        id: 'DST-' + Date.now(),
+        tool_id: 'dst',
+        name: document.getElementById('dstName').value.trim() || 'Client',
+        dob: document.getElementById('dstDob').value,
+        sex: document.getElementById('dstSex').value,
+        age: document.getElementById('dstAge').value,
+        hospNo: document.getElementById('dstHospNo').value.trim(),
+        date: document.getElementById('dstDate').value,
+        daMonths: Number(res.da.toFixed(2)),
+        daFormatted: fmtMonths(res.da),
+        caMonths: res.ca !== null ? Number(res.ca.toFixed(2)) : null,
+        dq: res.dq,
+        checkedCount: res.checkedCount,
+        totalMilestones: milestones.length,
+        milestones,
+        savedAt: new Date().toISOString()
+      };
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function payloadToCsv(p) {
+      const escCsv = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const lines = [
+        ['Field', 'Value'].map(escCsv).join(','),
+        ['Tool', 'Developmental Screening Test (DST)'].map(escCsv).join(','),
+        ['Record ID', p.id].map(escCsv).join(','),
+        ['Name', p.name].map(escCsv).join(','),
+        ['Date of birth', p.dob].map(escCsv).join(','),
+        ['Sex', p.sex].map(escCsv).join(','),
+        ['Age', p.age].map(escCsv).join(','),
+        ['Hospital number', p.hospNo].map(escCsv).join(','),
+        ['Date', p.date].map(escCsv).join(','),
+        ['Developmental age', p.daFormatted].map(escCsv).join(','),
+        ['Developmental Quotient (DQ)', p.dq !== null ? p.dq : ''].map(escCsv).join(','),
+        ['Checked Milestones', `${p.checkedCount} / ${p.totalMilestones}`].map(escCsv).join(','),
+        '',
+        ['#', 'Level', 'Milestone', 'Months', 'Days', 'Achieved'].map(escCsv).join(',')
+      ];
+      (p.milestones || []).forEach(m => {
+        lines.push([m.index, m.level, m.milestone, m.months, m.days, m.achieved ? 'Yes' : 'No'].map(escCsv).join(','));
+      });
+      return lines.join('\r\n');
+    }
+
+    function exportDstJson(rec) {
+      const p = rec || buildDstPayload();
+      const safeName = (p.name || 'client').replace(/[^a-z0-9_-]+/gi, '_');
+      downloadFile(`DST_${safeName}_${p.date || 'sheet'}.json`, JSON.stringify(p, null, 2), 'application/json');
+    }
+    window.exportDstJson = exportDstJson;
+
+    function exportDstCsv(rec) {
+      const p = rec || buildDstPayload();
+      const safeName = (p.name || 'client').replace(/[^a-z0-9_-]+/gi, '_');
+      downloadFile(`DST_${safeName}_${p.date || 'sheet'}.csv`, payloadToCsv(p), 'text/csv;charset=utf-8');
+    }
+    window.exportDstCsv = exportDstCsv;
+
+    function setExportStatus(msg, ok) {
+      const el = document.getElementById('dstExportStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = ok
+        ? 'text-xs font-bold rounded-lg px-3 py-2 border bg-emerald-50 border-emerald-300 text-emerald-800'
+        : 'text-xs font-bold rounded-lg px-3 py-2 border bg-amber-50 border-amber-300 text-amber-900';
+    }
+
+    function renderDstHistory() {
+      const box = document.getElementById('dstHistoryBox');
+      if (!box) return;
+      const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      let arr = [];
+      try { arr = JSON.parse(localStorage.getItem('healingMindDstResults_v1') || '[]'); } catch (e) {}
+      if (!arr.length) {
+        box.innerHTML = '<p class="text-slate-500">No saved DST records yet. Complete milestones and click <strong>Export to Psychometric Tool</strong>.</p>';
+        return;
+      }
+      box.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+        <thead><tr class="border-b border-slate-200 text-slate-600 uppercase"><th class="py-2 pr-3">Date</th><th class="py-2 pr-3">Name</th><th class="py-2 pr-3">Hospital No.</th><th class="py-2 pr-3">Checked</th><th class="py-2 pr-3">DA</th><th class="py-2 pr-3">DQ</th><th class="py-2 pr-3">Export</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">${arr.map((r, i) => `
+          <tr>
+            <td class="py-2 pr-3 font-mono">${esc(r.date || '')}</td>
+            <td class="py-2 pr-3 font-semibold">${esc(r.name || 'Client')}</td>
+            <td class="py-2 pr-3 font-mono">${esc(r.hospNo || '—')}</td>
+            <td class="py-2 pr-3 font-mono">${esc(r.checkedCount)} / 88</td>
+            <td class="py-2 pr-3 font-mono">${esc(r.daFormatted || fmtMonths(r.daMonths))}</td>
+            <td class="py-2 pr-3 font-mono font-bold text-primary">${r.dq !== null && r.dq !== undefined ? esc(r.dq) : '—'}</td>
+            <td class="py-2 pr-3 space-x-1">
+              <button type="button" data-exp-json="${i}" class="px-2 py-0.5 rounded border border-blue-300 bg-blue-50 text-primary font-bold">JSON</button>
+              <button type="button" data-exp-csv="${i}" class="px-2 py-0.5 rounded border border-emerald-300 bg-emerald-50 text-emerald-800 font-bold">CSV</button>
+            </td>
+          </tr>`).join('')}
+        </tbody></table></div>`;
+      box.querySelectorAll('[data-exp-json]').forEach(btn => btn.addEventListener('click', () => exportDstJson(arr[Number(btn.dataset.expJson)])));
+      box.querySelectorAll('[data-exp-csv]').forEach(btn => btn.addEventListener('click', () => exportDstCsv(arr[Number(btn.dataset.expCsv)])));
+    }
+
+    async function calculateResults() {
+      const payload = buildDstPayload();
+      document.getElementById('dstResMeta').textContent = `${payload.name} • ${payload.date}`;
+      document.getElementById('dstModalDa').textContent = payload.daFormatted;
+      document.getElementById('dstModalDq').textContent = payload.dq !== null ? `${payload.dq}` : 'N/A (set DOB)';
+      let interp = 'Select Date of Birth to calculate the Developmental Quotient (DQ).';
+      if (payload.dq !== null) {
+        if (payload.dq >= 85) interp = 'DQ ≥ 85: Within normal developmental range (screening result — confirm clinically as needed).';
+        else if (payload.dq >= 70) interp = 'DQ 70–84: Borderline developmental delay — recommend follow-up monitoring & targeted stimulation.';
+        else interp = 'DQ < 70: Significant developmental delay indicated — recommend comprehensive diagnostic evaluation.';
+      }
+      document.getElementById('dstModalInterp').textContent = interp;
+      document.getElementById('dstResultModal').classList.remove('hidden');
+
+      try {
+        const key = 'healingMindDstResults_v1';
+        const arr = JSON.parse(localStorage.getItem(key)) || [];
+        arr.unshift(payload);
+        localStorage.setItem(key, JSON.stringify(arr.slice(0, 50)));
+      } catch (e) {}
+
+      // Also persist straight into the Psychometric Tool SQLite database when server is running
+      let dbSynced = false;
+      try {
+        const resp = await fetch('/api/psychometric/results', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: payload.id,
+            tool_id: 'dst',
+            client_name: payload.name,
+            score_summary: `DA: ${payload.daFormatted} | DQ: ${payload.dq !== null ? payload.dq : 'N/A'} | Checked: ${payload.checkedCount}/88`,
+            scores_json: payload
+          })
+        });
+        if (resp.ok) dbSynced = true;
+      } catch (e) {}
+
+      setExportStatus(
+        dbSynced
+          ? `Exported ${payload.id} to Psychometric Tool Library & SQLite Database (DQ: ${payload.dq !== null ? payload.dq : 'N/A'}).`
+          : `Saved ${payload.id} to local Psychometric Tool storage (start local DB server to sync to SQLite).`,
+        dbSynced
+      );
+      renderDstHistory();
+    }
+    window.calculateResults = calculateResults;
+    document.getElementById('dstSubmitBtn').addEventListener('click', calculateResults);
+    document.getElementById('dstExportCsvBtn').addEventListener('click', () => exportDstCsv());
+    document.getElementById('dstExportJsonBtn').addEventListener('click', () => exportDstJson());
+    renderDstHistory();
+  </script>
+  <script src="../shared/psychometric_permissions.js"></script>
+  <script>
+    window.HealingMindPsych.guardQuestionnairePage('dst');
+    const _origDstCalc = window.calculateResults;
+    window.calculateResults = function () {
+      const r = _origDstCalc.apply(this, arguments);
+      window.HealingMindPsych.markClientToolCompleted('dst');
+      return r;
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Multi-Channel Notifications (WhatsApp, Email &amp; App)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            error: "#ba1a1a",
+            background: "#f4f7fc",
+            "surface-container-high": "#e8effa",
+            "surface-container": "#eef3fb",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            surface: "#ffffff",
+            "on-surface": "#330043",
+            outline: "#727783",
+            primary: "#003d7e",
+            "outline-variant": "#c2c6d3"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; min-height: max(884px, 100dvh); }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-20">
+
+  <!-- Sticky Top Bar -->
+  <header data-dynamic-header="true" class="bg-white/95 sticky top-0 z-40 border-b border-outline-variant/40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a id="ncBackLink" href="../client_dashboard/code.html" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-primary" aria-label="Back">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-bold text-lg text-primary leading-tight">Notification Channels</h1>
+          <p class="text-[11px] font-semibold text-on-surface-variant">WhatsApp &bull; Email &bull; In-App Alerts</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="ncEnableBrowserBtn" type="button" class="h-9 px-3.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">notifications_active</span>
+          <span id="ncBrowserPermText">Enable App Push</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-error hover:bg-error/10 px-3 py-2 rounded-lg">
+          <span class="material-symbols-outlined text-[18px]">logout</span>Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#0f766e] text-white p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">
+          <span class="material-symbols-outlined text-[14px]">hub</span>
+          Role-Based Multi-Channel Alerts
+        </span>
+        <h2 class="text-2xl md:text-3xl font-bold">WhatsApp, Email &amp; In-App Notifications</h2>
+        <p class="text-sm text-blue-100 max-w-2xl">Configure appointment, task, and daily activity alerts tailored to the needs and duties of <strong>Clients</strong>, <strong>Therapists</strong>, and <strong>Admins</strong>.</p>
+      </div>
+
+      <!-- Role Switcher Tabs -->
+      <div class="inline-flex rounded-xl bg-white/15 p-1 border border-white/25 self-start lg:self-center">
+        <button type="button" data-nc-role="client" class="nc-role-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-all">
+          <span class="material-symbols-outlined text-[17px]">person</span>Client
+        </button>
+        <button type="button" data-nc-role="therapist" class="nc-role-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-all">
+          <span class="material-symbols-outlined text-[17px]">psychology</span>Therapist
+        </button>
+        <button type="button" data-nc-role="admin" class="nc-role-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-all">
+          <span class="material-symbols-outlined text-[17px]">admin_panel_settings</span>Admin
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback Toast -->
+    <div id="ncToast" class="hidden rounded-xl bg-green-50 border-2 border-green-500 px-4 py-3 flex items-center gap-2.5 text-sm text-green-900 font-medium shadow-sm">
+      <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      <span id="ncToastText">Saved!</span>
+    </div>
+
+    <!-- Prototype Delivery Note -->
+    <div class="rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 text-xs text-amber-950 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-amber-700 text-[18px] flex-shrink-0 mt-0.5">info</span>
+      <p><strong>Delivery Mode Note:</strong> Preferences persist in browser <code>localStorage</code>. <strong>In-App Alerts</strong> trigger immediately with Browser Notifications. <strong>WhatsApp</strong> opens <code>wa.me</code> and <strong>Email</strong> opens your default mail client (<code>mailto:</code>) pre-filled — automated background sending requires connecting a WhatsApp Business API &amp; SMTP backend.</p>
+    </div>
+
+    <!-- 1. Role Contact Endpoints -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+        <h3 id="ncContactTitle" class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">contact_phone</span>
+          Delivery Contact Details
+        </h3>
+        <button id="ncSaveAllBtn" type="button" class="h-9 px-5 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-[16px]">save</span>Save Preferences
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="ncWhatsappInput" class="block text-xs font-bold text-on-surface-variant mb-1 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+            WhatsApp Number (with country code)
+          </label>
+          <input id="ncWhatsappInput" type="tel" placeholder="+91 9876543210" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-mono font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div>
+          <label for="ncEmailInput" class="block text-xs font-bold text-on-surface-variant mb-1 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+            Email Address
+          </label>
+          <input id="ncEmailInput" type="email" placeholder="user@example.com" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Role Duty Notification Matrix -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 id="ncMatrixTitle" class="font-bold text-base text-on-surface">Alert Matrix by Duty</h3>
+          <p class="text-xs text-on-surface-variant">Toggle WhatsApp, Email, and App alerts independently for each responsibility and timing.</p>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-green-100 text-green-900">WhatsApp</span>
+          <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-900">Email</span>
+          <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-900">App</span>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="text-[11px] uppercase tracking-wider text-slate-600 bg-white border-b border-slate-200">
+            <tr>
+              <th class="py-3 px-4 font-bold">Duty / Notification Event</th>
+              <th class="py-3 px-3 font-bold text-center">WhatsApp</th>
+              <th class="py-3 px-3 font-bold text-center">Email</th>
+              <th class="py-3 px-3 font-bold text-center">App Alert</th>
+              <th class="py-3 px-3 font-bold">Timing</th>
+              <th class="py-3 px-4 font-bold text-right">Quick Send</th>
+            </tr>
+          </thead>
+          <tbody id="ncMatrixBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Compose & Instant Multi-Channel Dispatch -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="pb-2 border-b border-slate-100">
+        <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">send</span>
+          Send / Test Notification Now
+        </h3>
+        <p class="text-xs text-on-surface-variant">Dispatch an appointment, task, or daily activity alert via WhatsApp, Email, or In-App.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5">
+          <label for="ncMsgTitle" class="block text-xs font-bold text-on-surface-variant mb-1">Subject / Title</label>
+          <input id="ncMsgTitle" type="text" placeholder="e.g. Appointment Reminder — 4:00 PM" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div class="md:col-span-7">
+          <label for="ncMsgBody" class="block text-xs font-bold text-on-surface-variant mb-1">Message Content</label>
+          <input id="ncMsgBody" type="text" placeholder="Enter message to deliver..." class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <button id="ncSendWaBtn" type="button" class="h-10 px-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">chat</span>Send via WhatsApp
+        </button>
+        <button id="ncSendEmailBtn" type="button" class="h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">mail</span>Send via Email
+        </button>
+        <button id="ncSendAppBtn" type="button" class="h-10 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>Send In-App Alert
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Dispatch History Log -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">history</span>
+          Notification Dispatch Log
+        </h3>
+        <span id="ncLogCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 entries</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="text-[10px] uppercase text-slate-500 bg-slate-50 border-b border-slate-200">
+            <tr>
+              <th class="py-2 px-3 font-bold">Time</th>
+              <th class="py-2 px-3 font-bold">Role</th>
+              <th class="py-2 px-3 font-bold">Channel</th>
+              <th class="py-2 px-3 font-bold">Recipient</th>
+              <th class="py-2 px-3 font-bold">Title / Message</th>
+              <th class="py-2 px-3 font-bold">Status</th>
+            </tr>
+          </thead>
+          <tbody id="ncLogBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../shared/notif_channels.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script>
+    (function () {
+      const api = window.HealingMindNotifChannels;
+      const TIMINGS = ['Instant', '15m before', '1 hr before', 'Morning 8 AM', 'Evening 6 PM', 'Daily Digest'];
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      const uid = localStorage.getItem('loggedInUser');
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const activeUser = uid ? users[uid] : null;
+      const detectedRole = ((activeUser && activeUser.role) || localStorage.getItem('userRole') || 'client').toLowerCase();
+      const homeMap = {
+        client: '../client_dashboard/code.html',
+        therapist: '../therapist_dashboard_home/code.html',
+        admin: '../admin_dashboard_overview/code.html'
+      };
+      document.getElementById('ncBackLink').href = homeMap[detectedRole] || '../client_dashboard/code.html';
+
+      let prefs = api.loadPrefs();
+      let activeRole = ['client', 'therapist', 'admin'].includes(detectedRole) ? detectedRole : 'client';
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('ncToast');
+        document.getElementById('ncToastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function updateBrowserBtn() {
+        const el = document.getElementById('ncBrowserPermText');
+        if (!('Notification' in window)) { el.textContent = 'In-App Only'; return; }
+        if (Notification.permission === 'granted') el.textContent = 'App Push Enabled';
+        else if (Notification.permission === 'denied') el.textContent = 'Push Blocked';
+        else el.textContent = 'Enable App Push';
+      }
+      updateBrowserBtn();
+
+      document.getElementById('ncEnableBrowserBtn').addEventListener('click', async () => {
+        if (!('Notification' in window)) return;
+        const res = await Notification.requestPermission();
+        updateBrowserBtn();
+        showToast(res === 'granted' ? 'Browser notifications enabled!' : 'Using in-app notification alerts.');
+      });
+
+      function renderRoleTabs() {
+        document.querySelectorAll('.nc-role-btn').forEach(btn => {
+          const act = btn.dataset.ncRole === activeRole;
+          btn.className = act
+            ? 'nc-role-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 bg-white text-primary shadow-sm transition-all'
+            : 'nc-role-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 text-white/90 hover:bg-white/15 transition-all';
+        });
+      }
+
+      function renderRoleView() {
+        renderRoleTabs();
+        const cfg = api.ROLE_DUTIES[activeRole];
+        const contacts = prefs.contacts[activeRole] || { whatsapp: '', email: '' };
+        document.getElementById('ncContactTitle').innerHTML = `<span class="material-symbols-outlined text-primary">${cfg.icon}</span>${cfg.label} Delivery Contact Details`;
+        document.getElementById('ncMatrixTitle').textContent = `${cfg.label} Duties & Notification Channels`;
+        document.getElementById('ncWhatsappInput').value = contacts.whatsapp || '';
+        document.getElementById('ncEmailInput').value = contacts.email || '';
+
+        const firstDuty = cfg.duties[0];
+        document.getElementById('ncMsgTitle').value = firstDuty.title;
+        document.getElementById('ncMsgBody').value = firstDuty.sample;
+
+        const tbody = document.getElementById('ncMatrixBody');
+        tbody.innerHTML = cfg.duties.map(d => {
+          const rowPref = (prefs.matrix[activeRole] && prefs.matrix[activeRole][d.id]) || { whatsapp: d.wa, email: d.email, app: d.app, timing: d.defaultTiming };
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4 max-w-sm">
+                <p class="font-bold text-sm text-on-surface">${escapeHtml(d.title)}</p>
+                <p class="text-[11px] text-on-surface-variant mt-0.5">${escapeHtml(d.desc)}</p>
+              </td>
+              <td class="py-3.5 px-3 text-center">
+                <input type="checkbox" data-duty="${d.id}" data-ch="whatsapp" ${rowPref.whatsapp ? 'checked' : ''} class="h-5 w-5 rounded border-outline text-green-600 focus:ring-green-600 cursor-pointer"/>
+              </td>
+              <td class="py-3.5 px-3 text-center">
+                <input type="checkbox" data-duty="${d.id}" data-ch="email" ${rowPref.email ? 'checked' : ''} class="h-5 w-5 rounded border-outline text-blue-600 focus:ring-blue-600 cursor-pointer"/>
+              </td>
+              <td class="py-3.5 px-3 text-center">
+                <input type="checkbox" data-duty="${d.id}" data-ch="app" ${rowPref.app ? 'checked' : ''} class="h-5 w-5 rounded border-outline text-purple-600 focus:ring-purple-600 cursor-pointer"/>
+              </td>
+              <td class="py-3.5 px-3">
+                <select data-duty="${d.id}" data-ch="timing" class="h-8 pl-2 pr-7 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+                  ${TIMINGS.map(t => `<option value="${t}" ${rowPref.timing === t ? 'selected' : ''}>${t}</option>`).join('')}
+                </select>
+              </td>
+              <td class="py-3.5 px-4 text-right">
+                <button type="button" data-load-duty="${d.id}" class="h-8 px-3 rounded-lg bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition-colors whitespace-nowrap">Test Send</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-ch]').forEach(el => {
+          el.addEventListener('change', () => {
+            const duty = el.dataset.duty;
+            const ch = el.dataset.ch;
+            if (!prefs.matrix[activeRole]) prefs.matrix[activeRole] = {};
+            if (!prefs.matrix[activeRole][duty]) prefs.matrix[activeRole][duty] = {};
+            prefs.matrix[activeRole][duty][ch] = ch === 'timing' ? el.value : el.checked;
+          });
+        });
+
+        tbody.querySelectorAll('[data-load-duty]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = cfg.duties.find(x => x.id === btn.dataset.loadDuty);
+            if (!d) return;
+            document.getElementById('ncMsgTitle').value = d.title;
+            document.getElementById('ncMsgBody').value = d.sample;
+            const wa = document.getElementById('ncWhatsappInput').value.trim();
+            api.sendInAppAlert(d.title, d.sample, activeRole, wa || activeRole);
+            showToast(`Dispatched "${d.title}" to In-App bell & ready below for WhatsApp / Email!`);
+            document.getElementById('ncMsgTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+      }
+
+      function renderLog() {
+        const logs = api.loadLog();
+        document.getElementById('ncLogCount').textContent = `${logs.length} entr${logs.length === 1 ? 'y' : 'ies'}`;
+        const tbody = document.getElementById('ncLogBody');
+        if (!logs.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">No alerts dispatched yet. Click "Test Send" or send via WhatsApp / Email / App above.</td></tr>';
+          return;
+        }
+        const badgeCls = {
+          WhatsApp: 'bg-green-100 text-green-900',
+          Email: 'bg-blue-100 text-blue-900',
+          App: 'bg-purple-100 text-purple-900'
+        };
+        tbody.innerHTML = logs.map(l => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 whitespace-nowrap">${new Date(l.timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+            <td class="py-2 px-3 capitalize font-semibold">${escapeHtml(l.role)}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls[l.channel] || 'bg-slate-100'}">${escapeHtml(l.channel)}</span></td>
+            <td class="py-2 px-3 font-mono text-[11px]">${escapeHtml(l.recipient)}</td>
+            <td class="py-2 px-3 max-w-xs truncate"><strong>${escapeHtml(l.title)}:</strong> ${escapeHtml(l.message)}</td>
+            <td class="py-2 px-3 text-[11px] font-semibold text-green-800">${escapeHtml(l.status)}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.querySelectorAll('.nc-role-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRole = btn.dataset.ncRole;
+          renderRoleView();
+        });
+      });
+
+      document.getElementById('ncSaveAllBtn').addEventListener('click', () => {
+        prefs.contacts[activeRole] = {
+          whatsapp: document.getElementById('ncWhatsappInput').value.trim(),
+          email: document.getElementById('ncEmailInput').value.trim()
+        };
+        api.savePrefs(prefs);
+        showToast(`Saved ${api.ROLE_DUTIES[activeRole].label} notification preferences for WhatsApp, Email & App!`);
+      });
+
+      document.getElementById('ncSendWaBtn').addEventListener('click', () => {
+        const phone = document.getElementById('ncWhatsappInput').value.trim();
+        const title = document.getElementById('ncMsgTitle').value.trim() || 'Healing Mind Alert';
+        const body = document.getElementById('ncMsgBody').value.trim() || 'Reminder from Healing Mind.';
+        if (api.openWhatsApp(phone, `*${title}*\n${body}`, activeRole, title)) {
+          showToast('Opened WhatsApp (wa.me) with pre-filled alert!');
+          renderLog();
+        }
+      });
+
+      document.getElementById('ncSendEmailBtn').addEventListener('click', () => {
+        const email = document.getElementById('ncEmailInput').value.trim();
+        const title = document.getElementById('ncMsgTitle').value.trim() || 'Healing Mind Alert';
+        const body = document.getElementById('ncMsgBody').value.trim() || 'Reminder from Healing Mind.';
+        if (api.openEmail(email, title, body, activeRole)) {
+          showToast('Opened Email client with pre-filled alert!');
+          renderLog();
+        }
+      });
+
+      document.getElementById('ncSendAppBtn').addEventListener('click', () => {
+        const title = document.getElementById('ncMsgTitle').value.trim() || 'Healing Mind Alert';
+        const body = document.getElementById('ncMsgBody').value.trim() || 'Reminder from Healing Mind.';
+        api.sendInAppAlert(title, body, activeRole, activeRole);
+        showToast('In-App alert sent to your notifications bell!');
+        renderLog();
+      });
+
+      window.addEventListener('hm-notif-log-updated', renderLog);
+      renderRoleView();
+      renderLog();
+    })();
+  </script>
+</body>
+</html>

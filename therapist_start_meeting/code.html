@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Start Meeting (Mutual Availability Hub)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#b1cbff",
+            secondary: "#ab3332",
+            error: "#ba1a1a",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            "primary-fixed": "#d6e3ff",
+            surface: "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#330043",
+            outline: "#727783",
+            primary: "#003d7e",
+            "outline-variant": "#c2c6d3"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <script src="../shared/therapist_theme.js"></script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; min-height: max(884px, 100dvh); }
+    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.92); } }
+    .live-dot { animation: livePulse 1.5s ease-in-out infinite; }
+  </style>
+  <script src="../shared/therapist_scope.js"></script>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top Navigation Bar -->
+  <header data-dynamic-header="true" class="bg-surface/95 docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../therapist_dashboard_home/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="thMeetAvatar" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+        </a>
+        <a href="../therapist_dashboard_home/code.html" class="font-bold text-xl text-primary">Healing Mind</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_dashboard_home/code.html">
+          <span class="material-symbols-outlined text-[20px]">calendar_today</span>Schedule
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5 whitespace-nowrap" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">video_call</span>Start Meeting
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_clients/code.html">
+          <span class="material-symbols-outlined text-[20px]">groups</span>Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../practice_analytics/code.html">
+          <span class="material-symbols-outlined text-[20px]">monitoring</span>Analytics
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../daily_task_assignment_cbt_plan/code.html">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>Tasks
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>Tools
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_daily_report/code.html">
+          <span class="material-symbols-outlined text-[20px]">description</span>Daily Report
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_profile/code.html">
+          <span class="material-symbols-outlined text-[20px]">person</span>Profile
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Scroll-Spy Section Subbar -->
+  <div data-sticky-subbar="true" data-scroll-spy-bar="true" class="bg-surface/90 border-b border-outline-variant/20">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <a href="#secStarter" data-spy-target="secStarter" class="th-spy-tab th-spy-active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">rocket_launch</span>Quick Start
+      </a>
+      <a href="#secClients" data-spy-target="secClients" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">groups</span>Client Availability
+      </a>
+      <a href="#secActiveRooms" data-spy-target="secActiveRooms" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">podcasts</span>Active Rooms
+      </a>
+      <a href="#secHistory" data-spy-target="secHistory" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">history</span>Recent Meetings
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Toast Feedback -->
+    <div id="meetToast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs font-semibold">
+      <span id="meetToastIcon" class="material-symbols-outlined text-[18px] text-emerald-400">check_circle</span>
+      <span id="meetToastMsg">Updated</span>
+    </div>
+
+    <!-- Hero Banner + Therapist Live Status Switcher -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 md:p-7 shadow-lg">
+      <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 live-dot"></span>
+              Dedicated In-App Video Hub
+            </span>
+            <span id="heroRuleChip" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-blue-50">
+              <span class="material-symbols-outlined text-[14px]">verified_user</span>
+              Start Allowed Only When Both Are Free
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold leading-tight">Start Meeting</h1>
+          <p class="text-xs sm:text-sm text-blue-100 max-w-2xl">Launch a secure, encrypted Healing Mind HD video session immediately whenever both <strong>you</strong> and the <strong>client</strong> are free. No external apps allowed &mdash; visible recording consent is enforced inside the room.</p>
+        </div>
+
+        <!-- Therapist Availability Control Card -->
+        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 lg:min-w-[320px] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Your Availability Status</span>
+            <span id="thStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-white">
+              <span class="w-2 h-2 rounded-full bg-white live-dot"></span>Free / Ready
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-th-status="free" class="th-status-btn h-9 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-all border">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Free
+            </button>
+            <button type="button" data-th-status="busy" class="th-status-btn h-9 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-all border">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>Busy
+            </button>
+            <button type="button" data-th-status="away" class="th-status-btn h-9 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-all border">
+              <span class="w-2 h-2 rounded-full bg-slate-300"></span>Away
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px]">
+            <div class="rounded-lg bg-white/10 py-1.5">
+              <span id="kpiBothFree" class="block text-base font-bold leading-none">0</span>
+              <span class="text-blue-100">Both Free</span>
+            </div>
+            <div class="rounded-lg bg-white/10 py-1.5">
+              <span id="kpiClientsFree" class="block text-base font-bold leading-none">0</span>
+              <span class="text-blue-100">Clients Free</span>
+            </div>
+            <div class="rounded-lg bg-white/10 py-1.5">
+              <span id="kpiActiveRooms" class="block text-base font-bold leading-none">0</span>
+              <span class="text-blue-100">Live Rooms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Quick Instant Session Starter (Mutual-Free Gate) -->
+    <section id="secStarter" class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 bg-white flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined">video_call</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Instant Session Launcher</h2>
+            <p class="text-xs text-on-surface-variant">Select a client and confirm mutual availability to open a dedicated video room.</p>
+          </div>
+        </div>
+        <span id="mutualMatchBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+          Checking availability...
+        </span>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Form Inputs -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="starterClientSelect" class="block text-xs font-bold text-slate-700 mb-1">Select Client *</label>
+              <select id="starterClientSelect" class="w-full h-10 rounded-xl border border-outline-variant/70 bg-white px-3 text-sm font-semibold text-slate-900 focus:border-primary focus:ring-primary/20"></select>
+            </div>
+            <div>
+              <label for="starterDuration" class="block text-xs font-bold text-slate-700 mb-1">Planned Duration</label>
+              <select id="starterDuration" class="w-full h-10 rounded-xl border border-outline-variant/70 bg-white px-3 text-sm font-semibold text-slate-900 focus:border-primary focus:ring-primary/20">
+                <option value="30 min">30 Minutes (Brief Check-In)</option>
+                <option value="45 min">45 Minutes (Standard)</option>
+                <option value="50 min" selected>50 Minutes (Full Therapy Session)</option>
+                <option value="60 min">60 Minutes (Intake / Deep Dive)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="starterSessionType" class="block text-xs font-bold text-slate-700 mb-1">Session Type</label>
+              <select id="starterSessionType" class="w-full h-10 rounded-xl border border-outline-variant/70 bg-white px-3 text-sm font-semibold text-slate-900 focus:border-primary focus:ring-primary/20">
+                <option value="Scheduled Session">Scheduled Session</option>
+                <option value="Follow-up Check-In">Follow-up Check-In</option>
+                <option value="Immediate / Both-Free Session" selected>Immediate / Both-Free Session</option>
+                <option value="CBT / Task Review">CBT / Task Review</option>
+                <option value="Emergency / Support Call">Emergency / Support Call</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Linked Slot Today</label>
+              <div id="starterSlotHint" class="h-10 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 flex items-center text-xs font-semibold text-slate-600">
+                Ad-hoc (no slot conflict today)
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="starterNotes" class="block text-xs font-bold text-slate-700 mb-1">Quick Pre-Session Note (optional)</label>
+            <input id="starterNotes" type="text" placeholder="e.g. Check-in on JPMR breathing task and sleep log..." class="w-full h-10 rounded-xl border border-outline-variant/70 bg-white px-3 text-sm text-slate-900 focus:border-primary focus:ring-primary/20"/>
+          </div>
+        </div>
+
+        <!-- Right: Mutual Readiness Card & Launch Button -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+          <div class="space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Live Mutual Readiness Check</p>
+
+            <!-- Therapist + Client Status Pair -->
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div id="pairTherapistBox" class="rounded-xl border-2 p-3 text-center bg-white transition-colors">
+                <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500">Therapist</span>
+                <span id="pairTherapistName" class="block text-xs font-bold text-slate-900 truncate mt-0.5">Dr. John</span>
+                <span id="pairTherapistStatus" class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold">Free</span>
+              </div>
+
+              <div id="pairLinkIcon" class="w-9 h-9 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">sync_alt</span>
+              </div>
+
+              <div id="pairClientBox" class="rounded-xl border-2 p-3 text-center bg-white transition-colors">
+                <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500">Client</span>
+                <span id="pairClientName" class="block text-xs font-bold text-slate-900 truncate mt-0.5">--</span>
+                <span id="pairClientStatus" class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold">--</span>
+              </div>
+            </div>
+
+            <div id="mutualReasonBox" class="rounded-xl px-3 py-2.5 text-xs font-medium border flex items-start gap-2">
+              <span id="mutualReasonIcon" class="material-symbols-outlined text-[18px] flex-shrink-0 mt-0.5">info</span>
+              <div class="flex-1 space-y-2">
+                <span id="mutualReasonText" class="block">Evaluating mutual availability...</span>
+                <button id="quickResetRoomBtn" type="button" class="hidden h-7 px-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">restart_alt</span>End Old Room &amp; Set Free
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="pingClientBtn" type="button" class="flex-1 h-11 px-4 rounded-xl border border-primary/40 bg-white hover:bg-primary/5 text-primary text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">notifications_active</span>Ping Client
+            </button>
+            <button id="launchMeetingBtn" type="button" disabled class="flex-[1.5] h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-[20px]">video_call</span>Start Meeting Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Live Client Availability Board -->
+    <section id="secClients" class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 bg-white flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">groups</span>
+            Live Client Availability Board
+          </h2>
+          <p class="text-xs text-on-surface-variant">Start immediately when both indicators turn <strong class="text-emerald-700">Green (Free)</strong>. Syncs live across tabs when clients toggle their status on their dashboard.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2">search</span>
+            <input id="clientSearchInput" type="text" placeholder="Search client..." class="h-9 pl-8 pr-3 rounded-lg border border-outline-variant/60 bg-white text-xs font-medium focus:border-primary w-44 sm:w-52"/>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+            <button type="button" data-filter="all" class="meet-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-primary text-white">All</button>
+            <button type="button" data-filter="ready" class="meet-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 hover:bg-white">Both Free</button>
+            <button type="button" data-filter="today" class="meet-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 hover:bg-white">Today's Booked</button>
+            <button type="button" data-filter="unavailable" class="meet-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 hover:bg-white">Busy / Offline</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="clientsAvailabilityGrid" class="p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 bg-slate-50/40">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: Active Open Video Rooms -->
+    <section id="secActiveRooms" class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 bg-white flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <span class="material-symbols-outlined">podcasts</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Active Video Rooms</h2>
+            <p class="text-xs text-on-surface-variant">Open rooms waiting for or currently in session with your client.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold text-slate-500">Single-session room codes &bull; No 3rd-party apps</span>
+      </div>
+      <div id="activeRoomsList" class="p-5 space-y-3 bg-white">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: Recent Completed Meetings -->
+    <section id="secHistory" class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 bg-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+            <span class="material-symbols-outlined">history</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Recent Meetings Log</h2>
+            <p class="text-xs text-on-surface-variant">Ended single-session rooms linked to the Healing Mind archive.</p>
+          </div>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px] font-bold tracking-wider">
+            <tr>
+              <th class="px-5 py-3">Room ID</th>
+              <th class="px-5 py-3">Client</th>
+              <th class="px-5 py-3">Type</th>
+              <th class="px-5 py-3">Date &amp; Time</th>
+              <th class="px-5 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentMeetingsTbody" class="divide-y divide-slate-100 bg-white">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-1.5 py-2 bg-surface border-t border-outline-variant/20 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_dashboard_home/code.html">
+      <span class="material-symbols-outlined text-xl">calendar_today</span>
+      <span class="text-[10px] mt-0.5">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-2.5 py-1 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">video_call</span>
+      <span class="text-[10px] mt-0.5">Meet</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-1.5 py-1" href="../therapist_clients/code.html">
+      <span class="material-symbols-outlined text-xl">groups</span>
+      <span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../practice_analytics/code.html">
+      <span class="material-symbols-outlined text-xl">monitoring</span>
+      <span class="text-[10px] mt-0.5">Analytics</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../daily_task_assignment_cbt_plan/code.html">
+      <span class="material-symbols-outlined text-xl">assignment</span>
+      <span class="text-[10px] mt-0.5">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_daily_report/code.html">
+      <span class="material-symbols-outlined text-xl">description</span>
+      <span class="text-[10px] mt-0.5">Report</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_profile/code.html">
+      <span class="material-symbols-outlined text-xl">person</span>
+      <span class="text-[10px] mt-0.5">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const AVAIL_KEY = 'healingMindAvailability_v1';
+      const ROOMS_KEY = 'healingMindVideoRooms_v1';
+      const SESSIONS_DB_KEY = 'healingMindSessionsDB_v1';
+
+      // STRICT PER-THERAPIST ISOLATION: Filter own clients only
+      const STATUS_HINTS = {
+        'Anu': { defaultStatus: 'free', note: 'Available on app' },
+        'Sarah J.': { defaultStatus: 'free', note: 'Ready for check-in' },
+        'Michael R.': { defaultStatus: 'offline', note: 'Offline right now' },
+        'Mark D.': { defaultStatus: 'busy', note: 'In another call / busy' },
+        'Olivia M.': { defaultStatus: 'offline', note: 'Away from app' },
+        'David L.': { defaultStatus: 'busy', note: 'Marked busy until 5 PM' }
+      };
+      const _scopeClients = window.HealingMindScope ? window.HealingMindScope.getOwnClients() : [];
+      const _fallbackClients = _scopeClients.length > 0 ? _scopeClients : [
+        { id: 'PT-1001', name: 'Anu', type: 'CBT Follow-up' }
+      ];
+      const DEFAULT_CLIENTS = _fallbackClients.map(c => ({
+        id: c.id,
+        name: c.name,
+        type: c.type || 'Clinical Session',
+        defaultStatus: (STATUS_HINTS[c.name] && STATUS_HINTS[c.name].defaultStatus) || 'free',
+        note: (STATUS_HINTS[c.name] && STATUS_HINTS[c.name].note) || 'Available'
+      }));
+
+      function readJSON(key, fallback) {
+        try {
+          const val = JSON.parse(localStorage.getItem(key));
+          return val !== null && val !== undefined ? val : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function writeJSON(key, val) {
+        localStorage.setItem(key, JSON.stringify(val));
+      }
+
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg, tone) {
+        const el = document.getElementById('meetToast');
+        const ic = document.getElementById('meetToastIcon');
+        const tx = document.getElementById('meetToastMsg');
+        tx.textContent = msg;
+        if (tone === 'warn') {
+          ic.textContent = 'warning';
+          ic.className = 'material-symbols-outlined text-[18px] text-amber-400';
+        } else if (tone === 'info') {
+          ic.textContent = 'notifications_active';
+          ic.className = 'material-symbols-outlined text-[18px] text-sky-400';
+        } else {
+          ic.textContent = 'check_circle';
+          ic.className = 'material-symbols-outlined text-[18px] text-emerald-400';
+        }
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 3400);
+      }
+
+      // Active Therapist Info
+      const users = readJSON('healingMindUsers', {});
+      const thId = localStorage.getItem('loggedInUser') || 'john123';
+      const thUser = users[thId] || {};
+      const thName = thUser.name || (window.HealingMindScope ? window.HealingMindScope.getActiveTherapist().name : 'Dr. John Sebastian');
+      if (thUser.profilePhoto && document.getElementById('thMeetAvatar')) {
+        document.getElementById('thMeetAvatar').src = thUser.profilePhoto;
+      }
+
+      // Merge default client roster + registered clients + today's booked clients
+      function getClientsList() {
+        const map = new Map();
+        DEFAULT_CLIENTS.forEach(c => map.set(c.name.toLowerCase(), { ...c, todaySlot: null, todaySlotLabel: null, userKey: '' }));
+
+        // Registered users with role=client — STRICTLY only clients assigned to THIS therapist
+        Object.entries(users).forEach(([k, u]) => {
+          if (u && (u.role || '').toLowerCase() === 'client' && u.name) {
+            if (window.HealingMindScope && !window.HealingMindScope.isOwnClient({ name: u.name, therapist: u.assignedTherapist || u.selectedTherapist })) return;
+            const key = u.name.trim().toLowerCase();
+            if (map.has(key)) {
+              const ex = map.get(key);
+              ex.userKey = k;
+            } else {
+              map.set(key, {
+                id: 'CL-' + String(k).slice(-4).toUpperCase(),
+                name: u.name.trim(),
+                type: 'Registered Client',
+                defaultStatus: 'free',
+                note: 'Registered client',
+                todaySlot: null,
+                todaySlotLabel: null,
+                userKey: k
+              });
+            }
+          }
+        });
+
+        // Overlay today's booked slots from healingMindSessionsDB_v1 — own clients only
+        const sdb = readJSON(SESSIONS_DB_KEY, {});
+        const todaySlots = Array.isArray(sdb[todayISO()]) ? sdb[todayISO()] : [];
+        todaySlots.forEach(slot => {
+          if (!slot || (slot.state !== 'booked' && slot.state !== 'new_booking') || !slot.clientName) return;
+          if (window.HealingMindScope && !window.HealingMindScope.isOwnClient(slot.clientName)) return;
+          const key = slot.clientName.trim().toLowerCase();
+          if (map.has(key)) {
+            const ex = map.get(key);
+            ex.todaySlot = slot.time;
+            ex.todaySlotLabel = slot.label || 'Pending';
+            if (slot.sessionType) ex.type = slot.sessionType;
+          } else {
+            map.set(key, {
+              id: 'PT-' + Math.floor(1100 + Math.abs(slot.clientName.length * 37) % 800),
+              name: slot.clientName.trim(),
+              type: slot.sessionType || 'Scheduled Session',
+              defaultStatus: 'free',
+              note: `Scheduled today at ${slot.time}`,
+              todaySlot: slot.time,
+              todaySlotLabel: slot.label || 'Pending',
+              userKey: ''
+            });
+          }
+        });
+
+        return Array.from(map.values());
+      }
+
+      // Initialize / read mutual availability state
+      function loadAvailability() {
+        const av = readJSON(AVAIL_KEY, null);
+        if (av && typeof av === 'object') {
+          if (!av.therapists) av.therapists = {};
+          if (!av.clients) av.clients = {};
+          return av;
+        }
+        return { therapists: {}, clients: {} };
+      }
+
+      function getTherapistStatus() {
+        const av = loadAvailability();
+        const rec = av.therapists[thId];
+        return (rec && rec.status) ? rec.status : 'free';
+      }
+
+      function setTherapistStatus(status, activeRoomId) {
+        const av = loadAvailability();
+        av.therapists[thId] = {
+          name: thName,
+          status,
+          activeRoomId: activeRoomId || null,
+          updatedAt: new Date().toISOString()
+        };
+        writeJSON(AVAIL_KEY, av);
+        renderAll();
+      }
+
+      function getClientStatus(client) {
+        const av = loadAvailability();
+        const byKey = client.userKey && av.clients[client.userKey];
+        const byName = av.clients[client.name.toLowerCase()];
+        const rec = byKey || byName;
+        if (rec && rec.status) return { status: rec.status, note: rec.note || '', updatedAt: rec.updatedAt || '' };
+        return { status: client.defaultStatus || 'offline', note: client.note || '', updatedAt: '' };
+      }
+
+      function setClientStatus(client, status, note) {
+        const av = loadAvailability();
+        const payload = {
+          name: client.name,
+          status,
+          note: note || (status === 'free' ? 'Marked Free & Ready' : status === 'busy' ? 'Marked Busy' : 'Offline'),
+          updatedAt: new Date().toISOString()
+        };
+        av.clients[client.name.toLowerCase()] = payload;
+        if (client.userKey) av.clients[client.userKey] = payload;
+        writeJSON(AVAIL_KEY, av);
+        renderAll();
+      }
+
+      function loadRooms() {
+        return readJSON(ROOMS_KEY, {});
+      }
+
+      function getActiveRoomsForSelf() {
+        const rooms = loadRooms();
+        return Object.values(rooms)
+          .filter(r => r && (r.status === 'open' || r.status === 'in_progress') && (!r.therapistId || r.therapistId === thId || (r.therapistName || '').toLowerCase() === thName.toLowerCase()))
+          .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      }
+
+      function getEndedRooms() {
+        const rooms = loadRooms();
+        return Object.values(rooms)
+          .filter(r => r && r.status === 'ended' && (r.therapistId === thId || (r.therapistName || '').toLowerCase() === thName.toLowerCase()))
+          .sort((a, b) => new Date(b.endedAt || b.createdAt || 0) - new Date(a.endedAt || a.createdAt || 0))
+          .slice(0, 12);
+      }
+
+      function statusMeta(st) {
+        if (st === 'free') return { label: 'Free', dot: 'bg-emerald-500', pill: 'bg-emerald-100 text-emerald-800 border-emerald-300', border: 'border-emerald-400 bg-emerald-50/40' };
+        if (st === 'busy') return { label: 'Busy', dot: 'bg-amber-500', pill: 'bg-amber-100 text-amber-900 border-amber-300', border: 'border-amber-300 bg-amber-50/40' };
+        if (st === 'away') return { label: 'Away', dot: 'bg-slate-400', pill: 'bg-slate-200 text-slate-700 border-slate-300', border: 'border-slate-300 bg-slate-50' };
+        return { label: 'Offline', dot: 'bg-slate-400', pill: 'bg-slate-100 text-slate-600 border-slate-300', border: 'border-slate-300 bg-slate-50/60' };
+      }
+
+      // Check strict mutual-free eligibility
+      function checkCanStart(client) {
+        const tSt = getTherapistStatus();
+        const cObj = getClientStatus(client);
+        const activeRooms = getActiveRoomsForSelf();
+
+        if (tSt !== 'free') {
+          return {
+            ok: false,
+            reason: tSt === 'busy'
+              ? 'You are currently marked Busy / In Session. Switch your status to Free (or end your active room) before starting a new meeting.'
+              : 'You are currently marked Away. Switch your status to Free to start a meeting.',
+            badge: 'Therapist Not Free'
+          };
+        }
+        if (activeRooms.length > 0) {
+          return {
+            ok: false,
+            reason: `You already have an active room (${activeRooms[0].roomId} with ${activeRooms[0].clientName}). End or rejoin that room first.`,
+            badge: 'Active Room Open'
+          };
+        }
+        if (cObj.status !== 'free') {
+          return {
+            ok: false,
+            reason: `${client.name} is currently ${cObj.status.toUpperCase()}. Both therapist and client must be FREE to start a session. You can ping them to request availability.`,
+            badge: cObj.status === 'busy' ? 'Client Busy' : 'Client Offline'
+          };
+        }
+        return {
+          ok: true,
+          reason: `Both ${thName} and ${client.name} are FREE right now! Click "Start Meeting Now" to create a secure room and send the join code.`,
+          badge: 'Both Free — Ready'
+        };
+      }
+
+      // Launch dedicated in-app meeting room
+      async function startMeetingWithClient(client, opts) {
+        const check = checkCanStart(client);
+        if (!check.ok) {
+          showToast(check.reason, 'warn');
+          return;
+        }
+        const launchBtn = document.getElementById('launchMeetingBtn');
+        if (launchBtn) { launchBtn.disabled = true; launchBtn.textContent = 'Starting Room...'; }
+
+        const rooms = loadRooms();
+        const roomId = 'HM-ROOM-' + Math.floor(1000 + Math.random() * 8999);
+        const passcode = String(Math.floor(100000 + Math.random() * 900000));
+        const iso = todayISO();
+        const timeStr = client.todaySlot || new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        const sessionType = (opts && opts.sessionType) || 'Immediate / Both-Free Session';
+        const duration = (opts && opts.duration) || '50 min';
+        const note = (opts && opts.note) || '';
+
+        rooms[roomId] = {
+          roomId,
+          passcode,
+          therapistId: thId,
+          therapistName: thName,
+          clientId: client.userKey || '',
+          clientName: client.name,
+          sessionDate: iso,
+          sessionTime: timeStr,
+          duration,
+          sessionType,
+          note,
+          meetingMode: 'both_free_instant',
+          status: 'open',
+          createdAt: new Date().toISOString(),
+          dedicatedAppOnly: true
+        };
+        writeJSON(ROOMS_KEY, rooms);
+
+        // Update therapist availability to busy while in this room
+        const av = loadAvailability();
+        av.therapists[thId] = {
+          name: thName,
+          status: 'busy',
+          activeRoomId: roomId,
+          updatedAt: new Date().toISOString()
+        };
+        writeJSON(AVAIL_KEY, av);
+
+        // Update matching slot today in healingMindSessionsDB_v1 if booked
+        let sdbUpdated = null;
+        if (client.todaySlot) {
+          const sdb = readJSON(SESSIONS_DB_KEY, {});
+          if (Array.isArray(sdb[iso])) {
+            const idx = sdb[iso].findIndex(s => s && s.time === client.todaySlot);
+            if (idx >= 0) {
+              sdb[iso][idx].label = 'On Going';
+              writeJSON(SESSIONS_DB_KEY, sdb);
+              sdbUpdated = sdb;
+            }
+          }
+        }
+
+        // Notify client + therapist with single-session passcode
+        if (typeof window.pushTherapistNotification === 'function') {
+          window.pushTherapistNotification(
+            thName,
+            `Live Meeting Started: ${roomId}`,
+            `Both you and ${thName} were free! Join your dedicated Healing Mind HD video room (${duration}) now. Room Code: ${passcode}. Only authorized participants can join inside the app.`
+          );
+        }
+
+        // CRITICAL: Flush room & availability directly to SQLite BEFORE navigating away
+        if (window.HealingMindDB && typeof window.HealingMindDB.flushNow === 'function') {
+          const syncEntries = { [ROOMS_KEY]: rooms, [AVAIL_KEY]: av };
+          if (sdbUpdated) syncEntries[SESSIONS_DB_KEY] = sdbUpdated;
+          await window.HealingMindDB.flushNow(syncEntries);
+        }
+
+        window.location.href = `../video_session/code.html?room=${encodeURIComponent(roomId)}`;
+      }
+
+      function pingClient(client) {
+        if (typeof window.pushTherapistNotification === 'function') {
+          window.pushTherapistNotification(
+            thName,
+            `Meeting Request from ${thName}`,
+            `${thName} is FREE right now and would like to start a Healing Mind video session with ${client.name}. Please mark yourself as "Free for Session" on your Client Dashboard when ready.`
+          );
+        }
+        showToast(`Sent availability ping to ${client.name}. Waiting for them to mark Free.`, 'info');
+      }
+
+      function endActiveRoom(roomId) {
+        const rooms = loadRooms();
+        if (!rooms[roomId]) return;
+        rooms[roomId].status = 'ended';
+        rooms[roomId].endedAt = new Date().toISOString();
+        writeJSON(ROOMS_KEY, rooms);
+        setTherapistStatus('free', null);
+        showToast(`Room ${roomId} ended. You are now marked Free again.`, 'ok');
+      }
+
+      let currentFilter = 'all';
+      let selectedClientName = '';
+
+      function renderHeroStatus() {
+        const tSt = getTherapistStatus();
+        const pill = document.getElementById('thStatusPill');
+        if (tSt === 'free') {
+          pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-white';
+          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-white live-dot"></span>Free / Ready';
+        } else if (tSt === 'busy') {
+          pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-amber-950';
+          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-950"></span>Busy / In Session';
+        } else {
+          pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800';
+          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-600"></span>Away';
+        }
+
+        document.querySelectorAll('.th-status-btn').forEach(btn => {
+          const val = btn.getAttribute('data-th-status');
+          const active = val === tSt;
+          btn.className = active
+            ? 'th-status-btn h-9 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-all border bg-white text-primary border-white shadow-sm'
+            : 'th-status-btn h-9 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-all border bg-white/10 text-white border-white/25 hover:bg-white/20';
+        });
+
+        const clients = getClientsList();
+        const freeClients = clients.filter(c => getClientStatus(c).status === 'free').length;
+        const activeRooms = getActiveRoomsForSelf().length;
+        document.getElementById('kpiClientsFree').textContent = freeClients;
+        document.getElementById('kpiBothFree').textContent = (tSt === 'free' && activeRooms === 0) ? freeClients : 0;
+        document.getElementById('kpiActiveRooms').textContent = activeRooms;
+      }
+
+      function renderStarter(clients) {
+        const sel = document.getElementById('starterClientSelect');
+        if (!selectedClientName && clients.length) {
+          const firstFree = clients.find(c => getClientStatus(c).status === 'free') || clients[0];
+          selectedClientName = firstFree.name;
+        }
+        sel.innerHTML = clients.map(c => {
+          const cst = getClientStatus(c).status;
+          const tag = cst === 'free' ? 'FREE' : cst === 'busy' ? 'BUSY' : 'OFFLINE';
+          return `<option value="${escapeHtml(c.name)}" ${c.name === selectedClientName ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.id)}) — ${tag}${c.todaySlot ? ' • ' + c.todaySlot : ''}</option>`;
+        }).join('');
+
+        const client = clients.find(c => c.name === sel.value) || clients[0];
+        if (!client) return;
+
+        const slotHint = document.getElementById('starterSlotHint');
+        if (client.todaySlot) {
+          slotHint.className = 'h-10 rounded-xl border border-blue-300 bg-blue-50 px-3 flex items-center gap-1.5 text-xs font-bold text-blue-900';
+          slotHint.innerHTML = `<span class="material-symbols-outlined text-[16px]">event</span>Today at ${escapeHtml(client.todaySlot)} (${escapeHtml(client.todaySlotLabel || 'Pending')})`;
+        } else {
+          slotHint.className = 'h-10 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 flex items-center gap-1.5 text-xs font-semibold text-slate-600';
+          slotHint.innerHTML = `<span class="material-symbols-outlined text-[16px]">bolt</span>Ad-hoc (no scheduled slot conflict)`;
+        }
+
+        const tSt = getTherapistStatus();
+        const tMeta = statusMeta(tSt);
+        const cSt = getClientStatus(client).status;
+        const cMeta = statusMeta(cSt);
+        const check = checkCanStart(client);
+
+        document.getElementById('pairTherapistName').textContent = thName;
+        const tBox = document.getElementById('pairTherapistBox');
+        tBox.className = `rounded-xl border-2 p-3 text-center transition-colors ${tMeta.border}`;
+        const tBadge = document.getElementById('pairTherapistStatus');
+        tBadge.className = `inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold border ${tMeta.pill}`;
+        tBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${tMeta.dot}"></span>${tMeta.label}`;
+
+        document.getElementById('pairClientName').textContent = client.name;
+        const cBox = document.getElementById('pairClientBox');
+        cBox.className = `rounded-xl border-2 p-3 text-center transition-colors ${cMeta.border}`;
+        const cBadge = document.getElementById('pairClientStatus');
+        cBadge.className = `inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold border ${cMeta.pill}`;
+        cBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${cMeta.dot}"></span>${cMeta.label}`;
+
+        const linkIcon = document.getElementById('pairLinkIcon');
+        const matchBadge = document.getElementById('mutualMatchBadge');
+        const rBox = document.getElementById('mutualReasonBox');
+        const rIcon = document.getElementById('mutualReasonIcon');
+        const rText = document.getElementById('mutualReasonText');
+        const launchBtn = document.getElementById('launchMeetingBtn');
+
+        const resetBtn = document.getElementById('quickResetRoomBtn');
+        if (check.ok) {
+          linkIcon.className = 'w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm';
+          linkIcon.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span>';
+          matchBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400';
+          matchBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600 live-dot"></span>Both Free — Ready to Start';
+          rBox.className = 'rounded-xl px-3 py-2.5 text-xs font-semibold border flex items-start gap-2 bg-emerald-50 border-emerald-300 text-emerald-900';
+          rIcon.textContent = 'verified';
+          rText.textContent = check.reason;
+          if (resetBtn) resetBtn.classList.add('hidden');
+          launchBtn.disabled = false;
+        } else {
+          linkIcon.className = 'w-9 h-9 rounded-full bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center';
+          linkIcon.innerHTML = '<span class="material-symbols-outlined text-[20px]">block</span>';
+          matchBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          matchBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-600"></span>${escapeHtml(check.badge)}`;
+          rBox.className = 'rounded-xl px-3 py-2.5 text-xs font-medium border flex items-start gap-2 bg-amber-50 border-amber-300 text-amber-950';
+          rIcon.textContent = 'schedule';
+          rText.textContent = check.reason;
+          const canReset = check.badge === 'Active Room Open' || check.badge === 'Therapist Not Free';
+          if (resetBtn) resetBtn.classList.toggle('hidden', !canReset);
+          launchBtn.disabled = true;
+        }
+      }
+
+      function renderClientsGrid(clients) {
+        const grid = document.getElementById('clientsAvailabilityGrid');
+        const q = (document.getElementById('clientSearchInput').value || '').trim().toLowerCase();
+
+        const filtered = clients.filter(c => {
+          if (q && !c.name.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q) && !(c.type || '').toLowerCase().includes(q)) return false;
+          const check = checkCanStart(c);
+          const cst = getClientStatus(c).status;
+          if (currentFilter === 'ready') return check.ok;
+          if (currentFilter === 'today') return !!c.todaySlot;
+          if (currentFilter === 'unavailable') return cst !== 'free';
+          return true;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-slate-500 font-medium">No clients match the selected filter.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(c => {
+          const cst = getClientStatus(c);
+          const meta = statusMeta(cst.status);
+          const check = checkCanStart(c);
+          const initials = c.name.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+
+          return `
+            <article class="rounded-2xl bg-white border-2 ${check.ok ? 'border-emerald-400 shadow-sm' : 'border-slate-200'} p-4 flex flex-col justify-between gap-3 transition-all">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="relative w-10 h-10 rounded-full ${check.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-primary/10 text-primary'} flex items-center justify-center font-bold text-xs flex-shrink-0">
+                      ${escapeHtml(initials)}
+                      <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${meta.dot}"></span>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(c.name)}</h3>
+                      <p class="text-[11px] text-slate-500 truncate">${escapeHtml(c.id)} &bull; ${escapeHtml(c.type)}</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap ${meta.pill}">
+                    <span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>${meta.label}
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  ${c.todaySlot ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-semibold"><span class="material-symbols-outlined text-[13px]">event</span>Today ${escapeHtml(c.todaySlot)}</span>` : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium"><span class="material-symbols-outlined text-[13px]">bolt</span>On-demand</span>`}
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-bold ${check.ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                    <span class="material-symbols-outlined text-[13px]">${check.ok ? 'verified' : 'hourglass_empty'}</span>
+                    ${escapeHtml(check.badge)}
+                  </span>
+                </div>
+
+                ${cst.note ? `<p class="text-[11px] text-slate-500 italic truncate">&ldquo;${escapeHtml(cst.note)}&rdquo;</p>` : ''}
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-2">
+                  <button type="button" data-start-client="${escapeHtml(c.name)}" ${check.ok ? '' : 'disabled'} class="flex-1 h-9 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">video_call</span>
+                    ${check.ok ? 'Start Meeting' : 'Wait: Not Free'}
+                  </button>
+                  <button type="button" data-ping-client="${escapeHtml(c.name)}" class="h-9 px-2.5 rounded-lg border border-primary/40 text-primary hover:bg-primary/5 text-[11px] font-bold inline-flex items-center gap-1 transition-colors" title="Notify client you are free">
+                    <span class="material-symbols-outlined text-[16px]">notifications_active</span>
+                  </button>
+                </div>
+
+                <!-- Demo / Live Sync Client Status Quick Switch -->
+                <div class="flex items-center justify-between gap-1 text-[10px] text-slate-500">
+                  <span>Simulate client status:</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-sim-client="${escapeHtml(c.name)}" data-sim-status="free" class="px-1.5 py-0.5 rounded font-bold border ${cst.status === 'free' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-emerald-50'}">Free</button>
+                    <button type="button" data-sim-client="${escapeHtml(c.name)}" data-sim-status="busy" class="px-1.5 py-0.5 rounded font-bold border ${cst.status === 'busy' ? 'bg-amber-500 text-amber-950 border-amber-500' : 'bg-white text-slate-600 border-slate-300 hover:bg-amber-50'}">Busy</button>
+                    <button type="button" data-sim-client="${escapeHtml(c.name)}" data-sim-status="offline" class="px-1.5 py-0.5 rounded font-bold border ${cst.status === 'offline' ? 'bg-slate-600 text-white border-slate-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">Off</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Wire card actions
+        grid.querySelectorAll('[data-start-client]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-start-client');
+            const cl = clients.find(x => x.name === name);
+            if (cl) startMeetingWithClient(cl, { duration: document.getElementById('starterDuration').value, sessionType: document.getElementById('starterSessionType').value });
+          });
+        });
+        grid.querySelectorAll('[data-ping-client]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-ping-client');
+            const cl = clients.find(x => x.name === name);
+            if (cl) pingClient(cl);
+          });
+        });
+        grid.querySelectorAll('[data-sim-client]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-sim-client');
+            const st = btn.getAttribute('data-sim-status');
+            const cl = clients.find(x => x.name === name);
+            if (cl) {
+              setClientStatus(cl, st);
+              showToast(`${cl.name} status set to ${st.toUpperCase()}.`, 'info');
+            }
+          });
+        });
+      }
+
+      function renderActiveRooms() {
+        const list = document.getElementById('activeRoomsList');
+        const active = getActiveRoomsForSelf();
+        if (!active.length) {
+          list.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500 font-medium">No active video rooms right now. Select a mutually free client above to start a meeting.</div>';
+          return;
+        }
+        list.innerHTML = active.map(r => `
+          <div class="rounded-xl border-2 border-emerald-400 bg-emerald-50/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>Live Room
+                </span>
+                <span class="font-mono text-xs font-bold text-slate-900">${escapeHtml(r.roomId)}</span>
+                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-white border border-slate-300 text-primary">Code: ${escapeHtml(r.passcode)}</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 truncate">With ${escapeHtml(r.clientName || 'Client')} &bull; ${escapeHtml(r.sessionType || 'Video Session')}</p>
+              <p class="text-[11px] text-slate-600">${escapeHtml(r.sessionDate || todayISO())} at ${escapeHtml(r.sessionTime || '')} (${escapeHtml(r.duration || '50 min')})</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-copy-code="${escapeHtml(r.passcode)}" class="h-9 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">content_copy</span>Copy Code
+              </button>
+              <a href="../video_session/code.html?room=${encodeURIComponent(r.roomId)}" class="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">login</span>Rejoin Room
+              </a>
+              <button type="button" data-end-room="${escapeHtml(r.roomId)}" class="h-9 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">call_end</span>End
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-copy-code]').forEach(b => {
+          b.addEventListener('click', () => {
+            const code = b.getAttribute('data-copy-code');
+            if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+            showToast(`Room code ${code} copied to clipboard.`);
+          });
+        });
+        list.querySelectorAll('[data-end-room]').forEach(b => {
+          b.addEventListener('click', () => endActiveRoom(b.getAttribute('data-end-room')));
+        });
+      }
+
+      function renderHistory() {
+        const tb = document.getElementById('recentMeetingsTbody');
+        const ended = getEndedRooms();
+        if (!ended.length) {
+          tb.innerHTML = '<tr><td colspan="5" class="px-5 py-6 text-center text-slate-500">No completed video meetings recorded yet.</td></tr>';
+          return;
+        }
+        tb.innerHTML = ended.map(r => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-5 py-3 font-mono font-bold text-slate-800">${escapeHtml(r.roomId)}</td>
+            <td class="px-5 py-3 font-semibold text-slate-900">${escapeHtml(r.clientName || 'Client')}</td>
+            <td class="px-5 py-3 text-slate-600">${escapeHtml(r.sessionType || 'Video Session')}</td>
+            <td class="px-5 py-3 text-slate-600">${escapeHtml(r.sessionDate || '')} ${escapeHtml(r.sessionTime || '')}</td>
+            <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Ended &amp; Archived</span></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderAll() {
+        const clients = getClientsList();
+        renderHeroStatus();
+        renderStarter(clients);
+        renderClientsGrid(clients);
+        renderActiveRooms();
+        renderHistory();
+      }
+
+      // Wire therapist status buttons
+      document.querySelectorAll('.th-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = btn.getAttribute('data-th-status');
+          setTherapistStatus(st, null);
+          showToast(`Your status is now ${st.toUpperCase()}.`, st === 'free' ? 'ok' : 'info');
+        });
+      });
+
+      // Wire starter controls
+      document.getElementById('starterClientSelect').addEventListener('change', (e) => {
+        selectedClientName = e.target.value;
+        renderStarter(getClientsList());
+      });
+      document.getElementById('launchMeetingBtn').addEventListener('click', () => {
+        const clients = getClientsList();
+        const cl = clients.find(c => c.name === document.getElementById('starterClientSelect').value);
+        if (!cl) return;
+        startMeetingWithClient(cl, {
+          duration: document.getElementById('starterDuration').value,
+          sessionType: document.getElementById('starterSessionType').value,
+          note: document.getElementById('starterNotes').value.trim()
+        });
+      });
+      document.getElementById('pingClientBtn').addEventListener('click', () => {
+        const clients = getClientsList();
+        const cl = clients.find(c => c.name === document.getElementById('starterClientSelect').value);
+        if (cl) pingClient(cl);
+      });
+      const quickResetBtn = document.getElementById('quickResetRoomBtn');
+      if (quickResetBtn) {
+        quickResetBtn.addEventListener('click', async () => {
+          const rooms = loadRooms();
+          getActiveRoomsForSelf().forEach(r => {
+            if (rooms[r.roomId]) { rooms[r.roomId].status = 'ended'; rooms[r.roomId].endedAt = new Date().toISOString(); }
+          });
+          writeJSON(ROOMS_KEY, rooms);
+          const av = loadAvailability();
+          av.therapists[thId] = { name: thName, status: 'free', activeRoomId: null, updatedAt: new Date().toISOString() };
+          writeJSON(AVAIL_KEY, av);
+          if (window.HealingMindDB && typeof window.HealingMindDB.flushNow === 'function') {
+            await window.HealingMindDB.flushNow({ [ROOMS_KEY]: rooms, [AVAIL_KEY]: av });
+          }
+          renderAll();
+          showToast('Old room closed & status reset to Free. Ready to start a new meeting!', 'ok');
+        });
+      }
+
+      // Wire search & filters
+      document.getElementById('clientSearchInput').addEventListener('input', () => renderClientsGrid(getClientsList()));
+      document.querySelectorAll('.meet-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.meet-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'meet-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-primary text-white'
+              : 'meet-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 hover:bg-white';
+          });
+          renderClientsGrid(getClientsList());
+        });
+      });
+
+      // Real-time multi-tab sync
+      window.addEventListener('storage', (e) => {
+        if (e.key === AVAIL_KEY || e.key === ROOMS_KEY || e.key === SESSIONS_DB_KEY || e.key === 'healingMindUsers') {
+          renderAll();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

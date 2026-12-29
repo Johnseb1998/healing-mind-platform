@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Reminders, Clock Alarms &amp; Calendar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "primary-fixed": "#d6e3ff",
+            error: "#ba1a1a",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            surface: "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#330043",
+            outline: "#727783",
+            primary: "#003d7e",
+            "outline-variant": "#c2c6d3"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; min-height: max(884px, 100dvh); }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top Navigation Bar (Role-Aware) -->
+  <header data-dynamic-header="true" class="bg-surface/95 docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a id="remHomeLink" href="../client_dashboard/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="remUserAvatar" alt="User Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+        </a>
+        <a id="remBrandLink" href="../client_dashboard/code.html" class="font-bold text-xl text-primary">Healing Mind</a>
+      </div>
+
+      <nav id="remDesktopNav" class="hidden md:flex items-center gap-1 lg:gap-2"></nav>
+
+      <div class="flex items-center gap-2">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Scroll-Spy Section Tabs -->
+  <div data-sticky-subbar="true" data-scroll-spy-bar="true" class="bg-surface/90 border-b border-outline-variant/20">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <a href="#secClock" data-spy-target="secClock" class="th-spy-tab th-spy-active px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">schedule</span>Clock &amp; Next Alarm
+      </a>
+      <a href="#secBuilder" data-spy-target="secBuilder" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">alarm_add</span>Set Reminder
+      </a>
+      <a href="#secCalendar" data-spy-target="secCalendar" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">calendar_month</span>Calendar
+      </a>
+      <a href="#secList" data-spy-target="secList" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">list_alt</span>All Reminders
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Toast -->
+    <div id="remToast" class="hidden rounded-xl bg-green-50 border-2 border-green-500 px-4 py-3 flex items-center gap-2.5 text-sm text-green-900 font-medium shadow-sm">
+      <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      <span id="remToastText">Reminder saved!</span>
+    </div>
+
+    <!-- 1. Live Clock, Next Alarm Countdown & Notification Permissions -->
+    <section id="secClock" class="scroll-mt-32 rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 md:p-7 shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">
+              <span class="material-symbols-outlined text-[14px]">alarm</span>
+              <span id="remRolePill">Reminders &amp; Alarm Hub</span>
+            </span>
+            <span id="remLiveDate" class="text-xs font-semibold text-blue-100">--</span>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <span id="remLiveClock" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight">--:--:--</span>
+            <span id="remLiveAmPm" class="text-lg font-bold text-blue-200">--</span>
+          </div>
+          <p id="remNextAlarmText" class="text-sm text-blue-100 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px]">notifications_active</span>
+            Calculating next scheduled alarm...
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 min-w-[260px]">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+              <span id="statActiveCount" class="block text-2xl font-bold">0</span>
+              <span class="block text-[10px] uppercase tracking-wider text-blue-100">Active</span>
+            </div>
+            <div class="rounded-xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+              <span id="statTodayCount" class="block text-2xl font-bold">0</span>
+              <span class="block text-[10px] uppercase tracking-wider text-blue-100">Today</span>
+            </div>
+            <div class="rounded-xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+              <span id="statSnoozedCount" class="block text-2xl font-bold">0</span>
+              <span class="block text-[10px] uppercase tracking-wider text-blue-100">Snoozed</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="enableNotifBtn" type="button" class="flex-1 h-9 px-3 rounded-lg bg-white text-primary hover:bg-blue-50 text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-[16px]">notifications</span>
+              <span id="enableNotifBtnText">Enable Notifications</span>
+            </button>
+            <button id="exportAllIcsBtn" type="button" class="h-9 px-3 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">calendar_add_on</span>
+              Export .ics
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Create / Edit Reminder Builder -->
+    <section id="secBuilder" class="scroll-mt-32 bg-white rounded-2xl border border-outline-variant/40 p-5 md:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 id="builderHeading" class="font-bold text-lg text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">alarm_add</span>
+            Schedule a Reminder &amp; Clock Alarm
+          </h2>
+          <p class="text-xs text-on-surface-variant">Link to any assigned task or set a custom activity reminder with adjustable alarm tone, volume, notify, vibrate, snooze, and repeat schedule.</p>
+        </div>
+        <button id="cancelEditBtn" type="button" class="hidden h-8 px-3 rounded-lg border border-outline-variant text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel Edit</button>
+      </div>
+
+      <form id="reminderForm" class="space-y-5">
+        <!-- Basic Info + Task Link -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-5">
+            <label for="rfTitle" class="block text-xs font-bold text-on-surface-variant mb-1">Reminder Title *</label>
+            <input id="rfTitle" type="text" required placeholder="e.g. Check JPMR task / Take medicine / Evening walk" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="md:col-span-4">
+            <label for="rfTaskLink" class="block text-xs font-bold text-on-surface-variant mb-1">Quick Link to Assigned Task (optional)</label>
+            <select id="rfTaskLink" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-slate-50 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="">— Custom / Other Activity —</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <label for="rfCategory" class="block text-xs font-bold text-on-surface-variant mb-1">Category</label>
+            <select id="rfCategory" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="Task Check">Task Check</option>
+              <option value="Exercise / Walking">Exercise / Walking</option>
+              <option value="Food / Hydration">Food / Hydration</option>
+              <option value="Health / Medicine">Health / Medicine</option>
+              <option value="Sleep Cycle">Sleep Cycle</option>
+              <option value="Session / Appointment">Session / Appointment</option>
+              <option value="Therapist Duty">Therapist Duty</option>
+              <option value="Personal Activity">Personal Activity</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Clock Time, Date, Lead Alert & Repeat Schedule -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-3">
+            <label for="rfDate" class="block text-xs font-bold text-on-surface-variant mb-1">Start Date *</label>
+            <input id="rfDate" type="date" required class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="md:col-span-3">
+            <label for="rfTime" class="block text-xs font-bold text-on-surface-variant mb-1">Alarm Clock Time *</label>
+            <input id="rfTime" type="time" required value="08:00" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="md:col-span-3">
+            <label for="rfRepeat" class="block text-xs font-bold text-on-surface-variant mb-1">Repeat Schedule</label>
+            <select id="rfRepeat" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="daily">Every Day</option>
+              <option value="once">Once (Selected Date)</option>
+              <option value="weekdays">Weekdays (Mon–Fri)</option>
+              <option value="weekends">Weekends (Sat–Sun)</option>
+              <option value="custom">Custom Days...</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <label for="rfLead" class="block text-xs font-bold text-on-surface-variant mb-1">Advance Alert</label>
+            <select id="rfLead" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="0">At exact time</option>
+              <option value="5">5 minutes before</option>
+              <option value="10">10 minutes before</option>
+              <option value="15">15 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+            </select>
+          </div>
+
+          <div id="customDaysRow" class="hidden md:col-span-12 flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+            <span class="text-xs font-bold text-on-surface-variant mr-1">Repeat on:</span>
+            <div id="customDaysChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Multi-Feature Alert Convenience Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Alarm Sound & Volume -->
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-4 space-y-3">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">volume_up</span>
+                Clock Alarm Sound
+              </span>
+              <input id="rfAlarmEnabled" type="checkbox" checked class="h-4 w-4 rounded border-outline text-primary focus:ring-primary"/>
+            </label>
+            <div class="flex items-center gap-2">
+              <select id="rfTone" class="flex-1 h-9 px-2.5 rounded-lg border border-blue-200 bg-white text-xs font-semibold">
+                <option value="chime">Gentle Chime</option>
+                <option value="bell">Morning Bell</option>
+                <option value="pulse">Soft Pulse</option>
+                <option value="classic">Classic Alarm</option>
+              </select>
+              <button id="testToneBtn" type="button" class="h-9 px-3 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">play_arrow</span>Test
+              </button>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-blue-900 mb-1">
+                <span>Alarm Volume</span>
+                <span id="rfVolumeLabel">75%</span>
+              </div>
+              <input id="rfVolume" type="range" min="10" max="100" value="75" class="w-full accent-[#003d7e]"/>
+            </div>
+          </div>
+
+          <!-- Notify & Vibrate -->
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-4 space-y-3">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">notifications_active</span>
+                Push Notification Alert
+              </span>
+              <input id="rfNotifyEnabled" type="checkbox" checked class="h-4 w-4 rounded border-outline text-amber-600 focus:ring-amber-600"/>
+            </label>
+            <div class="h-[1px] bg-amber-200/80"></div>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">vibration</span>
+                Vibrate Device
+              </span>
+              <input id="rfVibrateEnabled" type="checkbox" checked class="h-4 w-4 rounded border-outline text-amber-600 focus:ring-amber-600"/>
+            </label>
+            <div class="flex items-center gap-2">
+              <select id="rfVibratePattern" class="flex-1 h-9 px-2.5 rounded-lg border border-amber-200 bg-white text-xs font-semibold">
+                <option value="short">Short Pulse</option>
+                <option value="double">Double Buzz</option>
+                <option value="heartbeat">Heartbeat</option>
+                <option value="strong">Strong Alarm</option>
+              </select>
+              <button id="testVibBtn" type="button" class="h-9 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Test</button>
+            </div>
+          </div>
+
+          <!-- Snooze Controls -->
+          <div class="rounded-xl bg-green-50/70 border border-green-200 p-4 space-y-3">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-green-950 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">snooze</span>
+                Snooze Options
+              </span>
+              <input id="rfSnoozeEnabled" type="checkbox" checked class="h-4 w-4 rounded border-outline text-green-600 focus:ring-green-600"/>
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="rfSnoozeMins" class="block text-[11px] font-semibold text-green-900 mb-1">Default Snooze</label>
+                <select id="rfSnoozeMins" class="w-full h-9 px-2 rounded-lg border border-green-200 bg-white text-xs font-semibold">
+                  <option value="5">5 minutes</option>
+                  <option value="10">10 minutes</option>
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                </select>
+              </div>
+              <div>
+                <label for="rfMaxSnoozes" class="block text-[11px] font-semibold text-green-900 mb-1">Max Snoozes</label>
+                <select id="rfMaxSnoozes" class="w-full h-9 px-2 rounded-lg border border-green-200 bg-white text-xs font-semibold">
+                  <option value="1">1 time</option>
+                  <option value="2">2 times</option>
+                  <option value="3" selected>3 times</option>
+                  <option value="5">5 times</option>
+                  <option value="0">Unlimited</option>
+                </select>
+              </div>
+            </div>
+            <p class="text-[11px] text-green-900/80">When ringing, pick 5, 10, 15, or 30 min snooze anytime until max limit.</p>
+          </div>
+        </div>
+
+        <!-- Notes + Submit -->
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+          <div class="flex-1">
+            <label for="rfNotes" class="block text-xs font-bold text-on-surface-variant mb-1">Reminder Note / Instructions (optional)</label>
+            <input id="rfNotes" type="text" placeholder="Short message shown when the alarm rings..." class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <button id="rfSubmitBtn" type="submit" class="h-10 px-6 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-[19px]">alarm_on</span>
+            <span id="rfSubmitBtnText">Save Reminder &amp; Alarm</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Integrated Calendar View -->
+    <section id="secCalendar" class="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">calendar_month</span>
+            <h2 id="calMonthTitle" class="font-bold text-base sm:text-lg text-on-surface">December 2026</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="calPrevBtn" type="button" class="w-8 h-8 rounded-lg border border-outline-variant hover:bg-slate-50 flex items-center justify-center" aria-label="Previous month"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+            <button id="calTodayBtn" type="button" class="h-8 px-3 rounded-lg border border-primary/40 text-primary hover:bg-primary/5 text-xs font-bold">Today</button>
+            <button id="calNextBtn" type="button" class="w-8 h-8 rounded-lg border border-outline-variant hover:bg-slate-50 flex items-center justify-center" aria-label="Next month"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase text-on-surface-variant">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-600 pt-2 border-t border-outline-variant/20">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>Task Reminder</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>Activity Alarm</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>Appointment</span>
+        </div>
+      </div>
+
+      <!-- Selected Date Agenda -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant/20">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Selected Date</p>
+            <h3 id="calSelectedTitle" class="font-bold text-base text-primary">--</h3>
+          </div>
+          <button id="addForDateBtn" type="button" class="h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">add</span>Add
+          </button>
+        </div>
+        <div id="calDayAgenda" class="space-y-2.5 flex-1"></div>
+      </div>
+    </section>
+
+    <!-- 4. All Reminders Management List -->
+    <section id="secList" class="scroll-mt-32 bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="font-bold text-base sm:text-lg text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">list_alt</span>
+            Your Scheduled Reminders &amp; Alarms
+          </h2>
+          <p class="text-xs text-on-surface-variant">Toggle on/off, test ring any alarm immediately, snooze, export to your device calendar (.ics), edit, or delete.</p>
+        </div>
+        <div id="remFilterBar" class="flex flex-wrap gap-1.5">
+          <button type="button" data-rfilter="all" class="rfilter-btn px-3 py-1 rounded-full text-xs font-bold border">All</button>
+          <button type="button" data-rfilter="active" class="rfilter-btn px-3 py-1 rounded-full text-xs font-bold border">Active</button>
+          <button type="button" data-rfilter="tasks" class="rfilter-btn px-3 py-1 rounded-full text-xs font-bold border">Task Check</button>
+          <button type="button" data-rfilter="other" class="rfilter-btn px-3 py-1 rounded-full text-xs font-bold border">Other Activities</button>
+          <button type="button" data-rfilter="snoozed" class="rfilter-btn px-3 py-1 rounded-full text-xs font-bold border">Snoozed</button>
+          <button type="button" data-rfilter="paused" class="rfilter-btn px-3 py-1 rounded-full text-xs font-bold border">Paused</button>
+        </div>
+      </div>
+
+      <div id="remindersListContainer" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar (Role-Aware) -->
+  <nav id="remMobileNav" class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-1.5 py-2 bg-surface border-t border-outline-variant/20 shadow-md"></nav>
+
+  <script src="../shared/reminders_engine.js"></script>
+  <script>
+    (function () {
+      const api = window.HealingMindReminders;
+      if (!api) return;
+
+      const user = api.getActiveUser();
+      const isTherapist = user.role === 'therapist';
+      const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      // Role-aware header & navigation
+      const homeHref = isTherapist ? '../therapist_dashboard_home/code.html' : '../client_dashboard/code.html';
+      document.getElementById('remHomeLink').href = homeHref;
+      document.getElementById('remBrandLink').href = homeHref;
+      document.getElementById('remRolePill').textContent = isTherapist
+        ? `Therapist Reminders • ${user.name}`
+        : `Client Reminders • ${user.name}`;
+
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const uRec = users[user.userId];
+      if (uRec && uRec.profilePhoto && uRec.profilePhotoStatus === 'approved') {
+        document.getElementById('remUserAvatar').src = uRec.profilePhoto;
+      } else {
+        document.getElementById('remUserAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name.split(' ')[0] || 'U')}&background=0d54a5&color=fff&size=128`;
+      }
+
+      const navItems = isTherapist
+        ? [
+            { href: '../therapist_dashboard_home/code.html', icon: 'calendar_today', label: 'Schedule' },
+            { href: '../practice_analytics/code.html', icon: 'monitoring', label: 'Analytics' },
+            { href: '../daily_task_assignment_cbt_plan/code.html', icon: 'assignment', label: 'Tasks' },
+            { href: '../therapist_daily_report/code.html', icon: 'description', label: 'Report' },
+            { href: 'code.html', icon: 'alarm', label: 'Reminders', active: true },
+            { href: '../therapist_profile/code.html', icon: 'person', label: 'Profile' }
+          ]
+        : [
+            { href: '../client_dashboard/code.html', icon: 'dashboard', label: 'Dashboard' },
+            { href: '../client_schedule/code.html', icon: 'calendar_today', label: 'Schedule' },
+            { href: '../daily_tasks_progress/code.html', icon: 'assignment_turned_in', label: 'Tasks' },
+            { href: 'code.html', icon: 'alarm', label: 'Reminders', active: true },
+            { href: '../client_profile/code.html', icon: 'person', label: 'Profile' }
+          ];
+
+      document.getElementById('remDesktopNav').innerHTML = navItems.map(it =>
+        it.active
+          ? `<a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="${it.href}" aria-current="page"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">${it.icon}</span>${it.label}</a>`
+          : `<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="${it.href}"><span class="material-symbols-outlined text-[20px]">${it.icon}</span>${it.label}</a>`
+      ).join('');
+
+      document.getElementById('remMobileNav').innerHTML = navItems.map(it =>
+        it.active
+          ? `<a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-2.5 py-1 font-bold" href="${it.href}" aria-current="page"><span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL' 1;">${it.icon}</span><span class="text-[9px] mt-0.5">${it.label}</span></a>`
+          : `<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="${it.href}"><span class="material-symbols-outlined text-xl">${it.icon}</span><span class="text-[9px] mt-0.5">${it.label}</span></a>`
+      ).join('');
+
+      // State
+      const nowInit = new Date();
+      const todayISO = toISO(nowInit);
+      let calYear = nowInit.getFullYear();
+      let calMonth = nowInit.getMonth();
+      let selectedCalISO = todayISO;
+      let activeFilter = 'all';
+      let editingId = null;
+      let customDays = [1, 2, 3, 4, 5];
+
+      // Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('remToast');
+        document.getElementById('remToastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      // Populate assigned tasks dropdown
+      function populateTasksDropdown() {
+        const sel = document.getElementById('rfTaskLink');
+        let tasks = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem('healingMindDailyTasks_v2'));
+          if (parsed && Array.isArray(parsed.tasks)) tasks = parsed.tasks;
+        } catch (e) {}
+        sel.innerHTML = `<option value="">— Custom / Other Activity —</option>` +
+          tasks.map(t => `<option value="${escapeHtml(t.id)}" data-title="${escapeHtml(t.title)}" data-due="${escapeHtml(t.dueTime || '')}">${escapeHtml(t.title)} (${escapeHtml(t.period || 'Daily')})</option>`).join('');
+      }
+      populateTasksDropdown();
+
+      document.getElementById('rfTaskLink').addEventListener('change', (e) => {
+        const opt = e.target.selectedOptions[0];
+        if (opt && opt.value) {
+          document.getElementById('rfTitle').value = opt.dataset.title || '';
+          document.getElementById('rfCategory').value = 'Task Check';
+        }
+      });
+
+      // Notification Permission button
+      function updateNotifBtn() {
+        const txt = document.getElementById('enableNotifBtnText');
+        if (!('Notification' in window)) {
+          txt.textContent = 'In-App Alerts Only';
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          txt.textContent = 'Notifications Enabled';
+        } else if (Notification.permission === 'denied') {
+          txt.textContent = 'Blocked in Browser';
+        } else {
+          txt.textContent = 'Enable Notifications';
+        }
+      }
+      updateNotifBtn();
+
+      document.getElementById('enableNotifBtn').addEventListener('click', async () => {
+        if (!('Notification' in window)) {
+          showToast('Browser notifications unavailable; in-app alarms remain active.');
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        updateNotifBtn();
+        showToast(perm === 'granted' ? 'Browser notifications enabled!' : 'Notifications not enabled. In-app clock alarms still work.');
+      });
+
+      // Custom days selector
+      function renderCustomDays() {
+        const row = document.getElementById('customDaysRow');
+        row.classList.toggle('hidden', document.getElementById('rfRepeat').value !== 'custom');
+        document.getElementById('customDaysChips').innerHTML = DAY_NAMES.map((name, i) => {
+          const on = customDays.includes(i);
+          return `<button type="button" data-cday="${i}" class="px-3 py-1 rounded-full text-xs font-bold border transition-colors ${on ? 'bg-primary text-white border-primary' : 'bg-white text-slate-700 border-slate-300 hover:border-primary'}">${name}</button>`;
+        }).join('');
+        document.querySelectorAll('[data-cday]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = Number(btn.dataset.cday);
+            if (customDays.includes(d)) customDays = customDays.filter(x => x !== d);
+            else customDays.push(d);
+            customDays.sort();
+            renderCustomDays();
+          });
+        });
+      }
+      document.getElementById('rfRepeat').addEventListener('change', renderCustomDays);
+      renderCustomDays();
+
+      // Volume & Test controls
+      document.getElementById('rfVolume').addEventListener('input', (e) => {
+        document.getElementById('rfVolumeLabel').textContent = e.target.value + '%';
+      });
+      document.getElementById('testToneBtn').addEventListener('click', () => {
+        api.playToneOnce(document.getElementById('rfTone').value, document.getElementById('rfVolume').value);
+      });
+      document.getElementById('testVibBtn').addEventListener('click', () => {
+        const pat = api.VIBRATE_PATTERNS[document.getElementById('rfVibratePattern').value] || [250, 120, 250];
+        if (navigator.vibrate) {
+          navigator.vibrate(pat);
+          showToast('Vibration pulse triggered on supported device.');
+        } else {
+          showToast('Vibration API not supported on this desktop browser (works on mobile).');
+        }
+      });
+
+      // Live Digital Clock + Next Alarm Countdown
+      function tickClock() {
+        const now = new Date();
+        let h = now.getHours();
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        document.getElementById('remLiveClock').textContent = `${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        document.getElementById('remLiveAmPm').textContent = ampm;
+        document.getElementById('remLiveDate').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+        const mine = api.getUserReminders();
+        let nearest = null;
+        let nearestRem = null;
+        mine.forEach(r => {
+          const next = api.getNextOccurrence(r, now);
+          if (next && (!nearest || next < nearest)) {
+            nearest = next;
+            nearestRem = r;
+          }
+        });
+        const nextEl = document.getElementById('remNextAlarmText');
+        if (!nearest || !nearestRem) {
+          nextEl.innerHTML = `<span class="material-symbols-outlined text-[17px]">notifications_off</span>No active upcoming alarms.`;
+        } else {
+          const diffMin = Math.max(1, Math.round((nearest.getTime() - now.getTime()) / 60000));
+          const hrs = Math.floor(diffMin / 60);
+          const mins = diffMin % 60;
+          const dur = hrs >= 24
+            ? `${Math.floor(hrs / 24)}d ${hrs % 24}h`
+            : (hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`);
+          nextEl.innerHTML = `<span class="material-symbols-outlined text-[17px]">notifications_active</span>Next alarm: <strong>${escapeHtml(nearestRem.title)}</strong> at ${api.formatTime12(nearestRem.time)} (in ${dur})`;
+        }
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      function getAppointmentsForDate(iso) {
+        const list = [];
+        try {
+          const up = JSON.parse(localStorage.getItem('upcomingAppointment'));
+          if (up && up.dateISO === iso) {
+            list.push({ title: `Session with ${up.therapist}`, time: up.time || 'Scheduled' });
+          }
+        } catch (e) {}
+        if (isTherapist) {
+          try {
+            const db = JSON.parse(localStorage.getItem('healingMindSessionsDB_v1'));
+            if (db && Array.isArray(db[iso])) {
+              db[iso].filter(s => s.state === 'booked' || s.state === 'new_booking').forEach(s => {
+                list.push({ title: `Client: ${s.clientName || 'Booked'}`, time: s.time || '' });
+              });
+            }
+          } catch (e) {}
+        }
+        return list;
+      }
+
+      function repeatSummary(r) {
+        if (r.repeat === 'daily') return 'Every day';
+        if (r.repeat === 'weekdays') return 'Mon–Fri';
+        if (r.repeat === 'weekends') return 'Sat–Sun';
+        if (r.repeat === 'custom') return (r.customDays || []).map(d => DAY_NAMES[d]).join(', ') || 'Custom';
+        return r.date || 'Once';
+      }
+
+      function renderStats() {
+        const mine = api.getUserReminders();
+        const today = new Date();
+        document.getElementById('statActiveCount').textContent = mine.filter(r => r.enabled).length;
+        document.getElementById('statTodayCount').textContent = mine.filter(r => api.matchesDate(r, today)).length;
+        document.getElementById('statSnoozedCount').textContent = mine.filter(r => r.snoozedUntil && new Date(r.snoozedUntil) > today).length;
+        api.updateHeaderShortcutBadge();
+      }
+
+      function renderCalendar() {
+        document.getElementById('calMonthTitle').textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const mine = api.getUserReminders();
+        const grid = document.getElementById('calGrid');
+        grid.innerHTML = '';
+
+        for (let b = 0; b < firstDay; b++) {
+          const blank = document.createElement('div');
+          blank.className = 'min-h-[58px] rounded-lg bg-slate-50/70';
+          grid.appendChild(blank);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(calYear, calMonth, d);
+          const iso = toISO(dt);
+          const dayRems = mine.filter(r => api.matchesDate(r, dt));
+          const hasTaskRem = dayRems.some(r => r.category === 'Task Check');
+          const hasOtherRem = dayRems.some(r => r.category !== 'Task Check');
+          const appts = getAppointmentsForDate(iso);
+
+          const isToday = iso === todayISO;
+          const isSel = iso === selectedCalISO;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `min-h-[58px] rounded-xl p-1.5 border text-left flex flex-col justify-between transition-all hover:shadow-sm ${
+            isSel ? 'bg-primary/10 border-primary ring-2 ring-primary/30' : 'bg-white border-slate-200 hover:border-primary/40'
+          }`;
+          btn.innerHTML = `
+            <span class="text-xs font-bold leading-none ${isToday ? 'bg-primary text-white px-1.5 py-0.5 rounded' : 'text-on-surface'}">${d}</span>
+            <div class="flex flex-wrap gap-1 mt-auto">
+              ${hasTaskRem ? '<span class="w-2.5 h-2.5 rounded-full bg-green-600" title="Task reminder"></span>' : ''}
+              ${hasOtherRem ? '<span class="w-2.5 h-2.5 rounded-full bg-blue-600" title="Activity alarm"></span>' : ''}
+              ${appts.length ? '<span class="w-2.5 h-2.5 rounded-full bg-purple-600" title="Appointment"></span>' : ''}
+              ${dayRems.length > 0 ? `<span class="text-[9px] font-bold text-slate-600 ml-auto">${dayRems.length}</span>` : ''}
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            selectedCalISO = iso;
+            renderCalendar();
+            renderDayAgenda();
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderDayAgenda() {
+        const [y, m, d] = selectedCalISO.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        document.getElementById('calSelectedTitle').textContent = dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        const rems = api.getUserReminders().filter(r => api.matchesDate(r, dt)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+        const appts = getAppointmentsForDate(selectedCalISO);
+        const box = document.getElementById('calDayAgenda');
+
+        if (!rems.length && !appts.length) {
+          box.innerHTML = '<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">No reminders or appointments scheduled on this date.</div>';
+          return;
+        }
+
+        const apptHtml = appts.map(a => `
+          <div class="rounded-xl bg-purple-50 border border-purple-200 p-3 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-purple-700 text-[20px]">event</span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-purple-950 truncate">${escapeHtml(a.title)}</p>
+              <p class="text-[11px] text-purple-800">${escapeHtml(a.time)}</p>
+            </div>
+          </div>
+        `).join('');
+
+        const remHtml = rems.map(r => {
+          const isTask = r.category === 'Task Check';
+          return `
+            <div class="rounded-xl border p-3 flex items-start justify-between gap-2 ${isTask ? 'bg-green-50 border-green-300' : 'bg-blue-50 border-blue-200'}">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-on-surface truncate">${escapeHtml(r.title)}</p>
+                <p class="text-[11px] text-on-surface-variant">${api.formatTime12(r.time)} &bull; ${escapeHtml(r.category)}</p>
+              </div>
+              <button type="button" data-agenda-ring="${escapeHtml(r.id)}" class="text-[10px] font-bold px-2 py-1 rounded bg-white border border-slate-300 text-primary hover:bg-primary hover:text-white transition-colors whitespace-nowrap">Ring</button>
+            </div>
+          `;
+        }).join('');
+
+        box.innerHTML = apptHtml + remHtml;
+        box.querySelectorAll('[data-agenda-ring]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rem = api.getUserReminders().find(x => x.id === btn.dataset.agendaRing);
+            if (rem) api.ringReminder(rem, true);
+          });
+        });
+      }
+
+      function renderFilterButtons() {
+        document.querySelectorAll('.rfilter-btn').forEach(btn => {
+          const active = btn.dataset.rfilter === activeFilter;
+          btn.className = active
+            ? 'rfilter-btn px-3 py-1 rounded-full text-xs font-bold border bg-primary text-white border-primary'
+            : 'rfilter-btn px-3 py-1 rounded-full text-xs font-bold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+        });
+      }
+
+      function renderList() {
+        renderFilterButtons();
+        const mine = api.getUserReminders();
+        const now = new Date();
+        const visible = mine.filter(r => {
+          if (activeFilter === 'active') return r.enabled;
+          if (activeFilter === 'paused') return !r.enabled;
+          if (activeFilter === 'tasks') return r.category === 'Task Check';
+          if (activeFilter === 'other') return r.category !== 'Task Check';
+          if (activeFilter === 'snoozed') return r.snoozedUntil && new Date(r.snoozedUntil) > now;
+          return true;
+        });
+
+        const container = document.getElementById('remindersListContainer');
+        if (!visible.length) {
+          container.innerHTML = '<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 p-8 text-center text-sm text-on-surface-variant">No reminders match this filter.</div>';
+          return;
+        }
+
+        container.innerHTML = visible.map(r => {
+          const isSnoozed = r.snoozedUntil && new Date(r.snoozedUntil) > now;
+          const isDoneToday = Array.isArray(r.completedDates) && r.completedDates.includes(todayISO);
+          const cardCls = !r.enabled
+            ? 'bg-gray-50 border-gray-300 opacity-75'
+            : isSnoozed
+            ? 'bg-amber-50 border-amber-400 border-l-[6px] border-l-amber-500'
+            : (r.category === 'Task Check' ? 'bg-green-50/70 border-green-400 border-l-[6px] border-l-green-600' : 'bg-blue-50/60 border-blue-300 border-l-[6px] border-l-blue-600');
+
+          return `
+            <article class="rounded-xl border p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm ${cardCls}">
+              <div class="flex items-start gap-3.5 min-w-0 flex-1">
+                <div class="flex flex-col items-center justify-center rounded-xl bg-white border border-slate-200 px-3 py-2 min-w-[82px] shadow-sm">
+                  <span class="font-mono text-sm font-bold text-primary">${api.formatTime12(r.time)}</span>
+                  <span class="text-[10px] font-semibold text-slate-500">${escapeHtml(repeatSummary(r))}</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-bold text-sm sm:text-base ${r.enabled ? 'text-on-surface' : 'line-through text-gray-500'}">${escapeHtml(r.title)}</h3>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-300 text-slate-700">${escapeHtml(r.category)}</span>
+                    ${isSnoozed ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white">Snoozed until ${new Date(r.snoozedUntil).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>` : ''}
+                    ${isDoneToday ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-600 text-white">Done Today</span>` : ''}
+                  </div>
+                  ${r.notes ? `<p class="text-xs text-on-surface-variant mt-0.5">${escapeHtml(r.notes)}</p>` : ''}
+                  <div class="flex flex-wrap items-center gap-1.5 mt-2 text-[10px] font-bold">
+                    <span class="px-2 py-0.5 rounded ${r.alarmEnabled ? 'bg-blue-100 text-blue-900' : 'bg-slate-200 text-slate-500'}">${r.alarmEnabled ? `Alarm: ${escapeHtml(r.tone)} (${r.volume}%)` : 'Alarm Off'}</span>
+                    <span class="px-2 py-0.5 rounded ${r.notifyEnabled ? 'bg-green-100 text-green-900' : 'bg-slate-200 text-slate-500'}">${r.notifyEnabled ? 'Notify On' : 'Notify Off'}</span>
+                    <span class="px-2 py-0.5 rounded ${r.vibrateEnabled ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-500'}">${r.vibrateEnabled ? `Vibrate: ${escapeHtml(r.vibratePattern)}` : 'Vibrate Off'}</span>
+                    <span class="px-2 py-0.5 rounded ${r.snoozeEnabled ? 'bg-purple-100 text-purple-900' : 'bg-slate-200 text-slate-500'}">${r.snoozeEnabled ? `Snooze: ${r.snoozeMinutes}m (max ${r.maxSnoozes || '∞'})` : 'No Snooze'}</span>
+                    ${Number(r.leadMinutes) > 0 ? `<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">${r.leadMinutes}m early alert</span>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
+                  <input type="checkbox" data-toggle-rem="${escapeHtml(r.id)}" ${r.enabled ? 'checked' : ''} class="h-4 w-4 rounded border-outline text-primary focus:ring-primary"/>
+                  <span>${r.enabled ? 'ON' : 'OFF'}</span>
+                </label>
+                <button type="button" data-ring-rem="${escapeHtml(r.id)}" class="h-8 px-2.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container inline-flex items-center gap-1" title="Test ring alarm">
+                  <span class="material-symbols-outlined text-[15px]">notifications_active</span>Ring
+                </button>
+                <button type="button" data-ics-rem="${escapeHtml(r.id)}" class="h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 inline-flex items-center gap-1" title="Export to Calendar">
+                  <span class="material-symbols-outlined text-[15px]">calendar_add_on</span>.ics
+                </button>
+                <button type="button" data-edit-rem="${escapeHtml(r.id)}" class="h-8 w-8 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 flex items-center justify-center" title="Edit">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                </button>
+                <button type="button" data-del-rem="${escapeHtml(r.id)}" class="h-8 w-8 rounded-lg bg-white border border-red-200 text-red-700 hover:bg-red-100 flex items-center justify-center" title="Delete">
+                  <span class="material-symbols-outlined text-[16px]">delete</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-toggle-rem]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const all = api.loadAllReminders();
+            const target = all.find(x => x.id === cb.dataset.toggleRem);
+            if (target) {
+              target.enabled = cb.checked;
+              if (cb.checked) target.snoozedUntil = null;
+              api.saveAllReminders(all);
+              renderAll();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-ring-rem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rem = api.getUserReminders().find(x => x.id === btn.dataset.ringRem);
+            if (rem) api.ringReminder(rem, true);
+          });
+        });
+
+        container.querySelectorAll('[data-ics-rem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rem = api.getUserReminders().find(x => x.id === btn.dataset.icsRem);
+            if (rem) {
+              api.exportToICS(rem, `${(rem.title || 'reminder').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`);
+              showToast('Calendar .ics file downloaded!');
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-edit-rem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rem = api.getUserReminders().find(x => x.id === btn.dataset.editRem);
+            if (!rem) return;
+            editingId = rem.id;
+            document.getElementById('builderHeading').innerHTML = '<span class="material-symbols-outlined text-primary">edit</span>Edit Reminder &amp; Clock Alarm';
+            document.getElementById('rfSubmitBtnText').textContent = 'Update Reminder';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+            document.getElementById('rfTitle').value = rem.title || '';
+            document.getElementById('rfTaskLink').value = rem.linkedTaskId || '';
+            document.getElementById('rfCategory').value = rem.category || 'Personal Activity';
+            document.getElementById('rfDate').value = rem.date || todayISO;
+            document.getElementById('rfTime').value = rem.time || '08:00';
+            document.getElementById('rfRepeat').value = rem.repeat || 'daily';
+            customDays = Array.isArray(rem.customDays) ? rem.customDays.slice() : [1, 2, 3, 4, 5];
+            renderCustomDays();
+            document.getElementById('rfLead').value = String(rem.leadMinutes || 0);
+            document.getElementById('rfAlarmEnabled').checked = rem.alarmEnabled !== false;
+            document.getElementById('rfTone').value = rem.tone || 'chime';
+            document.getElementById('rfVolume').value = rem.volume ?? 75;
+            document.getElementById('rfVolumeLabel').textContent = (rem.volume ?? 75) + '%';
+            document.getElementById('rfNotifyEnabled').checked = rem.notifyEnabled !== false;
+            document.getElementById('rfVibrateEnabled').checked = rem.vibrateEnabled !== false;
+            document.getElementById('rfVibratePattern').value = rem.vibratePattern || 'short';
+            document.getElementById('rfSnoozeEnabled').checked = rem.snoozeEnabled !== false;
+            document.getElementById('rfSnoozeMins').value = String(rem.snoozeMinutes || 5);
+            document.getElementById('rfMaxSnoozes').value = String(rem.maxSnoozes ?? 3);
+            document.getElementById('rfNotes').value = rem.notes || '';
+            document.getElementById('secBuilder').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        container.querySelectorAll('[data-del-rem]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!window.confirm('Delete this reminder and alarm?')) return;
+            const all = api.loadAllReminders().filter(x => x.id !== btn.dataset.delRem);
+            api.saveAllReminders(all);
+            renderAll();
+            showToast('Reminder deleted.');
+          });
+        });
+      }
+
+      function resetForm() {
+        editingId = null;
+        document.getElementById('reminderForm').reset();
+        document.getElementById('rfDate').value = selectedCalISO || todayISO;
+        document.getElementById('rfTime').value = '08:00';
+        document.getElementById('rfVolume').value = '75';
+        document.getElementById('rfVolumeLabel').textContent = '75%';
+        document.getElementById('rfMaxSnoozes').value = '3';
+        document.getElementById('builderHeading').innerHTML = '<span class="material-symbols-outlined text-primary">alarm_add</span>Schedule a Reminder &amp; Clock Alarm';
+        document.getElementById('rfSubmitBtnText').textContent = 'Save Reminder & Alarm';
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+        renderCustomDays();
+      }
+
+      document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+      document.getElementById('rfDate').value = todayISO;
+
+      document.getElementById('reminderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('rfTitle').value.trim();
+        if (!title) return;
+        const payload = {
+          id: editingId || ('rem-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+          ownerId: user.userId,
+          ownerRole: user.role,
+          title,
+          linkedTaskId: document.getElementById('rfTaskLink').value,
+          category: document.getElementById('rfCategory').value,
+          date: document.getElementById('rfDate').value || todayISO,
+          time: document.getElementById('rfTime').value || '08:00',
+          repeat: document.getElementById('rfRepeat').value,
+          customDays: customDays.slice(),
+          leadMinutes: Number(document.getElementById('rfLead').value) || 0,
+          alarmEnabled: document.getElementById('rfAlarmEnabled').checked,
+          tone: document.getElementById('rfTone').value,
+          volume: Number(document.getElementById('rfVolume').value) || 75,
+          notifyEnabled: document.getElementById('rfNotifyEnabled').checked,
+          vibrateEnabled: document.getElementById('rfVibrateEnabled').checked,
+          vibratePattern: document.getElementById('rfVibratePattern').value,
+          snoozeEnabled: document.getElementById('rfSnoozeEnabled').checked,
+          snoozeMinutes: Number(document.getElementById('rfSnoozeMins').value) || 5,
+          maxSnoozes: Number(document.getElementById('rfMaxSnoozes').value) || 0,
+          snoozeCount: 0,
+          snoozedUntil: null,
+          notes: document.getElementById('rfNotes').value.trim(),
+          enabled: true,
+          completedDates: []
+        };
+
+        const all = api.loadAllReminders();
+        const idx = all.findIndex(x => x.id === payload.id);
+        if (idx >= 0) {
+          payload.completedDates = all[idx].completedDates || [];
+          all[idx] = payload;
+        } else {
+          all.unshift(payload);
+        }
+        api.saveAllReminders(all);
+        showToast(editingId ? `Updated "${title}"!` : `Reminder & alarm scheduled for ${api.formatTime12(payload.time)}!`);
+        resetForm();
+        renderAll();
+      });
+
+      document.getElementById('exportAllIcsBtn').addEventListener('click', () => {
+        const mine = api.getUserReminders();
+        if (!mine.length) { showToast('No reminders to export.'); return; }
+        api.exportToICS(mine, 'healing-mind-reminders.ics');
+        showToast(`Exported ${mine.length} reminder(s) to calendar (.ics)!`);
+      });
+
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderCalendar();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+      });
+      document.getElementById('calTodayBtn').addEventListener('click', () => {
+        const now = new Date();
+        calYear = now.getFullYear(); calMonth = now.getMonth(); selectedCalISO = toISO(now);
+        renderCalendar(); renderDayAgenda();
+      });
+      document.getElementById('addForDateBtn').addEventListener('click', () => {
+        document.getElementById('rfDate').value = selectedCalISO;
+        document.getElementById('secBuilder').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('rfTitle').focus();
+      });
+
+      document.querySelectorAll('.rfilter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.rfilter;
+          renderList();
+        });
+      });
+
+      function renderAll() {
+        renderStats();
+        renderCalendar();
+        renderDayAgenda();
+        renderList();
+        tickClock();
+      }
+
+      window.addEventListener('hm-reminders-updated', renderAll);
+      renderAll();
+    })();
+  </script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

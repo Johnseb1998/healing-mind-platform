@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Admin Psychometric Tool Permissions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#c2c6d3",
+            "on-primary": "#ffffff",
+            "primary-container": "#0d54a5",
+            error: "#ba1a1a",
+            background: "#f4f7fc",
+            surface: "#ffffff",
+            "surface-container-high": "#e8effa",
+            "on-surface": "#330043",
+            "on-surface-variant": "#424751",
+            primary: "#003d7e"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; background: #f4f7fc; min-height: max(884px, 100dvh); }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24 md:pb-12">
+
+  <!-- Dynamic Top Header -->
+  <header data-dynamic-header="true" class="bg-white/95 top-0 z-40 sticky border-b border-outline-variant/40 shadow-sm">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto gap-2">
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a href="../admin_dashboard_overview/code.html" class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0">
+          <img class="w-full h-full object-cover" alt="Clinical Administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw7qhdH4b6D787ZU6rUqo082DGfctXa3eFUUNKrUhzgPWZmgGEezjScTY_S-rYLp53HYE6OLkP1ml8fO2ShTVCzPXBEb0y6E2KX_4-f1U09TTvxnqVA4z7zwCCy8T7u_i3pm5WGbLS_buNZlOnfQi49vrkJ_nEJNFIA4zTURdupf5BJRnln8UkhyeV7pbzFUG1J0ofW1raCwPhsfuBGZHRhNWGQbUZK5Z2gN3aSjl1fX20xyx7r6Mw"/>
+        </a>
+        <div class="leading-tight">
+          <a href="../admin_dashboard_overview/code.html" class="font-bold text-lg text-primary block whitespace-nowrap">Healing Mind</a>
+          <span class="text-[11px] font-semibold text-on-surface-variant block">Admin Portal</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 overflow-x-auto">
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../admin_dashboard_overview/code.html">
+          <span class="material-symbols-outlined text-[18px]">leaderboard</span>Overview
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../admin_therapist_directory/code.html">
+          <span class="material-symbols-outlined text-[18px]">medical_information</span>Therapists
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../client_management/code.html">
+          <span class="material-symbols-outlined text-[18px]">groups</span>Clients
+        </a>
+        <a class="text-primary font-bold text-xs lg:text-sm bg-primary/10 rounded-full px-3.5 py-2 flex items-center gap-1.5 whitespace-nowrap" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>Psychometric Perms
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[18px]">psychology</span>Tools List
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../clinical_oversight_qa/code.html">
+          <span class="material-symbols-outlined text-[18px]">fact_check</span>Clinical QA
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="../psychometric_assessments/code.html" class="hidden sm:inline-flex h-9 px-3 rounded-lg bg-blue-50 border border-blue-200 text-primary hover:bg-blue-100 text-xs font-bold items-center gap-1 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]">preview</span>Preview Tools
+        </a>
+        <a href="../index.html" class="inline-flex items-center gap-1 text-xs font-bold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Scroll-Spy Subbar -->
+  <div data-sticky-subbar="true" data-scroll-spy-bar="true" class="bg-white/90 border-b border-outline-variant/30">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <a href="#secRequests" data-spy-target="secRequests" class="th-spy-tab th-spy-active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">inbox</span>Requests
+      </a>
+      <a href="#secMatrix" data-spy-target="secMatrix" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">admin_panel_settings</span>Edit Therapist Permissions
+      </a>
+      <a href="#secGlobal" data-spy-target="secGlobal" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">tune</span>Global Availability
+      </a>
+      <a href="#secAssignments" data-spy-target="secAssignments" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">assignment_ind</span>Client Assignments
+      </a>
+      <a href="#secAudit" data-spy-target="secAudit" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">history</span>Audit Log
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="admToast" class="hidden fixed bottom-6 right-6 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px] text-emerald-400">check_circle</span>
+    <span id="admToastMsg">Saved</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Hero Summary -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 md:p-7 shadow-lg">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">
+            <span class="material-symbols-outlined text-[14px]">verified_user</span>
+            Full Admin Control &bull; Edit Anytime
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold">Psychometric Tool Permissions &amp; Availability</h1>
+          <p class="text-xs sm:text-sm text-blue-100 max-w-2xl">Approve, modify, grant, or revoke therapist access to psychometric assessments anytime (One-Time, 1 Week, 1 Month, Multiple Months, 1 Year, or Unlimited). Clients can <strong>only</strong> view tools assigned to them as a task.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 lg:min-w-[380px]">
+          <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3 py-2.5 text-center">
+            <span id="kpiTools" class="block text-2xl font-bold">12</span>
+            <span class="text-[10px] uppercase text-blue-100 font-semibold">Tools</span>
+          </div>
+          <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3 py-2.5 text-center">
+            <span id="kpiPendingReqs" class="block text-2xl font-bold text-amber-300">0</span>
+            <span class="text-[10px] uppercase text-blue-100 font-semibold">Pending Req</span>
+          </div>
+          <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3 py-2.5 text-center">
+            <span id="kpiActiveGrants" class="block text-2xl font-bold text-emerald-300">0</span>
+            <span class="text-[10px] uppercase text-blue-100 font-semibold">Active Grants</span>
+          </div>
+          <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3 py-2.5 text-center">
+            <span id="kpiClientTasks" class="block text-2xl font-bold">0</span>
+            <span class="text-[10px] uppercase text-blue-100 font-semibold">Assigned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Pending & Reviewed Therapist Requests -->
+    <section id="secRequests" class="bg-white border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span class="material-symbols-outlined text-primary">inbox</span>Therapist Access Requests</h2>
+          <p class="text-xs text-slate-500">Approve as requested, override duration/months before approving, or reject.</p>
+        </div>
+        <div class="flex gap-1 bg-slate-100 p-1 rounded-lg">
+          <button type="button" data-req-filter="pending" class="req-filter-btn px-3 py-1 rounded-md text-xs font-bold bg-primary text-white">Pending</button>
+          <button type="button" data-req-filter="all" class="req-filter-btn px-3 py-1 rounded-md text-xs font-bold text-slate-700 hover:bg-white">All</button>
+        </div>
+      </div>
+      <div id="requestsList" class="p-5 space-y-3"></div>
+    </section>
+
+    <!-- 2. Therapist x Tool Live Permission Editor -->
+    <section id="secMatrix" class="bg-white border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span class="material-symbols-outlined text-primary">admin_panel_settings</span>Live Therapist Permission Editor</h2>
+          <p class="text-xs text-slate-500">Edit any therapist's access to any psychometric tool at any time — changes take effect immediately.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="editorTherapistSelect" class="text-xs font-bold text-slate-700">Therapist:</label>
+          <select id="editorTherapistSelect" class="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-primary focus:border-primary"></select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px] font-bold tracking-wider">
+            <tr>
+              <th class="py-3 px-4">Tool</th>
+              <th class="py-3 px-4">Current Status</th>
+              <th class="py-3 px-4">Duration / Expiry</th>
+              <th class="py-3 px-4 text-center">Uses (Used / Limit)</th>
+              <th class="py-3 px-4 text-right">Edit / Override</th>
+            </tr>
+          </thead>
+          <tbody id="matrixTbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Global Tool Availability Controls -->
+    <section id="secGlobal" class="bg-white border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span class="material-symbols-outlined text-primary">tune</span>Global Tool Availability Master Switch</h2>
+        <p class="text-xs text-slate-500">Set each psychometric tool globally to <strong>Available on Request</strong>, <strong>Open to All Therapists</strong>, or <strong>Disabled Globally</strong>.</p>
+      </div>
+      <div id="globalToolsGrid" class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 bg-slate-50/40"></div>
+    </section>
+
+    <!-- 4. Client Task Assignments (Visibility Control) -->
+    <section id="secAssignments" class="bg-white border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span class="material-symbols-outlined text-primary">assignment_ind</span>Client Assigned Assessments</h2>
+          <p class="text-xs text-slate-500">Clients can ONLY see tools listed below with status <strong>Assigned</strong>. Revoke visibility anytime.</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px] font-bold tracking-wider">
+            <tr>
+              <th class="py-3 px-4">ID</th>
+              <th class="py-3 px-4">Client</th>
+              <th class="py-3 px-4">Psychometric Tool</th>
+              <th class="py-3 px-4">Assigned By</th>
+              <th class="py-3 px-4">Due Date</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="assignmentsTbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Audit Log -->
+    <section id="secAudit" class="bg-white border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span class="material-symbols-outlined text-primary">history</span>Permission Audit Log</h2>
+      </div>
+      <div id="auditLogList" class="p-4 max-h-80 overflow-y-auto space-y-2 text-xs"></div>
+    </section>
+
+  </main>
+
+  <!-- Edit Permission Modal -->
+  <div id="editPermModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-[#003d7e] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Edit Tool Permission</h3>
+          <p id="editPermSubtitle" class="text-[11px] text-blue-100">--</p>
+        </div>
+        <button id="editPermCloseBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <form id="editPermForm" class="p-5 space-y-3.5 text-xs">
+        <label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+          <input id="epEnabled" type="checkbox" class="rounded border-slate-300 text-primary focus:ring-primary" checked/>
+          Permission Enabled (Therapist Can Use &amp; Assign Tool)
+        </label>
+        <div>
+          <label for="epDuration" class="block font-bold text-slate-700 mb-1">Usage Duration</label>
+          <select id="epDuration" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold">
+            <option value="one_time">One-Time Usage (1 Use)</option>
+            <option value="1_week">1 Week (7 Days)</option>
+            <option value="1_month">1 Month (30 Days)</option>
+            <option value="multi_month">Multiple Months (Custom)</option>
+            <option value="1_year">1 Year (365 Days)</option>
+            <option value="unlimited">Unlimited (Admin Override)</option>
+          </select>
+        </div>
+        <div id="epMonthsWrap" class="hidden">
+          <label for="epMonths" class="block font-bold text-slate-700 mb-1">Number of Months (2–36)</label>
+          <input id="epMonths" type="number" min="2" max="36" value="3" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold"/>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="epUsesLimit" class="block font-bold text-slate-700 mb-1">Custom Uses Limit (optional)</label>
+            <input id="epUsesLimit" type="number" min="1" placeholder="Blank = duration based" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-xs"/>
+          </div>
+          <div>
+            <label for="epExpiryOverride" class="block font-bold text-slate-700 mb-1">Expiry Date Override</label>
+            <input id="epExpiryOverride" type="date" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-xs"/>
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-slate-700 font-semibold cursor-pointer">
+          <input id="epResetUses" type="checkbox" class="rounded border-slate-300 text-primary focus:ring-primary"/>
+          Reset consumed usage counter back to 0
+        </label>
+        <div>
+          <label for="epNote" class="block font-bold text-slate-700 mb-1">Admin Note (optional)</label>
+          <input id="epNote" type="text" placeholder="e.g. Approved for Q1 research cohort" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-xs"/>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="editPermCancelBtn" type="button" class="h-9 px-4 rounded-lg border border-slate-300 bg-white font-bold text-slate-700">Cancel</button>
+          <button type="submit" class="h-9 px-5 rounded-lg bg-primary hover:bg-primary-container text-white font-bold">Save Permission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/psychometric_permissions.js"></script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script>
+    (function () {
+      const P = window.HealingMindPsych;
+      const esc = P.escapeHtml;
+      let reqFilter = 'pending';
+      let editingTarget = null; // { therapistId, toolId }
+
+      function toast(msg) {
+        const el = document.getElementById('admToast');
+        document.getElementById('admToastMsg').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      const thSelect = document.getElementById('editorTherapistSelect');
+      const therapists = P.getTherapistsList();
+      thSelect.innerHTML = therapists.map(t => `<option value="${esc(t.id)}">${esc(t.name)} (${esc(t.id)})</option>`).join('');
+
+      function renderKPIs() {
+        document.getElementById('kpiTools').textContent = P.TOOLS.length;
+        const reqs = P.getRequests();
+        document.getElementById('kpiPendingReqs').textContent = reqs.filter(r => r.status === 'pending').length;
+        let grants = 0;
+        therapists.forEach(t => {
+          P.TOOLS.forEach(tool => {
+            if (P.evaluateTherapistAccess(tool.id, t.id).status === 'approved') grants++;
+          });
+        });
+        document.getElementById('kpiActiveGrants').textContent = grants;
+        document.getElementById('kpiClientTasks').textContent = P.getAssignments().filter(a => a.status === 'assigned').length;
+      }
+
+      function renderRequests() {
+        const box = document.getElementById('requestsList');
+        const all = P.getRequests();
+        const list = reqFilter === 'pending' ? all.filter(r => r.status === 'pending') : all;
+        if (!list.length) {
+          box.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">No ${reqFilter === 'pending' ? 'pending ' : ''}psychometric tool requests right now.</div>`;
+          return;
+        }
+        box.innerHTML = list.map(r => {
+          const isPending = r.status === 'pending';
+          const statusCls = isPending ? 'bg-amber-100 text-amber-900 border-amber-300' : (r.status === 'approved' ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-red-100 text-red-800 border-red-300');
+          return `
+            <div class="rounded-xl border ${isPending ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200 bg-white'} p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold text-slate-600">${esc(r.id)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${statusCls}">${esc(r.status)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-900">${esc(P.getDurationLabel(r.durationType, r.months))}</span>
+                </div>
+                <p class="text-sm font-bold text-slate-900">${esc(r.therapistName)} requests <span class="text-primary">${esc(r.toolName)}</span></p>
+                <p class="text-xs text-slate-600">${esc(r.reason || 'No clinical note provided.')}</p>
+                <p class="text-[11px] text-slate-400">Submitted ${new Date(r.createdAt).toLocaleString()}${r.approvedDuration ? ' • Approved: ' + esc(r.approvedDuration) : ''}</p>
+              </div>
+              ${isPending ? `
+                <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                  <button type="button" data-approve-id="${esc(r.id)}" class="h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">check</span>Approve
+                  </button>
+                  <button type="button" data-edit-req-id="${esc(r.id)}" class="h-9 px-3 rounded-lg bg-white border border-primary/40 text-primary hover:bg-primary/5 text-xs font-bold inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">edit</span>Edit &amp; Grant
+                  </button>
+                  <button type="button" data-reject-id="${esc(r.id)}" class="h-9 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">close</span>Reject
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        box.querySelectorAll('[data-approve-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            P.reviewRequest(btn.dataset.approveId, 'approve', null, 'Admin');
+            toast('Request approved and permission granted.');
+            renderAll();
+          });
+        });
+        box.querySelectorAll('[data-reject-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            P.reviewRequest(btn.dataset.rejectId, 'reject', { adminNote: 'Rejected by Admin' }, 'Admin');
+            toast('Request rejected.');
+            renderAll();
+          });
+        });
+        box.querySelectorAll('[data-edit-req-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const req = P.getRequests().find(x => x.id === btn.dataset.editReqId);
+            if (!req) return;
+            openEditModal(req.therapistId, req.toolId, req.durationType, req.months, req.id);
+          });
+        });
+      }
+
+      function renderMatrix() {
+        const tid = thSelect.value;
+        const tb = document.getElementById('matrixTbody');
+        tb.innerHTML = P.TOOLS.map(tool => {
+          const ev = P.evaluateTherapistAccess(tool.id, tid);
+          const g = ev.grant;
+          let stBadge = 'bg-slate-100 text-slate-700 border-slate-300';
+          if (ev.status === 'approved' || ev.status === 'open_all') stBadge = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+          else if (ev.status === 'pending_request') stBadge = 'bg-amber-100 text-amber-900 border-amber-300';
+          else if (ev.status === 'expired' || ev.status === 'exhausted' || ev.status === 'revoked' || ev.status === 'disabled_global') stBadge = 'bg-red-100 text-red-800 border-red-300';
+
+          const usesTxt = g
+            ? `${g.usesUsed || 0} / ${g.usesAllowed !== null && g.usesAllowed !== undefined ? g.usesAllowed : '∞'}`
+            : '—';
+          const durTxt = g
+            ? `${P.getDurationLabel(g.durationType, g.months)}${g.expiresAt ? ' (till ' + g.expiresAt.slice(0, 10) + ')' : ''}`
+            : (ev.status === 'open_all' ? 'Global Open' : 'On Request');
+
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4">
+                <p class="font-bold text-slate-900">${esc(tool.shortName)}</p>
+                <p class="text-[11px] text-slate-500">${esc(tool.category)} &bull; ${esc(tool.items)}</p>
+              </td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${stBadge}">${esc(ev.label)}</span></td>
+              <td class="py-3 px-4 text-slate-700 font-medium">${esc(durTxt)}</td>
+              <td class="py-3 px-4 text-center font-mono font-bold text-slate-700">${esc(usesTxt)}</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+                <button type="button" data-edit-tid="${esc(tid)}" data-edit-tool="${esc(tool.id)}" class="h-8 px-3 rounded-lg bg-primary hover:bg-primary-container text-white text-[11px] font-bold inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">edit</span>Edit
+                </button>
+                ${(g && g.enabled) ? `<button type="button" data-revoke-tid="${esc(tid)}" data-revoke-tool="${esc(tool.id)}" class="h-8 px-2.5 rounded-lg border border-red-300 text-red-700 hover:bg-red-50 text-[11px] font-bold">Revoke</button>` : ''}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tb.querySelectorAll('[data-edit-tool]').forEach(btn => {
+          btn.addEventListener('click', () => openEditModal(btn.dataset.editTid, btn.dataset.editTool));
+        });
+        tb.querySelectorAll('[data-revoke-tool]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            P.revokePermission(btn.dataset.revokeTid, btn.dataset.revokeTool, 'Admin');
+            toast('Permission revoked immediately.');
+            renderAll();
+          });
+        });
+      }
+
+      function renderGlobal() {
+        const grid = document.getElementById('globalToolsGrid');
+        grid.innerHTML = P.TOOLS.map(tool => {
+          const mode = P.getToolConfig(tool.id).mode;
+          return `
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
+              <div>
+                <p class="font-bold text-sm text-slate-900">${esc(tool.shortName)}</p>
+                <p class="text-[11px] text-slate-500">${esc(tool.category)} &bull; ${esc(tool.duration)}</p>
+              </div>
+              <select data-global-tool="${esc(tool.id)}" class="w-full h-9 rounded-lg border border-slate-300 text-xs font-bold ${mode === 'enabled_all' ? 'text-emerald-700 bg-emerald-50/50' : (mode === 'disabled' ? 'text-red-700 bg-red-50/50' : 'text-primary bg-blue-50/40')}">
+                <option value="available_on_request" ${mode === 'available_on_request' ? 'selected' : ''}>Available on Request (Default)</option>
+                <option value="enabled_all" ${mode === 'enabled_all' ? 'selected' : ''}>Open to All Therapists</option>
+                <option value="disabled" ${mode === 'disabled' ? 'selected' : ''}>Disabled Globally</option>
+              </select>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-global-tool]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            P.setToolConfigMode(sel.dataset.globalTool, sel.value, 'Admin');
+            toast(`Global availability updated for ${sel.dataset.globalTool}.`);
+            renderAll();
+          });
+        });
+      }
+
+      function renderAssignments() {
+        const tb = document.getElementById('assignmentsTbody');
+        const list = P.getAssignments();
+        if (!list.length) {
+          tb.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-500">No psychometric tools assigned to clients yet.</td></tr>';
+          return;
+        }
+        tb.innerHTML = list.map(a => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-mono font-bold text-slate-600">${esc(a.id)}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${esc(a.clientName)}</td>
+            <td class="py-3 px-4 text-primary font-semibold">${esc(a.toolName)}</td>
+            <td class="py-3 px-4 text-slate-600">${esc(a.therapistName)}</td>
+            <td class="py-3 px-4 font-mono">${esc(a.dueDate)}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${a.status === 'assigned' ? 'bg-emerald-100 text-emerald-800' : (a.status === 'completed' ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-700')}">${esc(a.status)}</span></td>
+            <td class="py-3 px-4 text-right">
+              ${a.status === 'assigned'
+                ? `<button type="button" data-assn-revoke="${esc(a.id)}" class="h-7 px-2.5 rounded-lg border border-red-300 text-red-700 hover:bg-red-50 text-[11px] font-bold">Hide / Revoke</button>`
+                : `<button type="button" data-assn-restore="${esc(a.id)}" class="h-7 px-2.5 rounded-lg border border-emerald-300 text-emerald-800 hover:bg-emerald-50 text-[11px] font-bold">Re-assign</button>`}
+            </td>
+          </tr>
+        `).join('');
+        tb.querySelectorAll('[data-assn-revoke]').forEach(b => {
+          b.addEventListener('click', () => { P.updateAssignmentStatus(b.dataset.assnRevoke, 'revoked', 'Admin'); toast('Client visibility revoked.'); renderAll(); });
+        });
+        tb.querySelectorAll('[data-assn-restore]').forEach(b => {
+          b.addEventListener('click', () => { P.updateAssignmentStatus(b.dataset.assnRestore, 'assigned', 'Admin'); toast('Tool re-assigned to client.'); renderAll(); });
+        });
+      }
+
+      function renderAudit() {
+        const log = P.getAuditLog();
+        document.getElementById('auditLogList').innerHTML = log.slice(0, 30).map(e => `
+          <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 flex flex-wrap justify-between gap-2">
+            <div><strong class="text-slate-900">${esc(e.action)}</strong> &mdash; <span class="text-slate-700">${esc(e.detail)}</span></div>
+            <div class="text-[11px] text-slate-500 font-mono">${esc(e.actor)} &bull; ${new Date(e.at).toLocaleString()}</div>
+          </div>
+        `).join('');
+      }
+
+      function openEditModal(therapistId, toolId, presetDur, presetMonths, reqId) {
+        const t = therapists.find(x => x.id === therapistId) || { id: therapistId, name: therapistId };
+        const tool = P.getToolById(toolId);
+        const existing = P.getPermissionRecord(therapistId, toolId);
+        editingTarget = { therapistId, toolId, reqId: reqId || null };
+
+        document.getElementById('editPermSubtitle').textContent = `${t.name} → ${tool ? tool.shortName : toolId}`;
+        document.getElementById('epEnabled').checked = existing ? existing.enabled !== false : true;
+        const dur = presetDur || (existing && existing.durationType) || '1_month';
+        document.getElementById('epDuration').value = dur;
+        document.getElementById('epMonths').value = presetMonths || (existing && existing.months) || 3;
+        document.getElementById('epMonthsWrap').classList.toggle('hidden', dur !== 'multi_month');
+        document.getElementById('epUsesLimit').value = (existing && existing.usesAllowed) || '';
+        document.getElementById('epExpiryOverride').value = (existing && existing.expiresAt) ? existing.expiresAt.slice(0, 10) : '';
+        document.getElementById('epResetUses').checked = !!reqId;
+        document.getElementById('epNote').value = (existing && existing.note) || '';
+        document.getElementById('editPermModal').classList.remove('hidden');
+      }
+
+      const closeModal = () => { document.getElementById('editPermModal').classList.add('hidden'); editingTarget = null; };
+      document.getElementById('editPermCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('editPermCancelBtn').addEventListener('click', closeModal);
+      document.getElementById('epDuration').addEventListener('change', (e) => {
+        document.getElementById('epMonthsWrap').classList.toggle('hidden', e.target.value !== 'multi_month');
+      });
+
+      document.getElementById('editPermForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!editingTarget) return;
+        const dur = document.getElementById('epDuration').value;
+        const mos = parseInt(document.getElementById('epMonths').value, 10) || 3;
+        const usesLimit = document.getElementById('epUsesLimit').value.trim();
+        const expiryOverride = document.getElementById('epExpiryOverride').value;
+        const note = document.getElementById('epNote').value.trim();
+
+        if (editingTarget.reqId) {
+          P.reviewRequest(editingTarget.reqId, 'approve', { durationType: dur, months: mos, adminNote: note }, 'Admin');
+        }
+        P.grantPermission(editingTarget.therapistId, editingTarget.toolId, {
+          enabled: document.getElementById('epEnabled').checked,
+          durationType: dur,
+          months: mos,
+          usesAllowed: usesLimit === '' ? undefined : parseInt(usesLimit, 10),
+          expiresAt: expiryOverride ? expiryOverride : undefined,
+          resetUses: document.getElementById('epResetUses').checked,
+          note
+        }, 'Admin');
+
+        closeModal();
+        toast('Permission saved and applied live!');
+        renderAll();
+      });
+
+      thSelect.addEventListener('change', renderMatrix);
+      document.querySelectorAll('.req-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          reqFilter = btn.dataset.reqFilter;
+          document.querySelectorAll('.req-filter-btn').forEach(b => {
+            b.className = b === btn ? 'req-filter-btn px-3 py-1 rounded-md text-xs font-bold bg-primary text-white' : 'req-filter-btn px-3 py-1 rounded-md text-xs font-bold text-slate-700 hover:bg-white';
+          });
+          renderRequests();
+        });
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (Object.values(P.KEYS).includes(e.key)) renderAll();
+      });
+
+      function renderAll() {
+        renderKPIs();
+        renderRequests();
+        renderMatrix();
+        renderGlobal();
+        renderAssignments();
+        renderAudit();
+      }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

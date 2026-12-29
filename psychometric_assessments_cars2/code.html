@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>CARS-2 Licensed Clinician Score Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: '#003d7e', 'primary-container': '#0d54a5' }, fontFamily: { sans: ['Public Sans', 'sans-serif'] } } }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; }
+    @media print { header, .no-print, #hmDbSyncPill { display: none !important; } body { background: #fff !important; } }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-16">
+
+  <header class="bg-white border-b border-slate-200 h-16 px-4 md:px-8 flex items-center justify-between sticky top-0 z-40 shadow-sm">
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="window.history.back()" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div>
+        <h1 class="font-bold text-base md:text-lg text-primary leading-tight">CARS2 Clinician Score-Entry Sheet</h1>
+        <p class="text-[11px] font-semibold text-slate-500 leading-tight">WPS-Licensed Companion Sheet (Numeric Scoring Only)</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 no-print">
+      <span class="text-xs font-bold bg-blue-50 text-primary px-3 py-1 rounded-full border border-blue-200"><span id="scoredCount">0</span> / 15 Rated</span>
+      <a href="../psychometric_assessments/code.html" class="h-8 px-3 rounded-lg border border-primary/30 bg-blue-50 hover:bg-blue-100 text-primary text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">apps</span>Tools</a>
+      <button type="button" onclick="window.print()" class="h-8 px-3 rounded-lg border border-slate-300 bg-white text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">print</span>Print</button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
+
+    <!-- Copyright Compliance Banner -->
+    <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 flex items-start gap-3">
+      <span class="material-symbols-outlined text-amber-700 shrink-0 mt-0.5">gavel</span>
+      <div class="text-xs text-amber-950 space-y-1">
+        <p class="font-bold text-sm">Copyright &amp; Licensing Notice — Western Psychological Services (WPS)</p>
+        <p>The Childhood Autism Rating Scale, Second Edition (<strong>CARS2-ST</strong>, <strong>CARS2-HF</strong>, and <strong>CARS2-QPC</strong>) is copyrighted by Western Psychological Services (&copy; 2010 WPS). All rights reserved. Verbatim item descriptions, rating anchor paragraphs, T-score norm tables, severity cut-off interpretive text, and QPC questionnaire items are <strong>intentionally not reproduced</strong> in this software.</p>
+        <p>Clinicians holding a valid WPS license must consult their authorized physical/digital CARS2 manual and record forms to assign item scores and interpret T-scores, percentiles, and severity groups. This sheet stores numeric clinician-entered ratings (1–4 in 0.5-point increments), private observation notes, and the arithmetic raw total (15–60) only.</p>
+      </div>
+    </div>
+
+    <form id="cars2Form" class="bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden">
+      <div class="bg-primary text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold tracking-wide">CARS2 Numeric Rating Record</h2>
+          <p class="text-xs text-blue-100 mt-0.5">Select the licensed form version administered from your official WPS manual.</p>
+        </div>
+        <div class="inline-flex bg-white/10 p-1 rounded-xl border border-white/20 text-xs font-bold flex-wrap">
+          <button type="button" data-mode="ST" class="modeBtn px-3 py-1.5 rounded-lg bg-white text-primary shadow-sm transition">CARS2-ST (Standard)</button>
+          <button type="button" data-mode="HF" class="modeBtn px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition">CARS2-HF (High-Functioning)</button>
+          <button type="button" data-mode="QPC" class="modeBtn px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition">QPC Intake Notes</button>
+        </div>
+      </div>
+
+      <div class="p-4 md:p-6 space-y-6">
+        <!-- Client & Rater Metadata -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="clientName">Individual's Name / ID</label>
+            <input id="clientName" type="text" required placeholder="e.g., PT-1001" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="clientDob">Date of Birth</label>
+            <input id="clientDob" type="date" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="evalDate">Evaluation Date</label>
+            <input id="evalDate" type="date" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="raterName">Licensed Examiner / Rater</label>
+            <input id="raterName" type="text" placeholder="Clinician name" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="wpsLicenseRef">WPS Form Lot / License Reference (Optional)</label>
+            <input id="wpsLicenseRef" type="text" placeholder="Record form serial / institutional license ref." class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="qpcAttached">CARS2-QPC Completed?</label>
+            <select id="qpcAttached" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary">
+              <option value="No">No / Not applicable</option>
+              <option value="Yes - Paper">Yes (paper WPS form on file)</option>
+              <option value="Yes - Digital">Yes (authorized WPS digital portal)</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pb-2">
+              <input id="licenseConfirm" type="checkbox" required class="rounded border-slate-300 text-primary focus:ring-primary"/>
+              <span>Scored using licensed WPS manual</span>
+            </label>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="ageGroup">Age Group</label>
+            <select id="ageGroup" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary">
+              <option value="0-12">0–12 Years</option>
+              <option value="13+">13+ Years</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="licensedNoteRef">Clinician Eligibility / Multi-Source Basis (Optional)</label>
+            <input id="licensedNoteRef" type="text" placeholder="e.g., Direct observation + caregiver interview + school report" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+        </div>
+
+        <!-- 15 Domain Numeric Score Rows -->
+        <div id="numericScoringWrap" class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-300 text-xs uppercase tracking-wider text-slate-700">
+                <th class="py-3 px-3 w-12 text-center">#</th>
+                <th class="py-3 px-3 min-w-[200px]">Domain Label (<span id="activeModeLabel">CARS2-ST</span>)</th>
+                <th class="py-3 px-3 text-center min-w-[300px]">Numeric Rating (1.0 – 4.0, step 0.5)</th>
+                <th class="py-3 px-3 min-w-[220px]">Private Clinician Observation Note</th>
+              </tr>
+            </thead>
+            <tbody id="cars2Tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <!-- Unscored Caregiver Intake Log (7 Broad Areas — No Verbatim WPS QPC Items) -->
+        <div id="qpcIntakeWrap" class="hidden space-y-3 border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm text-primary">Caregiver Intake Summary Log (Unscored Companion)</h3>
+              <p class="text-[11px] text-slate-600">Record brief clinician-summarized caregiver observations across the 7 intake domains. Verbatim WPS QPC prompts are intentionally excluded; administer your licensed paper/digital QPC form during the interview.</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Unscored</span>
+          </div>
+          <div id="qpcSectionsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Live Arithmetic Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex flex-col justify-between">
+            <p class="text-xs font-bold uppercase tracking-wider text-primary">Total Raw Score (Sum of Items 1–15)</p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="totalRawScore" class="text-3xl font-extrabold text-primary font-mono">—</span>
+              <span class="text-xs font-semibold text-slate-600">range: 15.0 – 60.0</span>
+            </div>
+            <p id="incompleteHint" class="text-[11px] font-medium text-amber-800 mt-2">Rate all 15 items to finalize the raw total.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700" for="manualTScore">T-Score (Enter from WPS Manual)</label>
+            <input id="manualTScore" type="text" placeholder="Look up in official manual" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 pt-1" for="manualCategory">Manual Severity Classification</label>
+            <input id="manualCategory" type="text" placeholder="Enter from official WPS form" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700" for="overallNotes">Summary / Follow-Up Plan</label>
+            <textarea id="overallNotes" rows="4" placeholder="Record clinical synthesis, collateral sources, and next steps (do not paste copyrighted manual text)." class="w-full rounded-lg border-slate-300 text-xs focus:border-primary focus:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+          <div id="saveStatus" class="text-xs font-semibold text-slate-600"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="resetBtn" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50">Clear Form</button>
+            <button type="button" id="carsCsvBtn" class="px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-xs font-bold text-emerald-800 hover:bg-emerald-100 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">download</span>CSV</button>
+            <button type="button" id="carsJsonBtn" class="px-3.5 py-2 rounded-lg border border-blue-300 bg-blue-50 text-xs font-bold text-primary hover:bg-blue-100 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">data_object</span>JSON</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container inline-flex items-center gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-[16px]">cloud_upload</span>Export to Psychometric Tool
+            </button>
+          </div>
+        </div>
+
+        <footer class="pt-3 border-t border-slate-200 text-[11px] text-slate-500">
+          CARS2 is published by Western Psychological Services (rights@wpspublish.com). This companion entry sheet contains no copyrighted item text, anchor criteria, norm tables, or QPC prompts.
+        </footer>
+      </div>
+    </form>
+
+    <!-- Saved Records History -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+      <h3 class="font-bold text-sm text-primary flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">history</span>Saved CARS2 Numeric Records
+      </h3>
+      <div id="historyList" class="text-xs text-slate-600">No saved records yet.</div>
+    </section>
+
+  </main>
+
+  <script src="../shared/psychometric_permissions.js"></script>
+  <script>
+    const STORAGE_KEY = 'healingMindCars2Scores_v1';
+    const SCORE_VALUES = [1, 1.5, 2, 2.5, 3, 3.5, 4];
+
+    // Generic, brief domain index labels only (no copyrighted WPS item descriptions or anchors)
+    const DOMAINS = {
+      ST: [
+        'Relating to People',
+        'Imitation',
+        'Emotional Response',
+        'Body Use',
+        'Object Use',
+        'Adaptation to Change',
+        'Visual Response',
+        'Listening Response',
+        'Taste, Smell, and Touch',
+        'Fear or Nervousness',
+        'Verbal Communication',
+        'Nonverbal Communication',
+        'Activity Level',
+        'Intellectual Response',
+        'General Impressions'
+      ],
+      HF: [
+        'Social-Emotional Understanding',
+        'Emotional Expression & Regulation',
+        'Relating to People',
+        'Body Use',
+        'Object Use in Play',
+        'Adaptation to Change / Restricted Interests',
+        'Visual Response',
+        'Listening Response',
+        'Taste, Smell, and Touch',
+        'Fear or Anxiety',
+        'Verbal Communication',
+        'Nonverbal Communication',
+        'Thinking / Cognitive Integration Skills',
+        'Intellectual Response',
+        'General Impressions'
+      ]
+    };
+
+    let currentMode = 'ST';
+    let lastNumericMode = 'ST';
+    const scores = {};
+    const notes = {};
+    const QPC_AREAS = [
+      '1. Communication',
+      '2. Relating & Emotional Expression',
+      '3. Body Movement & Motor Use',
+      '4. Play & Object Use',
+      '5. Routines, Changes & Special Interests',
+      '6. Sensory Responses (Vision, Hearing, Touch, Smell)',
+      '7. Other Abilities or Notable Behaviors'
+    ];
+    const qpcData = QPC_AREAS.map(() => ({ status: '', note: '' }));
+
+    function renderQpcIntake() {
+      const box = document.getElementById('qpcSectionsList');
+      if (!box) return;
+      const opts = ['', 'No concern', 'Mild-to-moderate concern', 'Significant concern', 'Past only', 'Unknown'];
+      box.innerHTML = QPC_AREAS.map((area, i) => `
+        <div class="bg-white border border-slate-200 rounded-lg p-3 grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+          <span class="md:col-span-4 text-xs font-bold text-slate-800">${escapeHtml(area)}</span>
+          <select data-qpc-status="${i}" class="md:col-span-3 rounded-md border-slate-300 text-xs py-1.5 focus:border-primary focus:ring-primary">
+            ${opts.map(o => `<option value="${escapeHtml(o)}" ${qpcData[i].status === o ? 'selected' : ''}>${o ? escapeHtml(o) : 'Select summary status...'}</option>`).join('')}
+          </select>
+          <input type="text" data-qpc-note="${i}" value="${escapeHtml(qpcData[i].note)}" placeholder="Clinician summary note (no verbatim WPS items)..." class="md:col-span-5 rounded-md border-slate-300 text-xs py-1.5 focus:border-primary focus:ring-primary"/>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-qpc-status]').forEach(s => s.addEventListener('change', () => { qpcData[Number(s.dataset.qpcStatus)].status = s.value; }));
+      box.querySelectorAll('[data-qpc-note]').forEach(inp => inp.addEventListener('input', () => { qpcData[Number(inp.dataset.qpcNote)].note = inp.value; }));
+    }
+
+    function readHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderRows() {
+      const tbody = document.getElementById('cars2Tbody');
+      const modeKey = currentMode === 'QPC' ? lastNumericMode : currentMode;
+      document.getElementById('activeModeLabel').textContent = 'CARS2-' + modeKey;
+      const list = DOMAINS[modeKey];
+      tbody.innerHTML = list.map((label, idx) => {
+        const num = idx + 1;
+        const selected = scores[num];
+        const buttons = SCORE_VALUES.map(val => {
+          const active = selected === val;
+          return `<button type="button" data-item="${num}" data-val="${val}" class="scoreBtn w-9 h-8 rounded-md text-xs font-bold border transition ${active ? 'bg-primary text-white border-primary shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'}">${val % 1 === 0 ? val.toFixed(0) : val.toFixed(1)}</button>`;
+        }).join('');
+        return `
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-2.5 px-3 text-center font-mono font-bold text-slate-600">${num}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(label)}</td>
+            <td class="py-2.5 px-3"><div class="flex items-center justify-center gap-1 flex-wrap">${buttons}</div></td>
+            <td class="py-2.5 px-3">
+              <input type="text" data-note-item="${num}" value="${escapeHtml(notes[num] || '')}" placeholder="Observation notes..." class="noteInput w-full rounded-md border-slate-300 text-xs py-1.5 focus:border-primary focus:ring-primary"/>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.scoreBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = Number(btn.dataset.item);
+          const val = Number(btn.dataset.val);
+          scores[item] = val;
+          renderRows();
+          updateTotals();
+        });
+      });
+
+      tbody.querySelectorAll('.noteInput').forEach(inp => {
+        inp.addEventListener('input', () => {
+          notes[Number(inp.dataset.noteItem)] = inp.value;
+        });
+      });
+    }
+
+    function updateTotals() {
+      const vals = [];
+      for (let i = 1; i <= 15; i++) {
+        if (typeof scores[i] === 'number') vals.push(scores[i]);
+      }
+      document.getElementById('scoredCount').textContent = String(vals.length);
+      const totalEl = document.getElementById('totalRawScore');
+      const hintEl = document.getElementById('incompleteHint');
+      if (vals.length === 0) {
+        totalEl.textContent = '—';
+        hintEl.textContent = 'Rate all 15 items to finalize the raw total.';
+        hintEl.className = 'text-[11px] font-medium text-amber-800 mt-2';
+      } else {
+        const sum = vals.reduce((a, b) => a + b, 0);
+        totalEl.textContent = sum.toFixed(1);
+        if (vals.length < 15) {
+          hintEl.textContent = `Partial sum (${vals.length}/15 items rated). Complete all 15 items before manual lookup.`;
+          hintEl.className = 'text-[11px] font-medium text-amber-800 mt-2';
+        } else {
+          hintEl.textContent = 'All 15 items rated. Consult your licensed WPS manual for T-score & interpretation.';
+          hintEl.className = 'text-[11px] font-semibold text-emerald-700 mt-2';
+        }
+      }
+    }
+
+    function buildCarsRecord() {
+      const modeKey = currentMode === 'QPC' ? lastNumericMode : currentMode;
+      const rawTotal = Object.keys(scores).reduce((acc, k) => acc + (typeof scores[k] === 'number' ? Number(scores[k]) : 0), 0);
+      return {
+        id: 'CARS2-' + Date.now(),
+        tool_id: 'cars2',
+        savedAt: new Date().toISOString(),
+        formMode: modeKey,
+        ageGroup: document.getElementById('ageGroup').value,
+        clientName: document.getElementById('clientName').value.trim() || 'Client',
+        clientDob: document.getElementById('clientDob').value,
+        evalDate: document.getElementById('evalDate').value,
+        raterName: document.getElementById('raterName').value.trim(),
+        wpsLicenseRef: document.getElementById('wpsLicenseRef').value.trim(),
+        licensedNoteRef: document.getElementById('licensedNoteRef').value.trim(),
+        qpcAttached: document.getElementById('qpcAttached').value,
+        qpcSummaryLog: QPC_AREAS.map((area, i) => ({ area, ...qpcData[i] })),
+        scores: { ...scores },
+        notes: { ...notes },
+        rawTotal,
+        manualTScore: document.getElementById('manualTScore').value.trim(),
+        manualCategory: document.getElementById('manualCategory').value.trim(),
+        overallNotes: document.getElementById('overallNotes').value.trim()
+      };
+    }
+
+    function downloadBlob(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function carsToCsv(r) {
+      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const labels = DOMAINS[r.formMode] || DOMAINS.ST;
+      const lines = [
+        ['Field', 'Value'].map(q).join(','),
+        ['Tool', `CARS2-${r.formMode} Numeric Record (WPS-Licensed Companion)`].map(q).join(','),
+        ['Record ID', r.id].map(q).join(','),
+        ['Individual', r.clientName].map(q).join(','),
+        ['Age Group', r.ageGroup || ''].map(q).join(','),
+        ['Evaluation Date', r.evalDate].map(q).join(','),
+        ['Examiner', r.raterName].map(q).join(','),
+        ['Raw Total (15-60)', Number(r.rawTotal || 0).toFixed(1)].map(q).join(','),
+        ['Manual T-Score', r.manualTScore].map(q).join(','),
+        ['Manual Category', r.manualCategory].map(q).join(','),
+        '',
+        ['#', 'Domain', 'Numeric Score (1-4)', 'Private Note'].map(q).join(',')
+      ];
+      labels.forEach((lbl, idx) => lines.push([idx + 1, lbl, (r.scores && r.scores[idx + 1] != null) ? r.scores[idx + 1] : '', (r.notes && r.notes[idx + 1]) || ''].map(q).join(',')));
+      return lines.join('\r\n');
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      const rows = readHistory();
+      if (!rows.length) {
+        box.innerHTML = '<p class="text-slate-500">No saved numeric records yet.</p>';
+        return;
+      }
+      const rev = rows.slice().reverse();
+      box.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+        <thead><tr class="border-b border-slate-200 text-slate-600 uppercase"><th class="py-2 pr-3">Date</th><th class="py-2 pr-3">Individual</th><th class="py-2 pr-3">Form</th><th class="py-2 pr-3">Raw Total</th><th class="py-2 pr-3">Manual T-Score</th><th class="py-2 pr-3">Examiner</th><th class="py-2 pr-3">Export</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">${rev.map((r, idx) => `
+          <tr>
+            <td class="py-2 pr-3 font-mono">${escapeHtml(r.evalDate || r.savedAt.slice(0,10))}</td>
+            <td class="py-2 pr-3 font-semibold">${escapeHtml(r.clientName)}</td>
+            <td class="py-2 pr-3">CARS2-${escapeHtml(r.formMode)}</td>
+            <td class="py-2 pr-3 font-mono font-bold text-primary">${Number(r.rawTotal).toFixed(1)}</td>
+            <td class="py-2 pr-3">${escapeHtml(r.manualTScore || '—')}</td>
+            <td class="py-2 pr-3">${escapeHtml(r.raterName || '—')}</td>
+            <td class="py-2 pr-3 space-x-1"><button type="button" data-cj="${idx}" class="px-2 py-0.5 rounded border border-blue-300 bg-blue-50 text-primary font-bold">JSON</button><button type="button" data-cc="${idx}" class="px-2 py-0.5 rounded border border-emerald-300 bg-emerald-50 text-emerald-800 font-bold">CSV</button></td>
+          </tr>`).join('')}
+        </tbody></table></div>`;
+      box.querySelectorAll('[data-cj]').forEach(b => b.addEventListener('click', () => {
+        const r = rev[Number(b.dataset.cj)];
+        downloadBlob(`CARS2_${r.formMode}_${r.id}.json`, JSON.stringify(r, null, 2), 'application/json');
+      }));
+      box.querySelectorAll('[data-cc]').forEach(b => b.addEventListener('click', () => {
+        const r = rev[Number(b.dataset.cc)];
+        downloadBlob(`CARS2_${r.formMode}_${r.id}.csv`, carsToCsv(r), 'text/csv;charset=utf-8');
+      }));
+    }
+
+    document.querySelectorAll('.modeBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        if (currentMode === 'ST' || currentMode === 'HF') lastNumericMode = currentMode;
+        document.querySelectorAll('.modeBtn').forEach(b => {
+          const active = b.dataset.mode === currentMode;
+          b.className = active
+            ? 'modeBtn px-3 py-1.5 rounded-lg bg-white text-primary shadow-sm transition'
+            : 'modeBtn px-3 py-1.5 rounded-lg text-white hover:bg-white/10 transition';
+        });
+        document.getElementById('numericScoringWrap').classList.toggle('hidden', currentMode === 'QPC');
+        document.getElementById('qpcIntakeWrap').classList.toggle('hidden', currentMode !== 'QPC');
+        renderRows();
+      });
+    });
+
+    document.getElementById('evalDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('carsJsonBtn').addEventListener('click', () => {
+      const r = buildCarsRecord();
+      downloadBlob(`CARS2_${r.formMode}_${r.id}.json`, JSON.stringify(r, null, 2), 'application/json');
+    });
+    document.getElementById('carsCsvBtn').addEventListener('click', () => {
+      const r = buildCarsRecord();
+      downloadBlob(`CARS2_${r.formMode}_${r.id}.csv`, carsToCsv(r), 'text/csv;charset=utf-8');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.keys(scores).forEach(k => delete scores[k]);
+      Object.keys(notes).forEach(k => delete notes[k]);
+      qpcData.forEach(d => { d.status = ''; d.note = ''; });
+      document.getElementById('cars2Form').reset();
+      document.getElementById('evalDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('saveStatus').textContent = '';
+      renderRows();
+      renderQpcIntake();
+      updateTotals();
+    });
+
+    document.getElementById('cars2Form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const missing = [];
+      for (let i = 1; i <= 15; i++) if (typeof scores[i] !== 'number') missing.push(i);
+      const status = document.getElementById('saveStatus');
+      if (missing.length) {
+        status.textContent = `Please rate all 15 items before exporting (missing: ${missing.join(', ')}).`;
+        status.className = 'text-xs font-bold text-red-600';
+        return;
+      }
+      const record = buildCarsRecord();
+      const all = readHistory();
+      all.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      if (window.HealingMindPsych && typeof window.HealingMindPsych.markClientToolCompleted === 'function') {
+        try { window.HealingMindPsych.markClientToolCompleted('cars2', record.rawTotal); } catch (err) {}
+      }
+      let dbSynced = false;
+      try {
+        const resp = await fetch('/api/psychometric/results', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: record.id,
+            tool_id: 'cars2',
+            client_name: record.clientName,
+            score_summary: `CARS2-${record.formMode} | Raw Total: ${record.rawTotal.toFixed(1)}${record.manualTScore ? ' | T: ' + record.manualTScore : ''}`,
+            scores_json: record
+          })
+        });
+        if (resp.ok) dbSynced = true;
+      } catch (err) {}
+      status.textContent = dbSynced
+        ? `Exported ${record.id} to Psychometric Tool Library & SQLite DB (Raw Total: ${record.rawTotal.toFixed(1)}).`
+        : `Saved numeric record ${record.id} locally (Raw Total: ${record.rawTotal.toFixed(1)}). Start local DB server to sync to SQLite.`;
+      status.className = dbSynced ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-amber-800';
+      renderHistory();
+    });
+
+    if (window.HealingMindPsych && typeof window.HealingMindPsych.guardQuestionnairePage === 'function') {
+      window.HealingMindPsych.guardQuestionnairePage('cars2');
+    }
+    renderRows();
+    renderQpcIntake();
+    updateTotals();
+    renderHistory();
+  </script>
+</body>
+</html>

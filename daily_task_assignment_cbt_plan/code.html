@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Therapist Task Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#410004",
+            "on-tertiary-fixed-variant": "#454748",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#1f5daf",
+            "on-surface": "#330043",
+            "on-error-container": "#93000a",
+            error: "#ba1a1a",
+            "secondary-fixed": "#ffdad7",
+            "on-tertiary-fixed": "#191c1d",
+            "tertiary-container": "#535657",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            "error-container": "#ffdad6",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-secondary": "#ffffff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            tertiary: "#3c3f40",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "secondary-container": "#ff716b",
+            "on-primary-container": "#b1cbff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container": "#ffe6ff",
+            "tertiary-fixed": "#e1e3e4",
+            "inverse-on-surface": "#ffebfe",
+            "surface-variant": "#fbd7ff",
+            outline: "#727783",
+            "inverse-surface": "#54006c",
+            "on-primary-fixed": "#001b3e",
+            "on-secondary-container": "#70040e",
+            "primary-fixed-dim": "#aac7ff",
+            "on-tertiary-container": "#cacbcc",
+            surface: "#fff7fb",
+            primary: "#003d7e",
+            "surface-dim": "#f8cbff",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed-dim": "#ffb3ae",
+            "tertiary-fixed-dim": "#c5c7c8"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            sans: ["Public Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src="../shared/therapist_scope.js"></script>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Top App Bar -->
+  <header class="bg-surface dark:bg-surface-container-low docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../therapist_dashboard_home/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="thTasksAvatar" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+        </a>
+        <a href="../therapist_dashboard_home/code.html" class="font-bold text-xl text-primary">Healing Mind</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_dashboard_home/code.html">
+          <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+          Schedule
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_start_meeting/code.html">
+          <span class="material-symbols-outlined text-[20px]">video_call</span>
+          Start Meeting
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_clients/code.html">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../practice_analytics/code.html">
+          <span class="material-symbols-outlined text-[20px]">monitoring</span>
+          Analytics
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assignment</span>
+          Tasks
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>
+          Tools
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_daily_report/code.html">
+          <span class="material-symbols-outlined text-[20px]">description</span>
+          Daily Report
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_profile/code.html">
+          <span class="material-symbols-outlined text-[20px]">person</span>
+          Profile
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Page Heading & Role Badge -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded-full mb-1.5">
+          <span class="material-symbols-outlined text-[14px]">verified_user</span>
+          <span id="thTasksRoleLabel">Therapist Task Hub</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Tasks: Self To-Do &amp; Client Assignments</h2>
+        <p class="text-sm text-on-surface-variant mt-0.5">Manage your own daily/monthly clinical to-dos and assign tasks directly to clients.</p>
+      </div>
+
+      <!-- Primary Dual-Feature Tab Switcher -->
+      <div class="hidden"></div>
+    </div>
+
+    <!-- Sticky Dynamic Task Tabs Bar -->
+    <div data-sticky-subbar="true" class="bg-surface/90 -mx-4 md:-mx-6 px-4 md:px-6 py-2.5 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shadow-sm">
+        <button id="tabSelfBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[18px]">checklist</span>
+          To-Do for Self
+          <span id="selfPendingPill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-primary">0</span>
+        </button>
+        <button id="tabClientBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[18px]">assignment_ind</span>
+          Assign for Client
+          <span id="clientTaskCountPill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-primary">0</span>
+        </button>
+      </div>
+      <a href="../psychometric_assessments/code.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-800 hover:bg-indigo-100 text-xs font-bold transition-colors whitespace-nowrap">
+        <span class="material-symbols-outlined text-[16px]">psychology</span>
+        Psychometric Tools (Request / Assign)
+      </a>
+      <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-on-surface-variant">
+        <span class="material-symbols-outlined text-[15px] text-primary">push_pin</span>
+        Tabs stay pinned as you scroll
+      </span>
+    </div>
+
+    <!-- Non-Therapist Read-Only Warning Banner -->
+    <div id="notTherapistNotice" class="hidden rounded-xl bg-amber-50 border-2 border-amber-400 p-4 flex items-center gap-3 text-sm text-amber-950">
+      <span class="material-symbols-outlined text-amber-700 text-2xl">lock</span>
+      <div>
+        <p class="font-bold">Therapist Access Only</p>
+        <p class="text-xs text-amber-900">Only therapists can assign or remove client tasks. Please sign in as a therapist, or go to your <a href="../daily_tasks_progress/code.html" class="underline font-semibold">Client Task Center</a>.</p>
+      </div>
+    </div>
+
+    <!-- Save / Push Feedback Toast -->
+    <div id="feedbackToast" class="hidden rounded-xl bg-green-50 border-2 border-green-500 px-4 py-3 flex items-center gap-2.5 text-sm text-green-900 font-medium shadow-sm">
+      <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      <span id="feedbackToastText">Saved successfully!</span>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- PANEL 1: THERAPIST SELF TO-DO                               -->
+    <!-- =========================================================== -->
+    <section id="panelSelf" class="space-y-5">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-outline-variant/40 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Total Self Tasks</p>
+          <p id="selfStatTotal" class="text-3xl font-bold text-primary mt-1">0</p>
+        </div>
+        <div class="bg-green-50 rounded-2xl border-2 border-green-500 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-green-800">Pending</p>
+          <p id="selfStatPending" class="text-3xl font-bold text-green-700 mt-1">0</p>
+        </div>
+        <div class="bg-gray-100 rounded-2xl border-2 border-gray-400 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gray-700">Completed</p>
+          <p id="selfStatDone" class="text-3xl font-bold text-gray-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Auto-Updating List of Uncompleted Tasks -->
+      <div id="uncompletedSummaryCard" class="rounded-2xl border-2 border-red-400 bg-red-50/70 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-red-600">pending_actions</span>
+            <h3 class="font-bold text-base text-red-950">Uncompleted Tasks To Complete</h3>
+            <span id="uncompletedCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-600 text-white">0 remaining</span>
+          </div>
+          <span class="text-[11px] font-semibold text-red-800 inline-flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            Auto-updates as you complete items
+          </span>
+        </div>
+        <div id="uncompletedListBody" class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 1. Assign Task to Each Patient (Manual Check-Off) -->
+      <div id="patientCheckSection" class="bg-white rounded-2xl border border-outline-variant/40 overflow-hidden shadow-sm scroll-mt-20">
+        <div class="px-5 py-4 border-b border-outline-variant/20 bg-blue-50/50 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">group_add</span>
+              Assign Task to Each Patient
+            </h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Manually check off each patient after assigning their daily task (auto-checks when assigned in the Client tab).</p>
+          </div>
+          <span id="patientCheckProgress" class="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">0/0 done</span>
+        </div>
+        <div id="patientCheckGrid" class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 2. Daily Blog Writing (Manual Check-Off) -->
+      <div id="dailyBlogSection" class="bg-white rounded-2xl border border-outline-variant/40 overflow-hidden shadow-sm scroll-mt-20">
+        <div class="px-5 py-4 border-b border-outline-variant/20 bg-purple-50/40 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-purple-700">article</span>
+              Write Daily Blog
+            </h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Write today's short psychoeducational / wellness blog and check it manually once published or complete.</p>
+          </div>
+          <span id="dailyBlogStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-800">Pending</span>
+        </div>
+        <div class="p-5 space-y-3">
+          <input id="blogTitleInput" type="text" placeholder="Today's blog topic / title (e.g. Managing Morning Anxiety with JPMR)" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          <textarea id="blogContentInput" rows="3" placeholder="Write your daily blog notes or full post here..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="blogSavedNote" class="text-xs text-on-surface-variant">Not saved yet today.</span>
+            <div class="flex flex-wrap gap-2">
+              <button id="saveBlogDraftBtn" type="button" class="h-9 px-4 rounded-lg border border-outline-variant text-on-surface hover:bg-slate-50 text-xs font-bold transition-colors">Save Draft</button>
+              <button id="toggleBlogDoneBtn" type="button" class="h-9 px-4 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">check</span>
+                Mark Blog Completed
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Case History Completion per Session (Manual Check-Off) -->
+      <div id="caseHistorySection" class="bg-white rounded-2xl border border-outline-variant/40 overflow-hidden shadow-sm scroll-mt-20">
+        <div class="px-5 py-4 border-b border-outline-variant/20 bg-amber-50/40 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-amber-700">clinical_notes</span>
+              Case History &amp; Session Details Checklist
+            </h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Manually verify that Case History, MSE, Assessment, and Therapy Notes are completed with all relevant details for each session.</p>
+          </div>
+          <span id="caseHistoryProgress" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">0/0 sessions done</span>
+        </div>
+        <div id="caseHistoryContainer" class="p-4 space-y-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Add Self To-Do Card -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm">
+        <h3 class="font-bold text-base text-on-surface mb-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">add_task</span>
+          Add a To-Do for Yourself
+        </h3>
+        <form id="selfTodoForm" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="selfTitleInput">Task Title</label>
+            <input id="selfTitleInput" type="text" required placeholder="e.g. Complete SOAP notes for Emma W." class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="md:col-span-3">
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="selfNoteInput">Note / Reminder (optional)</label>
+            <input id="selfNoteInput" type="text" placeholder="e.g. Before evening review" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="selfFreqInput">Schedule</label>
+            <select id="selfFreqInput" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="Daily">Daily</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex items-end">
+            <button type="submit" class="w-full h-10 rounded-lg bg-primary hover:bg-primary-container text-white text-sm font-bold transition-colors">Add Self Task</button>
+          </div>
+          <div class="md:col-span-12 flex items-center gap-3 text-xs">
+            <span class="font-semibold text-on-surface-variant">Priority:</span>
+            <label class="inline-flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="selfPriority" value="Normal" checked class="text-primary focus:ring-primary"/>
+              <span>Normal</span>
+            </label>
+            <label class="inline-flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="selfPriority" value="High" class="text-red-600 focus:ring-red-600"/>
+              <span class="text-red-700 font-semibold">High Priority</span>
+            </label>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter Pills + Self Task Lists -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-1.5">
+          <button type="button" data-self-filter="all" class="self-filter-btn px-3 py-1.5 rounded-full text-xs font-bold border transition-colors">All</button>
+          <button type="button" data-self-filter="pending" class="self-filter-btn px-3 py-1.5 rounded-full text-xs font-bold border transition-colors">Pending</button>
+          <button type="button" data-self-filter="completed" class="self-filter-btn px-3 py-1.5 rounded-full text-xs font-bold border transition-colors">Completed</button>
+        </div>
+        <span class="text-xs text-on-surface-variant">Saved to your personal checklist</span>
+      </div>
+
+      <div id="selfTodosContainer" class="space-y-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- PANEL 2: ASSIGN & TRACK TASKS FOR CLIENT                    -->
+    <!-- =========================================================== -->
+    <section id="panelClient" class="hidden space-y-5">
+      <!-- Client Context & Status Summary -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined">person</span>
+          </div>
+          <div>
+            <label for="clientTargetSelect" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Select Client from List</label>
+            <select id="clientTargetSelect" class="mt-0.5 h-9 pl-2.5 pr-8 rounded-lg border border-outline-variant bg-slate-50 text-sm font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary min-w-[230px]">
+              <option value="All Clients (Default Plan)">All Clients (Default Plan)</option>
+            </select>
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold">
+            <span class="material-symbols-outlined text-[16px]">database</span>
+            <span>Stored Files DB: <strong id="dbFileCountBadge">0</strong></span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span class="px-3 py-1.5 rounded-lg bg-green-50 border border-green-400 text-green-800">Pending: <span id="clStatPending">0</span></span>
+          <span class="px-3 py-1.5 rounded-lg bg-gray-100 border border-gray-400 text-gray-800">Completed: <span id="clStatDone">0</span></span>
+          <span class="px-3 py-1.5 rounded-lg bg-red-50 border border-red-400 text-red-800">Expired: <span id="clStatExpired">0</span></span>
+          <a href="../daily_tasks_progress/code.html" class="px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-primary-container inline-flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            Preview Client View
+          </a>
+        </div>
+      </div>
+
+      <!-- Assign Psychometric Test to Selected Client Card -->
+      <div id="psychAssignTaskCard" class="bg-white rounded-2xl border-2 border-indigo-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-indigo-100">
+          <div>
+            <h3 class="font-bold text-base text-indigo-950 flex items-center gap-2">
+              <span class="material-symbols-outlined text-indigo-600">quiz</span>
+              Assign Psychometric Test to Selected Client
+            </h3>
+            <p class="text-xs text-slate-600 mt-0.5">Select your client, choose an approved psychometric test, and set the <strong>due date, due time, and time to complete</strong>.</p>
+          </div>
+          <a href="../psychometric_assessments/code.html" class="h-8 px-3 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-800 hover:bg-indigo-100 text-xs font-bold inline-flex items-center gap-1 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[15px]">lock_open</span>Request Tools
+          </a>
+        </div>
+
+        <form id="taskPsychAssignForm" class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
+          <div class="md:col-span-3">
+            <label for="tpClientSelect" class="block font-bold text-slate-700 mb-1">1. My Client *</label>
+            <select id="tpClientSelect" required class="w-full h-10 rounded-lg border border-slate-300 bg-slate-50 px-2.5 text-xs font-bold text-primary focus:border-primary"></select>
+          </div>
+          <div class="md:col-span-3">
+            <label for="tpToolSelect" class="block font-bold text-slate-700 mb-1">2. Psychometric Test *</label>
+            <select id="tpToolSelect" required class="w-full h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold focus:border-primary"></select>
+            <p id="tpToolStatusHint" class="mt-1 text-[10px] font-semibold text-slate-500"></p>
+          </div>
+          <div class="md:col-span-2">
+            <label for="tpDueDate" class="block font-bold text-slate-700 mb-1">Due Date *</label>
+            <input id="tpDueDate" type="date" required class="w-full h-10 rounded-lg border border-slate-300 px-2.5 text-xs font-semibold"/>
+          </div>
+          <div class="md:col-span-2">
+            <label for="tpDueTime" class="block font-bold text-slate-700 mb-1">Due Time *</label>
+            <input id="tpDueTime" type="time" value="20:00" required class="w-full h-10 rounded-lg border border-slate-300 px-2.5 text-xs font-semibold"/>
+          </div>
+          <div class="md:col-span-2">
+            <label for="tpDuration" class="block font-bold text-slate-700 mb-1">Time to Complete *</label>
+            <select id="tpDuration" required class="w-full h-10 rounded-lg border border-slate-300 px-2.5 text-xs font-semibold">
+              <option value="10 min">10 Minutes</option>
+              <option value="15 min">15 Minutes</option>
+              <option value="20 min" selected>20 Minutes</option>
+              <option value="30 min">30 Minutes</option>
+              <option value="45 min">45 Minutes</option>
+              <option value="60 min">60 Minutes</option>
+              <option value="90 min">90 Minutes</option>
+            </select>
+          </div>
+          <div class="md:col-span-9">
+            <label for="tpNote" class="block font-bold text-slate-700 mb-1">Instructions for Client (optional)</label>
+            <input id="tpNote" type="text" placeholder="e.g. Complete quietly in one sitting before next session..." class="w-full h-10 rounded-lg border border-slate-300 px-3 text-xs"/>
+          </div>
+          <div class="md:col-span-3 flex items-end">
+            <button id="tpSubmitBtn" type="submit" class="w-full h-10 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-[16px]">assignment_add</span>Assign Test
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">All Available Tools (Faded Gray = Request to Admin for Access)</p>
+          <div id="tpToolChipsGrid" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Assigned Psychometric Tests for Selected Client</p>
+          <div id="tpAssignedList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Multi-Task Batch Builder Form -->
+      <div id="assignClientCard" class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+          <div>
+            <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">playlist_add</span>
+              Assign Multiple Tasks &amp; Schedule for Client
+            </h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Add one or more tasks with brief description, audio note (record or upload), reference file, client update date/time, and completion due date/time — then submit all together.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] text-indigo-800 font-semibold bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">cloud_done</span>
+              Files &amp; audio saved in IndexedDB
+            </span>
+            <span class="text-[11px] text-primary font-semibold bg-primary/10 px-2.5 py-1 rounded-full">Auto-notifies client bell</span>
+          </div>
+        </div>
+
+        <form id="assignClientTaskForm" class="space-y-4">
+          <div id="draftTasksContainer" class="space-y-4">
+            <!-- Dynamic task draft rows rendered by JS -->
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-outline-variant/20">
+            <button id="addDraftTaskBtn" type="button" class="h-10 px-4 rounded-lg border-2 border-dashed border-primary/50 text-primary hover:bg-primary/5 text-sm font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">add_circle</span>
+              Add Another Task
+            </button>
+            <button id="clSubmitBtn" type="submit" class="h-11 px-6 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-60">
+              <span class="material-symbols-outlined text-[20px]">send</span>
+              <span id="clSubmitBtnText">Submit &amp; Schedule All Tasks (1)</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Previous Task History & Review -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+          <div>
+            <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">history</span>
+              Previous Task History &amp; Submitted Files Review
+            </h3>
+            <p class="text-xs text-on-surface-variant mt-0.5">Review assigned, pending, completed, and expired tasks — listen to audio notes, download reference files, and inspect client homework submissions stored in the database.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="histClientFilter" class="h-9 pl-2.5 pr-7 rounded-lg border border-outline-variant bg-slate-50 font-semibold text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="__ALL__">All Clients</option>
+            </select>
+            <select id="histStatusFilter" class="h-9 pl-2.5 pr-7 rounded-lg border border-outline-variant bg-slate-50 font-semibold text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Statuses</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="expired">Expired / Missed</option>
+            </select>
+            <input id="histDateFilter" type="date" class="h-9 px-2.5 rounded-lg border border-outline-variant bg-slate-50 font-semibold text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"/>
+            <button id="histTodayBtn" type="button" class="h-9 px-2.5 rounded-lg border border-primary/40 text-primary hover:bg-primary/5 font-bold">Today</button>
+            <button id="histYesterdayBtn" type="button" class="h-9 px-2.5 rounded-lg border border-outline-variant text-slate-700 hover:bg-slate-50 font-bold">Yesterday</button>
+          </div>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-700 bg-slate-50 border border-outline-variant/30 rounded-xl px-4 py-2">
+          <span class="font-bold uppercase tracking-wider text-[10px] text-slate-500">Status Legend:</span>
+          <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3.5 h-3.5 rounded bg-green-100 border-2 border-green-600"></span>Pending</span>
+          <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3.5 h-3.5 rounded bg-gray-200 border-2 border-gray-500"></span>Completed</span>
+          <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3.5 h-3.5 rounded bg-red-100 border-2 border-red-600"></span>Expired / Missed</span>
+        </div>
+
+        <!-- Filtered History List -->
+        <div id="clientTasksListContainer" class="space-y-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Stored Files Preview Modal (Images / Audio / Metadata) -->
+      <div id="filePreviewModal" class="fixed inset-0 z-[110] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-outline-variant/40">
+          <div class="px-5 py-3.5 border-b border-outline-variant/20 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h4 id="filePreviewTitle" class="font-bold text-sm text-on-surface truncate">File Preview</h4>
+              <p id="filePreviewMeta" class="text-[11px] text-on-surface-variant">--</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="filePreviewDownloadBtn" type="button" class="h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold inline-flex items-center gap-1 hover:bg-primary-container">
+                <span class="material-symbols-outlined text-[16px]">download</span>Download
+              </button>
+              <button id="filePreviewCloseBtn" type="button" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-600" aria-label="Close preview">
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            </div>
+          </div>
+          <div id="filePreviewBody" class="p-5 bg-slate-50 flex items-center justify-center min-h-[240px] max-h-[70vh] overflow-auto">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface border-t border-outline-variant/20 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_dashboard_home/code.html">
+      <span class="material-symbols-outlined text-xl">calendar_today</span>
+      <span class="text-[10px] mt-0.5">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_start_meeting/code.html">
+      <span class="material-symbols-outlined text-xl">video_call</span>
+      <span class="text-[10px] mt-0.5">Meet</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_clients/code.html">
+      <span class="material-symbols-outlined text-xl">groups</span>
+      <span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1" href="../practice_analytics/code.html">
+      <span class="material-symbols-outlined text-2xl">monitoring</span>
+      <span class="text-[11px] mt-0.5">Analytics</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-4 py-1.5 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">assignment</span>
+      <span class="text-[11px] mt-0.5">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_daily_report/code.html">
+      <span class="material-symbols-outlined text-xl">description</span>
+      <span class="text-[10px] mt-0.5">Report</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_profile/code.html">
+      <span class="material-symbols-outlined text-xl">person</span>
+      <span class="text-[10px] mt-0.5">Profile</span>
+    </a>
+  </nav>
+
+  <script src="../shared/files_db.js"></script>
+  <script>
+    (function () {
+      const SELF_STORAGE_KEY = 'healingMindTherapistSelfTodos_v1';
+      const CLIENT_STORAGE_KEY = 'healingMindDailyTasks_v2';
+      const WORKFLOW_STORAGE_KEY = 'healingMindTherapistWorkflow_v1';
+      const SESSIONS_DB_KEY = 'healingMindSessionsDB_v1';
+
+      // STRICT PER-THERAPIST ISOLATION: Roster contains ONLY the signed-in therapist's own clients
+      const PATIENT_ROSTER = window.HealingMindScope ? window.HealingMindScope.getOwnClientNames() : [];
+      const SESSION_DETAIL_KEYS = [
+        { key: 'caseHistory', label: 'Case History' },
+        { key: 'mse', label: 'MSE' },
+        { key: 'assessment', label: 'Assessment' },
+        { key: 'therapyNotes', label: 'Therapy Notes' }
+      ];
+
+      const PERIOD_ICONS = {
+        Morning: 'wb_sunny',
+        Afternoon: 'light_mode',
+        Evening: 'wb_twilight',
+        Night: 'bedtime'
+      };
+
+      const DEFAULT_SELF_TODOS = [
+        { id: 'self-1', title: 'Check daily assignments given to clients', note: 'Verify morning JPMR and homework submissions', frequency: 'Daily', priority: 'High', done: false },
+        { id: 'self-2', title: 'Check client assignment completions', note: 'Review uploaded PDF/image worksheets', frequency: 'Daily', priority: 'Normal', done: true },
+        { id: 'self-3', title: 'Prepare and save all therapy notes', note: 'Complete SOAP & MSE notes after each session', frequency: 'Daily', priority: 'High', done: false },
+        { id: 'self-4', title: 'Update daily blog', note: 'Publish one short psychoeducational tip', frequency: 'Daily', priority: 'Normal', done: false },
+        { id: 'self-5', title: 'Practice self-healing techniques', note: '15 min mindfulness / breathing break', frequency: 'Daily', priority: 'Normal', done: false },
+        { id: 'self-6', title: 'Write on a psychosocial topic / Read new study', note: 'Review recent CBT literature', frequency: 'Daily', priority: 'Normal', done: false },
+        { id: 'self-7', title: 'Submit a report on a mental health study', note: 'Monthly clinical QA review report', frequency: 'Monthly', priority: 'High', done: false }
+      ];
+
+      const DEFAULT_CLIENT_TASKS = [
+        {
+          id: 'default-jpmr',
+          title: "JPMR (Jacobson's Progressive Muscle Relaxation)",
+          description: 'Tense and relax each muscle group sequentially for 15 minutes after waking up.',
+          period: 'Morning',
+          dueTime: '23:59',
+          recommendedLabel: '7:00 AM',
+          recurring: true,
+          isDefaultJpmr: true,
+          icon: 'self_improvement',
+          assignedBy: 'Default Daily Morning Plan',
+          completionType: 'media',
+          mediaType: 'audio',
+          requiredSeconds: 900,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-walk',
+          title: 'Daily Walking / Morning Exercise',
+          description: 'Complete 20–30 minutes of brisk walking, yoga, or light stretching.',
+          period: 'Morning',
+          dueTime: '23:59',
+          recommendedLabel: '7:45 AM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'directions_walk',
+          assignedBy: 'Daily Wellness Routine',
+          completionType: 'daily_check',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-breakfast',
+          title: 'Healthy Breakfast (Daily Food)',
+          description: 'Have a balanced morning meal with protein and stay hydrated.',
+          period: 'Morning',
+          dueTime: '11:00',
+          recommendedLabel: '8:30 AM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'restaurant',
+          assignedBy: 'Daily Wellness Routine',
+          completionType: 'daily_check',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-cbt',
+          title: 'CBT Thought Record (Homework)',
+          description: 'Upload your completed worksheet or photo (Image, DOC, or PDF) to mark completed.',
+          period: 'Afternoon',
+          dueTime: '22:00',
+          recommendedLabel: '2:00 PM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'upload_file',
+          assignedBy: 'Therapist Assigned',
+          completionType: 'homework',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-breath',
+          title: '5-Minute Mindful Breathing',
+          description: 'Play the 5-minute box breathing audio (4-4-4-4) without pause to reset focus.',
+          period: 'Afternoon',
+          dueTime: '20:00',
+          recommendedLabel: '4:00 PM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'air',
+          assignedBy: 'Therapist Assigned',
+          completionType: 'media',
+          mediaType: 'audio',
+          requiredSeconds: 300,
+          mediaUrl: ''
+        }
+      ];
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+      }
+      function formatTime12(hhmm) {
+        if (!hhmm) return '';
+        const [hS, mS] = hhmm.split(':');
+        let h = parseInt(hS, 10);
+        const suf = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${mS || '00'} ${suf}`;
+      }
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const todayISO = toISO(new Date());
+
+      // Check current user role
+      const loggedInId = localStorage.getItem('loggedInUser');
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const activeUser = loggedInId ? users[loggedInId] : null;
+      const role = ((activeUser && activeUser.role) || localStorage.getItem('userRole') || 'therapist').toLowerCase();
+      const therapistName = (activeUser && activeUser.name) ? activeUser.name : 'Therapist';
+      // Enforce therapist-only restriction for client assignment when explicitly logged in as client
+      const isClientRole = role === 'client';
+
+      document.getElementById('thTasksRoleLabel').textContent = isClientRole
+        ? 'Read-Only View'
+        : `Therapist Task Hub • ${therapistName}`;
+
+      if (activeUser && activeUser.profilePhoto && activeUser.profilePhotoStatus === 'approved') {
+        document.getElementById('thTasksAvatar').src = activeUser.profilePhoto;
+      }
+
+      if (isClientRole) {
+        document.getElementById('notTherapistNotice').classList.remove('hidden');
+        document.getElementById('assignClientCard').classList.add('hidden');
+      }
+
+      // Storage helpers
+      function loadSelfTodos() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(SELF_STORAGE_KEY));
+          if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+        localStorage.setItem(SELF_STORAGE_KEY, JSON.stringify(DEFAULT_SELF_TODOS));
+        return DEFAULT_SELF_TODOS.slice();
+      }
+      function saveSelfTodos(list) {
+        localStorage.setItem(SELF_STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function loadClientStore() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(CLIENT_STORAGE_KEY));
+          if (parsed && Array.isArray(parsed.tasks) && parsed.completions) return parsed;
+        } catch (e) {}
+        const seed = { tasks: DEFAULT_CLIENT_TASKS.slice(), completions: {} };
+        localStorage.setItem(CLIENT_STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+      function saveClientStore(store) {
+        localStorage.setItem(CLIENT_STORAGE_KEY, JSON.stringify(store));
+      }
+
+      let selfTodos = loadSelfTodos();
+      let clientStore = loadClientStore();
+      let activeTab = 'self'; // 'self' | 'client'
+      let selfFilter = 'all';
+
+      // Per-day therapist workflow store (per-patient task check, daily blog, case history checklist)
+      function loadWorkflowStore() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(WORKFLOW_STORAGE_KEY));
+          if (parsed && typeof parsed === 'object') return parsed;
+        } catch (e) {}
+        return {};
+      }
+      function saveWorkflowStore(wf) {
+        localStorage.setItem(WORKFLOW_STORAGE_KEY, JSON.stringify(wf));
+      }
+      function getTodayWorkflow() {
+        const wf = loadWorkflowStore();
+        if (!wf[todayISO]) {
+          wf[todayISO] = {
+            patientAssigned: {},
+            blog: { title: '', content: '', done: false, updatedAt: null },
+            sessions: {}
+          };
+          saveWorkflowStore(wf);
+        }
+        return wf[todayISO];
+      }
+      function updateTodayWorkflow(mutator) {
+        const wf = loadWorkflowStore();
+        if (!wf[todayISO]) {
+          wf[todayISO] = {
+            patientAssigned: {},
+            blog: { title: '', content: '', done: false, updatedAt: null },
+            sessions: {}
+          };
+        }
+        mutator(wf[todayISO]);
+        saveWorkflowStore(wf);
+      }
+
+      function getTodaySessionsForChecklist() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(SESSIONS_DB_KEY));
+          if (raw && Array.isArray(raw[todayISO])) {
+            const booked = raw[todayISO].filter(s => s.state === 'booked' || s.state === 'new_booking');
+            if (booked.length > 0) {
+              return booked.map(s => ({
+                id: `${todayISO}__${s.time}`,
+                time: s.time,
+                clientName: s.clientName || 'Client',
+                sessionType: s.sessionType || 'Standard Session'
+              }));
+            }
+          }
+        } catch (e) {}
+        // Fallback active sessions list for review (e.g. when today is Sunday/holiday)
+        return [
+          { id: `${todayISO}__09:00 AM`, time: '09:00 AM', clientName: 'Sarah J.', sessionType: 'CBT Follow-up' },
+          { id: `${todayISO}__10:00 AM`, time: '10:00 AM', clientName: 'Mark D.', sessionType: 'Standard Session' },
+          { id: `${todayISO}__11:00 AM`, time: '11:00 AM', clientName: 'Michael R.', sessionType: 'Initial Consult' },
+          { id: `${todayISO}__12:00 PM`, time: '12:00 PM', clientName: 'Emma W.', sessionType: 'Anxiety Support' }
+        ];
+      }
+
+      function renderPatientChecklist() {
+        const wf = getTodayWorkflow();
+        const grid = document.getElementById('patientCheckGrid');
+        const prog = document.getElementById('patientCheckProgress');
+        const doneCount = PATIENT_ROSTER.filter(p => !!wf.patientAssigned[p]).length;
+        prog.textContent = `${doneCount}/${PATIENT_ROSTER.length} assigned`;
+        prog.className = doneCount === PATIENT_ROSTER.length
+          ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-gray-200 text-gray-800'
+          : 'text-xs font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-800';
+
+        grid.innerHTML = PATIENT_ROSTER.map(name => {
+          const checked = !!wf.patientAssigned[name];
+          return `
+            <div class="rounded-xl border p-3 flex items-center justify-between gap-2 transition-colors ${checked ? 'bg-gray-100 border-gray-300' : 'bg-green-50/70 border-green-300'}">
+              <label class="flex items-center gap-2.5 cursor-pointer min-w-0 flex-1">
+                <input type="checkbox" data-patient-check="${escapeHtml(name)}" ${checked ? 'checked' : ''} class="w-4 h-4 rounded border-outline text-primary focus:ring-primary"/>
+                <span class="text-sm font-bold truncate ${checked ? 'line-through text-gray-500' : 'text-on-surface'}">${escapeHtml(name)}</span>
+              </label>
+              <button type="button" data-go-assign="${escapeHtml(name)}" class="text-[11px] font-bold px-2 py-1 rounded-md bg-white border border-primary/40 text-primary hover:bg-primary hover:text-white transition-colors whitespace-nowrap">Assign</button>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-patient-check]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const name = cb.dataset.patientCheck;
+            updateTodayWorkflow(day => {
+              day.patientAssigned[name] = cb.checked;
+            });
+            renderAllSelfSections();
+          });
+        });
+
+        grid.querySelectorAll('[data-go-assign]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.goAssign;
+            const sel = document.getElementById('clientTargetSelect');
+            if (sel) {
+              sel.value = name;
+              syncHistoryClientFilter();
+            }
+            activeTab = 'client';
+            updateTabs();
+            const firstTitle = document.querySelector('[data-draft-field="title"]');
+            if (firstTitle) firstTitle.focus();
+            renderClientTasks();
+          });
+        });
+      }
+
+      function renderDailyBlogSection() {
+        const wf = getTodayWorkflow();
+        const blog = wf.blog || { title: '', content: '', done: false, updatedAt: null };
+        const titleEl = document.getElementById('blogTitleInput');
+        const contentEl = document.getElementById('blogContentInput');
+        const badge = document.getElementById('dailyBlogStatusBadge');
+        const note = document.getElementById('blogSavedNote');
+        const btn = document.getElementById('toggleBlogDoneBtn');
+
+        if (document.activeElement !== titleEl) titleEl.value = blog.title || '';
+        if (document.activeElement !== contentEl) contentEl.value = blog.content || '';
+
+        if (blog.done) {
+          badge.textContent = 'Completed';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-gray-500 text-white';
+          btn.className = 'h-9 px-4 rounded-lg border border-gray-400 bg-white hover:bg-gray-100 text-gray-700 text-xs font-bold flex items-center gap-1.5 transition-colors';
+          btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">undo</span>Completed — Reopen';
+        } else {
+          badge.textContent = 'Pending';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-green-600 text-white';
+          btn.className = 'h-9 px-4 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors';
+          btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>Mark Blog Completed';
+        }
+
+        note.textContent = blog.updatedAt
+          ? `Last saved: ${new Date(blog.updatedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`
+          : 'Not saved yet today.';
+      }
+
+      function renderCaseHistoryChecklist() {
+        const wf = getTodayWorkflow();
+        const sessions = getTodaySessionsForChecklist();
+        const container = document.getElementById('caseHistoryContainer');
+        const prog = document.getElementById('caseHistoryProgress');
+
+        let completedSessions = 0;
+        const html = sessions.map(s => {
+          const rec = wf.sessions[s.id] || { caseHistory: false, mse: false, assessment: false, therapyNotes: false };
+          const checkedCount = SESSION_DETAIL_KEYS.filter(k => !!rec[k.key]).length;
+          const allDone = checkedCount === SESSION_DETAIL_KEYS.length;
+          if (allDone) completedSessions++;
+
+          return `
+            <div class="rounded-xl border p-4 transition-colors ${allDone ? 'bg-gray-100 border-gray-400' : 'bg-white border-amber-300'}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(s.time)}</span>
+                  <h4 class="font-bold text-sm ${allDone ? 'line-through text-gray-600' : 'text-on-surface'}">${escapeHtml(s.clientName)}</h4>
+                  <span class="text-xs text-on-surface-variant">${escapeHtml(s.sessionType)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${allDone ? 'bg-gray-500 text-white' : 'bg-amber-100 text-amber-900'}">${checkedCount}/4 ${allDone ? 'Completed' : 'Pending'}</span>
+                  <button type="button" data-mark-all-session="${escapeHtml(s.id)}" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${allDone ? 'border-gray-400 bg-white text-gray-700 hover:bg-gray-200' : 'border-green-600 bg-green-600 text-white hover:bg-green-700'} transition-colors">${allDone ? 'Uncheck All' : 'Complete All'}</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${SESSION_DETAIL_KEYS.map(item => {
+                  const isChk = !!rec[item.key];
+                  return `
+                    <label class="flex items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-semibold cursor-pointer transition-colors ${isChk ? 'bg-gray-200 border-gray-400 text-gray-700 line-through' : 'bg-green-50/70 border-green-300 text-green-950 hover:bg-green-100'}">
+                      <input type="checkbox" data-session-id="${escapeHtml(s.id)}" data-detail-key="${item.key}" ${isChk ? 'checked' : ''} class="w-4 h-4 rounded border-outline text-primary focus:ring-primary"/>
+                      <span>${item.label}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = html;
+        prog.textContent = `${completedSessions}/${sessions.length} sessions done`;
+        prog.className = completedSessions === sessions.length
+          ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-gray-200 text-gray-800'
+          : 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900';
+
+        container.querySelectorAll('[data-session-id]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const sid = cb.dataset.sessionId;
+            const key = cb.dataset.detailKey;
+            updateTodayWorkflow(day => {
+              if (!day.sessions[sid]) day.sessions[sid] = {};
+              day.sessions[sid][key] = cb.checked;
+            });
+            renderAllSelfSections();
+          });
+        });
+
+        container.querySelectorAll('[data-mark-all-session]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sid = btn.dataset.markAllSession;
+            updateTodayWorkflow(day => {
+              const rec = day.sessions[sid] || {};
+              const allDone = SESSION_DETAIL_KEYS.every(k => !!rec[k.key]);
+              day.sessions[sid] = {};
+              SESSION_DETAIL_KEYS.forEach(k => { day.sessions[sid][k.key] = !allDone; });
+            });
+            renderAllSelfSections();
+          });
+        });
+      }
+
+      function renderUncompletedSummary() {
+        const wf = getTodayWorkflow();
+        const sessions = getTodaySessionsForChecklist();
+        const items = [];
+
+        const unassigned = PATIENT_ROSTER.filter(p => !wf.patientAssigned[p]);
+        if (unassigned.length > 0) {
+          items.push({
+            label: `Assign tasks to ${unassigned.length} patient(s): ${unassigned.slice(0, 3).join(', ')}${unassigned.length > 3 ? '...' : ''}`,
+            target: 'patientCheckSection',
+            icon: 'group_add'
+          });
+        }
+
+        if (!wf.blog || !wf.blog.done) {
+          items.push({
+            label: 'Write and mark today\'s Daily Blog as completed',
+            target: 'dailyBlogSection',
+            icon: 'article'
+          });
+        }
+
+        sessions.forEach(s => {
+          const rec = wf.sessions[s.id] || {};
+          const missing = SESSION_DETAIL_KEYS.filter(k => !rec[k.key]).map(k => k.label);
+          if (missing.length > 0) {
+            items.push({
+              label: `${s.clientName} (${s.time}) — missing: ${missing.join(', ')}`,
+              target: 'caseHistorySection',
+              icon: 'clinical_notes'
+            });
+          }
+        });
+
+        selfTodos.filter(t => !t.done).forEach(t => {
+          items.push({
+            label: `${t.title} (${t.frequency})`,
+            target: 'selfTodosContainer',
+            icon: 'checklist'
+          });
+        });
+
+        const card = document.getElementById('uncompletedSummaryCard');
+        const badge = document.getElementById('uncompletedCountBadge');
+        const body = document.getElementById('uncompletedListBody');
+
+        badge.textContent = `${items.length} remaining`;
+        // Always update KPI totals & top tab pill even when 0 uncompleted items remain
+        const doneCount =
+          PATIENT_ROSTER.filter(p => !!wf.patientAssigned[p]).length +
+          (wf.blog && wf.blog.done ? 1 : 0) +
+          sessions.filter(s => {
+            const rec = wf.sessions[s.id] || {};
+            return SESSION_DETAIL_KEYS.every(k => !!rec[k.key]);
+          }).length +
+          selfTodos.filter(t => t.done).length;
+        const totalCount = PATIENT_ROSTER.length + 1 + sessions.length + selfTodos.length;
+        const pendingCount = items.length;
+
+        document.getElementById('selfStatTotal').textContent = totalCount;
+        document.getElementById('selfStatPending').textContent = pendingCount;
+        document.getElementById('selfStatDone').textContent = doneCount;
+        document.getElementById('selfPendingPill').textContent = pendingCount;
+
+        if (items.length === 0) {
+          card.className = 'rounded-2xl border-2 border-gray-400 bg-gray-100 p-5 shadow-sm';
+          badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-600 text-white';
+          body.innerHTML = '<p class="col-span-full text-sm font-semibold text-gray-700 flex items-center gap-2"><span class="material-symbols-outlined text-green-600">check_circle</span>All therapist self tasks, patient assignments, daily blog, and case histories are complete!</p>';
+          return;
+        }
+
+        card.className = 'rounded-2xl border-2 border-red-400 bg-red-50/70 p-5 shadow-sm';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-600 text-white';
+        body.innerHTML = items.map(it => `
+          <button type="button" data-jump-sec="${it.target}" class="text-left rounded-lg bg-white border border-red-200 hover:border-red-500 px-3 py-2 flex items-center gap-2.5 text-xs font-semibold text-red-950 transition-colors">
+            <span class="material-symbols-outlined text-red-600 text-[17px] flex-shrink-0">${it.icon}</span>
+            <span class="truncate flex-1">${escapeHtml(it.label)}</span>
+            <span class="material-symbols-outlined text-red-400 text-[16px]">arrow_downward</span>
+          </button>
+        `).join('');
+
+        body.querySelectorAll('[data-jump-sec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(btn.dataset.jumpSec);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      function renderAllSelfSections() {
+        renderSelfTodos();
+        renderPatientChecklist();
+        renderDailyBlogSection();
+        renderCaseHistoryChecklist();
+        renderUncompletedSummary();
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('feedbackToast');
+        document.getElementById('feedbackToastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      // Tabs
+      const tabSelfBtn = document.getElementById('tabSelfBtn');
+      const tabClientBtn = document.getElementById('tabClientBtn');
+      const panelSelf = document.getElementById('panelSelf');
+      const panelClient = document.getElementById('panelClient');
+
+      function updateTabs() {
+        const isSelf = activeTab === 'self';
+        panelSelf.classList.toggle('hidden', !isSelf);
+        panelClient.classList.toggle('hidden', isSelf);
+        tabSelfBtn.className = isSelf
+          ? 'px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 bg-primary text-white shadow-sm transition-all'
+          : 'px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 text-slate-600 hover:text-primary transition-all';
+        tabClientBtn.className = !isSelf
+          ? 'px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 bg-primary text-white shadow-sm transition-all'
+          : 'px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 text-slate-600 hover:text-primary transition-all';
+      }
+
+      tabSelfBtn.addEventListener('click', () => { activeTab = 'self'; updateTabs(); });
+      tabClientBtn.addEventListener('click', () => { activeTab = 'client'; updateTabs(); });
+
+      // Render Self To-Dos
+      function renderSelfTodos() {
+        const total = selfTodos.length;
+        const done = selfTodos.filter(t => t.done).length;
+        const pending = total - done;
+
+        document.getElementById('selfStatTotal').textContent = total;
+        document.getElementById('selfStatPending').textContent = pending;
+        document.getElementById('selfStatDone').textContent = done;
+        document.getElementById('selfPendingPill').textContent = pending;
+
+        document.querySelectorAll('.self-filter-btn').forEach(btn => {
+          const active = btn.dataset.selfFilter === selfFilter;
+          btn.className = active
+            ? 'self-filter-btn px-3 py-1.5 rounded-full text-xs font-bold border bg-primary text-white border-primary transition-colors'
+            : 'self-filter-btn px-3 py-1.5 rounded-full text-xs font-bold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition-colors';
+        });
+
+        const visible = selfTodos.filter(t => {
+          if (selfFilter === 'pending') return !t.done;
+          if (selfFilter === 'completed') return t.done;
+          return true;
+        });
+
+        const container = document.getElementById('selfTodosContainer');
+        if (visible.length === 0) {
+          container.innerHTML = '<div class="bg-white rounded-2xl border border-outline-variant/40 p-8 text-center text-sm text-on-surface-variant">No self to-do tasks match this filter.</div>';
+          return;
+        }
+
+        const groups = ['Daily', 'Monthly'];
+        let html = '';
+        groups.forEach(freq => {
+          const items = visible.filter(t => t.frequency === freq);
+          if (!items.length) return;
+          html += `
+            <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-hidden shadow-sm">
+              <div class="px-5 py-3 bg-slate-50 border-b border-outline-variant/20 flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-on-surface">${freq} Self Tasks</h4>
+                <span class="text-xs font-semibold text-on-surface-variant">${items.length}</span>
+              </div>
+              <div class="divide-y divide-outline-variant/20">
+                ${items.map(t => {
+                  const rowCls = t.done ? 'bg-gray-50/80' : 'bg-white hover:bg-green-50/40';
+                  return `
+                    <div class="px-5 py-3.5 flex items-start justify-between gap-3 transition-colors ${rowCls}">
+                      <div class="flex items-start gap-3 min-w-0">
+                        <button type="button" data-toggle-self="${t.id}" class="mt-0.5 w-6 h-6 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-colors ${t.done ? 'bg-gray-500 border-gray-500 text-white' : 'border-green-600 bg-green-50 hover:bg-green-100 text-transparent'}" aria-label="Toggle task">
+                          <span class="material-symbols-outlined text-[16px]">check</span>
+                        </button>
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <p class="text-sm font-bold ${t.done ? 'line-through text-gray-500' : 'text-on-surface'}">${escapeHtml(t.title)}</p>
+                            ${t.priority === 'High' && !t.done ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200">High</span>' : ''}
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${t.done ? 'bg-gray-200 text-gray-700' : 'bg-green-100 text-green-800'}">${t.done ? 'Completed' : 'Pending'}</span>
+                          </div>
+                          ${t.note ? `<p class="text-xs text-on-surface-variant mt-0.5">${escapeHtml(t.note)}</p>` : ''}
+                        </div>
+                      </div>
+                      <button type="button" data-del-self="${t.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-red-700 hover:bg-red-50 transition-colors" title="Delete" aria-label="Delete">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll('[data-toggle-self]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleSelf;
+            selfTodos = selfTodos.map(t => (t.id === id ? { ...t, done: !t.done } : t));
+            saveSelfTodos(selfTodos);
+            renderAllSelfSections();
+          });
+        });
+
+        container.querySelectorAll('[data-del-self]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!window.confirm('Delete this personal task?')) return;
+            selfTodos = selfTodos.filter(t => t.id !== btn.dataset.delSelf);
+            saveSelfTodos(selfTodos);
+            renderAllSelfSections();
+          });
+        });
+      }
+
+      // ============================================================
+      // CLIENT DROPDOWN, MULTI-TASK BATCH BUILDER & HISTORY REVIEW
+      // ============================================================
+      const clientTargetSelect = document.getElementById('clientTargetSelect');
+      const histClientFilter = document.getElementById('histClientFilter');
+      const histStatusFilter = document.getElementById('histStatusFilter');
+      const histDateFilter = document.getElementById('histDateFilter');
+      const draftTasksContainer = document.getElementById('draftTasksContainer');
+      const addDraftTaskBtn = document.getElementById('addDraftTaskBtn');
+      const clSubmitBtn = document.getElementById('clSubmitBtn');
+      const clSubmitBtnText = document.getElementById('clSubmitBtnText');
+      const dbFileCountBadge = document.getElementById('dbFileCountBadge');
+
+      const filePreviewModal = document.getElementById('filePreviewModal');
+      const filePreviewTitle = document.getElementById('filePreviewTitle');
+      const filePreviewMeta = document.getElementById('filePreviewMeta');
+      const filePreviewBody = document.getElementById('filePreviewBody');
+      const filePreviewDownloadBtn = document.getElementById('filePreviewDownloadBtn');
+      const filePreviewCloseBtn = document.getElementById('filePreviewCloseBtn');
+      let previewObjectUrl = null;
+      let previewFileId = null;
+
+      histDateFilter.value = todayISO;
+
+      function addDaysISO(iso, delta) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + delta);
+        return toISO(dt);
+      }
+
+      function formatFileSize(bytes) {
+        if (!bytes) return '';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function buildClientList() {
+        const seen = new Set();
+        const entries = [];
+        // Include registered client accounts from localStorage.healingMindUsers
+        Object.keys(users).forEach(uid => {
+          const u = users[uid];
+          if (!u || !u.name) return;
+          const uRole = (u.role || 'client').toLowerCase();
+          if (uRole !== 'client') return;
+          const key = u.name.trim().toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            entries.push({ value: u.name.trim(), label: `${u.name.trim()} (${uid})` });
+          }
+        });
+        // Merge default clinic roster
+        PATIENT_ROSTER.forEach(name => {
+          const key = name.trim().toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            entries.push({ value: name, label: name });
+          }
+        });
+        return entries;
+      }
+
+      function populateClientDropdowns() {
+        const clients = buildClientList();
+        const prevTarget = clientTargetSelect.value || 'All Clients (Default Plan)';
+        const prevHist = histClientFilter.value || '__ALL__';
+
+        clientTargetSelect.innerHTML =
+          `<option value="All Clients (Default Plan)">All Clients (Default Plan)</option>` +
+          clients.map(c => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`).join('');
+
+        histClientFilter.innerHTML =
+          `<option value="__ALL__">All Clients</option>` +
+          clients.map(c => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`).join('');
+
+        if ([...clientTargetSelect.options].some(o => o.value === prevTarget)) clientTargetSelect.value = prevTarget;
+        if ([...histClientFilter.options].some(o => o.value === prevHist)) histClientFilter.value = prevHist;
+      }
+
+      function syncHistoryClientFilter() {
+        const val = clientTargetSelect.value;
+        histClientFilter.value = (val && !val.startsWith('All Clients')) ? val : '__ALL__';
+      }
+
+      clientTargetSelect.addEventListener('change', () => {
+        syncHistoryClientFilter();
+        renderClientTasks();
+      });
+      histClientFilter.addEventListener('change', renderClientTasks);
+      histStatusFilter.addEventListener('change', renderClientTasks);
+      histDateFilter.addEventListener('change', renderClientTasks);
+      document.getElementById('histTodayBtn').addEventListener('click', () => {
+        histDateFilter.value = todayISO;
+        renderClientTasks();
+      });
+      document.getElementById('histYesterdayBtn').addEventListener('click', () => {
+        histDateFilter.value = addDaysISO(todayISO, -1);
+        renderClientTasks();
+      });
+
+      async function refreshDbCount() {
+        if (window.HealingMindFilesDB && typeof window.HealingMindFilesDB.listMetadata === 'function') {
+          try {
+            const list = await window.HealingMindFilesDB.listMetadata();
+            dbFileCountBadge.textContent = list.length;
+            return;
+          } catch (e) {}
+        }
+        dbFileCountBadge.textContent = '0';
+      }
+
+      function taskMatchesClient(task, clientFilterVal) {
+        if (!clientFilterVal || clientFilterVal === '__ALL__') return true;
+        const target = (task.assignedFor || '').trim();
+        if (!target || target.startsWith('All Clients')) return true;
+        return target.toLowerCase() === clientFilterVal.trim().toLowerCase();
+      }
+
+      function taskMatchesDate(task, dateISO) {
+        if (!dateISO) return true;
+        if (task.recurring) return true;
+        const primaryDate = task.dateISO || task.dueDate;
+        if (primaryDate === dateISO) return true;
+        if (task.notifyDate && task.dueDate && dateISO >= task.notifyDate && dateISO <= task.dueDate) return true;
+        return false;
+      }
+
+      // Compute client task status for a given dateISO
+      function getClientTaskStatusForDate(task, dateISO) {
+        const comp = (clientStore.completions[dateISO] || {})[task.id];
+        if (comp) return 'completed';
+        if (dateISO < todayISO) return 'expired';
+        if (dateISO > todayISO) return 'pending';
+        const now = new Date();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        if (task.dueTime) {
+          const [h, m] = task.dueTime.split(':').map(Number);
+          if (nowMin > h * 60 + m) return 'expired';
+        }
+        return 'pending';
+      }
+
+      // ---------- Multi-Task Draft State & Audio Recording ----------
+      let activeRecorder = null;
+      let activeRecordingDraftId = null;
+      let activeRecordingStream = null;
+      let activeRecordingTimer = null;
+      let activeRecordingSeconds = 0;
+
+      function createDraftTask() {
+        return {
+          draftId: 'draft-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          title: '',
+          description: '',
+          period: 'Morning',
+          completionType: 'audio',
+          durationMin: '5',
+          mediaUrl: '',
+          notifyDate: todayISO,
+          notifyTime: '08:00',
+          dueDate: todayISO,
+          dueTime: '22:00',
+          recurring: true,
+          referenceFile: null,      // File object
+          audioNoteBlob: null,      // Blob / File object
+          audioNoteName: '',
+          audioNoteType: '',
+          audioNotePreviewUrl: ''
+        };
+      }
+
+      let draftTasks = [createDraftTask()];
+
+      function stopActiveRecording(discard) {
+        if (activeRecordingTimer) {
+          clearInterval(activeRecordingTimer);
+          activeRecordingTimer = null;
+        }
+        if (activeRecorder && activeRecorder.state !== 'inactive') {
+          if (discard) {
+            activeRecorder.ondataavailable = null;
+            activeRecorder.onstop = null;
+          }
+          try { activeRecorder.stop(); } catch (e) {}
+        }
+        if (activeRecordingStream) {
+          activeRecordingStream.getTracks().forEach(t => t.stop());
+          activeRecordingStream = null;
+        }
+        activeRecorder = null;
+        activeRecordingDraftId = null;
+        activeRecordingSeconds = 0;
+      }
+
+      function revokeDraftAudioPreview(draft) {
+        if (draft && draft.audioNotePreviewUrl) {
+          try { URL.revokeObjectURL(draft.audioNotePreviewUrl); } catch (e) {}
+          draft.audioNotePreviewUrl = '';
+        }
+      }
+
+      function updateSubmitButtonLabel() {
+        clSubmitBtnText.textContent = `Submit & Schedule All Tasks (${draftTasks.length})`;
+      }
+
+      function renderDraftTasks() {
+        updateSubmitButtonLabel();
+        draftTasksContainer.innerHTML = draftTasks.map((d, idx) => {
+          const isMedia = d.completionType === 'audio' || d.completionType === 'video';
+          const isRecordingThis = activeRecordingDraftId === d.draftId;
+          const canRemove = draftTasks.length > 1;
+          return `
+            <div class="rounded-xl border-2 border-slate-200 bg-slate-50/60 p-4 space-y-3" data-draft-card="${d.draftId}">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                  <span class="text-sm font-bold text-on-surface">Task #${idx + 1}</span>
+                  ${d.title ? `<span class="text-xs text-primary font-semibold truncate max-w-[200px]">— ${escapeHtml(d.title)}</span>` : ''}
+                </div>
+                ${canRemove ? `<button type="button" data-remove-draft="${d.draftId}" class="text-xs font-bold text-red-700 hover:bg-red-100 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 transition-colors"><span class="material-symbols-outlined text-[16px]">delete</span>Remove</button>` : ''}
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-5">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1">Task Name *</label>
+                  <input type="text" required data-draft-id="${d.draftId}" data-draft-field="title" value="${escapeHtml(d.title)}" placeholder="e.g. Guided Body Scan Audio" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+                </div>
+                <div class="md:col-span-3">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1">Completion Rule</label>
+                  <select data-draft-id="${d.draftId}" data-draft-field="completionType" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="audio" ${d.completionType === 'audio' ? 'selected' : ''}>Audio (Play Without Break)</option>
+                    <option value="video" ${d.completionType === 'video' ? 'selected' : ''}>Video (Play Without Break)</option>
+                    <option value="homework" ${d.completionType === 'homework' ? 'selected' : ''}>Homework (Upload Image/DOC/PDF)</option>
+                    <option value="daily_check" ${d.completionType === 'daily_check' ? 'selected' : ''}>Exercise / Walking / Daily Food</option>
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1">Time of Day</label>
+                  <select data-draft-id="${d.draftId}" data-draft-field="period" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="Morning" ${d.period === 'Morning' ? 'selected' : ''}>Morning</option>
+                    <option value="Afternoon" ${d.period === 'Afternoon' ? 'selected' : ''}>Afternoon</option>
+                    <option value="Evening" ${d.period === 'Evening' ? 'selected' : ''}>Evening</option>
+                    <option value="Night" ${d.period === 'Night' ? 'selected' : ''}>Night</option>
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1">Duration (min)</label>
+                  <input type="number" min="0.1" max="120" step="0.1" data-draft-id="${d.draftId}" data-draft-field="durationMin" value="${escapeHtml(d.durationMin)}" ${isMedia ? '' : 'disabled'} class="w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary ${isMedia ? 'bg-white' : 'bg-gray-100 text-gray-400'}"/>
+                </div>
+
+                <div class="md:col-span-7">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1">Brief Description / Instructions</label>
+                  <textarea rows="2" data-draft-id="${d.draftId}" data-draft-field="description" placeholder="Explain clearly what the client should do and any helpful tips..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y">${escapeHtml(d.description)}</textarea>
+                </div>
+                <div class="md:col-span-5">
+                  <label class="block text-xs font-semibold text-on-surface-variant mb-1">Optional Audio/Video Stream URL</label>
+                  <input type="url" data-draft-id="${d.draftId}" data-draft-field="mediaUrl" value="${escapeHtml(d.mediaUrl)}" ${isMedia ? '' : 'disabled'} placeholder="https://... (blank uses built-in guided player)" class="w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary ${isMedia ? 'bg-white' : 'bg-gray-100 text-gray-400'}"/>
+                  <label class="mt-2 inline-flex items-center gap-2 cursor-pointer text-xs text-on-surface-variant">
+                    <input type="checkbox" data-draft-id="${d.draftId}" data-draft-field="recurring" ${d.recurring ? 'checked' : ''} class="rounded border-outline text-primary focus:ring-primary h-4 w-4"/>
+                    <span>Repeat daily (uncheck for one-time due date)</span>
+                  </label>
+                </div>
+
+                <!-- Schedule: Client Update/Notify Date & Time + Completion Due Date & Time -->
+                <div class="md:col-span-6 rounded-lg bg-blue-50/70 border border-blue-200 p-3">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-primary mb-2 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px]">notifications_active</span>
+                    Client Update / Notify Date &amp; Time
+                  </p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input type="date" data-draft-id="${d.draftId}" data-draft-field="notifyDate" value="${escapeHtml(d.notifyDate)}" class="h-9 px-2.5 rounded-lg border border-blue-200 bg-white text-xs font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+                    <input type="time" data-draft-id="${d.draftId}" data-draft-field="notifyTime" value="${escapeHtml(d.notifyTime)}" class="h-9 px-2.5 rounded-lg border border-blue-200 bg-white text-xs font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+                  </div>
+                </div>
+                <div class="md:col-span-6 rounded-lg bg-amber-50/70 border border-amber-200 p-3">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900 mb-2 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px]">schedule</span>
+                    Time to Complete Task (Due Date &amp; Time)
+                  </p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input type="date" data-draft-id="${d.draftId}" data-draft-field="dueDate" value="${escapeHtml(d.dueDate)}" class="h-9 px-2.5 rounded-lg border border-amber-200 bg-white text-xs font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+                    <input type="time" data-draft-id="${d.draftId}" data-draft-field="dueTime" value="${escapeHtml(d.dueTime)}" class="h-9 px-2.5 rounded-lg border border-amber-200 bg-white text-xs font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+                  </div>
+                </div>
+
+                <!-- Audio Note (Record or Upload) -->
+                <div class="md:col-span-6 rounded-lg bg-white border border-slate-200 p-3 space-y-2">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px] text-primary">mic</span>
+                    Audio Note for Client (optional)
+                  </p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${isRecordingThis
+                      ? `<button type="button" data-stop-rec="${d.draftId}" class="h-8 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>Stop Recording (<span id="recTimerLabel">${formatMMSS(activeRecordingSeconds)}</span>)</button>`
+                      : `<button type="button" data-start-rec="${d.draftId}" class="h-8 px-3 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">mic</span>Record Voice</button>`
+                    }
+                    <label class="h-8 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]">audio_file</span>Upload Audio
+                      <input type="file" accept="audio/*" data-audio-upload="${d.draftId}" class="hidden"/>
+                    </label>
+                    ${d.audioNoteBlob ? `<button type="button" data-clear-audio="${d.draftId}" class="text-[11px] font-bold text-red-700 hover:underline">Clear</button>` : ''}
+                  </div>
+                  ${d.audioNoteBlob ? `
+                    <div class="space-y-1">
+                      <p class="text-[11px] text-green-800 font-semibold truncate">Attached: ${escapeHtml(d.audioNoteName)} (${formatFileSize(d.audioNoteBlob.size)})</p>
+                      <audio controls src="${d.audioNotePreviewUrl}" class="w-full h-8"></audio>
+                    </div>
+                  ` : `<p class="text-[11px] text-slate-500">Record a voice explanation or upload an audio file (.mp3, .wav, .m4a, .webm).</p>`}
+                </div>
+
+                <!-- Reference File Upload -->
+                <div class="md:col-span-6 rounded-lg bg-white border border-slate-200 p-3 space-y-2">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px] text-primary">attach_file</span>
+                    Upload Reference File (optional)
+                  </p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="h-8 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]">upload_file</span>Choose File
+                      <input type="file" accept="image/*,.pdf,.doc,.docx,audio/*,video/*" data-ref-upload="${d.draftId}" class="hidden"/>
+                    </label>
+                    ${d.referenceFile ? `<button type="button" data-clear-ref="${d.draftId}" class="text-[11px] font-bold text-red-700 hover:underline">Clear</button>` : ''}
+                  </div>
+                  ${d.referenceFile ? `
+                    <div class="rounded-md bg-green-50 border border-green-300 px-2.5 py-1.5 text-[11px] text-green-900 font-semibold flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[15px] text-green-700">description</span>
+                      <span class="truncate flex-1">${escapeHtml(d.referenceFile.name)}</span>
+                      <span class="text-green-700 flex-shrink-0">${formatFileSize(d.referenceFile.size)}</span>
+                    </div>
+                  ` : `<p class="text-[11px] text-slate-500">Supports Image, PDF, DOC/DOCX, Audio, or Video (saved to IndexedDB).</p>`}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind field updates without full re-render on typing
+        draftTasksContainer.querySelectorAll('[data-draft-field]').forEach(el => {
+          const eventName = (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'url' || el.type === 'number')) || el.tagName === 'TEXTAREA' ? 'input' : 'change';
+          el.addEventListener(eventName, () => {
+            const draft = draftTasks.find(item => item.draftId === el.dataset.draftId);
+            if (!draft) return;
+            const field = el.dataset.draftField;
+            if (el.type === 'checkbox') {
+              draft[field] = el.checked;
+            } else {
+              draft[field] = el.value;
+            }
+            if (field === 'completionType') {
+              renderDraftTasks();
+            }
+          });
+        });
+
+        draftTasksContainer.querySelectorAll('[data-remove-draft]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (draftTasks.length <= 1) return;
+            const id = btn.dataset.removeDraft;
+            if (activeRecordingDraftId === id) stopActiveRecording(true);
+            const target = draftTasks.find(item => item.draftId === id);
+            if (target) revokeDraftAudioPreview(target);
+            draftTasks = draftTasks.filter(item => item.draftId !== id);
+            renderDraftTasks();
+          });
+        });
+
+        draftTasksContainer.querySelectorAll('[data-audio-upload]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            const draft = draftTasks.find(item => item.draftId === inp.dataset.audioUpload);
+            if (!draft) return;
+            revokeDraftAudioPreview(draft);
+            draft.audioNoteBlob = file;
+            draft.audioNoteName = file.name;
+            draft.audioNoteType = file.type || 'audio/mpeg';
+            draft.audioNotePreviewUrl = URL.createObjectURL(file);
+            renderDraftTasks();
+          });
+        });
+
+        draftTasksContainer.querySelectorAll('[data-clear-audio]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const draft = draftTasks.find(item => item.draftId === btn.dataset.clearAudio);
+            if (!draft) return;
+            revokeDraftAudioPreview(draft);
+            draft.audioNoteBlob = null;
+            draft.audioNoteName = '';
+            draft.audioNoteType = '';
+            renderDraftTasks();
+          });
+        });
+
+        draftTasksContainer.querySelectorAll('[data-ref-upload]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            const draft = draftTasks.find(item => item.draftId === inp.dataset.refUpload);
+            if (!draft) return;
+            draft.referenceFile = file;
+            renderDraftTasks();
+          });
+        });
+
+        draftTasksContainer.querySelectorAll('[data-clear-ref]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const draft = draftTasks.find(item => item.draftId === btn.dataset.clearRef);
+            if (!draft) return;
+            draft.referenceFile = null;
+            renderDraftTasks();
+          });
+        });
+
+        draftTasksContainer.querySelectorAll('[data-start-rec]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.startRec;
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+              alert('Audio recording is not supported in this browser. Please use "Upload Audio" instead.');
+              return;
+            }
+            if (activeRecorder) stopActiveRecording(true);
+            try {
+              const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+              const chunks = [];
+              const rec = new MediaRecorder(stream);
+              activeRecorder = rec;
+              activeRecordingStream = stream;
+              activeRecordingDraftId = id;
+              activeRecordingSeconds = 0;
+
+              rec.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+              };
+              rec.onstop = () => {
+                const draft = draftTasks.find(item => item.draftId === id);
+                if (draft && chunks.length > 0) {
+                  revokeDraftAudioPreview(draft);
+                  const mime = rec.mimeType || 'audio/webm';
+                  const ext = mime.includes('ogg') ? 'ogg' : (mime.includes('mp4') ? 'm4a' : 'webm');
+                  const blob = new Blob(chunks, { type: mime });
+                  draft.audioNoteBlob = blob;
+                  draft.audioNoteName = `voice-note-${Date.now()}.${ext}`;
+                  draft.audioNoteType = mime;
+                  draft.audioNotePreviewUrl = URL.createObjectURL(blob);
+                }
+                if (activeRecordingStream) {
+                  activeRecordingStream.getTracks().forEach(t => t.stop());
+                  activeRecordingStream = null;
+                }
+                activeRecorder = null;
+                activeRecordingDraftId = null;
+                if (activeRecordingTimer) {
+                  clearInterval(activeRecordingTimer);
+                  activeRecordingTimer = null;
+                }
+                renderDraftTasks();
+              };
+
+              rec.start();
+              renderDraftTasks();
+              activeRecordingTimer = setInterval(() => {
+                activeRecordingSeconds++;
+                const lbl = document.getElementById('recTimerLabel');
+                if (lbl) lbl.textContent = formatMMSS(activeRecordingSeconds);
+              }, 1000);
+            } catch (err) {
+              alert('Microphone access was denied or unavailable. You can upload an audio file instead.');
+              stopActiveRecording(true);
+              renderDraftTasks();
+            }
+          });
+        });
+
+        draftTasksContainer.querySelectorAll('[data-stop-rec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (activeRecorder && activeRecorder.state !== 'inactive') {
+              activeRecorder.stop();
+            }
+          });
+        });
+      }
+
+      addDraftTaskBtn.addEventListener('click', () => {
+        draftTasks.push(createDraftTask());
+        renderDraftTasks();
+        const cards = draftTasksContainer.querySelectorAll('[data-draft-card]');
+        if (cards.length > 0) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // ---------- File Preview Modal ----------
+      async function openFilePreview(fileId, fallbackName, fallbackType) {
+        if (!fileId || !window.HealingMindFilesDB) {
+          alert('File binary is not available in the local database.');
+          return;
+        }
+        const record = await window.HealingMindFilesDB.getFile(fileId);
+        if (!record || !record.blob) {
+          alert('File binary was not found in IndexedDB.');
+          return;
+        }
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = null;
+        }
+        previewObjectUrl = URL.createObjectURL(record.blob);
+        previewFileId = fileId;
+        filePreviewTitle.textContent = record.name || fallbackName || 'Attachment';
+        filePreviewMeta.textContent = `${record.type || fallbackType || 'File'} • ${formatFileSize(record.size || record.blob.size)} • Uploaded by ${record.uploadedBy || 'User'}`;
+
+        const mime = (record.type || '').toLowerCase();
+        if (mime.startsWith('image/')) {
+          filePreviewBody.innerHTML = `<img src="${previewObjectUrl}" alt="${escapeHtml(record.name)}" class="max-h-[62vh] max-w-full rounded-lg shadow-sm border border-slate-200"/>`;
+        } else if (mime.startsWith('audio/')) {
+          filePreviewBody.innerHTML = `<audio controls src="${previewObjectUrl}" class="w-full max-w-md"></audio>`;
+        } else if (mime.startsWith('video/')) {
+          filePreviewBody.innerHTML = `<video controls src="${previewObjectUrl}" class="max-h-[60vh] max-w-full rounded-lg"></video>`;
+        } else if (mime === 'application/pdf') {
+          filePreviewBody.innerHTML = `<iframe src="${previewObjectUrl}" class="w-full h-[60vh] rounded-lg border border-slate-200 bg-white"></iframe>`;
+        } else {
+          filePreviewBody.innerHTML = `
+            <div class="text-center space-y-2 py-6">
+              <span class="material-symbols-outlined text-5xl text-primary">description</span>
+              <p class="text-sm font-bold text-on-surface">${escapeHtml(record.name)}</p>
+              <p class="text-xs text-on-surface-variant">Click Download above to open this document locally.</p>
+            </div>
+          `;
+        }
+        filePreviewModal.classList.remove('hidden');
+      }
+
+      function closeFilePreview() {
+        filePreviewModal.classList.add('hidden');
+        filePreviewBody.innerHTML = '';
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = null;
+        }
+        previewFileId = null;
+      }
+
+      filePreviewCloseBtn.addEventListener('click', closeFilePreview);
+      filePreviewDownloadBtn.addEventListener('click', () => {
+        if (previewFileId && window.HealingMindFilesDB) {
+          window.HealingMindFilesDB.openOrDownloadFile(previewFileId);
+        }
+      });
+
+      // ---------- Render History & Submitted Files Review ----------
+      function renderClientTasks() {
+        clientStore = loadClientStore();
+        const tasks = clientStore.tasks;
+        document.getElementById('clientTaskCountPill').textContent = tasks.length;
+
+        const cFilter = histClientFilter.value || '__ALL__';
+        const sFilter = histStatusFilter.value || 'all';
+        const dFilter = histDateFilter.value || todayISO;
+
+        // Top KPI pills reflect the selected client & review date
+        const scopedDateTasks = tasks.filter(t => taskMatchesClient(t, cFilter) && taskMatchesDate(t, dFilter));
+        let pending = 0, done = 0, expired = 0;
+        scopedDateTasks.forEach(t => {
+          const st = getClientTaskStatusForDate(t, dFilter);
+          if (st === 'completed') done++;
+          else if (st === 'expired') expired++;
+          else pending++;
+        });
+        document.getElementById('clStatPending').textContent = pending;
+        document.getElementById('clStatDone').textContent = done;
+        document.getElementById('clStatExpired').textContent = expired;
+
+        const visible = scopedDateTasks
+          .map(t => ({ task: t, status: getClientTaskStatusForDate(t, dFilter) }))
+          .filter(item => sFilter === 'all' || item.status === sFilter)
+          .reverse();
+
+        const list = document.getElementById('clientTasksListContainer');
+        if (visible.length === 0) {
+          list.innerHTML = '<div class="bg-slate-50 rounded-xl border border-dashed border-outline-variant p-8 text-center text-sm text-on-surface-variant">No tasks match the selected client, status, and date filters.</div>';
+          refreshDbCount();
+          return;
+        }
+
+        list.innerHTML = visible.map(({ task: t, status: st }) => {
+          const comp = (clientStore.completions[dFilter] || {})[t.id];
+          const cardCls = st === 'completed'
+            ? 'bg-gray-100 border-gray-400 border-l-gray-500'
+            : st === 'expired'
+            ? 'bg-red-50 border-red-400 border-l-red-600'
+            : 'bg-green-50 border-green-400 border-l-green-600';
+          const badgeCls = st === 'completed'
+            ? 'bg-gray-500 text-white'
+            : st === 'expired'
+            ? 'bg-red-600 text-white'
+            : 'bg-green-600 text-white';
+          const badgeTxt = st === 'completed' ? 'Completed' : (st === 'expired' ? 'Expired / Missed' : 'Pending');
+
+          let typeLabel = 'Exercise / Food Check';
+          if (t.mediaType === 'audio') typeLabel = `Audio • ${formatMMSS(t.requiredSeconds)} no break`;
+          else if (t.mediaType === 'video') typeLabel = `Video • ${formatMMSS(t.requiredSeconds)} no break`;
+          else if (t.completionType === 'homework') typeLabel = 'Homework • Image/DOC/PDF';
+
+          const notifyMeta = (t.notifyDate || t.notifyTime)
+            ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-900 bg-blue-100/80 border border-blue-200 px-2 py-0.5 rounded"><span class="material-symbols-outlined text-[13px]">notifications_active</span>Notify: ${escapeHtml(t.notifyDate || dFilter)}${t.notifyTime ? ' at ' + formatTime12(t.notifyTime) : ''}</span>`
+            : '';
+
+          const refFileHtml = t.referenceFileId
+            ? `<button type="button" data-preview-file="${escapeHtml(t.referenceFileId)}" data-file-name="${escapeHtml(t.referenceFileName || 'Reference File')}" class="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 px-2.5 py-1 rounded-lg transition-colors"><span class="material-symbols-outlined text-[14px]">attach_file</span>${escapeHtml(t.referenceFileName || 'Reference File')}</button>`
+            : '';
+
+          const audioNoteHtml = t.audioNoteId
+            ? `<button type="button" data-load-audio="${escapeHtml(t.audioNoteId)}" data-audio-target="hist-audio-${escapeHtml(t.id)}" class="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-white hover:bg-primary/10 border border-primary/40 px-2.5 py-1 rounded-lg transition-colors"><span class="material-symbols-outlined text-[14px]">headphones</span>Play Audio Note</button>`
+            : '';
+
+          let hwNote = '';
+          if (comp && typeof comp === 'object' && comp.type === 'homework') {
+            hwNote = `
+              <div class="mt-2 rounded-lg bg-white border border-gray-300 p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0 text-xs">
+                  <span class="material-symbols-outlined text-green-700 text-[18px]">verified</span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-gray-900 truncate">Client Submission: ${escapeHtml(comp.fileName)} (${escapeHtml(comp.fileTypeLabel)})</p>
+                    <p class="text-[11px] text-gray-600">${comp.fileSize ? escapeHtml(comp.fileSize) + ' • ' : ''}${comp.uploadedAt ? 'Uploaded at ' + escapeHtml(comp.uploadedAt) + ' • ' : ''}${comp.fileId ? 'Stored in IndexedDB' : 'Legacy sample (metadata only)'}</p>
+                  </div>
+                </div>
+                ${comp.fileId ? `
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-preview-file="${escapeHtml(comp.fileId)}" data-file-name="${escapeHtml(comp.fileName)}" class="h-7 px-2.5 rounded-md bg-primary text-white text-[11px] font-bold hover:bg-primary-container inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span>View</button>
+                    <button type="button" data-download-file="${escapeHtml(comp.fileId)}" class="h-7 px-2.5 rounded-md border border-slate-300 bg-slate-50 text-slate-800 text-[11px] font-bold hover:bg-slate-200 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">download</span>Save</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          } else if (comp === 'media') {
+            hwNote = `<p class="mt-1.5 text-[11px] font-semibold text-gray-700 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-green-700">verified</span>Completed via uninterrupted audio/video playback</p>`;
+          }
+
+          return `
+            <article class="rounded-xl border border-l-[6px] p-4 space-y-2 shadow-sm ${cardCls}">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-bold text-sm sm:text-base ${st === 'completed' ? 'line-through text-gray-600' : 'text-on-surface'}">${escapeHtml(t.title)}</h4>
+                    ${t.isDefaultJpmr ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-primary text-white">Default Daily</span>' : ''}
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/80 border border-black/15 text-slate-700">${typeLabel}</span>
+                    ${notifyMeta}
+                  </div>
+                  <p class="text-xs text-on-surface-variant mt-0.5">${escapeHtml(t.description)}</p>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-on-surface-variant mt-1.5">
+                    <span><strong>${escapeHtml(t.period)}</strong> • ${t.recurring ? 'Daily' : 'Date: ' + escapeHtml(t.dueDate || t.dateISO || dFilter)}</span>
+                    <span>Due: ${t.dueTime === '23:59' ? 'End of day' : formatTime12(t.dueTime)}</span>
+                    <span>For: <strong>${escapeHtml(t.assignedFor || 'All Clients')}</strong></span>
+                    <span>By: ${escapeHtml(t.assignedBy || 'Therapist')}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${badgeCls}">${badgeTxt}</span>
+                  ${(!t.isDefaultJpmr && !isClientRole) ? `<button type="button" data-del-client="${t.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-red-700 hover:bg-red-100 transition-colors" title="Remove task"><span class="material-symbols-outlined text-[18px]">delete</span></button>` : ''}
+                </div>
+              </div>
+              ${(refFileHtml || audioNoteHtml) ? `<div class="flex flex-wrap items-center gap-2 pt-1">${audioNoteHtml}${refFileHtml}</div>` : ''}
+              <div id="hist-audio-${escapeHtml(t.id)}" class="hidden pt-1"></div>
+              ${hwNote}
+            </article>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-preview-file]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openFilePreview(btn.dataset.previewFile, btn.dataset.fileName, '');
+          });
+        });
+
+        list.querySelectorAll('[data-download-file]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (window.HealingMindFilesDB) window.HealingMindFilesDB.openOrDownloadFile(btn.dataset.downloadFile);
+          });
+        });
+
+        list.querySelectorAll('[data-load-audio]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const slot = document.getElementById(btn.dataset.audioTarget);
+            if (!slot) return;
+            if (!slot.classList.contains('hidden')) {
+              slot.classList.add('hidden');
+              return;
+            }
+            if (!window.HealingMindFilesDB) return;
+            const rec = await window.HealingMindFilesDB.getFile(btn.dataset.loadAudio);
+            if (!rec || !rec.blob) {
+              alert('Audio note binary is not available in IndexedDB.');
+              return;
+            }
+            const url = URL.createObjectURL(rec.blob);
+            slot.innerHTML = `<div class="flex items-center gap-2 bg-white border border-slate-200 rounded-lg p-2"><span class="text-[11px] font-semibold text-slate-600 truncate max-w-[160px]">${escapeHtml(rec.name || 'Audio Note')}</span><audio controls src="${url}" class="h-8 flex-1"></audio></div>`;
+            slot.classList.remove('hidden');
+          });
+        });
+
+        list.querySelectorAll('[data-del-client]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (isClientRole) return;
+            if (!window.confirm('Remove this assigned client task?')) return;
+            clientStore.tasks = clientStore.tasks.filter(t => t.id !== btn.dataset.delClient);
+            saveClientStore(clientStore);
+            renderClientTasks();
+            showToast('Client task removed.');
+          });
+        });
+
+        refreshDbCount();
+      }
+
+      // Wire Self To-Do form
+      document.getElementById('selfTodoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('selfTitleInput').value.trim();
+        if (!title) return;
+        const note = document.getElementById('selfNoteInput').value.trim();
+        const frequency = document.getElementById('selfFreqInput').value;
+        const priority = (document.querySelector('input[name="selfPriority"]:checked') || {}).value || 'Normal';
+        selfTodos.unshift({
+          id: 'self-' + Date.now(),
+          title,
+          note,
+          frequency,
+          priority,
+          done: false
+        });
+        saveSelfTodos(selfTodos);
+        e.target.reset();
+        renderAllSelfSections();
+        showToast(`Added "${title}" to your ${frequency.toLowerCase()} self to-do list.`);
+      });
+
+      document.querySelectorAll('.self-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selfFilter = btn.dataset.selfFilter;
+          renderSelfTodos();
+        });
+      });
+
+      // Single batch submit handler for all drafted tasks
+      document.getElementById('assignClientTaskForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isClientRole) {
+          alert('Only therapists can assign tasks to clients.');
+          return;
+        }
+        if (activeRecorder) {
+          alert('Please stop the active audio recording before submitting.');
+          return;
+        }
+        const invalidIdx = draftTasks.findIndex(d => !d.title || !d.title.trim());
+        if (invalidIdx !== -1) {
+          alert(`Please enter a Task Name for Task #${invalidIdx + 1}.`);
+          return;
+        }
+
+        const targetClient = clientTargetSelect.value;
+        clSubmitBtn.disabled = true;
+        clSubmitBtnText.textContent = 'Saving files & scheduling...';
+
+        try {
+          clientStore = loadClientStore();
+          const createdTitles = [];
+
+          for (let i = 0; i < draftTasks.length; i++) {
+            const d = draftTasks[i];
+            const title = d.title.trim();
+            const description = (d.description || '').trim() || 'Assigned by your therapist.';
+            const period = d.period || 'Morning';
+            const selectedType = d.completionType || 'audio';
+            const isMedia = selectedType === 'audio' || selectedType === 'video';
+            const durationMin = Math.max(0.1, parseFloat(d.durationMin) || 5);
+            const dueDate = d.dueDate || todayISO;
+            const dueTime = d.dueTime || '22:00';
+            const notifyDate = d.notifyDate || todayISO;
+            const notifyTime = d.notifyTime || '08:00';
+            const recurring = !!d.recurring;
+            const taskId = 'custom-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 5);
+
+            let icon = PERIOD_ICONS[period] || 'task';
+            if (selectedType === 'video') icon = 'smart_display';
+            else if (selectedType === 'audio') icon = 'headphones';
+            else if (selectedType === 'homework') icon = 'upload_file';
+            else if (selectedType === 'daily_check') icon = 'directions_walk';
+
+            let referenceFileId = null;
+            let referenceFileName = '';
+            let referenceFileSize = '';
+            if (d.referenceFile && window.HealingMindFilesDB) {
+              const meta = await window.HealingMindFilesDB.saveFile({
+                blob: d.referenceFile,
+                name: d.referenceFile.name,
+                type: d.referenceFile.type,
+                size: d.referenceFile.size,
+                category: 'reference',
+                taskId,
+                clientName: targetClient,
+                dateISO: dueDate,
+                uploadedBy: `Therapist: ${therapistName}`
+              });
+              referenceFileId = meta.id;
+              referenceFileName = meta.name;
+              referenceFileSize = formatFileSize(meta.size);
+            }
+
+            let audioNoteId = null;
+            let audioNoteName = '';
+            if (d.audioNoteBlob && window.HealingMindFilesDB) {
+              const meta = await window.HealingMindFilesDB.saveFile({
+                blob: d.audioNoteBlob,
+                name: d.audioNoteName || 'audio-note.webm',
+                type: d.audioNoteType || d.audioNoteBlob.type || 'audio/webm',
+                size: d.audioNoteBlob.size,
+                category: 'audio_note',
+                taskId,
+                clientName: targetClient,
+                dateISO: dueDate,
+                uploadedBy: `Therapist: ${therapistName}`
+              });
+              audioNoteId = meta.id;
+              audioNoteName = meta.name;
+            }
+
+            clientStore.tasks.push({
+              id: taskId,
+              title,
+              description,
+              period,
+              notifyDate,
+              notifyTime,
+              dueDate,
+              dueTime,
+              recommendedLabel: formatTime12(notifyTime || dueTime),
+              recurring,
+              dateISO: recurring ? null : dueDate,
+              isDefaultJpmr: false,
+              icon,
+              assignedFor: targetClient,
+              assignedBy: `Therapist: ${therapistName}`,
+              completionType: isMedia ? 'media' : selectedType,
+              mediaType: isMedia ? selectedType : 'none',
+              requiredSeconds: isMedia ? Math.round(durationMin * 60) : 0,
+              mediaUrl: isMedia ? (d.mediaUrl || '').trim() : '',
+              referenceFileId,
+              referenceFileName,
+              referenceFileSize,
+              audioNoteId,
+              audioNoteName
+            });
+            createdTitles.push(title);
+          }
+
+          saveClientStore(clientStore);
+
+          // Auto-check patient inside Self To-Do "Assign Task to Each Patient" checklist
+          if (PATIENT_ROSTER.includes(targetClient)) {
+            updateTodayWorkflow(day => {
+              day.patientAssigned[targetClient] = true;
+            });
+          } else if (targetClient.startsWith('All Clients')) {
+            updateTodayWorkflow(day => {
+              PATIENT_ROSTER.forEach(p => { day.patientAssigned[p] = true; });
+            });
+          }
+
+          if (typeof window.pushTherapistNotification === 'function') {
+            window.pushTherapistNotification(
+              therapistName,
+              createdTitles.length === 1
+                ? `New Task Assigned: ${createdTitles[0]}`
+                : `${createdTitles.length} New Tasks Scheduled`,
+              `Assigned for ${targetClient}: ${createdTitles.join(', ')}. Open Daily Tasks to view instructions, audio notes, and attachments.`
+            );
+          }
+
+          // Cleanup preview URLs & reset builder to 1 blank row
+          draftTasks.forEach(revokeDraftAudioPreview);
+          draftTasks = [createDraftTask()];
+          renderDraftTasks();
+
+          // Point history filter at the scheduled client/date so therapist sees newly scheduled tasks immediately
+          syncHistoryClientFilter();
+          histDateFilter.value = todayISO;
+          histStatusFilter.value = 'all';
+
+          renderClientTasks();
+          renderAllSelfSections();
+          showToast(`Scheduled ${createdTitles.length} task(s) for ${targetClient}, saved all files to database, and notified client!`);
+        } catch (err) {
+          console.error(err);
+          alert('Something went wrong while saving tasks or files.');
+        } finally {
+          clSubmitBtn.disabled = false;
+          updateSubmitButtonLabel();
+        }
+      });
+
+      // Wire Daily Blog buttons
+      document.getElementById('saveBlogDraftBtn').addEventListener('click', () => {
+        const title = document.getElementById('blogTitleInput').value.trim();
+        const content = document.getElementById('blogContentInput').value.trim();
+        updateTodayWorkflow(day => {
+          day.blog = {
+            ...(day.blog || {}),
+            title,
+            content,
+            updatedAt: new Date().toISOString()
+          };
+        });
+        renderAllSelfSections();
+        showToast('Daily blog draft saved.');
+      });
+
+      document.getElementById('toggleBlogDoneBtn').addEventListener('click', () => {
+        const title = document.getElementById('blogTitleInput').value.trim();
+        const content = document.getElementById('blogContentInput').value.trim();
+        let nowDone = false;
+        updateTodayWorkflow(day => {
+          const prevDone = !!(day.blog && day.blog.done);
+          nowDone = !prevDone;
+          day.blog = {
+            title,
+            content,
+            done: nowDone,
+            updatedAt: new Date().toISOString()
+          };
+        });
+        renderAllSelfSections();
+        showToast(nowDone ? 'Daily blog marked as Completed!' : 'Daily blog reopened as Pending.');
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === CLIENT_STORAGE_KEY) renderClientTasks();
+        if (e.key === SELF_STORAGE_KEY || e.key === WORKFLOW_STORAGE_KEY || e.key === SESSIONS_DB_KEY) {
+          selfTodos = loadSelfTodos();
+          renderAllSelfSections();
+        }
+      });
+
+      // Initialize
+      populateClientDropdowns();
+      renderDraftTasks();
+      updateTabs();
+      renderAllSelfSections();
+      renderClientTasks();
+    })();
+  </script>
+  <script src="../shared/psychometric_permissions.js"></script>
+  <script src="../shared/therapist_theme.js"></script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script>
+    (function () {
+      const P = window.HealingMindPsych;
+      if (!P) return;
+      const esc = P.escapeHtml;
+      const user = P.getActiveUser();
+      const thId = user.userId || 'john123';
+      const thName = user.name || 'Dr. John Sebastian';
+
+      const OWN_CLIENT_MAP = {
+        john123: ['Anu', 'Sarah J.', 'Michael R.'],
+        goodwin: ['Mark D.'],
+        sara: ['Olivia M.'],
+        sneha: ['David L.']
+      };
+
+      function getOwnClients() {
+        const myKey = (thId || '').toLowerCase();
+        const me = (thName || '').toLowerCase();
+        const list = [];
+        const base = OWN_CLIENT_MAP[myKey] || (me.includes('john') ? OWN_CLIENT_MAP.john123 : []);
+        base.forEach(n => list.push(n));
+        try {
+          const users = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+          Object.values(users).forEach(u => {
+            if (u && (u.role || '').toLowerCase() === 'client' && u.name) {
+              const selTh = (u.assignedTherapist || '').toLowerCase();
+              if (selTh && (selTh === me || (me.includes('john') && selTh.includes('john'))) && !list.includes(u.name)) {
+                list.push(u.name);
+              }
+            }
+          });
+        } catch (e) {}
+        return list;
+      }
+
+      const tpClient = document.getElementById('tpClientSelect');
+      const tpTool = document.getElementById('tpToolSelect');
+      const tpHint = document.getElementById('tpToolStatusHint');
+      const tpSub = document.getElementById('tpSubmitBtn');
+      const tpDate = document.getElementById('tpDueDate');
+      const tpList = document.getElementById('tpAssignedList');
+      const mainClientSel = document.getElementById('clientTargetSelect');
+
+      function populateOwnClientSelect() {
+        const own = getOwnClients();
+        if (!own.length) {
+          tpClient.innerHTML = '<option value="">No clients assigned to you</option>';
+          tpSub.disabled = true;
+          return;
+        }
+        tpClient.innerHTML = own.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      }
+
+      function populateToolsSelect() {
+        tpTool.innerHTML = P.TOOLS.map(t => {
+          const ev = P.evaluateTherapistAccess(t.id, thId);
+          return `<option value="${esc(t.id)}">${esc(t.shortName)} — ${ev.allowed ? 'Approved' : ev.label}</option>`;
+        }).join('');
+        renderToolChips();
+        updateToolHint();
+      }
+
+      function renderToolChips() {
+        const box = document.getElementById('tpToolChipsGrid');
+        if (!box) return;
+        box.innerHTML = P.TOOLS.map(t => {
+          const ev = P.evaluateTherapistAccess(t.id, thId);
+          if (ev.allowed) {
+            return `<button type="button" data-pick-tool="${esc(t.id)}" class="px-2.5 py-1.5 rounded-lg border border-emerald-400 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-[14px] text-emerald-700">${esc(t.icon)}</span>${esc(t.shortName)}
+            </button>`;
+          }
+          return `<span title="Not Available — Request to Admin for access" class="relative group px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-200/80 text-slate-500 grayscale opacity-70 cursor-not-allowed text-[11px] font-semibold inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">block</span>${esc(t.shortName)}
+            <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-40 w-48 rounded-lg bg-slate-900 text-white px-2.5 py-1.5 text-[10px] shadow-xl text-center whitespace-normal">
+              <strong class="block text-red-300">Not Available</strong>
+              Request to Admin for access
+            </span>
+          </span>`;
+        }).join('');
+        box.querySelectorAll('[data-pick-tool]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            tpTool.value = btn.dataset.pickTool;
+            updateToolHint();
+          });
+        });
+      }
+
+      function updateToolHint() {
+        const ev = P.evaluateTherapistAccess(tpTool.value, thId);
+        if (ev.allowed) {
+          tpHint.className = 'mt-1 text-[10px] font-semibold text-emerald-700';
+          tpHint.textContent = `Active: ${ev.detail}`;
+          tpSub.disabled = !tpClient.value;
+        } else {
+          tpHint.className = 'mt-1 text-[10px] font-semibold text-amber-800';
+          tpHint.textContent = `${ev.label} — Request from Admin`;
+          tpSub.disabled = true;
+        }
+      }
+
+      function renderClientPsychList() {
+        const cname = tpClient.value;
+        if (!cname) {
+          tpList.innerHTML = '<p class="text-slate-500">No client selected.</p>';
+          return;
+        }
+        const rows = P.getAssignments().filter(a => (a.clientName || '').toLowerCase() === cname.toLowerCase());
+        if (!rows.length) {
+          tpList.innerHTML = `<p class="text-slate-500">No psychometric tests assigned to ${esc(cname)} yet.</p>`;
+          return;
+        }
+        tpList.innerHTML = rows.map(a => `
+          <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong class="text-slate-900">${esc(a.toolName)}</strong>
+              <span class="block text-[11px] text-slate-600">Due: ${esc(a.dueDate || '—')}${a.dueTime ? ' at ' + esc(a.dueTime) : ''} &bull; Time to complete: <strong>${esc(a.timeToComplete || '—')}</strong></span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${a.status === 'assigned' ? 'bg-emerald-100 text-emerald-800' : (a.status === 'completed' ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-700')}">${esc(a.status)}</span>
+          </div>
+        `).join('');
+      }
+
+      if (tpDate) tpDate.value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+      populateOwnClientSelect();
+      populateToolsSelect();
+      renderClientPsychList();
+
+      // Sync when main client dropdown changes
+      if (mainClientSel) {
+        mainClientSel.addEventListener('change', () => {
+          const val = mainClientSel.value;
+          if (Array.from(tpClient.options).some(o => o.value === val)) {
+            tpClient.value = val;
+            renderClientPsychList();
+          }
+        });
+      }
+      tpClient.addEventListener('change', renderClientPsychList);
+      tpTool.addEventListener('change', updateToolHint);
+
+      document.getElementById('taskPsychAssignForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = P.assignToolToClient({
+          toolId: tpTool.value,
+          clientName: tpClient.value,
+          therapistId: thId,
+          therapistName: thName,
+          dueDate: tpDate.value,
+          dueTime: document.getElementById('tpDueTime').value,
+          timeToComplete: document.getElementById('tpDuration').value,
+          note: document.getElementById('tpNote').value.trim()
+        });
+        if (!res.ok) { alert(res.error); return; }
+        document.getElementById('tpNote').value = '';
+        populateToolsSelect();
+        renderClientPsychList();
+        const t = P.getToolById(res.assignment.toolId);
+        const toast = document.getElementById('feedbackToast');
+        const toastTxt = document.getElementById('feedbackToastText');
+        if (toast && toastTxt) {
+          toastTxt.textContent = `Assigned ${t ? t.shortName : res.assignment.toolId} to ${res.assignment.clientName} (Est. ${res.assignment.timeToComplete}, due ${res.assignment.dueDate} ${res.assignment.dueTime}).`;
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (Object.values(P.KEYS).includes(e.key)) {
+          populateToolsSelect();
+          renderClientPsychList();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

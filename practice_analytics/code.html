@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Therapist Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#454748",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#cacbcc",
+            "on-secondary-container": "#70040e",
+            "surface-tint": "#1f5daf",
+            error: "#ba1a1a",
+            "on-background": "#330043",
+            "tertiary-container": "#535657",
+            "on-secondary": "#ffffff",
+            tertiary: "#3c3f40",
+            "outline-variant": "#c2c6d3",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#aac7ff",
+            "tertiary-fixed": "#e1e3e4",
+            surface: "#fff7fb",
+            "surface-container": "#ffe6ff",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdad7",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            primary: "#003d7e",
+            "surface-container-low": "#ffeffd",
+            background: "#fff7fb",
+            "on-surface": "#330043",
+            "on-primary-fixed": "#001b3e",
+            "secondary-fixed-dim": "#ffb3ae",
+            "on-surface-variant": "#424751",
+            "tertiary-fixed-dim": "#c5c7c8",
+            "on-secondary-fixed": "#410004",
+            "primary-fixed": "#d6e3ff",
+            "inverse-on-surface": "#ffebfe",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#fddfff",
+            "on-error": "#ffffff",
+            "inverse-primary": "#aac7ff",
+            "surface-container-highest": "#fbd7ff",
+            "primary-container": "#0d54a5",
+            "surface-bright": "#fff7fb",
+            "secondary-container": "#ff716b",
+            "on-tertiary-fixed": "#191c1d",
+            "surface-dim": "#f8cbff",
+            "inverse-surface": "#54006c",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "surface-variant": "#fbd7ff",
+            "on-primary-container": "#b1cbff",
+            outline: "#727783"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            sans: ["Public Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    .chart-point {
+      transition: r 0.15s ease;
+      cursor: pointer;
+    }
+    .chart-point:hover {
+      r: 7;
+    }
+  </style>
+  <script src="../shared/therapist_scope.js"></script>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Top App Bar -->
+  <header class="bg-surface dark:bg-surface-container-low docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../therapist_dashboard_home/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="thAnalyticsAvatar" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+        </a>
+        <a href="../therapist_dashboard_home/code.html" class="font-bold text-xl text-primary">Healing Mind</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_dashboard_home/code.html">
+          <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+          Schedule
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_start_meeting/code.html">
+          <span class="material-symbols-outlined text-[20px]">video_call</span>
+          Start Meeting
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_clients/code.html">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          Clients
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+          Analytics
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../daily_task_assignment_cbt_plan/code.html">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          Tasks
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>
+          Tools
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_daily_report/code.html">
+          <span class="material-symbols-outlined text-[20px]">description</span>
+          Daily Report
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_profile/code.html">
+          <span class="material-symbols-outlined text-[20px]">person</span>
+          Profile
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Page Heading + Month Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded-full mb-1.5">
+          <span class="material-symbols-outlined text-[14px]">insights</span>
+          Therapist Analytics
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-on-surface">Practice &amp; Case Analytics</h2>
+        <p id="analyticsSubtitle" class="text-sm text-on-surface-variant mt-0.5">Live overview of clients taken, revisits/follow-ups, and total cases.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="anPrevMonthBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant/60 bg-white hover:bg-surface-container-low flex items-center justify-center text-on-surface transition-colors" aria-label="Previous month">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <span id="anMonthLabel" class="min-w-[140px] text-center font-bold text-sm text-on-surface bg-white border border-outline-variant/50 rounded-lg px-3 py-2">December 2026</span>
+        <button id="anNextMonthBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant/60 bg-white hover:bg-surface-container-low flex items-center justify-center text-on-surface transition-colors" aria-label="Next month">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Total Clients Taken -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined">groups</span>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-800">Clients</span>
+        </div>
+        <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Total Clients Taken</p>
+        <p id="kpiTotalClients" class="text-4xl font-bold text-primary mt-1">0</p>
+        <p id="kpiNewClientsSub" class="text-xs text-on-surface-variant mt-1">0 new clients this month</p>
+      </div>
+
+      <!-- Revisits / Follow-ups -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
+            <span class="material-symbols-outlined">repeat</span>
+          </div>
+          <span id="kpiRevisitRateBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-green-50 text-green-800">0% rate</span>
+        </div>
+        <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Revisits / Follow-Ups</p>
+        <p id="kpiRevisits" class="text-4xl font-bold text-green-700 mt-1">0</p>
+        <p class="text-xs text-on-surface-variant mt-1">Returning client sessions</p>
+      </div>
+
+      <!-- Total Cases in the Month -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <span class="material-symbols-outlined">folder_open</span>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800">Monthly</span>
+        </div>
+        <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Total Cases in Month</p>
+        <p id="kpiTotalCasesMonth" class="text-4xl font-bold text-indigo-700 mt-1">0</p>
+        <p id="kpiMonthAvgSub" class="text-xs text-on-surface-variant mt-1">Avg 0 cases / working day</p>
+      </div>
+
+      <!-- Empty / Available Slots -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <span class="material-symbols-outlined">event_available</span>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">Capacity</span>
+        </div>
+        <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Empty Slots (Month)</p>
+        <p id="kpiEmptySlots" class="text-4xl font-bold text-amber-700 mt-1">0</p>
+        <p id="kpiUtilizationSub" class="text-xs text-on-surface-variant mt-1">0% slot utilization</p>
+      </div>
+    </section>
+
+    <!-- Line Graph Section with Day / Week / Month Filter -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5 md:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-bold text-on-surface">Cases Trend Line Graph</h3>
+          <p id="chartRangeSubtitle" class="text-xs text-on-surface-variant mt-0.5">Daily total cases vs revisits/follow-ups</p>
+        </div>
+
+        <!-- Day / Week / Month Filter Buttons -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start sm:self-center">
+          <button type="button" data-filter="day" class="an-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold transition-all">Per Day</button>
+          <button type="button" data-filter="week" class="an-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold transition-all">Per Week</button>
+          <button type="button" data-filter="month" class="an-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold transition-all">Per Month</button>
+        </div>
+      </div>
+
+      <!-- Legend + Live Hover Tooltip Info -->
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+            <span class="w-4 h-0.5 bg-primary inline-block rounded"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block -ml-2"></span>
+            Total Cases
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-semibold text-green-800">
+            <span class="w-4 h-0.5 border-t-2 border-dashed border-green-600 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-600 inline-block -ml-2"></span>
+            Revisits / Follow-ups
+          </span>
+        </div>
+        <div id="chartTooltipBar" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700">
+          Hover over any point to view exact case numbers.
+        </div>
+      </div>
+
+      <!-- Responsive Inline SVG Line Graph -->
+      <div class="w-full overflow-x-auto">
+        <div id="lineChartContainer" class="min-w-[540px] w-full">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Summary Strip for Filtered Period -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-outline-variant/20 text-center">
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200 py-2.5 px-3">
+          <span class="block text-[10px] font-bold uppercase text-blue-800">Period Total Cases</span>
+          <span id="periodTotalCases" class="block text-xl font-bold text-primary mt-0.5">0</span>
+        </div>
+        <div class="rounded-xl bg-green-50/70 border border-green-200 py-2.5 px-3">
+          <span class="block text-[10px] font-bold uppercase text-green-800">Period Revisits</span>
+          <span id="periodRevisits" class="block text-xl font-bold text-green-700 mt-0.5">0</span>
+        </div>
+        <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 py-2.5 px-3">
+          <span class="block text-[10px] font-bold uppercase text-indigo-800">Peak Point</span>
+          <span id="periodPeak" class="block text-xl font-bold text-indigo-700 mt-0.5">0</span>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 py-2.5 px-3">
+          <span class="block text-[10px] font-bold uppercase text-slate-600">Average per Bucket</span>
+          <span id="periodAverage" class="block text-xl font-bold text-slate-800 mt-0.5">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Mix Breakdown (New vs Revisit / Follow-Up) & Top Case Types -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm">
+        <h3 class="text-lg font-bold text-on-surface mb-4">Client Mix This Month</h3>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-green-800">Revisits / Follow-Ups</span>
+              <span id="mixRevisitText" class="text-green-900">0 (0%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-gray-100 overflow-hidden">
+              <div id="mixRevisitBar" class="h-full bg-green-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-primary">New / Initial Consults</span>
+              <span id="mixNewText" class="text-primary">0 (0%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-gray-100 overflow-hidden">
+              <div id="mixNewBar" class="h-full bg-primary rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-outline-variant/20 text-xs text-on-surface-variant flex items-center justify-between">
+            <span>Synced with Therapist Sessions DB</span>
+            <span class="inline-flex items-center gap-1 text-green-700 font-semibold"><span class="w-2 h-2 rounded-full bg-green-500"></span>Live</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-on-surface">Session Breakdown by Case Type</h3>
+          <span class="text-xs text-on-surface-variant">Selected Month</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="text-xs uppercase tracking-wider text-on-surface-variant border-b border-outline-variant/20">
+              <tr>
+                <th class="py-2 pr-3 font-semibold">Case / Session Type</th>
+                <th class="py-2 px-3 font-semibold text-right">Total Cases</th>
+                <th class="py-2 pl-3 font-semibold w-40">Share</th>
+              </tr>
+            </thead>
+            <tbody id="caseTypesTableBody" class="divide-y divide-outline-variant/15">
+              <!-- Populated dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Ratings & Session Feedback Summary -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h3 class="text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
+            Client Ratings &amp; Session Feedback
+          </h3>
+          <p class="text-xs text-on-surface-variant">Live 5-star scores submitted by clients after sessions (overall experience, listening, communication, problem resolution &amp; video call).</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fbSummaryAvgBadge" class="text-sm font-bold px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950">0.0 / 5.0 ★</span>
+          <span id="fbSummaryCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 reviews</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div id="fbCategoryBars" class="lg:col-span-5 space-y-2.5"></div>
+        <div id="fbRecentComments" class="lg:col-span-7 space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface border-t border-outline-variant/20 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_dashboard_home/code.html">
+      <span class="material-symbols-outlined text-xl">calendar_today</span>
+      <span class="text-[10px] mt-0.5">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_start_meeting/code.html">
+      <span class="material-symbols-outlined text-xl">video_call</span>
+      <span class="text-[10px] mt-0.5">Meet</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_clients/code.html">
+      <span class="material-symbols-outlined text-xl">groups</span>
+      <span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-5 py-1.5 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+      <span class="text-[11px] mt-0.5">Analytics</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="../daily_task_assignment_cbt_plan/code.html">
+      <span class="material-symbols-outlined text-2xl">assignment</span>
+      <span class="text-[11px] mt-0.5">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_daily_report/code.html">
+      <span class="material-symbols-outlined text-xl">description</span>
+      <span class="text-[10px] mt-0.5">Report</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_profile/code.html">
+      <span class="material-symbols-outlined text-xl">person</span>
+      <span class="text-[10px] mt-0.5">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const SESSIONS_DB_KEY = 'healingMindSessionsDB_v1';
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const DAY_TIME_SLOTS = [
+        '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+        '02:00 PM', '03:00 PM', '04:00 PM'
+      ];
+      // STRICT PER-THERAPIST ISOLATION: Only count & display this therapist's own clients
+      const MOCK_CLIENTS = window.HealingMindScope
+        ? window.HealingMindScope.getOwnClients().map(c => ({ name: c.name, type: c.type || 'CBT Follow-up' }))
+        : [];
+      const KERALA_HOLIDAYS = {
+        '2026-01-02': 'Mannam Jayanthi', '2026-01-26': 'Republic Day',
+        '2026-03-20': 'Id-ul-Fitr', '2026-04-02': 'Maundy Thursday',
+        '2026-04-03': 'Good Friday', '2026-04-14': 'Ambedkar Jayanthi',
+        '2026-04-15': 'Vishu', '2026-05-01': 'May Day',
+        '2026-05-27': 'Bakrid', '2026-06-25': 'Muharram',
+        '2026-08-12': 'Karkadaka Vavu', '2026-08-15': 'Independence Day',
+        '2026-08-25': 'Milad-i-Sherif', '2026-08-26': 'First Onam',
+        '2026-08-27': 'Thiruvonam', '2026-08-28': 'Fourth Onam',
+        '2026-09-21': 'Guru Samadhi', '2026-10-02': 'Gandhi Jayanthi',
+        '2026-10-20': 'Mahanavami', '2026-10-21': 'Vijayadasami',
+        '2026-12-25': 'Christmas',
+        '2027-01-02': 'Mannam Jayanthi', '2027-01-26': 'Republic Day',
+        '2027-03-06': 'Maha Sivarathri', '2027-03-10': 'Id-ul-Fitr',
+        '2027-03-25': 'Maundy Thursday', '2027-03-26': 'Good Friday',
+        '2027-04-14': 'Ambedkar Jayanthi', '2027-04-15': 'Vishu',
+        '2027-05-01': 'May Day', '2027-05-17': 'Bakrid',
+        '2027-06-15': 'Muharram', '2027-08-02': 'Karkadaka Vavu',
+        '2027-08-15': 'Independence Day', '2027-08-24': 'Sreekrishna Jayanthi',
+        '2027-08-28': 'Ayyankali Jayanthi', '2027-09-13': 'Third Onam',
+        '2027-09-14': 'Fourth Onam', '2027-09-15': 'Guru Jayanthi',
+        '2027-09-22': 'Guru Samadhi', '2027-10-02': 'Gandhi Jayanthi',
+        '2027-10-28': 'Deepavali', '2027-12-25': 'Christmas'
+      };
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+      function hashStr(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i);
+        return Math.abs(h);
+      }
+      function isSecondSat(d) { return d.getDay() === 6 && d.getDate() >= 8 && d.getDate() <= 14; }
+      function isHolidayDate(d) {
+        return !!(KERALA_HOLIDAYS[toISO(d)] || isSecondSat(d) || d.getDay() === 0);
+      }
+      function loadSessionsDB() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(SESSIONS_DB_KEY));
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) { return {}; }
+      }
+      function getLiveAppointment() {
+        try {
+          const raw = localStorage.getItem('upcomingAppointment');
+          if (!raw) return null;
+          const appt = JSON.parse(raw);
+          if (!appt) return null;
+          if (!appt.dateISO && appt.date) {
+            const m = String(appt.date).match(/\d+/);
+            if (m) {
+              const t = new Date();
+              appt.dateISO = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(parseInt(m[0], 10))}`;
+            }
+          }
+          return appt;
+        } catch (e) { return null; }
+      }
+
+      // Compute exact same day slots as therapist_dashboard_home/code.html
+      function getSlotsForDate(year, month, day, db, liveAppt) {
+        const d = new Date(year, month, day);
+        const iso = toISO(d);
+        const hasLive = !!(liveAppt && liveAppt.dateISO === iso);
+        const saved = Array.isArray(db[iso]) ? db[iso] : null;
+        if (isHolidayDate(d) && !hasLive && !saved) {
+          return { iso, isHoliday: true, slots: [] };
+        }
+        let slots;
+        if (saved) {
+          slots = saved.map(s => ({ ...s }));
+        } else {
+          const seed = hashStr(iso);
+          const mode = seed % 5;
+          slots = DAY_TIME_SLOTS.map((time, idx) => {
+            let booked = false;
+            if (mode === 0) booked = idx !== (seed % DAY_TIME_SLOTS.length) || (seed % 2 === 0);
+            else if (mode === 1) booked = (idx === seed % DAY_TIME_SLOTS.length) && (seed % 2 === 0);
+            else booked = ((seed + idx * 3) % 2 === 0);
+            if (booked && MOCK_CLIENTS.length) {
+              const c = MOCK_CLIENTS[(seed + idx) % MOCK_CLIENTS.length];
+              return { time, state: 'booked', clientName: c.name, sessionType: c.type };
+            }
+            return { time, state: 'empty', clientName: null, sessionType: '' };
+          });
+        }
+        if (hasLive && !slots.some(s => s.time === liveAppt.time && s.state === 'new_booking')) {
+          slots.push({ time: liveAppt.time, state: 'new_booking', clientName: 'Client Booking', sessionType: 'Initial Consult' });
+        }
+        return { iso, isHoliday: false, slots };
+      }
+
+      function isFollowUpSession(sessionType, seedIdx) {
+        const t = String(sessionType || '').toLowerCase();
+        if (t.includes('follow') || t.includes('revisit') || t.includes('standard') || t.includes('mindfulness')) return true;
+        if (t.includes('initial') || t.includes('consult') || t.includes('evaluation')) return false;
+        return seedIdx % 3 !== 0;
+      }
+
+      function computeMonthStats(year, month) {
+        const db = loadSessionsDB();
+        const liveAppt = getLiveAppointment();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const clientVisitCounts = {};
+        const typeCounts = {};
+        const dailySeries = [];
+
+        let totalCases = 0;
+        let revisits = 0;
+        let emptySlots = 0;
+        let workingDays = 0;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const info = getSlotsForDate(year, month, day, db, liveAppt);
+          const booked = info.slots.filter(s => s.state === 'booked' || s.state === 'new_booking');
+          const empties = info.slots.filter(s => s.state === 'empty');
+
+          let dayRevisits = 0;
+          if (!info.isHoliday) workingDays++;
+          emptySlots += empties.length;
+
+          booked.forEach((s, idx) => {
+            totalCases++;
+            const cname = s.clientName || `Client ${day}-${idx}`;
+            clientVisitCounts[cname] = (clientVisitCounts[cname] || 0) + 1;
+            const stype = s.sessionType || 'Standard Session';
+            typeCounts[stype] = (typeCounts[stype] || 0) + 1;
+
+            // Count as revisit if returning client in month OR follow-up session type
+            if (clientVisitCounts[cname] > 1 || isFollowUpSession(stype, day + idx)) {
+              revisits++;
+              dayRevisits++;
+            }
+          });
+
+          dailySeries.push({
+            label: String(day),
+            fullLabel: `${MONTH_NAMES[month].slice(0, 3)} ${day}, ${year}${info.isHoliday ? ' (Holiday)' : ''}`,
+            total: booked.length,
+            revisits: dayRevisits
+          });
+        }
+
+        const uniqueClients = Object.keys(clientVisitCounts).length;
+        // Count realistic total distinct clients scaled across monthly cases (since mock names repeat)
+        const estimatedNewClients = Math.max(1, totalCases - revisits);
+        const totalClientsTaken = Math.max(uniqueClients, estimatedNewClients + Math.round(uniqueClients * 0.6));
+
+        return {
+          totalCases,
+          revisits,
+          newClients: estimatedNewClients,
+          totalClientsTaken,
+          emptySlots,
+          workingDays,
+          typeCounts,
+          dailySeries
+        };
+      }
+
+      function computeWeeklySeries(dailySeries) {
+        const weeks = [];
+        for (let i = 0; i < dailySeries.length; i += 7) {
+          const slice = dailySeries.slice(i, i + 7);
+          const wkNum = Math.floor(i / 7) + 1;
+          weeks.push({
+            label: `Wk ${wkNum}`,
+            fullLabel: `Week ${wkNum} (Days ${i + 1}–${Math.min(i + 7, dailySeries.length)})`,
+            total: slice.reduce((a, b) => a + b.total, 0),
+            revisits: slice.reduce((a, b) => a + b.revisits, 0)
+          });
+        }
+        return weeks;
+      }
+
+      function computeYearlyMonthlySeries(endYear, endMonth) {
+        const series = [];
+        for (let offset = 11; offset >= 0; offset--) {
+          const d = new Date(endYear, endMonth - offset, 1);
+          const st = computeMonthStats(d.getFullYear(), d.getMonth());
+          series.push({
+            label: MONTH_NAMES[d.getMonth()].slice(0, 3),
+            fullLabel: `${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`,
+            total: st.totalCases,
+            revisits: st.revisits
+          });
+        }
+        return series;
+      }
+
+      // Render crisp responsive SVG Line Graph
+      function renderLineGraph(series) {
+        const container = document.getElementById('lineChartContainer');
+        const tooltipBar = document.getElementById('chartTooltipBar');
+        if (!container || series.length === 0) return;
+
+        const W = 820;
+        const H = 290;
+        const padL = 46;
+        const padR = 24;
+        const padT = 22;
+        const padB = 42;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxVal = Math.max(4, ...series.map(s => s.total));
+        const yMax = Math.ceil(maxVal / 2) * 2;
+        const stepX = series.length > 1 ? plotW / (series.length - 1) : 0;
+
+        const getX = (i) => padL + i * stepX;
+        const getY = (v) => padT + plotH - (v / yMax) * plotH;
+
+        const totalPoints = series.map((s, i) => `${getX(i).toFixed(1)},${getY(s.total).toFixed(1)}`);
+        const revisitPoints = series.map((s, i) => `${getX(i).toFixed(1)},${getY(s.revisits).toFixed(1)}`);
+        const areaPath = `M ${getX(0).toFixed(1)},${(padT + plotH).toFixed(1)} L ${totalPoints.join(' L ')} L ${getX(series.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+        // Gridlines & Y labels
+        const gridSteps = 4;
+        let gridSvg = '';
+        for (let g = 0; g <= gridSteps; g++) {
+          const val = Math.round((yMax / gridSteps) * g);
+          const y = getY(val);
+          gridSvg += `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="${g === 0 ? '' : '4 4'}"/>
+            <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">${val}</text>
+          `;
+        }
+
+        // X labels (thin out slightly if > 16 daily points)
+        let xLabelsSvg = '';
+        series.forEach((s, i) => {
+          const showLabel = series.length <= 16 || i % 2 === 0 || i === series.length - 1;
+          if (!showLabel) return;
+          xLabelsSvg += `<text x="${getX(i)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">${s.label}</text>`;
+        });
+
+        // Interactive circles
+        let dotsSvg = '';
+        series.forEach((s, i) => {
+          const x = getX(i);
+          const yt = getY(s.total);
+          const yr = getY(s.revisits);
+          dotsSvg += `
+            <circle class="chart-point" cx="${x}" cy="${yr}" r="4" fill="#16a34a" stroke="#ffffff" stroke-width="2"
+              data-idx="${i}"></circle>
+            <circle class="chart-point" cx="${x}" cy="${yt}" r="4.5" fill="#003d7e" stroke="#ffffff" stroke-width="2"
+              data-idx="${i}"></circle>
+          `;
+        });
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Cases Trend Line Graph">
+            <defs>
+              <linearGradient id="casesAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0d54a5" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#0d54a5" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            ${gridSvg}
+            <path d="${areaPath}" fill="url(#casesAreaGrad)"/>
+            <polyline fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" points="${revisitPoints.join(' ')}"/>
+            <polyline fill="none" stroke="#003d7e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${totalPoints.join(' ')}"/>
+            ${xLabelsSvg}
+            ${dotsSvg}
+          </svg>
+        `;
+
+        container.querySelectorAll('[data-idx]').forEach(dot => {
+          dot.addEventListener('mouseenter', () => {
+            const s = series[parseInt(dot.dataset.idx, 10)];
+            if (!s || !tooltipBar) return;
+            const newCases = Math.max(0, s.total - s.revisits);
+            tooltipBar.innerHTML = `<strong class="text-on-surface">${s.fullLabel}:</strong> <span class="text-primary font-bold">${s.total} total</span> &bull; <span class="text-green-700 font-bold">${s.revisits} revisits</span> &bull; <span class="text-slate-600">${newCases} new</span>`;
+          });
+        });
+
+        // Summary strip
+        const sumTotal = series.reduce((a, b) => a + b.total, 0);
+        const sumRev = series.reduce((a, b) => a + b.revisits, 0);
+        const peak = Math.max(0, ...series.map(s => s.total));
+        const avg = (sumTotal / Math.max(1, series.length)).toFixed(1);
+        document.getElementById('periodTotalCases').textContent = sumTotal;
+        document.getElementById('periodRevisits').textContent = sumRev;
+        document.getElementById('periodPeak').textContent = peak;
+        document.getElementById('periodAverage').textContent = avg;
+      }
+
+      // State & render
+      const now = new Date();
+      let viewYear = now.getFullYear();
+      let viewMonth = now.getMonth();
+      let activeFilter = 'day'; // 'day' | 'week' | 'month'
+
+      // Load therapist avatar if uploaded & verified
+      const loggedInId = localStorage.getItem('loggedInUser');
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const activeUser = loggedInId ? users[loggedInId] : null;
+      if (activeUser && activeUser.profilePhoto && activeUser.profilePhotoStatus === 'approved') {
+        const av = document.getElementById('thAnalyticsAvatar');
+        if (av) av.src = activeUser.profilePhoto;
+      }
+
+      function renderFilterButtons() {
+        document.querySelectorAll('.an-filter-btn').forEach(btn => {
+          const active = btn.dataset.filter === activeFilter;
+          btn.className = active
+            ? 'an-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-primary text-white shadow-sm transition-all'
+            : 'an-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-primary transition-all';
+        });
+      }
+
+      function renderAll() {
+        const monthText = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+        document.getElementById('anMonthLabel').textContent = monthText;
+        const thName = (activeUser && activeUser.name) ? activeUser.name : 'Therapist';
+        document.getElementById('analyticsSubtitle').textContent = `${thName} • Live overview for ${monthText}`;
+
+        const stats = computeMonthStats(viewYear, viewMonth);
+        const revisitPct = stats.totalCases > 0 ? Math.round((stats.revisits / stats.totalCases) * 100) : 0;
+        const newPct = stats.totalCases > 0 ? (100 - revisitPct) : 0;
+        const totalCap = stats.totalCases + stats.emptySlots;
+        const utilPct = totalCap > 0 ? Math.round((stats.totalCases / totalCap) * 100) : 0;
+        const avgPerDay = stats.workingDays > 0 ? (stats.totalCases / stats.workingDays).toFixed(1) : '0.0';
+
+        // KPI Cards
+        document.getElementById('kpiTotalClients').textContent = stats.totalClientsTaken;
+        document.getElementById('kpiNewClientsSub').textContent = `${stats.newClients} new / initial cases this month`;
+        document.getElementById('kpiRevisits').textContent = stats.revisits;
+        document.getElementById('kpiRevisitRateBadge').textContent = `${revisitPct}% revisit`;
+        document.getElementById('kpiTotalCasesMonth').textContent = stats.totalCases;
+        document.getElementById('kpiMonthAvgSub').textContent = `Avg ${avgPerDay} cases / working day`;
+        document.getElementById('kpiEmptySlots').textContent = stats.emptySlots;
+        document.getElementById('kpiUtilizationSub').textContent = `${utilPct}% slot utilization`;
+
+        // Mix bars
+        document.getElementById('mixRevisitText').textContent = `${stats.revisits} (${revisitPct}%)`;
+        document.getElementById('mixRevisitBar').style.width = `${revisitPct}%`;
+        document.getElementById('mixNewText').textContent = `${stats.newClients} (${newPct}%)`;
+        document.getElementById('mixNewBar').style.width = `${newPct}%`;
+
+        // Case type breakdown table
+        const tbody = document.getElementById('caseTypesTableBody');
+        const entries = Object.entries(stats.typeCounts).sort((a, b) => b[1] - a[1]);
+        tbody.innerHTML = entries.map(([type, count]) => {
+          const share = stats.totalCases > 0 ? Math.round((count / stats.totalCases) * 100) : 0;
+          return `
+            <tr>
+              <td class="py-2.5 pr-3 font-medium text-on-surface">${type}</td>
+              <td class="py-2.5 px-3 text-right font-bold text-primary">${count}</td>
+              <td class="py-2.5 pl-3">
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: ${share}%"></div>
+                  </div>
+                  <span class="text-xs text-on-surface-variant w-8 text-right">${share}%</span>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('') || '<tr><td colspan="3" class="py-4 text-center text-on-surface-variant">No cases recorded this month.</td></tr>';
+
+        // Line graph filter
+        renderFilterButtons();
+        const chartSubtitle = document.getElementById('chartRangeSubtitle');
+        if (activeFilter === 'day') {
+          chartSubtitle.textContent = `Daily total cases vs revisits/follow-ups — ${monthText}`;
+          renderLineGraph(stats.dailySeries);
+        } else if (activeFilter === 'week') {
+          chartSubtitle.textContent = `Weekly total cases vs revisits/follow-ups — ${monthText}`;
+          renderLineGraph(computeWeeklySeries(stats.dailySeries));
+        } else {
+          chartSubtitle.textContent = `Monthly total cases vs revisits/follow-ups — last 12 months ending ${monthText}`;
+          renderLineGraph(computeYearlyMonthlySeries(viewYear, viewMonth));
+        }
+      }
+
+      document.querySelectorAll('.an-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+
+      document.getElementById('anPrevMonthBtn').addEventListener('click', () => {
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        renderAll();
+      });
+
+      document.getElementById('anNextMonthBtn').addEventListener('click', () => {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderAll();
+      });
+
+      function renderRatingsSummary() {
+        const RATINGS_KEY = 'healingMindSessionRatings_v1';
+        const CATS = [
+          { key: 'overall', label: 'Overall Session' },
+          { key: 'problemAddressed', label: 'Problem Addressed Well' },
+          { key: 'listening', label: 'Listened & Empathy' },
+          { key: 'communication', label: 'Overall Communication' },
+          { key: 'videoQuality', label: 'Video Conference' },
+          { key: 'satisfaction', label: 'Satisfaction & Guidance' }
+        ];
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        let list = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(RATINGS_KEY));
+          if (Array.isArray(parsed)) list = parsed;
+        } catch (e) {}
+
+        const avgBadge = document.getElementById('fbSummaryAvgBadge');
+        const cntBadge = document.getElementById('fbSummaryCountBadge');
+        const barsEl = document.getElementById('fbCategoryBars');
+        const commentsEl = document.getElementById('fbRecentComments');
+        if (!avgBadge || !barsEl || !commentsEl) return;
+
+        cntBadge.textContent = `${list.length} review${list.length !== 1 ? 's' : ''}`;
+        if (!list.length) {
+          avgBadge.textContent = 'No ratings yet';
+          barsEl.innerHTML = '<p class="text-xs text-on-surface-variant italic">Category scores will appear here once clients submit post-session ratings.</p>';
+          commentsEl.innerHTML = '<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">No client feedback submitted yet.</div>';
+          return;
+        }
+
+        const overallAvg = list.reduce((s, r) => s + (Number(r.average) || 0), 0) / list.length;
+        avgBadge.textContent = `${overallAvg.toFixed(1)} / 5.0 ★`;
+
+        barsEl.innerHTML = CATS.map(c => {
+          const cAvg = list.reduce((s, r) => s + ((r.scores && Number(r.scores[c.key])) || 0), 0) / list.length;
+          const pct = Math.round((cAvg / 5) * 100);
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-on-surface">${c.label}</span>
+                <span class="text-amber-700 font-bold">${cAvg.toFixed(1)} / 5</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-amber-400 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        commentsEl.innerHTML = list.slice(0, 4).map(r => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-on-surface">${esc(r.clientName || 'Client')} <span class="text-slate-400 font-normal">&bull; ${esc(r.sessionDate)}</span></span>
+              <span class="font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">${Number(r.average).toFixed(1)} ★</span>
+            </div>
+            ${r.feedback ? `<p class="text-xs text-slate-700"><strong>Feedback:</strong> ${esc(r.feedback)}</p>` : ''}
+            ${r.suggestions ? `<p class="text-xs text-blue-900"><strong>Suggestion:</strong> ${esc(r.suggestions)}</p>` : ''}
+          </div>
+        `).join('');
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === SESSIONS_DB_KEY || e.key === 'upcomingAppointment') {
+          renderAll();
+        }
+        if (e.key === 'healingMindSessionRatings_v1') {
+          renderRatingsSummary();
+        }
+      });
+
+      renderAll();
+      renderRatingsSummary();
+    })();
+  </script>
+  <script src="../shared/therapist_theme.js"></script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

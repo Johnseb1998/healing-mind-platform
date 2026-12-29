@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Therapist Dashboard - Practice Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed-variant": "#454748", "on-primary": "#ffffff", "on-tertiary-container": "#cacbcc", "on-secondary-container": "#70040e", "surface-tint": "#1f5daf", error: "#ba1a1a", "on-background": "#330043", "tertiary-container": "#535657", "on-secondary": "#ffffff", tertiary: "#3c3f40", "outline-variant": "#c2c6d3", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#aac7ff", "tertiary-fixed": "#e1e3e4", surface: "#fff7fb", "surface-container": "#ffe6ff", "on-error-container": "#93000a", "secondary-fixed": "#ffdad7", "on-secondary-fixed-variant": "#8a1a1e", primary: "#003d7e", "surface-container-low": "#ffeffd", background: "#fff7fb", "on-surface": "#330043", "on-primary-fixed": "#001b3e", "secondary-fixed-dim": "#ffb3ae", "on-surface-variant": "#424751", "tertiary-fixed-dim": "#c5c7c8", "on-secondary-fixed": "#410004", "primary-fixed": "#d6e3ff", "inverse-on-surface": "#ffebfe", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "surface-container-high": "#fddfff", "on-error": "#ffffff", "inverse-primary": "#aac7ff", "surface-container-highest": "#fbd7ff", "primary-container": "#0d54a5", "surface-bright": "#fff7fb", "secondary-container": "#ff716b", "on-tertiary-fixed": "#191c1d", "surface-dim": "#f8cbff", "inverse-surface": "#54006c", secondary: "#ab3332", "on-primary-fixed-variant": "#00458d", "surface-variant": "#fbd7ff", "on-primary-container": "#b1cbff", outline: "#727783"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {base: "8px", md: "16px", "margin-mobile": "16px", sm: "8px", "margin-desktop": "40px", gutter: "24px", lg: "24px", xl: "48px", xs: "4px"}, fontFamily: {"headline-lg-mobile": ["Public Sans"], "display-lg": ["Public Sans"], "label-md": ["Public Sans"], "body-sm": ["Public Sans"], "label-sm": ["Public Sans"], "body-md": ["Public Sans"], "headline-md": ["Public Sans"], "headline-lg": ["Public Sans"], "body-lg": ["Public Sans"], headline: ["Public Sans"], display: ["Public Sans"], body: ["Public Sans"], label: ["Public Sans"]}, fontSize: {"headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "label-md": ["14px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "14px", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-lg": ["32px", {lineHeight: "40px", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}]}}}};</script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <script src="../shared/therapist_scope.js"></script>
+<script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar with Horizontal Tabs -->
+<header data-dynamic-header="true" class="bg-surface/95 dark:bg-surface-container-low text-primary docked full-width top-0 border-b border-outline-variant/25 shadow-sm z-40 sticky">
+<div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<img id="therapistHeaderAvatar" alt="Therapist" class="w-10 h-10 rounded-full object-cover shadow-sm border border-outline-variant" data-alt="A professional headshot of Mr. John, a therapist, with a warm and approachable smile, set against a clean, modern clinical background with soft, diffused white lighting. The overall aesthetic is tranquil and trustworthy, reflecting a minimalist medical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+<h1 class="font-headline-md text-xl text-primary font-bold">Healing Mind</h1>
+</div>
+
+<!-- Top Navigation Tabs (Desktop) -->
+<nav class="hidden md:flex items-center gap-1 lg:gap-2">
+<a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5 transition-colors whitespace-nowrap" href="code.html" aria-current="page">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+Schedule
+</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_start_meeting/code.html">
+<span class="material-symbols-outlined text-[20px]">video_call</span>
+Start Meeting
+</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_clients/code.html">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+Clients
+</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../practice_analytics/code.html">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+Analytics
+</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../daily_task_assignment_cbt_plan/code.html">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+Tasks
+</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+Psychometric Tools
+</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_daily_report/code.html">
+<span class="material-symbols-outlined text-[20px]">description</span>
+Daily Report
+</a>
+<a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_profile/code.html">
+<span class="material-symbols-outlined text-[20px]">person</span>
+Profile
+</a>
+</nav>
+
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="relative group">
+    <button aria-label="Menu" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors active:scale-95">
+        <span class="material-symbols-outlined">menu</span>
+    </button>
+    <div class="absolute right-0 top-full mt-1 w-48 bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-lg hidden group-hover:block z-50 overflow-hidden">
+        <div class="py-2 flex flex-col">
+            <a href="../therapist_settings/code.html" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">settings</span>Settings</a>
+            <a href="#" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">help</span>Help</a>
+            <div class="h-[1px] bg-outline-variant/30 my-1"></div>
+            <a href="../index.html" class="px-4 py-2 font-body-sm text-error hover:bg-error/10 flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">logout</span>Logout</a>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto p-margin-mobile md:px-6 md:py-8 w-full">
+<div class="mx-auto space-y-6">
+
+<!-- Welcome Hero Banner (Therapist Name + Image) -->
+<section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 md:p-8 shadow-lg">
+  <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+  <div class="pointer-events-none absolute -left-10 -bottom-20 w-56 h-56 rounded-full bg-sky-300/15 blur-2xl"></div>
+  <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+      <div class="relative flex-shrink-0">
+        <div class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/75 shadow-xl bg-white/15">
+          <img id="therapistHeroImage" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+        </div>
+        <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-green-400 border-[3px] border-[#0d54a5]" title="Online"></span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white">
+            <span class="material-symbols-outlined text-[14px]">verified</span>
+            Clinical Therapist Portal
+          </span>
+          <span id="therapistTodayDate" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-blue-50">--</span>
+        </div>
+        <h2 id="therapistWelcomeHeading" class="font-headline-lg text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Welcome back, Mr. John</h2>
+        <p class="text-sm sm:text-base text-blue-100 max-w-xl">Wishing you a calm and impactful day ahead. Review your monthly calendar, scheduled sessions, and client tasks below.</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 md:min-w-[260px]">
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-xl bg-white/15 px-3 py-2.5 text-center backdrop-blur-sm">
+          <span id="heroTotalSessions" class="block text-xl font-bold">0</span>
+          <span class="block text-[11px] text-blue-100">Sessions</span>
+        </div>
+        <div class="rounded-xl bg-white/15 px-3 py-2.5 text-center backdrop-blur-sm">
+          <span id="heroDoneSessions" class="block text-xl font-bold">0</span>
+          <span class="block text-[11px] text-blue-100">Done</span>
+        </div>
+        <div class="rounded-xl bg-white/15 px-3 py-2.5 text-center backdrop-blur-sm">
+          <span id="heroPendingSessions" class="block text-xl font-bold">0</span>
+          <span class="block text-[11px] text-blue-100">Pending</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="../therapist_start_meeting/code.html" class="w-full h-10 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-label-md text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">video_call</span>
+          Start Meeting (When Both Free)
+        </a>
+        <a href="../daily_task_assignment_cbt_plan/code.html" class="flex-1 h-10 px-4 rounded-lg bg-white text-primary hover:bg-blue-50 font-label-md text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">assignment_add</span>
+          Assign Tasks
+        </a>
+        <a href="../therapist_daily_report/code.html" class="flex-1 h-10 px-4 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white font-label-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">description</span>
+          Daily Report
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Therapist Monthly Calendar (Right Below Welcome Note) -->
+<section class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+  <div class="px-5 py-4 border-b border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined">calendar_month</span>
+      </div>
+      <div>
+        <h3 id="thCalMonthTitle" class="font-headline-md text-xl font-bold text-on-surface">December 2026</h3>
+        <p class="text-xs text-on-surface-variant">Monthly Calendar &bull; Sessions &amp; Kerala Govt. Holidays</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="thCalPrevBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant/60 bg-white hover:bg-surface-container-low flex items-center justify-center text-on-surface transition-colors" aria-label="Previous month">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+      <button id="thCalTodayBtn" type="button" class="h-9 px-3.5 rounded-lg border border-primary text-primary hover:bg-primary-fixed/40 text-xs font-bold transition-colors bg-white">
+        Today
+      </button>
+      <button id="thCalNextBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant/60 bg-white hover:bg-surface-container-low flex items-center justify-center text-on-surface transition-colors" aria-label="Next month">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="px-5 py-2.5 bg-slate-50 border-b border-outline-variant/20 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-700">
+    <span class="font-bold uppercase tracking-wider text-[10px] text-slate-500">Status:</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-100 border border-blue-500"></span>Slot Booked</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gray-100 border border-gray-400"></span>Empty Slots</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-orange-100 border border-orange-500"></span>Busy Day</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-green-100 border border-green-600"></span>New Booking</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-100 border border-red-400"></span>Holiday</span>
+  </div>
+
+  <!-- Split Grid: Left Calendar | Right Selected Date Appointments -->
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left: Monthly Calendar Grid -->
+    <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-outline-variant/30">
+      <!-- Weekday Header -->
+      <div class="grid grid-cols-7 bg-slate-100 border-b border-outline-variant/20 text-[11px] font-bold">
+        <div class="py-2 text-center text-red-700">SUN</div>
+        <div class="py-2 text-center text-slate-700">MON</div>
+        <div class="py-2 text-center text-slate-700">TUE</div>
+        <div class="py-2 text-center text-slate-700">WED</div>
+        <div class="py-2 text-center text-slate-700">THU</div>
+        <div class="py-2 text-center text-slate-700">FRI</div>
+        <div class="py-2 text-center text-slate-700">SAT</div>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div id="thCalendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 p-2.5 sm:p-4 bg-white">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Right: Session Info & List of Appointments for Clicked Date -->
+    <aside class="lg:col-span-5 bg-slate-50/40 flex flex-col">
+      <div class="px-4 py-3.5 border-b border-outline-variant/20 bg-white flex items-start justify-between gap-2">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-bold text-primary">Selected Date Appointments</p>
+          <h4 id="thApptPanelDate" class="font-headline-md text-base sm:text-lg font-bold text-on-surface mt-0.5">Select a date</h4>
+        </div>
+        <span id="thApptPanelBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap hidden">--</span>
+      </div>
+
+      <!-- Booked / Empty / Total Mini Summary -->
+      <div id="thApptStatsRow" class="grid grid-cols-3 gap-2 px-4 pt-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Slot-by-slot Appointments List -->
+      <div id="thApptListBody" class="p-4 space-y-2 max-h-[430px] overflow-y-auto flex-1">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Slot Color Key -->
+      <div class="px-4 py-2.5 bg-white border-t border-outline-variant/20 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500"></span>Booked</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-green-600"></span>New Booking</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-gray-300"></span>Empty</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500"></span>Holiday</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="mx-auto flex flex-col lg:flex-row gap-gutter">
+<div class="flex-1 space-y-gutter min-w-0">
+<!-- Section 1: Live Database-Synced Today's Sessions (Holiday-Aware) -->
+<section class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+  <div class="px-5 py-4 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-2 bg-white">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="font-headline-md text-xl font-bold text-on-surface">Today's Sessions</h3>
+        <span id="todaySessionsStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">--</span>
+      </div>
+      <p id="todaySessionsSubtitle" class="text-xs text-on-surface-variant mt-0.5">Live synced with database &mdash; updates automatically when any change occurs.</p>
+    </div>
+    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-green-50 text-green-800 border border-green-300">
+      <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+      Auto-Sync DB
+    </span>
+  </div>
+  <div id="todaySessionsList" class="p-4 space-y-2.5 max-h-[540px] overflow-y-auto bg-white">
+    <!-- Populated dynamically from localStorage.healingMindSessionsDB_v1 -->
+  </div>
+</section>
+
+<!-- Psychometric Tools Availability Overview (Faded Gray = Request to Admin) -->
+<section class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-visible">
+  <div class="px-5 py-4 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-2 bg-white rounded-t-2xl">
+    <div>
+      <h3 class="font-headline-md text-lg font-bold text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">psychology</span>
+        Psychometric Tools Availability
+      </h3>
+      <p class="text-xs text-on-surface-variant mt-0.5">Active tools are highlighted in green. Faded gray tools are unavailable — hover any locked tool to see request notice.</p>
+    </div>
+    <a href="../psychometric_assessments/code.html" class="h-9 px-3.5 rounded-lg bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap">
+      <span class="material-symbols-outlined text-[16px]">lock_open</span>Open Tools &amp; Request
+    </a>
+  </div>
+  <div id="thDashPsychGrid" class="p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 bg-slate-50/40 rounded-b-2xl"></div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Section 2: Analytics Card -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-background mb-md">Practice Overview</h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg h-full flex flex-col justify-between">
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Avg Daily Cases</p>
+<p class="font-display-lg text-display-lg text-on-surface">6.4</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Retention Rate</p>
+<p class="font-display-lg text-display-lg text-primary">92%</p>
+</div>
+<div class="col-span-2 mt-md pt-md border-t border-outline-variant flex justify-between items-center"><div class="flex flex-col"><p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Today's Slots</p><div class="flex gap-md"><div class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-label-md text-label-md text-on-surface">4 Booked</span></div><div class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full border border-outline-variant"></span><span class="font-label-md text-label-md text-on-surface-variant">2 Available</span></div></div></div><span class="material-symbols-outlined text-primary">event_available</span></div></div>
+<div>
+<div class="flex justify-between items-end mb-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Monthly Sessions</p>
+<p class="font-label-md text-label-md text-on-surface">+12% vs last month</p>
+</div>
+<!-- Mock Sparkline -->
+<div class="h-16 w-full flex items-end justify-between gap-1">
+<div class="w-full bg-surface-container h-[40%] rounded-t-sm"></div>
+<div class="w-full bg-surface-container h-[55%] rounded-t-sm"></div>
+<div class="w-full bg-surface-container h-[45%] rounded-t-sm"></div>
+<div class="w-full bg-surface-container h-[70%] rounded-t-sm"></div>
+<div class="w-full bg-surface-container h-[60%] rounded-t-sm"></div>
+<div class="w-full bg-surface-container h-[85%] rounded-t-sm"></div>
+<div class="w-full bg-primary/40 h-[100%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: To-Do List -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-background">To-Do List</h3>
+<span class="bg-error text-on-error font-label-sm text-label-sm px-2 py-0.5 rounded-full">1 Pending</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden h-full flex flex-col">
+<div class="flex-1 overflow-y-auto max-h-[400px] hide-scrollbar">
+    
+    <div class="bg-surface-container-low px-md py-sm font-label-md text-on-surface-variant border-b border-outline-variant">
+        Daily Tasks
+    </div>
+    <ul class="divide-y divide-outline-variant">
+        <!-- Task 1 -->
+        <li class="p-md flex items-start gap-md hover:bg-surface-container-low transition-colors min-h-[64px]">
+            <div class="mt-1 w-5 h-5 rounded-sm border-2 border-outline-variant flex-shrink-0 cursor-pointer hover:border-primary"></div>
+            <div class="flex-1">
+                <p class="font-label-md text-label-md text-on-surface mb-xs">Check daily assignments given to clients</p>
+            </div>
+        </li>
+        <!-- Task 2 -->
+        <li class="p-md flex items-start gap-md hover:bg-surface-container-low transition-colors min-h-[64px]">
+            <div class="mt-1 w-5 h-5 rounded-sm bg-primary border-2 border-primary flex-shrink-0 flex items-center justify-center text-on-primary">
+                <span class="material-symbols-outlined text-[14px]">check</span>
+            </div>
+            <div class="flex-1">
+                <p class="font-label-md text-label-md text-on-surface line-through text-on-surface-variant mb-xs">Check client assignment completions</p>
+            </div>
+        </li>
+        <!-- Task 3 -->
+        <li class="p-md flex items-start gap-md hover:bg-surface-container-low transition-colors min-h-[64px] bg-error-container/10">
+            <div class="mt-1 w-5 h-5 rounded-sm border-2 border-outline-variant flex-shrink-0 cursor-pointer hover:border-primary"></div>
+            <div class="flex-1">
+                <p class="font-label-md text-label-md text-on-surface mb-xs">Prepare and save all therapy notes</p>
+                <p class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">warning</span> Pending: Missing Case History
+                </p>
+            </div>
+            <button class="text-primary font-label-sm hover:underline font-bold px-3 py-1 bg-primary/10 rounded-full">Submit</button>
+        </li>
+        <!-- Task 4 -->
+        <li class="p-md flex items-start gap-md hover:bg-surface-container-low transition-colors min-h-[64px]">
+            <div class="mt-1 w-5 h-5 rounded-sm border-2 border-outline-variant flex-shrink-0 cursor-pointer hover:border-primary"></div>
+            <div class="flex-1">
+                <p class="font-label-md text-label-md text-on-surface mb-xs">Update daily blog</p>
+            </div>
+        </li>
+        <!-- Task 5 -->
+        <li class="p-md flex items-start gap-md hover:bg-surface-container-low transition-colors min-h-[64px]">
+            <div class="mt-1 w-5 h-5 rounded-sm border-2 border-outline-variant flex-shrink-0 cursor-pointer hover:border-primary"></div>
+            <div class="flex-1">
+                <p class="font-label-md text-label-md text-on-surface mb-xs">Practice self-healing techniques</p>
+            </div>
+        </li>
+        <!-- Task 6 -->
+        <li class="p-md flex items-start gap-md hover:bg-surface-container-low transition-colors min-h-[64px]">
+            <div class="mt-1 w-5 h-5 rounded-sm border-2 border-outline-variant flex-shrink-0 cursor-pointer hover:border-primary"></div>
+            <div class="flex-1">
+                <p class="font-label-md text-label-md text-on-surface mb-xs">Write on a psychosocial topic / Read new study</p>
+            </div>
+        </li>
+    </ul>
+
+    <div class="bg-surface-container-low px-md py-sm font-label-md text-on-surface-variant border-y border-outline-variant mt-2">
+        Monthly Tasks
+    </div>
+    <ul class="divide-y divide-outline-variant">
+        <!-- Task 7 -->
+        <li class="p-md flex items-start gap-md hover:bg-surface-container-low transition-colors min-h-[64px]">
+            <div class="mt-1 w-5 h-5 rounded-sm border-2 border-outline-variant flex-shrink-0 cursor-pointer hover:border-primary"></div>
+            <div class="flex-1">
+                <p class="font-label-md text-label-md text-on-surface mb-xs">Submit a report on a mental health study</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Due by month end</p>
+            </div>
+        </li>
+    </ul>
+
+</div>
+</div>
+</section>
+</div>
+</div> <!-- Closes flex-1 space-y-gutter min-w-0 -->
+
+<!-- Right Sidebar (Live Database-Synced Summary) -->
+<aside class="w-full lg:w-80 space-y-gutter shrink-0">
+    <!-- Today's Session Summary -->
+    <section class="bg-surface-container-lowest border border-outline-variant/50 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+            <div>
+                <h3 class="font-headline-md text-lg font-bold text-on-background">Today's Session Summary</h3>
+                <p id="summaryDayLabel" class="text-[11px] text-on-surface-variant">Synced with Database</p>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" title="Live sync active"></span>
+        </div>
+
+        <div id="summaryDayNotice" class="hidden mb-3 rounded-lg bg-red-50 border border-red-300 px-3 py-2 text-xs text-red-800 font-semibold"></div>
+
+        <!-- Big Total Sessions Banner -->
+        <div class="rounded-xl bg-primary/5 border border-primary/20 p-3.5 mb-4 flex items-center justify-between">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-primary">Total Sessions</p>
+                <p id="todaySummaryTotal" class="text-3xl font-bold text-primary leading-tight">0</p>
+            </div>
+            <span class="material-symbols-outlined text-3xl text-primary/70">event_note</span>
+        </div>
+
+        <!-- Breakdown Counts -->
+        <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between rounded-lg bg-yellow-50 border border-yellow-200 px-3 py-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                    <span class="font-medium text-yellow-950">Pending</span>
+                </div>
+                <span id="todaySummaryPending" class="font-bold text-yellow-900">0</span>
+            </div>
+            <div class="flex items-center justify-between rounded-lg bg-blue-50 border border-blue-200 px-3 py-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                    <span class="font-medium text-blue-950">On Going</span>
+                </div>
+                <span id="todaySummaryOngoing" class="font-bold text-blue-900">0</span>
+            </div>
+            <div class="flex items-center justify-between rounded-lg bg-green-50 border border-green-200 px-3 py-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                    <span class="font-medium text-green-950">Completed</span>
+                </div>
+                <span id="todaySummaryCompleted" class="font-bold text-green-900">0</span>
+            </div>
+            <div class="flex items-center justify-between rounded-lg bg-gray-100 border border-gray-300 px-3 py-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-gray-400"></span>
+                    <span class="font-medium text-gray-800">Empty Slots</span>
+                </div>
+                <span id="todaySummaryEmpty" class="font-bold text-gray-800">0</span>
+            </div>
+        </div>
+
+        <!-- Completion Progress Bar -->
+        <div class="mt-4 pt-3 border-t border-outline-variant/20">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-on-surface-variant mb-1">
+                <span>Completion Progress</span>
+                <span id="todaySummaryPct">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-gray-200 overflow-hidden">
+                <div id="todaySummaryBar" class="h-full bg-green-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="dbLastSyncedText" class="text-[10px] text-on-surface-variant mt-2 text-right">Last synced: just now</p>
+        </div>
+    </section>
+
+    <!-- Live Monthly Summary Card -->
+    <section class="bg-surface-container-lowest border border-outline-variant/50 rounded-2xl p-5 shadow-sm">
+        <h3 id="monthlySummaryTitle" class="font-headline-md text-base font-bold text-on-background mb-3">Monthly Summary</h3>
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+            <div class="rounded-lg bg-blue-50 border border-blue-200 p-2.5">
+                <span id="monthWorkingCount" class="block text-xl font-bold text-blue-800">0</span>
+                <span class="block text-[10px] font-bold uppercase text-blue-700">Booked Days</span>
+            </div>
+            <div class="rounded-lg bg-orange-50 border border-orange-200 p-2.5">
+                <span id="monthBusyCount" class="block text-xl font-bold text-orange-800">0</span>
+                <span class="block text-[10px] font-bold uppercase text-orange-700">Busy Days</span>
+            </div>
+            <div class="rounded-lg bg-gray-100 border border-gray-300 p-2.5">
+                <span id="monthEmptyCount" class="block text-xl font-bold text-gray-800">0</span>
+                <span class="block text-[10px] font-bold uppercase text-gray-600">Empty Days</span>
+            </div>
+            <div class="rounded-lg bg-red-50 border border-red-200 p-2.5">
+                <span id="monthHolidayCount" class="block text-xl font-bold text-red-800">0</span>
+                <span class="block text-[10px] font-bold uppercase text-red-700">Holidays</span>
+            </div>
+        </div>
+    </section>
+</aside>
+</div> <!-- Closes flex flex-col lg:flex-row gap-gutter -->
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface dark:bg-surface-container-low shadow-md">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-3 py-1 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-sm text-[10px] mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90" href="../therapist_start_meeting/code.html">
+<span class="material-symbols-outlined">video_call</span>
+<span class="font-label-sm text-[10px] mt-1">Meet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90" href="../therapist_clients/code.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-[10px] mt-1">Clients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90" href="../practice_analytics/code.html">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-sm text-label-sm mt-1">Analytics</span>
+</a>
+
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90" href="../daily_task_assignment_cbt_plan/code.html">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90" href="../therapist_daily_report/code.html">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-[10px] mt-1">Report</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90" href="../therapist_profile/code.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    
+    <!-- Daily Report Modal -->
+    <div id="dailyReportModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-surface rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-outline-variant">
+            <div class="p-6 border-b border-outline-variant flex justify-between items-center sticky top-0 bg-surface z-10">
+                <h2 class="font-headline-sm text-headline-sm text-on-surface">Submit Daily Report</h2>
+                <button onclick="document.getElementById('dailyReportModal').classList.add('hidden')" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container text-on-surface-variant transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form class="p-6 space-y-6" onsubmit="event.preventDefault(); alert('Daily Report Submitted!'); document.getElementById('dailyReportModal').classList.add('hidden');">
+    
+    <!-- Session Reports Section -->
+    <div>
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Session Reports</h3>
+            <span class="font-label-sm text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-full">2/12 Sessions Logged</span>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Session 1 Card -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3 border-b border-outline-variant pb-2">
+                    <h4 class="font-label-lg text-on-surface">Session 1 (Sarah J.)</h4>
+                    <span class="material-symbols-outlined text-outline hover:text-error cursor-pointer text-sm">delete</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Diagnosis -->
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Diagnosis</label>
+                        <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none text-sm">
+                            <option value="">Select diagnosis</option>
+                            <option value="anxiety" selected>Anxiety Disorder</option>
+                            <option value="depression">Depression</option>
+                            <option value="ptsd">PTSD</option>
+                            <option value="adhd">ADHD</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <!-- Therapeutic Approach -->
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Therapeutic Approach</label>
+                        <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none text-sm">
+                            <option value="">Select approach</option>
+                            <option value="cbt" selected>CBT (Cognitive Behavioral Therapy)</option>
+                            <option value="dbt">DBT</option>
+                            <option value="act">ACT</option>
+                            <option value="humanistic">Humanistic</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <!-- Homework & Tasks -->
+                    <div class="md:col-span-2">
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Homework & Tasks Given</label>
+                        <textarea rows="2" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none resize-none text-sm">Completed thought diary for 3 days.</textarea>
+                    </div>
+                    <!-- Revisit Schedule -->
+                    <div class="md:col-span-2">
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Next Revisit Schedule</label>
+                        <input type="text" value="Next week, Thursday 10:00 AM" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session 2 Card (Empty) -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3 border-b border-outline-variant pb-2">
+                    <h4 class="font-label-lg text-on-surface">Session 2</h4>
+                    <span class="material-symbols-outlined text-outline hover:text-error cursor-pointer text-sm">delete</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Diagnosis -->
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Diagnosis</label>
+                        <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none text-sm">
+                            <option value="">Select diagnosis</option>
+                            <option value="anxiety">Anxiety Disorder</option>
+                            <option value="depression">Depression</option>
+                            <option value="ptsd">PTSD</option>
+                            <option value="adhd">ADHD</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <!-- Therapeutic Approach -->
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Therapeutic Approach</label>
+                        <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none text-sm">
+                            <option value="">Select approach</option>
+                            <option value="cbt">CBT (Cognitive Behavioral Therapy)</option>
+                            <option value="dbt">DBT</option>
+                            <option value="act">ACT</option>
+                            <option value="humanistic">Humanistic</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <!-- Homework & Tasks -->
+                    <div class="md:col-span-2">
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Homework & Tasks Given</label>
+                        <textarea rows="2" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none resize-none text-sm" placeholder="Enter tasks or exercises..."></textarea>
+                    </div>
+                    <!-- Revisit Schedule -->
+                    <div class="md:col-span-2">
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Next Revisit Schedule</label>
+                        <input type="text" placeholder="e.g., Next week, Tuesday 4 PM" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none text-sm">
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="w-full py-2 border border-dashed border-primary text-primary rounded-lg flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors">
+                <span class="material-symbols-outlined text-sm">add</span> Add Another Session
+            </button>
+        </div>
+    </div>
+
+    <!-- Daily Summary Section -->
+    <div class="pt-4 border-t border-outline-variant">
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Daily Summary</h3>
+        <label class="block font-label-sm text-on-surface-variant mb-2 flex justify-between">
+            <span>Write about the day (Max 500 words)</span>
+            <span>0/500 words</span>
+        </label>
+        <textarea rows="4" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none resize-none" placeholder="Briefly reflect on today's sessions, challenges, or notable observations..."></textarea>
+    </div>
+
+    <div class="pt-4 flex justify-end gap-3 border-t border-outline-variant">
+        <button type="button" onclick="document.getElementById('dailyReportModal').classList.add('hidden')" class="px-6 py-2 rounded-full font-label-md text-primary hover:bg-primary/10 transition-colors">Cancel</button>
+        <button type="submit" class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity shadow-sm">Submit Final Report</button>
+    </div>
+</form>
+        </div>
+    </div>
+
+    <!-- Client Details Modal -->
+    <div id="clientDetailsModal" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-surface rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col border border-outline-variant">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface shrink-0">
+                <div>
+                    <h2 id="modalClientName" class="font-headline-sm text-headline-sm text-on-surface">Client Details</h2>
+                    <p class="font-body-sm text-on-surface-variant">Session Information and Reports</p>
+                </div>
+                <button onclick="document.getElementById('clientDetailsModal').classList.add('hidden')" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container text-on-surface-variant transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex border-b border-outline-variant px-6 bg-surface shrink-0 overflow-x-auto hide-scrollbar">
+                <button onclick="switchTab('tab-case-history')" id="btn-case-history" class="client-tab-btn font-label-md text-primary border-b-2 border-primary py-3 px-4 shrink-0 transition-colors">Case History</button>
+                <button onclick="switchTab('tab-mse')" id="btn-mse" class="client-tab-btn font-label-md text-on-surface-variant border-b-2 border-transparent hover:text-primary py-3 px-4 shrink-0 transition-colors">MSE</button>
+                <button onclick="switchTab('tab-assessment')" id="btn-assessment" class="client-tab-btn font-label-md text-on-surface-variant border-b-2 border-transparent hover:text-primary py-3 px-4 shrink-0 transition-colors">Assessment Test</button>
+                <button onclick="switchTab('tab-therapy')" id="btn-therapy" class="client-tab-btn font-label-md text-on-surface-variant border-b-2 border-transparent hover:text-primary py-3 px-4 shrink-0 transition-colors">Therapy Report</button>
+            </div>
+
+            <!-- Modal Content Area -->
+            <div class="p-6 overflow-y-auto flex-1 bg-surface-container-lowest">
+                <!-- Case History Tab -->
+                <div id="tab-case-history" class="client-tab-content block space-y-4">
+                    <h3 class="font-label-lg text-on-surface">Case History</h3>
+                    <textarea rows="6" class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none resize-none" placeholder="Enter new case history details..."></textarea>
+                    <div class="flex justify-end">
+                        <button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-sm">Save Case History</button>
+                    </div>
+                </div>
+
+                <!-- MSE Tab -->
+                <div id="tab-mse" class="client-tab-content hidden space-y-4">
+                    <h3 class="font-label-lg text-on-surface">Mental Status Examination (MSE)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-label-sm text-on-surface-variant mb-1">Appearance</label>
+                            <input type="text" class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-on-surface-variant mb-1">Behavior</label>
+                            <input type="text" class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-sm text-on-surface-variant mb-1">Mood & Affect</label>
+                            <textarea rows="2" class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2 resize-none"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-sm text-on-surface-variant mb-1">Cognition & Insight</label>
+                            <textarea rows="2" class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2 resize-none"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-4">
+                        <button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-sm">Save MSE</button>
+                    </div>
+                </div>
+
+                <!-- Assessment Test Tab -->
+                <div id="tab-assessment" class="client-tab-content hidden space-y-4">
+                    <h3 class="font-label-lg text-on-surface">Assessment Test Report</h3>
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Test Name</label>
+                        <select class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2 mb-4">
+                            <option>BDI (Beck Depression Inventory)</option>
+                            <option>BAI (Beck Anxiety Inventory)</option>
+                            <option>PHQ-9</option>
+                            <option>GAD-7</option>
+                            <option>Other</option>
+                        </select>
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Test Results / Notes</label>
+                        <textarea rows="4" class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2 resize-none"></textarea>
+                    </div>
+                    <div class="flex justify-end mt-4">
+                        <button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-sm">Save Assessment</button>
+                    </div>
+                </div>
+
+                <!-- Therapy Report Tab -->
+                <div id="tab-therapy" class="client-tab-content hidden space-y-4">
+                    <h3 class="font-label-lg text-on-surface">Therapy Report (Current Session)</h3>
+                    <textarea rows="6" class="w-full bg-surface border border-outline-variant rounded-md px-3 py-2 text-on-surface focus:border-primary focus:outline-none resize-none" placeholder="Enter session notes, progress, and therapy report..."></textarea>
+                    <div class="flex justify-end">
+                        <button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-sm">Save Therapy Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openClientModal(clientName) {
+            if (window.HealingMindScope && !window.HealingMindScope.isOwnClient(clientName) && clientName !== 'Client Booking') {
+                alert('Access Restricted: You can only view details for your own assigned clients.');
+                return;
+            }
+            document.getElementById('modalClientName').innerText = clientName + ' - Session Details';
+            document.getElementById('clientDetailsModal').classList.remove('hidden');
+            // reset to first tab
+            switchTab('tab-case-history');
+        }
+
+        function switchTab(tabId) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.client-tab-content');
+            contents.forEach(c => {
+                c.classList.remove('block');
+                c.classList.add('hidden');
+            });
+
+            // Reset all buttons
+            const btns = document.querySelectorAll('.client-tab-btn');
+            btns.forEach(b => {
+                b.classList.remove('text-primary', 'border-primary');
+                b.classList.add('text-on-surface-variant', 'border-transparent');
+            });
+
+            // Show active content
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+
+            // Style active button
+            const activeBtn = document.getElementById(tabId.replace('tab-', 'btn-'));
+            activeBtn.classList.remove('text-on-surface-variant', 'border-transparent');
+            activeBtn.classList.add('text-primary', 'border-primary');
+        }
+
+        // Dynamic Therapist Welcome Hero & Monthly Calendar
+        (function () {
+            const MONTH_NAMES = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+            const KERALA_HOLIDAYS = {
+                '2026-01-02': 'Mannam Jayanthi',
+                '2026-01-26': 'Republic Day',
+                '2026-03-20': 'Id-ul-Fitr (Ramzan)*',
+                '2026-04-02': 'Maundy Thursday',
+                '2026-04-03': 'Good Friday',
+                '2026-04-14': 'Dr. B. R. Ambedkar Jayanthi',
+                '2026-04-15': 'Vishu',
+                '2026-05-01': 'May Day',
+                '2026-05-27': "Id-ul-Ad'ha (Bakrid)*",
+                '2026-06-25': 'Muharram*',
+                '2026-08-12': 'Karkadaka Vavu',
+                '2026-08-15': 'Independence Day',
+                '2026-08-25': 'Milad-i-Sherif*',
+                '2026-08-26': 'First Onam',
+                '2026-08-27': 'Thiruvonam',
+                '2026-08-28': 'Fourth Onam / Sree Narayana Guru Jayanthi',
+                '2026-09-21': 'Sree Narayana Guru Samadhi',
+                '2026-10-02': 'Gandhi Jayanthi',
+                '2026-10-20': 'Mahanavami',
+                '2026-10-21': 'Vijayadasami',
+                '2026-12-25': 'Christmas',
+                '2027-01-02': 'Mannam Jayanthi',
+                '2027-01-26': 'Republic Day',
+                '2027-03-06': 'Maha Sivarathri',
+                '2027-03-10': 'Id-ul-Fitr (Ramzan)*',
+                '2027-03-25': 'Maundy Thursday',
+                '2027-03-26': 'Good Friday',
+                '2027-04-14': 'Dr. B. R. Ambedkar Jayanthi',
+                '2027-04-15': 'Vishu',
+                '2027-05-01': 'May Day',
+                '2027-05-17': "Id-ul-Ad'ha (Bakrid)*",
+                '2027-06-15': 'Muharram*',
+                '2027-08-02': 'Karkadaka Vavu',
+                '2027-08-15': 'Independence Day',
+                '2027-08-24': 'Sreekrishna Jayanthi',
+                '2027-08-28': 'Ayyankali Jayanthi',
+                '2027-09-13': 'Third Onam',
+                '2027-09-14': 'Fourth Onam',
+                '2027-09-15': 'Sree Narayana Guru Jayanthi',
+                '2027-09-22': 'Sree Narayana Guru Samadhi',
+                '2027-10-02': 'Mahatma Gandhi Jayanthi',
+                '2027-10-28': 'Deepavali',
+                '2027-12-25': 'Christmas'
+            };
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+            function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+            function parseISO(s) {
+                const [y, m, d] = s.split('-').map(Number);
+                return new Date(y, m - 1, d);
+            }
+            function isSecondSat(d) {
+                return d.getDay() === 6 && d.getDate() >= 8 && d.getDate() <= 14;
+            }
+            function getHoliday(d) {
+                const iso = toISO(d);
+                if (KERALA_HOLIDAYS[iso]) return KERALA_HOLIDAYS[iso];
+                if (isSecondSat(d)) return 'Second Saturday (Govt. Holiday)';
+                if (d.getDay() === 0) return 'Sunday (Weekly Holiday)';
+                return null;
+            }
+            function getBookedAppt() {
+                try {
+                    const raw = localStorage.getItem('upcomingAppointment');
+                    if (!raw) return null;
+                    const appt = JSON.parse(raw);
+                    if (!appt) return null;
+                    if (!appt.dateISO && appt.date) {
+                        const m = String(appt.date).match(/\d+/);
+                        if (m) {
+                            const t = new Date();
+                            appt.dateISO = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(parseInt(m[0], 10))}`;
+                        }
+                    }
+                    return appt;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            const now = new Date();
+            now.setHours(0, 0, 0, 0);
+            const todayISO = toISO(now);
+            let viewYear = now.getFullYear();
+            let viewMonth = now.getMonth();
+            let selectedISO = todayISO;
+
+            // Dynamic Therapist Name & Greeting
+            const loggedInId = localStorage.getItem('loggedInUser');
+            let users = {};
+            try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+            const activeUser = loggedInId ? users[loggedInId] : null;
+            const rawName = (activeUser && activeUser.name) ? activeUser.name.trim() : 'John';
+            const displayName = rawName.toLowerCase().startsWith('mr') || rawName.toLowerCase().startsWith('dr') || rawName.toLowerCase().startsWith('ms')
+                ? rawName
+                : (rawName.charAt(0).toUpperCase() + rawName.slice(1));
+
+            const hr = new Date().getHours();
+            const greeting = hr < 12 ? 'Good morning' : (hr < 17 ? 'Good afternoon' : 'Good evening');
+            const headingEl = document.getElementById('therapistWelcomeHeading');
+            if (headingEl) headingEl.textContent = `${greeting}, ${displayName}`;
+
+            const todayDateEl = document.getElementById('therapistTodayDate');
+            if (todayDateEl) {
+                todayDateEl.textContent = new Date().toLocaleDateString('en-US', {
+                    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+                });
+            }
+
+            if (activeUser && activeUser.profilePhoto && activeUser.profilePhotoStatus === 'approved') {
+                const heroImg = document.getElementById('therapistHeroImage');
+                const hdrImg = document.getElementById('therapistHeaderAvatar');
+                if (heroImg) heroImg.src = activeUser.profilePhoto;
+                if (hdrImg) hdrImg.src = activeUser.profilePhoto;
+            }
+
+            // Calendar & Right-Hand Appointments Panel Rendering
+            const titleEl = document.getElementById('thCalMonthTitle');
+            const gridEl = document.getElementById('thCalendarGrid');
+            const apptPanelDate = document.getElementById('thApptPanelDate');
+            const apptPanelBadge = document.getElementById('thApptPanelBadge');
+            const apptStatsRow = document.getElementById('thApptStatsRow');
+            const apptListBody = document.getElementById('thApptListBody');
+
+            const DAY_TIME_SLOTS = [
+                '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+                '02:00 PM', '03:00 PM', '04:00 PM'
+            ];
+            // STRICT PER-THERAPIST ISOLATION: Only show this therapist's own clients
+            const MOCK_CLIENTS = (window.HealingMindScope && window.HealingMindScope.getOwnClients().length >= 0)
+                ? window.HealingMindScope.getOwnClients().map(c => ({ name: c.name, type: c.type || 'Follow-up Session' }))
+                : [];
+
+            function hashStr(str) {
+                let h = 0;
+                for (let i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i);
+                return Math.abs(h);
+            }
+
+            const SESSIONS_DB_KEY = 'healingMindSessionsDB_v1';
+
+            function loadSessionsDB() {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(SESSIONS_DB_KEY));
+                    return parsed && typeof parsed === 'object' ? parsed : {};
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function saveSessionsDB(db) {
+                localStorage.setItem(SESSIONS_DB_KEY, JSON.stringify(db));
+            }
+
+            function buildDefaultSlotsForDate(iso) {
+                const seed = hashStr(iso);
+                const mode = seed % 5;
+                return DAY_TIME_SLOTS.map((time, idx) => {
+                    if (!MOCK_CLIENTS.length) {
+                        return { time, state: 'empty', clientName: null, sessionType: 'Available for booking', label: 'Empty Slot' };
+                    }
+                    let booked = false;
+                    if (mode === 0) booked = idx !== (seed % DAY_TIME_SLOTS.length) || (seed % 2 === 0);
+                    else if (mode === 1) booked = (idx === seed % DAY_TIME_SLOTS.length) && (seed % 2 === 0);
+                    else booked = ((seed + idx * 3) % 2 === 0);
+
+                    if (booked) {
+                        const c = MOCK_CLIENTS[(seed + idx) % MOCK_CLIENTS.length];
+                        const statusLabel = iso < todayISO ? 'Completed' : (iso === todayISO && idx < 2 ? 'Completed' : (iso === todayISO && idx === 2 ? 'On Going' : 'Pending'));
+                        return {
+                            time,
+                            state: 'booked',
+                            clientName: c.name,
+                            sessionType: c.type,
+                            label: statusLabel
+                        };
+                    }
+                    return {
+                        time,
+                        state: 'empty',
+                        clientName: null,
+                        sessionType: 'Available for booking',
+                        label: 'Empty Slot'
+                    };
+                });
+            }
+
+            function getTherapistLeaveForDate(iso, dateObj) {
+                try {
+                    const leaves = JSON.parse(localStorage.getItem('healingMindTherapistLeaves_v1')) || [];
+                    const found = leaves.find(l => l.date === iso);
+                    if (found) return `On Leave: ${found.type || 'Leave'}`;
+                } catch (e) {}
+                try {
+                    const st = JSON.parse(localStorage.getItem('healingMindTherapistSettings_v1'));
+                    if (st && Array.isArray(st.weeklyOffDays) && st.weeklyOffDays.includes(dateObj.getDay())) {
+                        return 'Weekly Off Day';
+                    }
+                } catch (e) {}
+                return null;
+            }
+
+            function getDaySchedule(iso) {
+                const d = parseISO(iso);
+                const customLeave = getTherapistLeaveForDate(iso, d);
+                const holiday = customLeave || getHoliday(d);
+                const appt = getBookedAppt();
+                const hasNewBooking = !!(appt && appt.dateISO === iso);
+                const db = loadSessionsDB();
+                const savedSlots = Array.isArray(db[iso]) ? db[iso] : null;
+
+                if (customLeave && !hasNewBooking) {
+                    return { status: 'holiday', holiday: customLeave, slots: [], bookedCount: 0, emptyCount: 0, pendingCount: 0, ongoingCount: 0, completedCount: 0, hasNewBooking: false };
+                }
+
+                if (holiday && !hasNewBooking && !savedSlots) {
+                    return { status: 'holiday', holiday, slots: [], bookedCount: 0, emptyCount: 0, pendingCount: 0, ongoingCount: 0, completedCount: 0, hasNewBooking: false };
+                }
+
+                const rawSlots = (savedSlots ? savedSlots.map(s => ({ ...s })) : buildDefaultSlotsForDate(iso));
+                // Hide any slot belonging to another therapist's client (treat as empty/private)
+                const slots = rawSlots.map(s => {
+                    if ((s.state === 'booked' || s.state === 'new_booking') && s.clientName && s.clientName !== 'Client Booking' && window.HealingMindScope && !window.HealingMindScope.isOwnClient(s.clientName)) {
+                        return { time: s.time, state: 'empty', clientName: null, sessionType: 'Available for booking', label: 'Empty Slot' };
+                    }
+                    return s;
+                });
+
+                // Overlay live client booking from upcomingAppointment
+                if (hasNewBooking) {
+                    const existingIdx = slots.findIndex(s => s.time === appt.time);
+                    const liveEntry = {
+                        time: appt.time,
+                        state: 'new_booking',
+                        clientName: 'Client Booking',
+                        sessionType: `Confirmed (${appt.therapist})`,
+                        label: 'Pending'
+                    };
+                    if (existingIdx >= 0) {
+                        const prevLabel = slots[existingIdx].label;
+                        if (slots[existingIdx].state === 'new_booking' && (prevLabel === 'Completed' || prevLabel === 'On Going')) {
+                            liveEntry.label = prevLabel;
+                        }
+                        slots[existingIdx] = liveEntry;
+                    } else {
+                        slots.push(liveEntry);
+                    }
+                }
+
+                const bookedSlots = slots.filter(s => s.state === 'booked' || s.state === 'new_booking');
+                const bookedCount = bookedSlots.length;
+                const emptyCount = slots.filter(s => s.state === 'empty').length;
+                const completedCount = bookedSlots.filter(s => s.label === 'Completed').length;
+                const ongoingCount = bookedSlots.filter(s => s.label === 'On Going').length;
+                const pendingCount = bookedSlots.filter(s => s.label !== 'Completed' && s.label !== 'On Going').length;
+
+                let status = 'booked';
+                if (hasNewBooking) status = 'new_booking';
+                else if (bookedCount >= 6) status = 'busy';
+                else if (bookedCount <= 1) status = 'empty';
+
+                return { status, holiday, slots, bookedCount, emptyCount, pendingCount, ongoingCount, completedCount, hasNewBooking };
+            }
+
+            function mutateSlotInDB(iso, time, updater) {
+                const db = loadSessionsDB();
+                if (!Array.isArray(db[iso])) {
+                    db[iso] = getDaySchedule(iso).slots.map(s => ({ ...s }));
+                }
+                const idx = db[iso].findIndex(s => s.time === time);
+                if (idx === -1) return;
+                db[iso][idx] = updater({ ...db[iso][idx] });
+                saveSessionsDB(db);
+                refreshAllDashboardViews();
+            }
+
+            function updateSlotStatus(iso, time, newLabel) {
+                mutateSlotInDB(iso, time, (slot) => ({ ...slot, label: newLabel }));
+            }
+
+            function cancelSlot(iso, time) {
+                if (!window.confirm(`Free the ${time} slot?`)) return;
+                const appt = getBookedAppt();
+                if (appt && appt.dateISO === iso && appt.time === time) {
+                    localStorage.removeItem('upcomingAppointment');
+                    localStorage.setItem('isFollowUpState', 'false');
+                }
+                mutateSlotInDB(iso, time, (slot) => ({
+                    time: slot.time,
+                    state: 'empty',
+                    clientName: null,
+                    sessionType: 'Available for booking',
+                    label: 'Empty Slot'
+                }));
+            }
+
+            function bookEmptySlot(iso, time) {
+                const clientName = window.prompt(`Enter client name for ${time}:`, 'New Client');
+                if (!clientName || !clientName.trim()) return;
+                const sessionType = window.prompt('Session type:', 'Standard Session') || 'Standard Session';
+                mutateSlotInDB(iso, time, (slot) => ({
+                    time: slot.time,
+                    state: 'booked',
+                    clientName: clientName.trim(),
+                    sessionType: sessionType.trim(),
+                    label: 'Pending'
+                }));
+            }
+
+            function renderTodaySessionsAndSidebar() {
+                const listEl = document.getElementById('todaySessionsList');
+                const statusBadge = document.getElementById('todaySessionsStatusBadge');
+                const subtitleEl = document.getElementById('todaySessionsSubtitle');
+                const sumTotal = document.getElementById('todaySummaryTotal');
+                const sumPending = document.getElementById('todaySummaryPending');
+                const sumOngoing = document.getElementById('todaySummaryOngoing');
+                const sumCompleted = document.getElementById('todaySummaryCompleted');
+                const sumEmpty = document.getElementById('todaySummaryEmpty');
+                const sumPct = document.getElementById('todaySummaryPct');
+                const sumBar = document.getElementById('todaySummaryBar');
+                const sumDayLabel = document.getElementById('summaryDayLabel');
+                const sumDayNotice = document.getElementById('summaryDayNotice');
+                const dbSyncEl = document.getElementById('dbLastSyncedText');
+                const heroTotal = document.getElementById('heroTotalSessions');
+                const heroDone = document.getElementById('heroDoneSessions');
+                const heroPending = document.getElementById('heroPendingSessions');
+
+                const info = getDaySchedule(todayISO);
+                const todayReadable = now.toLocaleDateString('en-US', {
+                    weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+                });
+                if (sumDayLabel) sumDayLabel.textContent = todayReadable;
+
+                // Update Hero KPI counters + Right-hand summary
+                if (heroTotal) heroTotal.textContent = info.bookedCount;
+                if (heroDone) heroDone.textContent = info.completedCount;
+                if (heroPending) heroPending.textContent = info.pendingCount + info.ongoingCount;
+                if (sumTotal) sumTotal.textContent = info.bookedCount;
+                if (sumPending) sumPending.textContent = info.pendingCount;
+                if (sumOngoing) sumOngoing.textContent = info.ongoingCount;
+                if (sumCompleted) sumCompleted.textContent = info.completedCount;
+                if (sumEmpty) sumEmpty.textContent = info.emptyCount;
+
+                const pct = info.bookedCount > 0 ? Math.round((info.completedCount / info.bookedCount) * 100) : 0;
+                if (sumPct) sumPct.textContent = `${pct}%`;
+                if (sumBar) sumBar.style.width = `${pct}%`;
+                if (dbSyncEl) {
+                    dbSyncEl.textContent = `Last synced: ${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+                }
+
+                if (!listEl) return;
+
+                if (info.status === 'holiday') {
+                    if (statusBadge) {
+                        statusBadge.textContent = 'Holiday — No Sessions';
+                        statusBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300';
+                    }
+                    if (subtitleEl) subtitleEl.textContent = `${todayReadable} is a closed holiday (${info.holiday}).`;
+                    if (sumDayNotice) {
+                        sumDayNotice.textContent = `Holiday Today: ${info.holiday} — No sessions scheduled.`;
+                        sumDayNotice.classList.remove('hidden');
+                    }
+                    listEl.innerHTML = `
+                        <div class="rounded-xl bg-red-50 border-2 border-red-300 p-8 text-center">
+                            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-3xl">beach_access</span>
+                            </div>
+                            <h4 class="font-headline-md text-xl font-bold text-red-900">Holiday — No Sessions Today</h4>
+                            <p class="text-sm text-red-700 mt-1">${info.holiday}</p>
+                            <p class="text-xs text-slate-600 mt-3">Click any working day on the calendar above to inspect upcoming sessions.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (sumDayNotice) sumDayNotice.classList.add('hidden');
+                if (statusBadge) {
+                    const labelMap = {
+                        new_booking: ['New Booking Today', 'bg-green-100 text-green-800 border border-green-300'],
+                        busy: ['Busy Day', 'bg-orange-100 text-orange-800 border border-orange-300'],
+                        empty: ['Light / Open Day', 'bg-gray-200 text-gray-800 border border-gray-300'],
+                        booked: ['Working Day', 'bg-blue-100 text-blue-800 border border-blue-300']
+                    };
+                    const [txt, cls] = labelMap[info.status] || labelMap.booked;
+                    statusBadge.textContent = txt;
+                    statusBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full ${cls}`;
+                }
+                if (subtitleEl) subtitleEl.textContent = `${todayReadable} — ${info.bookedCount} booked, ${info.emptyCount} empty slot(s). Live DB auto-updates on any change.`;
+
+                listEl.innerHTML = info.slots.map(s => {
+                    const lunch = s.time === '02:00 PM'
+                        ? `<div class="rounded-lg bg-amber-50 border border-dashed border-amber-300 px-3 py-2 text-xs font-semibold text-amber-800 flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">restaurant</span>01:00 PM – 02:00 PM &bull; Lunch Break</div>`
+                        : '';
+
+                    if (s.state === 'empty') {
+                        return `${lunch}
+                            <div class="rounded-xl bg-gray-50 border border-dashed border-gray-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-gray-100 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="font-mono text-xs font-bold text-gray-600 w-20">${s.time}</span>
+                                    <span class="text-sm font-medium text-gray-600">Empty Slot &mdash; Available</span>
+                                </div>
+                                <button type="button" data-book-time="${s.time}" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-primary text-primary hover:bg-primary hover:text-white transition-colors">+ Book Slot</button>
+                            </div>`;
+                    }
+
+                    const safeClient = String(s.clientName || '').replace(/'/g, "\\'");
+                    const isCompleted = s.label === 'Completed';
+                    const isOngoing = s.label === 'On Going';
+                    const cardTone = s.state === 'new_booking'
+                        ? 'bg-green-50 border-green-500 border-l-green-600'
+                        : isCompleted
+                        ? 'bg-gray-50 border-gray-300 border-l-green-600'
+                        : isOngoing
+                        ? 'bg-blue-50 border-blue-400 border-l-blue-600'
+                        : 'bg-white border-yellow-400 border-l-yellow-500';
+                    const pillTone = isCompleted
+                        ? 'bg-green-600 text-white'
+                        : isOngoing
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-yellow-500 text-white';
+
+                    return `${lunch}
+                        <div class="rounded-xl border border-l-4 ${cardTone} px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                            <div class="flex items-start gap-3 min-w-0">
+                                <span class="font-mono text-xs font-bold text-slate-700 w-20 pt-0.5 flex-shrink-0">${s.time}</span>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button type="button" onclick="openClientModal('${safeClient}')" class="text-sm font-bold text-primary hover:underline">${s.clientName}</button>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${pillTone}">${s.label}</span>
+                                        ${s.state === 'new_booking' ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-300">Client Portal Booking</span>' : ''}
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-0.5">${s.sessionType}</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 pl-20 sm:pl-0 flex-shrink-0">
+                                ${!isCompleted ? `<button type="button" data-video-time="${s.time}" data-video-client="${safeClient}" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-container text-white transition-colors inline-flex items-center gap-1" title="Create dedicated secure Healing Mind video room"><span class="material-symbols-outlined text-[14px]">videocam</span>Video Room</button>` : ''}
+                                ${!isOngoing && !isCompleted ? `<button type="button" data-status-time="${s.time}" data-next="On Going" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors">Start</button>` : ''}
+                                ${!isCompleted ? `<button type="button" data-status-time="${s.time}" data-next="Completed" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors">Complete</button>` : ''}
+                                <button type="button" data-cancel-time="${s.time}" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-red-300 text-red-700 hover:bg-red-50 transition-colors">Free Slot</button>
+                            </div>
+                        </div>`;
+                }).join('');
+
+                listEl.querySelectorAll('[data-book-time]').forEach(btn => {
+                    btn.addEventListener('click', () => bookEmptySlot(todayISO, btn.dataset.bookTime));
+                });
+                listEl.querySelectorAll('[data-status-time]').forEach(btn => {
+                    btn.addEventListener('click', () => updateSlotStatus(todayISO, btn.dataset.statusTime, btn.dataset.next));
+                });
+                listEl.querySelectorAll('[data-cancel-time]').forEach(btn => {
+                    btn.addEventListener('click', () => cancelSlot(todayISO, btn.dataset.cancelTime));
+                });
+                listEl.querySelectorAll('[data-video-time]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const cName = btn.dataset.videoClient || 'Client';
+                        const sTime = btn.dataset.videoTime || '';
+                        const ROOMS_KEY = 'healingMindVideoRooms_v1';
+                        let rooms = {};
+                        try { rooms = JSON.parse(localStorage.getItem(ROOMS_KEY)) || {}; } catch (e) {}
+                        const thId = localStorage.getItem('loggedInUser') || 'john123';
+                        let users = {};
+                        try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+                        const thName = (users[thId] && users[thId].name) || 'Dr. John Sebastian';
+                        const clientEntry = Object.entries(users).find(([, u]) => u && u.role === 'client' && (u.name || '').toLowerCase() === cName.toLowerCase());
+                        const roomId = 'HM-ROOM-' + Math.floor(1000 + Math.random() * 8999);
+                        const passcode = String(Math.floor(100000 + Math.random() * 900000));
+                        rooms[roomId] = {
+                            roomId,
+                            passcode,
+                            therapistId: thId,
+                            therapistName: thName,
+                            clientId: clientEntry ? clientEntry[0] : '',
+                            clientName: cName,
+                            sessionDate: todayISO,
+                            sessionTime: sTime,
+                            status: 'open',
+                            createdAt: new Date().toISOString(),
+                            dedicatedAppOnly: true
+                        };
+                        localStorage.setItem(ROOMS_KEY, JSON.stringify(rooms));
+                        updateSlotStatus(todayISO, sTime, 'On Going');
+                        if (typeof window.pushTherapistNotification === 'function') {
+                            window.pushTherapistNotification(
+                                thName,
+                                `Video Room Ready: ${roomId}`,
+                                `Your dedicated Healing Mind video session (${sTime}) with ${thName} is now open for ${cName}. Room Code: ${passcode}. Only authorized participants can join inside the app.`
+                            );
+                        }
+                        window.location.href = `../video_session/code.html?room=${encodeURIComponent(roomId)}`;
+                    });
+                });
+            }
+
+            function renderMonthlySummary() {
+                const title = document.getElementById('monthlySummaryTitle');
+                const mWork = document.getElementById('monthWorkingCount');
+                const mBusy = document.getElementById('monthBusyCount');
+                const mEmpty = document.getElementById('monthEmptyCount');
+                const mHol = document.getElementById('monthHolidayCount');
+                if (title) title.textContent = `${MONTH_NAMES[viewMonth]} Summary`;
+
+                const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+                let working = 0, busy = 0, empty = 0, hol = 0;
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const st = getDaySchedule(toISO(new Date(viewYear, viewMonth, day))).status;
+                    if (st === 'holiday') hol++;
+                    else if (st === 'busy') busy++;
+                    else if (st === 'empty') empty++;
+                    else working++;
+                }
+                if (mWork) mWork.textContent = working;
+                if (mBusy) mBusy.textContent = busy;
+                if (mEmpty) mEmpty.textContent = empty;
+                if (mHol) mHol.textContent = hol;
+            }
+
+            function refreshAllDashboardViews() {
+                renderCalendar();
+                renderAppointmentsPanel();
+                renderTodaySessionsAndSidebar();
+                renderMonthlySummary();
+            }
+
+            function renderAppointmentsPanel() {
+                if (!apptPanelDate || !apptPanelBadge || !apptStatsRow || !apptListBody) return;
+                const d = parseISO(selectedISO);
+                apptPanelDate.textContent = d.toLocaleDateString('en-US', {
+                    weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+                });
+
+                const info = getDaySchedule(selectedISO);
+                apptPanelBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap ';
+
+                if (info.status === 'holiday') {
+                    apptPanelBadge.textContent = 'Holiday';
+                    apptPanelBadge.className += 'bg-red-100 text-red-800 border border-red-300';
+                    apptStatsRow.innerHTML = '';
+                    apptListBody.innerHTML = `
+                        <div class="rounded-xl bg-red-50 border-2 border-red-300 p-5 text-center mt-2">
+                            <span class="material-symbols-outlined text-4xl text-red-600 mb-2">beach_access</span>
+                            <h5 class="font-bold text-red-900 text-base">${info.holiday}</h5>
+                            <p class="text-xs text-red-700 mt-1">Clinic closed — no appointments scheduled on this holiday.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (info.status === 'new_booking') {
+                    apptPanelBadge.textContent = 'New Booking';
+                    apptPanelBadge.className += 'bg-green-100 text-green-800 border border-green-400';
+                } else if (info.status === 'busy') {
+                    apptPanelBadge.textContent = 'Busy Day';
+                    apptPanelBadge.className += 'bg-orange-100 text-orange-800 border border-orange-400';
+                } else if (info.status === 'empty') {
+                    apptPanelBadge.textContent = 'Mostly Empty';
+                    apptPanelBadge.className += 'bg-gray-200 text-gray-800 border border-gray-400';
+                } else {
+                    apptPanelBadge.textContent = 'Slots Booked';
+                    apptPanelBadge.className += 'bg-blue-100 text-blue-800 border border-blue-400';
+                }
+
+                apptStatsRow.innerHTML = `
+                    <div class="rounded-lg bg-blue-50 border border-blue-200 py-2 text-center">
+                        <span class="block text-lg font-bold text-blue-800">${info.bookedCount}</span>
+                        <span class="block text-[10px] font-bold uppercase text-blue-700">Booked</span>
+                    </div>
+                    <div class="rounded-lg bg-gray-100 border border-gray-300 py-2 text-center">
+                        <span class="block text-lg font-bold text-gray-700">${info.emptyCount}</span>
+                        <span class="block text-[10px] font-bold uppercase text-gray-600">Empty</span>
+                    </div>
+                    <div class="rounded-lg bg-white border border-slate-300 py-2 text-center">
+                        <span class="block text-lg font-bold text-slate-900">${info.slots.length}</span>
+                        <span class="block text-[10px] font-bold uppercase text-slate-500">Total Slots</span>
+                    </div>
+                `;
+
+                const rowsHtml = info.slots.map(s => {
+                    const lunchBreak = s.time === '02:00 PM'
+                        ? `<div class="rounded-lg bg-amber-50 border border-dashed border-amber-300 px-3 py-1.5 text-[11px] font-semibold text-amber-800 flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">restaurant</span>01:00 PM – 02:00 PM &bull; Lunch Break</div>`
+                        : '';
+
+                    if (s.state === 'new_booking') {
+                        return `${lunchBreak}
+                            <div class="rounded-xl bg-green-50 border-2 border-green-500 px-3 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs font-bold text-green-900 font-mono">${s.time}</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-green-600 text-white">New Booking</span>
+                                    </div>
+                                    <p class="text-sm font-bold text-green-950 truncate mt-0.5">${s.clientName}</p>
+                                    <p class="text-[11px] text-green-800 truncate">${s.sessionType}</p>
+                                </div>
+                                <span class="material-symbols-outlined text-green-600 flex-shrink-0" style="font-variation-settings:'FILL' 1;">event_available</span>
+                            </div>`;
+                    }
+                    if (s.state === 'booked') {
+                        const safeClient = s.clientName.replace(/'/g, "\\'");
+                        return `${lunchBreak}
+                            <div class="rounded-xl bg-blue-50 border border-blue-300 border-l-4 border-l-blue-600 px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-blue-100/60 transition-colors">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs font-bold text-blue-900 font-mono">${s.time}</span>
+                                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${s.label === 'Completed' ? 'bg-gray-200 text-gray-700' : 'bg-blue-600 text-white'}">${s.label}</span>
+                                    </div>
+                                    <button type="button" onclick="openClientModal('${safeClient}')" class="text-sm font-bold text-primary hover:underline truncate block mt-0.5 text-left">${s.clientName}</button>
+                                    <p class="text-[11px] text-slate-600 truncate">${s.sessionType}</p>
+                                </div>
+                                <button type="button" onclick="openClientModal('${safeClient}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-blue-300 text-primary hover:bg-primary hover:text-white transition-colors whitespace-nowrap">Details</button>
+                            </div>`;
+                    }
+                    return `${lunchBreak}
+                        <div class="rounded-xl bg-gray-50 border border-dashed border-gray-300 px-3 py-2 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-semibold text-gray-500 font-mono">${s.time}</span>
+                                <span class="text-xs font-medium text-gray-600">Empty Slot &mdash; Available</span>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Open</span>
+                        </div>`;
+                }).join('');
+
+                apptListBody.innerHTML = rowsHtml;
+            }
+
+            function renderCalendar() {
+                if (!titleEl || !gridEl) return;
+                titleEl.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+                gridEl.innerHTML = '';
+
+                const startWeekday = new Date(viewYear, viewMonth, 1).getDay();
+                const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+                for (let i = 0; i < startWeekday; i++) {
+                    const blank = document.createElement('div');
+                    blank.className = 'min-h-[58px] sm:min-h-[72px] rounded-lg bg-slate-50/70';
+                    gridEl.appendChild(blank);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const d = new Date(viewYear, viewMonth, day);
+                    const iso = toISO(d);
+                    const info = getDaySchedule(iso);
+                    const isToday = iso === todayISO;
+                    const isSelected = iso === selectedISO;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'min-h-[58px] sm:min-h-[72px] rounded-lg p-1.5 sm:p-2 border-2 flex flex-col justify-between items-start text-left transition-all hover:shadow-sm focus:outline-none overflow-hidden ';
+
+                    let labelHtml = '';
+                    if (info.status === 'new_booking') {
+                        btn.className += 'bg-green-100 border-green-600 text-green-950';
+                        labelHtml = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-green-600 text-white truncate max-w-full">New Book</span>`;
+                    } else if (info.status === 'holiday') {
+                        btn.className += 'bg-red-50 border-red-300 text-red-900';
+                        labelHtml = `<span class="text-[10px] font-semibold text-red-700 leading-tight line-clamp-1">${info.holiday.replace(' (Govt. Holiday)', '').replace(' (Weekly Holiday)', '')}</span>`;
+                    } else if (info.status === 'busy') {
+                        btn.className += 'bg-orange-100 border-orange-400 text-orange-950 hover:bg-orange-200/70';
+                        labelHtml = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-600 text-white">Busy ${info.bookedCount}/${info.slots.length}</span>`;
+                    } else if (info.status === 'empty') {
+                        btn.className += 'bg-gray-100 border-gray-300 text-gray-700 hover:bg-gray-200/70';
+                        labelHtml = `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-gray-500 text-white">${info.emptyCount} Empty</span>`;
+                    } else {
+                        btn.className += 'bg-blue-50 border-blue-300 text-blue-950 hover:bg-blue-100/80';
+                        labelHtml = `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-600 text-white">${info.bookedCount}B &bull; ${info.emptyCount}E</span>`;
+                    }
+
+                    if (isSelected) {
+                        btn.classList.add('ring-2', 'ring-offset-1', 'ring-primary', 'shadow-md');
+                    }
+
+                    btn.innerHTML = `
+                        <span class="text-xs sm:text-sm font-bold leading-none ${isToday ? 'bg-primary text-white px-1.5 py-0.5 rounded-md' : ''}">${day}</span>
+                        <div class="w-full mt-auto">${labelHtml}</div>
+                    `;
+
+                    btn.addEventListener('click', () => {
+                        selectedISO = iso;
+                        renderCalendar();
+                        renderAppointmentsPanel();
+                    });
+
+                    gridEl.appendChild(btn);
+                }
+            }
+
+            const prevBtn = document.getElementById('thCalPrevBtn');
+            const nextBtn = document.getElementById('thCalNextBtn');
+            const todayBtn = document.getElementById('thCalTodayBtn');
+            if (prevBtn) prevBtn.addEventListener('click', () => {
+                viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+                renderCalendar(); renderMonthlySummary();
+            });
+            if (nextBtn) nextBtn.addEventListener('click', () => {
+                viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                renderCalendar(); renderMonthlySummary();
+            });
+            if (todayBtn) todayBtn.addEventListener('click', () => {
+                viewYear = now.getFullYear(); viewMonth = now.getMonth(); selectedISO = todayISO;
+                refreshAllDashboardViews();
+            });
+
+            // Auto-update immediately when database changes in another tab (e.g. client books/cancels or leave updated)
+            window.addEventListener('storage', (e) => {
+                if (e.key === SESSIONS_DB_KEY || e.key === 'upcomingAppointment' || e.key === 'healingMindUsers' || e.key === 'healingMindTherapistLeaves_v1' || e.key === 'healingMindTherapistSettings_v1') {
+                    refreshAllDashboardViews();
+                }
+            });
+
+            refreshAllDashboardViews();
+        })();
+    </script>
+    <script src="../shared/psychometric_permissions.js"></script>
+    <script>
+      (function () {
+        function renderDashPsychTools() {
+          const grid = document.getElementById('thDashPsychGrid');
+          const P = window.HealingMindPsych;
+          if (!grid || !P) return;
+          const esc = P.escapeHtml;
+          const u = P.getActiveUser();
+          const tid = u.userId || 'john123';
+          grid.innerHTML = P.TOOLS.map(tool => {
+            const ev = P.evaluateTherapistAccess(tool.id, tid);
+            if (ev.allowed) {
+              return `<a href="../psychometric_assessments/code.html" class="rounded-xl border border-emerald-400 bg-emerald-50/70 hover:bg-emerald-100/80 px-3 py-2.5 flex items-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-emerald-700">${esc(tool.icon)}</span>
+                <div class="min-w-0">
+                  <span class="block text-xs font-bold text-emerald-950 truncate">${esc(tool.shortName)}</span>
+                  <span class="block text-[10px] font-semibold text-emerald-700 truncate">Active</span>
+                </div>
+              </a>`;
+            }
+            return `<div title="Not Available — Request to Admin for access" class="relative group rounded-xl border border-slate-300 bg-slate-200/80 px-3 py-2.5 flex items-center gap-2 grayscale opacity-65 cursor-not-allowed">
+              <span class="material-symbols-outlined text-[18px] text-slate-500">block</span>
+              <div class="min-w-0">
+                <span class="block text-xs font-bold text-slate-600 truncate">${esc(tool.shortName)}</span>
+                <span class="block text-[10px] font-semibold text-slate-500 truncate">Locked</span>
+              </div>
+              <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-40 w-52 rounded-xl bg-slate-900 text-white px-3 py-2 text-[11px] shadow-xl text-center">
+                <span class="inline-flex items-center gap-1 font-bold text-red-300"><span class="material-symbols-outlined text-[14px]">block</span>Not Available</span>
+                <span class="block text-slate-200 font-medium mt-0.5">Request to Admin for access</span>
+              </div>
+            </div>`;
+          }).join('');
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderDashPsychTools);
+        else renderDashPsychTools();
+        window.addEventListener('storage', (e) => {
+          if (e.key && e.key.includes('Psych')) renderDashPsychTools();
+        });
+      })();
+    </script>
+    <script src="../shared/therapist_theme.js"></script>
+    <script src="../shared/therapist_nav.js"></script>
+    <script src="../shared/reminders_engine.js"></script>
+    <script src="../shared/notifications.js"></script>
+</body></html>

@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - HD Video Therapy Session</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; background: #0f172a; color: #f8fafc; min-height: 100dvh; }
+    @keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .rec-dot { animation: recPulse 1.2s ease-in-out infinite; }
+    .mirror { transform: scaleX(-1); }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="flex flex-col min-h-screen bg-slate-950 text-white">
+
+  <!-- Top Bar -->
+  <header class="h-16 px-4 md:px-6 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between gap-3 sticky top-0 z-40">
+    <div class="flex items-center gap-3 min-w-0">
+      <a id="vsBackLink" href="../client_dashboard/code.html" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center flex-shrink-0" aria-label="Back">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <div class="min-w-0">
+        <h1 class="font-bold text-sm sm:text-base truncate">Healing Mind — HD Video Consultation</h1>
+        <p id="vsSubtitle" class="text-[11px] text-slate-400 truncate">Encrypted clinical video room</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Visible Recording Status Badge (Required for Transparency & Consent) -->
+      <div id="recBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/60 text-red-200 text-xs font-bold">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 rec-dot"></span>
+        <span>REC</span>
+        <span id="recTimer" class="font-mono text-[11px] ml-0.5">00:00</span>
+      </div>
+
+      <!-- Quality Badge -->
+      <span id="qualityBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 text-[11px] font-bold">
+        <span class="material-symbols-outlined text-[14px]">hd</span>
+        <span id="qualityBadgeText">1080p HD</span>
+      </span>
+
+      <!-- Call Timer -->
+      <span id="callTimer" class="hidden font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">00:00</span>
+    </div>
+  </header>
+
+  <!-- Dedicated First-Party Security Banner -->
+  <div class="bg-slate-900/90 border-b border-emerald-500/30 px-4 py-1.5 text-center text-[11px] font-semibold text-emerald-200 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">verified_user</span>Healing Mind Dedicated App Only — No 3rd-Party Video Apps</span>
+    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span>Authorized Participants Only</span>
+    <span id="roomMetaStrip" class="font-mono text-sky-300"></span>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="flex-1 flex flex-col items-center justify-center p-4 md:p-6">
+
+    <!-- WAITING FOR THERAPIST TO CREATE VIDEO ROOM (Client Gate) -->
+    <section id="waitingRoomView" class="hidden w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-sky-500/15 border-2 border-sky-400/60 text-sky-300 flex items-center justify-center mx-auto">
+        <span class="material-symbols-outlined text-4xl animate-pulse">hourglass_top</span>
+      </div>
+      <h2 class="text-xl font-bold">Waiting for Therapist to Start Session</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">For your security, only the assigned therapist can create and open the dedicated Healing Mind video room near session time. This page checks automatically and unlocks the moment your therapist opens the room.</p>
+      <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-3 text-[11px] text-slate-300">
+        Only in-app video conferencing is permitted — no external Zoom, Meet, or 3rd-party links are used.
+      </div>
+      <a href="../client_dashboard/code.html" class="inline-flex h-10 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold items-center gap-1.5">
+        <span class="material-symbols-outlined text-[17px]">arrow_back</span>Back to Client Dashboard
+      </a>
+    </section>
+
+    <!-- UNAUTHORIZED ACCESS DENIED SCREEN -->
+    <section id="accessDeniedView" class="hidden w-full max-w-lg bg-slate-900 border-2 border-red-500/70 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-red-600/20 border-2 border-red-500 text-red-400 flex items-center justify-center mx-auto">
+        <span class="material-symbols-outlined text-4xl">gpp_bad</span>
+      </div>
+      <h2 class="text-xl font-bold text-red-200">Access Denied — Private Session</h2>
+      <p id="accessDeniedReason" class="text-xs text-slate-300 leading-relaxed">This dedicated video room is locked to the assigned therapist and concerned client only. Your current account is not authorized to join this session.</p>
+      <a href="../index.html" class="inline-flex h-10 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold items-center gap-1.5">
+        Return to Sign In
+      </a>
+    </section>
+
+    <!-- SINGLE-SESSION ACCESS CODE VERIFICATION (Authorized Client) -->
+    <section id="passcodeGateView" class="hidden w-full max-w-md bg-slate-900 border border-sky-500/50 rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1.5">
+        <div class="w-14 h-14 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 flex items-center justify-center mx-auto">
+          <span class="material-symbols-outlined text-3xl">key</span>
+        </div>
+        <h2 class="text-lg font-bold">Enter Session Room Code</h2>
+        <p id="passcodeGateMeta" class="text-xs text-slate-300">Verify your identity with the 6-digit single-session code sent by your therapist.</p>
+      </div>
+      <form id="passcodeForm" class="space-y-3">
+        <input id="passcodeInput" type="text" maxlength="6" required placeholder="6-digit room code" class="w-full h-11 px-4 rounded-xl bg-slate-800 border border-slate-600 text-center font-mono text-lg font-bold tracking-[0.25em] text-white focus:border-sky-400"/>
+        <p id="passcodeHint" class="text-[11px] text-emerald-300 text-center font-mono"></p>
+        <p id="passcodeError" class="hidden text-xs text-red-400 text-center font-semibold">Invalid room code. Please check your notification from your therapist.</p>
+        <button type="submit" class="w-full h-10 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold">Verify &amp; Enter Lobby</button>
+      </form>
+    </section>
+
+    <!-- PRE-CALL LOBBY & EXPLICIT CONSENT -->
+    <section id="lobbyView" class="hidden w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <!-- Camera Preview -->
+      <div class="lg:col-span-7 space-y-3">
+        <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 aspect-video shadow-2xl">
+          <video id="lobbyPreviewVideo" autoplay muted playsinline class="w-full h-full object-cover mirror"></video>
+          <div id="lobbyNoCam" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 gap-2 bg-slate-900">
+            <span class="material-symbols-outlined text-5xl">videocam_off</span>
+            <p class="text-xs font-semibold">Camera preview starting — allow camera &amp; mic access</p>
+          </div>
+          <div class="absolute bottom-3 left-3 flex flex-wrap items-center gap-2">
+            <span id="lobbyMicStatus" class="h-8 px-3 rounded-full bg-red-600/80 border border-red-400/60 text-xs font-bold inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">mic_off</span><span>Mic Required</span>
+            </span>
+            <span id="lobbyCamStatus" class="h-8 px-3 rounded-full bg-red-600/80 border border-red-400/60 text-xs font-bold inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">videocam_off</span><span>Cam Required</span>
+            </span>
+            <button id="retryDevicesBtn" type="button" class="hidden h-8 px-3 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">refresh</span>Retry
+            </button>
+          </div>
+        </div>
+        <div id="lobbyDeviceAlert" class="rounded-xl bg-blue-500/10 border border-blue-400/40 px-3.5 py-2 text-xs text-blue-100 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[17px] text-sky-400">lock</span>
+          <span id="lobbyDeviceAlertText"><strong>Mandatory Policy:</strong> Both Video and Audio must stay <strong>ON</strong> before joining and throughout the entire session.</span>
+        </div>
+        <label id="previewFallbackWrap" class="hidden rounded-xl bg-amber-500/10 border border-amber-400/40 px-3.5 py-2.5 text-xs text-amber-100 flex items-start gap-2 cursor-pointer">
+          <input id="allowPreviewModeCheck" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-amber-300 bg-slate-800 text-amber-500 focus:ring-amber-500"/>
+          <span><strong>No camera/mic or non-HTTPS mobile link detected:</strong> Continue in <em>Room Test / Preview Mode</em> so you can still open the session lobby and chat (enable HTTPS or allow device permissions for live HD video).</span>
+        </label>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-1">
+          <span>Noise suppression &amp; echo cancellation enabled</span>
+          <label class="inline-flex items-center gap-1.5">
+            <span class="font-semibold text-slate-300">Quality:</span>
+            <select id="qualitySelect" class="h-8 pl-2 pr-7 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs font-bold focus:border-sky-500">
+              <option value="1080p" selected>1080p Full HD (30fps)</option>
+              <option value="720p">720p HD (30fps)</option>
+              <option value="480p">480p Standard</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Join & Transparent Recording Consent Card -->
+      <div class="lg:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-5 space-y-4 shadow-xl">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Session Details</span>
+          <h2 class="text-xl font-bold mt-0.5">Ready to Join Session?</h2>
+          <p class="text-xs text-slate-400 mt-1">High-definition video consultation with automatic clinical archiving.</p>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label for="vsClientName" class="block font-semibold text-slate-300 mb-1">Client Name</label>
+            <input id="vsClientName" type="text" class="w-full h-9 px-3 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs font-semibold focus:border-sky-500"/>
+          </div>
+          <div>
+            <label for="vsTherapistName" class="block font-semibold text-slate-300 mb-1">Therapist Name</label>
+            <input id="vsTherapistName" type="text" class="w-full h-9 px-3 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs font-semibold focus:border-sky-500"/>
+          </div>
+        </div>
+
+        <!-- Explicit Visible Recording Consent Disclosure -->
+        <div class="rounded-xl bg-amber-500/10 border border-amber-400/40 p-3.5 space-y-2">
+          <div class="flex items-start gap-2 text-amber-200 text-xs">
+            <span class="material-symbols-outlined text-[18px] flex-shrink-0 mt-0.5">fiber_manual_record</span>
+            <p><strong>Session Recording Notice:</strong> For clinical documentation and quality oversight, this session is configured to record automatically and save to the 5-year archive. A visible <strong>REC</strong> indicator stays on screen during recording. Both participants must be informed and consent.</p>
+          </div>
+          <label class="flex items-start gap-2.5 cursor-pointer text-xs text-white pt-1">
+            <input id="consentCheck" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-amber-300 bg-slate-800 text-sky-500 focus:ring-sky-500"/>
+            <span>I understand and consent to this session being recorded visibly and stored in the clinic archive.</span>
+          </label>
+        </div>
+
+        <button id="joinSessionBtn" type="button" disabled class="w-full h-11 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-lg">
+          <span class="material-symbols-outlined text-[20px]">video_call</span>
+          Join HD Session &amp; Start Recording
+        </button>
+
+        <p class="text-[10px] text-slate-500 text-center leading-relaxed">
+          Prototype note: Local camera, HD settings, and recording save to browser IndexedDB (<code>HealingMindFilesDB</code>). Live two-way remote calling requires a WebRTC signaling/TURN backend.
+        </p>
+      </div>
+    </section>
+
+    <!-- ACTIVE CALL STAGE -->
+    <section id="callView" class="hidden w-full max-w-6xl flex-1 flex flex-col gap-4">
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[420px]">
+
+        <!-- Video Area -->
+        <div id="videoAreaWrap" class="lg:col-span-9 relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 min-h-[380px] flex items-center justify-center shadow-2xl">
+          <!-- Remote Participant Stage (Real WebRTC Video + Waiting Overlay) -->
+          <div id="remoteStage" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-blue-950 p-6 text-center gap-3 relative">
+            <video id="remoteCallVideo" autoplay playsinline class="hidden w-full h-full object-cover absolute inset-0 bg-slate-950"></video>
+            <div id="remotePlaceholder" class="relative z-10 flex flex-col items-center gap-3">
+              <div class="w-24 h-24 rounded-full bg-sky-500/20 border-2 border-sky-400/50 flex items-center justify-center text-3xl font-bold text-sky-200" id="remoteInitials">DR</div>
+              <div>
+                <p id="remoteLabel" class="text-lg font-bold">Dr. John Sebastian</p>
+                <p id="remoteConnText" class="text-xs text-slate-400 mt-0.5">Waiting for the other participant to join this room...</p>
+              </div>
+              <span id="remoteConnBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-200">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>Connecting via WebRTC...
+              </span>
+            </div>
+            <span id="remoteLiveChip" class="hidden absolute bottom-4 left-4 z-10 text-xs font-bold bg-black/65 px-3 py-1 rounded-full border border-emerald-400/60 text-emerald-200 items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span id="remoteLiveName">Remote</span> &bull; Live P2P
+            </span>
+          </div>
+
+          <!-- Local PiP Video -->
+          <div class="absolute bottom-4 right-4 w-44 sm:w-56 aspect-video rounded-xl overflow-hidden border-2 border-white/40 bg-slate-950 shadow-2xl">
+            <video id="localCallVideo" autoplay muted playsinline class="w-full h-full object-cover mirror"></video>
+            <span id="localNameTag" class="absolute bottom-1.5 left-2 text-[10px] font-bold bg-black/60 px-2 py-0.5 rounded">You</span>
+          </div>
+
+          <!-- Transparent Recording Banner Top-Left -->
+          <div id="inCallRecNotice" class="hidden absolute top-3 left-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/65 border border-red-500/60 backdrop-blur-sm text-xs font-bold text-red-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 rec-dot"></span>
+            Recording in progress (all participants notified)
+          </div>
+
+          <!-- End-Session Wrap-Up Reminder Banner -->
+          <div id="endSessionBanner" class="hidden absolute top-3 right-3 max-w-xs rounded-xl bg-amber-500/95 text-amber-950 px-3.5 py-2 shadow-xl border border-amber-200 flex items-center gap-2 text-xs font-bold">
+            <span class="material-symbols-outlined text-[18px] flex-shrink-0">alarm</span>
+            <span id="endSessionBannerText">5 min left — reminder to wrap up &amp; end session!</span>
+          </div>
+
+          <!-- Mandatory Video/Audio Interruption Overlay -->
+          <div id="mandatoryDeviceOverlay" class="hidden absolute inset-0 z-30 bg-slate-950/92 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center gap-3">
+            <div class="w-14 h-14 rounded-full bg-red-600/20 border-2 border-red-500 text-red-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-3xl">videocam_off</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Camera &amp; Microphone Required</h3>
+            <p class="text-xs text-slate-300 max-w-sm">Video and audio must remain ON during the session. Your call timer and recording are paused until both devices are active again.</p>
+            <button id="reconnectDevicesBtn" type="button" class="h-10 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>Reconnect Camera &amp; Mic
+            </button>
+          </div>
+        </div>
+
+        <!-- Side Chat Drawer -->
+        <aside id="chatDrawer" class="lg:col-span-3 bg-slate-900 rounded-2xl border border-slate-800 flex flex-col max-h-[540px]">
+          <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+            <span class="font-bold text-xs uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-sky-400">chat</span>Session Chat
+            </span>
+            <span id="chatRelayStatus" class="text-[10px] font-bold text-emerald-400">Live Relay</span>
+          </div>
+          <div id="chatMessages" class="flex-1 p-3 space-y-2 overflow-y-auto text-xs">
+            <div class="rounded-lg bg-slate-800/80 p-2.5 text-slate-300">
+              <p class="font-bold text-sky-300 text-[10px]">System</p>
+              <p class="mt-0.5">Session started. Recording consent confirmed and visible REC indicator active.</p>
+            </div>
+          </div>
+          <form id="chatForm" class="p-2.5 border-t border-slate-800 flex gap-1.5">
+            <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 h-9 px-3 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white focus:border-sky-500"/>
+            <button type="submit" class="w-9 h-9 rounded-lg bg-sky-600 hover:bg-sky-500 flex items-center justify-center flex-shrink-0" aria-label="Send">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </button>
+          </form>
+        </aside>
+
+      </div>
+
+      <!-- Call Controls Bar (Video & Audio Locked ON) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 shadow-xl">
+        <span id="ctrlMicLocked" class="h-11 px-4 rounded-full bg-green-600/20 border border-green-500/50 text-green-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-not-allowed" title="Audio must remain ON during the session">
+          <span class="material-symbols-outlined text-[18px]">mic</span><span>Audio Locked ON</span>
+          <span class="material-symbols-outlined text-[14px]">lock</span>
+        </span>
+        <span id="ctrlCamLocked" class="h-11 px-4 rounded-full bg-green-600/20 border border-green-500/50 text-green-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-not-allowed" title="Video must remain ON during the session">
+          <span class="material-symbols-outlined text-[18px]">videocam</span><span>Video Locked ON</span>
+          <span class="material-symbols-outlined text-[14px]">lock</span>
+        </span>
+        <button id="ctrlShareBtn" type="button" class="h-11 px-4 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[20px]">screen_share</span><span class="hidden sm:inline">Share Screen</span>
+        </button>
+        <button id="ctrlRecBtn" type="button" class="h-11 px-4 rounded-full bg-red-600/20 hover:bg-red-600/30 border border-red-500/60 text-red-200 text-xs font-bold inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[20px]">pause_circle</span><span id="ctrlRecLabel">Pause Rec</span>
+        </button>
+        <button id="endCallBtn" type="button" class="h-11 px-6 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-lg">
+          <span class="material-symbols-outlined text-[20px]">call_end</span>End &amp; Save Session
+        </button>
+      </div>
+    </section>
+
+    <!-- POST-SESSION SAVED VIEW -->
+    <section id="postCallView" class="hidden w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-green-500/20 border-2 border-green-500 text-green-400 flex items-center justify-center mx-auto">
+        <span class="material-symbols-outlined text-4xl">check_circle</span>
+      </div>
+      <h2 class="text-xl font-bold">Session Ended &amp; Recording Saved</h2>
+      <p id="postCallSummary" class="text-xs text-slate-300 leading-relaxed">Your consented session recording has been saved to the local IndexedDB vault and linked to the Admin Client Master File (5-year archive policy).</p>
+      <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+        <a id="postCallFeedbackLink" href="../session_feedback/code.html" class="h-10 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-amber-950 text-xs font-bold inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">star</span>Rate This Session
+        </a>
+        <a id="postCallAdminLink" href="../client_management/code.html" class="h-10 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">video_library</span>View in Archive
+        </a>
+        <a id="postCallHomeLink" href="../client_dashboard/code.html" class="h-10 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
+          Back to Dashboard
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../shared/files_db.js"></script>
+  <script>
+    (function () {
+      const ROOMS_KEY = 'healingMindVideoRooms_v1';
+      const VIDEOS_META_KEY = 'healingMindSessionVideos_v1';
+
+      function loadRooms() {
+        try { return JSON.parse(localStorage.getItem(ROOMS_KEY)) || {}; } catch (e) { return {}; }
+      }
+      function saveRooms(map) {
+        localStorage.setItem(ROOMS_KEY, JSON.stringify(map));
+      }
+
+      const urlRoomId = new URLSearchParams(window.location.search).get('room') || '';
+      let currentRoom = null;
+      let roomPollTimer = null;
+      let lobbyEntered = false;
+      let passcodePromptShownForRoomId = '';
+
+      function hideAllScreens() {
+        ['waitingRoomView', 'accessDeniedView', 'passcodeGateView', 'lobbyView', 'callView', 'postCallView'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+      }
+
+      function showAccessDenied(msg) {
+        hideAllScreens();
+        document.getElementById('accessDeniedReason').textContent = msg;
+        document.getElementById('accessDeniedView').classList.remove('hidden');
+      }
+
+      function enterAuthorizedLobby(room) {
+        if (lobbyEntered && currentRoom && currentRoom.roomId === room.roomId) return;
+        currentRoom = room;
+        lobbyEntered = true;
+        if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
+        hideAllScreens();
+        document.getElementById('lobbyView').classList.remove('hidden');
+        document.getElementById('vsClientName').value = room.clientName || defaultClient;
+        document.getElementById('vsTherapistName').value = room.therapistName || defaultTherapist;
+        document.getElementById('roomMetaStrip').textContent = isTherapist
+          ? `Room: ${room.roomId} • Share Code: ${room.passcode}`
+          : `Room: ${room.roomId} • Verified Client`;
+        initCamera(document.getElementById('qualitySelect').value || '1080p');
+      }
+
+      function evaluateRoomAccess() {
+        // Never disrupt an active lobby or call on background DB sync / storage events
+        if (inCall || lobbyEntered) return;
+
+        const rooms = loadRooms();
+        const myName = ((activeUser && activeUser.name) || '').trim().toLowerCase();
+
+        if (isTherapist) {
+          if (currentRoom && currentRoom.roomId) {
+            enterAuthorizedLobby(currentRoom);
+            return;
+          }
+          if (urlRoomId && rooms[urlRoomId]) {
+            const r = rooms[urlRoomId];
+            if (role !== 'admin' && r.therapistId && uid && r.therapistId !== uid && (r.therapistName || '').toLowerCase() !== myName) {
+              showAccessDenied('Only the assigned therapist who owns this room can host the session.');
+              return;
+            }
+            if (r.status === 'ended') {
+              showAccessDenied('This single-session video room has already ended and been archived.');
+              return;
+            }
+            enterAuthorizedLobby(r);
+          } else {
+            // Therapist opened video page directly -> auto-create dedicated room ONCE
+            const roomId = urlRoomId || ('HM-ROOM-' + Math.floor(1000 + Math.random() * 8999));
+            const passcode = String(Math.floor(100000 + Math.random() * 900000));
+            const created = {
+              roomId,
+              passcode,
+              therapistId: uid || 'john123',
+              therapistName: (activeUser && activeUser.name) || 'Dr. John Sebastian',
+              clientId: '',
+              clientName: 'Anu',
+              sessionDate: new Date().toISOString().slice(0, 10),
+              sessionTime: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+              status: 'open',
+              createdAt: new Date().toISOString(),
+              dedicatedAppOnly: true
+            };
+            rooms[roomId] = created;
+            saveRooms(rooms);
+            if (window.HealingMindDB && typeof window.HealingMindDB.flushNow === 'function') {
+              window.HealingMindDB.flushNow({ [ROOMS_KEY]: rooms });
+            }
+            enterAuthorizedLobby(created);
+          }
+          return;
+        }
+
+        // CLIENT ROLE: Strict authorization & therapist-first room creation
+        let candidate = urlRoomId ? rooms[urlRoomId] : null;
+        if (!candidate && !urlRoomId) {
+          const openList = Object.values(rooms)
+            .filter(r => r && (r.status === 'open' || r.status === 'in_progress'))
+            .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          candidate = openList.find(r =>
+            (r.clientId && uid && r.clientId === uid) ||
+            (myName && (r.clientName || '').trim().toLowerCase() === myName)
+          ) || null;
+        }
+
+        if (!candidate) {
+          hideAllScreens();
+          document.getElementById('waitingRoomView').classList.remove('hidden');
+          document.getElementById('roomMetaStrip').textContent = 'Waiting for therapist...';
+          return;
+        }
+
+        // Ensure ONLY the concerned client can enter (case-insensitive)
+        const matchesId = candidate.clientId && uid && candidate.clientId === uid;
+        const matchesName = myName && (candidate.clientName || '').trim().toLowerCase() === myName;
+        if (!matchesId && !matchesName) {
+          showAccessDenied(`Room ${candidate.roomId} is restricted exclusively to the assigned client and therapist.`);
+          return;
+        }
+
+        if (candidate.status === 'ended') {
+          showAccessDenied('This single-session room has already ended and its recording has been archived.');
+          return;
+        }
+
+        if (candidate.status !== 'open' && candidate.status !== 'in_progress') {
+          hideAllScreens();
+          document.getElementById('waitingRoomView').classList.remove('hidden');
+          return;
+        }
+
+        if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
+        // Don't re-render / clear input if already showing the passcode gate for this same room
+        if (passcodePromptShownForRoomId === candidate.roomId) return;
+        passcodePromptShownForRoomId = candidate.roomId;
+        currentRoom = candidate;
+        hideAllScreens();
+        document.getElementById('passcodeGateMeta').textContent = `Room ${candidate.roomId} opened by ${candidate.therapistName}. Enter your 6-digit single-session access code.`;
+        document.getElementById('passcodeHint').textContent = `Authorized notification code: ${candidate.passcode}`;
+        document.getElementById('passcodeGateView').classList.remove('hidden');
+      }
+
+      document.getElementById('passcodeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('passcodeInput').value.trim();
+        if (!currentRoom || entered !== String(currentRoom.passcode)) {
+          document.getElementById('passcodeError').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('passcodeError').classList.add('hidden');
+        enterAuthorizedLobby(currentRoom);
+      });
+
+      const QUALITY_PRESETS = {
+        '1080p': { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30, max: 30 }, bitrate: 2800000, label: '1080p HD' },
+        '720p': { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 }, bitrate: 1500000, label: '720p HD' },
+        '480p': { width: { ideal: 854 }, height: { ideal: 480 }, frameRate: { ideal: 24, max: 30 }, bitrate: 800000, label: '480p SD' }
+      };
+
+      const uid = localStorage.getItem('loggedInUser');
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const activeUser = uid ? users[uid] : null;
+      const role = ((activeUser && activeUser.role) || localStorage.getItem('userRole') || 'client').toLowerCase();
+      // Both therapists and admins can host/start a dedicated room (prevent admin lockout)
+      const isTherapist = role === 'therapist' || role === 'admin';
+      let deviceUnavailable = false;
+      let previewModeActive = false;
+
+      const homeHref = role === 'admin' ? '../admin_dashboard_overview/code.html' : (isTherapist ? '../therapist_dashboard_home/code.html' : '../client_dashboard/code.html');
+      document.getElementById('vsBackLink').href = homeHref;
+      document.getElementById('postCallHomeLink').href = homeHref;
+
+      const defaultClient = isTherapist ? 'Anu' : ((activeUser && activeUser.name) || 'Anu');
+      const defaultTherapist = isTherapist ? ((activeUser && activeUser.name) || 'Dr. John Sebastian') : (localStorage.getItem('selectedTherapist') || 'Dr. John Sebastian');
+      document.getElementById('vsClientName').value = defaultClient;
+      document.getElementById('vsTherapistName').value = defaultTherapist;
+
+      let localStream = null;
+      let screenStream = null;
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let recPaused = false;
+      let devicePaused = false;
+      let inCall = false;
+      let devicesMonitor = null;
+      let callSec = 0;
+      let recSec = 0;
+      let timerHandle = null;
+
+      // ===== Real Two-Way WebRTC + Live Chat Signaling State =====
+      const myPeerId = `${role}-${uid || 'guest'}-${Math.random().toString(36).slice(2, 7)}`;
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const RTC_ICE_CONFIG = {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+      };
+      let pc = null;
+      let rtcSeq = 0;
+      let rtcPollTimer = null;
+      let pendingCandidates = [];
+      let makingOffer = false;
+
+      function setRemoteStatus(label, connected) {
+        const txt = document.getElementById('remoteConnText');
+        const badge = document.getElementById('remoteConnBadge');
+        if (txt) txt.textContent = label;
+        if (badge) {
+          badge.className = connected
+            ? 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-200'
+            : 'inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-200';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-amber-400'} animate-pulse"></span>${label}`;
+        }
+      }
+
+      async function sendSignal(type, payload) {
+        if (!isHttp || !currentRoom || !currentRoom.roomId) return;
+        const senderName = (activeUser && activeUser.name) || (isTherapist ? 'Therapist' : 'Client');
+        try {
+          await fetch(`/api/rtc/${encodeURIComponent(currentRoom.roomId)}/signal`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ from: myPeerId, role, senderName, type, payload })
+          });
+        } catch (e) {
+          const cs = document.getElementById('chatRelayStatus');
+          if (cs) { cs.textContent = 'Offline'; cs.className = 'text-[10px] font-bold text-amber-400'; }
+        }
+      }
+
+      function appendChatBubble(senderLabel, text, timeStr, isSelf) {
+        const box = document.getElementById('chatMessages');
+        if (!box) return;
+        const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const div = document.createElement('div');
+        div.className = isSelf
+          ? 'rounded-lg bg-sky-600/25 border border-sky-500/30 p-2.5 text-white'
+          : 'rounded-lg bg-emerald-600/20 border border-emerald-500/35 p-2.5 text-white';
+        div.innerHTML = `<p class="font-bold ${isSelf ? 'text-sky-300' : 'text-emerald-300'} text-[10px]">${esc(senderLabel)} &bull; ${esc(timeStr)}</p><p class="mt-0.5 break-words">${esc(text)}</p>`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function ensurePeerConnection() {
+        if (pc) return pc;
+        if (typeof RTCPeerConnection === 'undefined') {
+          setRemoteStatus('WebRTC not supported in this browser', false);
+          return null;
+        }
+        pc = new RTCPeerConnection(RTC_ICE_CONFIG);
+
+        if (localStream) {
+          localStream.getTracks().forEach(track => {
+            try { pc.addTrack(track, localStream); } catch (e) {}
+          });
+        }
+
+        pc.onicecandidate = (ev) => {
+          if (ev.candidate) sendSignal('ice', ev.candidate.toJSON ? ev.candidate.toJSON() : ev.candidate);
+        };
+
+        pc.ontrack = (ev) => {
+          const remoteVideo = document.getElementById('remoteCallVideo');
+          const placeholder = document.getElementById('remotePlaceholder');
+          const liveChip = document.getElementById('remoteLiveChip');
+          if (remoteVideo && ev.streams && ev.streams[0]) {
+            if (remoteVideo.srcObject !== ev.streams[0]) {
+              remoteVideo.srcObject = ev.streams[0];
+              remoteVideo.play().catch(() => {});
+            }
+            remoteVideo.classList.remove('hidden');
+          }
+          if (placeholder) placeholder.classList.add('hidden');
+          if (liveChip) { liveChip.classList.remove('hidden'); liveChip.classList.add('inline-flex'); }
+        };
+
+        pc.onconnectionstatechange = () => {
+          const st = pc ? pc.connectionState : 'closed';
+          if (st === 'connected') {
+            setRemoteStatus('Live P2P Connected', true);
+          } else if (st === 'connecting') {
+            setRemoteStatus('Establishing HD connection...', false);
+          } else if (st === 'disconnected' || st === 'failed') {
+            setRemoteStatus('Connection interrupted — reconnecting...', false);
+            const placeholder = document.getElementById('remotePlaceholder');
+            if (placeholder) placeholder.classList.remove('hidden');
+          }
+        };
+        return pc;
+      }
+
+      async function createAndSendOffer() {
+        const conn = ensurePeerConnection();
+        if (!conn || makingOffer) return;
+        try {
+          makingOffer = true;
+          const offer = await conn.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: true });
+          await conn.setLocalDescription(offer);
+          await sendSignal('offer', { type: offer.type, sdp: offer.sdp });
+          setRemoteStatus('Calling participant...', false);
+        } catch (err) {
+          console.warn('Offer failed:', err);
+        } finally {
+          makingOffer = false;
+        }
+      }
+
+      async function flushIceCandidates() {
+        if (!pc || !pc.remoteDescription) return;
+        while (pendingCandidates.length) {
+          const cand = pendingCandidates.shift();
+          try { await pc.addIceCandidate(new RTCIceCandidate(cand)); } catch (e) {}
+        }
+      }
+
+      async function handleRtcMessage(msg) {
+        if (!msg) return;
+        if (msg.type === 'chat' && msg.payload) {
+          appendChatBubble(msg.payload.senderName || msg.senderName || 'Participant', msg.payload.text || '', msg.payload.time || '', false);
+          return;
+        }
+        if (msg.type === 'hangup') {
+          setRemoteStatus('Participant left the room', false);
+          const rv = document.getElementById('remoteCallVideo');
+          const ph = document.getElementById('remotePlaceholder');
+          const lc = document.getElementById('remoteLiveChip');
+          if (rv) { rv.srcObject = null; rv.classList.add('hidden'); }
+          if (ph) ph.classList.remove('hidden');
+          if (lc) { lc.classList.add('hidden'); lc.classList.remove('inline-flex'); }
+          if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+          return;
+        }
+        if (msg.type === 'join') {
+          const rNameEl = document.getElementById('remoteLiveName');
+          if (rNameEl && msg.senderName) rNameEl.textContent = msg.senderName;
+          appendChatBubble('System', `${msg.senderName || 'Participant'} joined the room.`, new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }), false);
+          if (isTherapist) {
+            // Reset peer connection cleanly on remote join/refresh so ICE/SDP starts fresh
+            if (pc) {
+              try { pc.close(); } catch (e) {}
+              pc = null;
+            }
+            pendingCandidates = [];
+            await createAndSendOffer();
+          }
+          return;
+        }
+        if (msg.type === 'offer' && msg.payload) {
+          // Always recreate cleanly if client gets a fresh offer after reconnect/refresh
+          if (pc && pc.signalingState !== 'stable' && pc.signalingState !== 'closed') {
+            try { pc.close(); } catch (e) {}
+            pc = null;
+          }
+          const conn = ensurePeerConnection();
+          if (!conn) return;
+          try {
+            await conn.setRemoteDescription(new RTCSessionDescription(msg.payload));
+            await flushIceCandidates();
+            const answer = await conn.createAnswer();
+            await conn.setLocalDescription(answer);
+            await sendSignal('answer', { type: answer.type, sdp: answer.sdp });
+            setRemoteStatus('Answering call...', false);
+          } catch (err) { console.warn('Offer handling failed:', err); }
+          return;
+        }
+        if (msg.type === 'answer' && msg.payload) {
+          if (!pc) return;
+          try {
+            await pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
+            await flushIceCandidates();
+          } catch (err) { console.warn('Answer handling failed:', err); }
+          return;
+        }
+        if (msg.type === 'ice' && msg.payload) {
+          if (pc && pc.remoteDescription) {
+            try { await pc.addIceCandidate(new RTCIceCandidate(msg.payload)); } catch (e) {}
+          } else {
+            pendingCandidates.push(msg.payload);
+          }
+        }
+      }
+
+      async function pollRtcSignals() {
+        if (!inCall || !isHttp || !currentRoom || !currentRoom.roomId) return;
+        try {
+          const r = await fetch(`/api/rtc/${encodeURIComponent(currentRoom.roomId)}/poll?since=${rtcSeq}&peerId=${encodeURIComponent(myPeerId)}`);
+          if (!r.ok) return;
+          const data = await r.json();
+          const cs = document.getElementById('chatRelayStatus');
+          if (cs) { cs.textContent = 'Live Relay'; cs.className = 'text-[10px] font-bold text-emerald-400'; }
+          if (Array.isArray(data.messages)) {
+            for (const msg of data.messages) {
+              if (msg.seq > rtcSeq) rtcSeq = msg.seq;
+              await handleRtcMessage(msg);
+            }
+          }
+        } catch (e) {}
+      }
+
+      async function startRtcSession() {
+        if (!isHttp || !currentRoom || !currentRoom.roomId) return;
+        rtcSeq = 0;
+        pendingCandidates = [];
+        ensurePeerConnection();
+        await sendSignal('join', { previewMode: previewModeActive });
+        if (rtcPollTimer) clearInterval(rtcPollTimer);
+        rtcPollTimer = setInterval(pollRtcSignals, 700);
+        pollRtcSignals();
+      }
+
+      function fmtTime(s) {
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+      }
+
+      function hasLiveAudioAndVideo() {
+        if (!localStream) return { audio: false, video: false };
+        // Do NOT reject tracks solely on transient hardware .muted flag during initialization
+        const audio = localStream.getAudioTracks().some(t => t.readyState === 'live' && t.enabled);
+        const video = localStream.getVideoTracks().some(t => t.readyState === 'live' && t.enabled);
+        return { audio, video };
+      }
+
+      function updateJoinGate() {
+        const status = hasLiveAudioAndVideo();
+        const consented = document.getElementById('consentCheck').checked;
+        const allowPreview = !!(document.getElementById('allowPreviewModeCheck') && document.getElementById('allowPreviewModeCheck').checked);
+        const readyMedia = (status.audio && status.video) || (deviceUnavailable && allowPreview);
+        previewModeActive = !(status.audio && status.video) && deviceUnavailable && allowPreview;
+        const micEl = document.getElementById('lobbyMicStatus');
+        const camEl = document.getElementById('lobbyCamStatus');
+        if (micEl) {
+          micEl.className = status.audio
+            ? 'h-8 px-3 rounded-full bg-green-600/85 border border-green-400/70 text-xs font-bold inline-flex items-center gap-1.5'
+            : 'h-8 px-3 rounded-full bg-red-600/85 border border-red-400/70 text-xs font-bold inline-flex items-center gap-1.5';
+          micEl.innerHTML = `<span class="material-symbols-outlined text-[16px]">${status.audio ? 'mic' : 'mic_off'}</span><span>${status.audio ? 'Mic ON (Locked)' : 'Mic Required'}</span>`;
+        }
+        if (camEl) {
+          camEl.className = status.video
+            ? 'h-8 px-3 rounded-full bg-green-600/85 border border-green-400/70 text-xs font-bold inline-flex items-center gap-1.5'
+            : 'h-8 px-3 rounded-full bg-red-600/85 border border-red-400/70 text-xs font-bold inline-flex items-center gap-1.5';
+          camEl.innerHTML = `<span class="material-symbols-outlined text-[16px]">${status.video ? 'videocam' : 'videocam_off'}</span><span>${status.video ? 'Cam ON (Locked)' : 'Cam Required'}</span>`;
+        }
+        const retryBtn = document.getElementById('retryDevicesBtn');
+        if (retryBtn) retryBtn.classList.toggle('hidden', status.audio && status.video);
+
+        document.getElementById('joinSessionBtn').disabled = !(consented && readyMedia);
+      }
+
+      function enforceMandatoryDevices() {
+        if (!inCall || previewModeActive) return;
+        // Force tracks enabled if anything toggles them programmatically
+        if (localStream) {
+          localStream.getAudioTracks().forEach(t => { if (!t.enabled) t.enabled = true; });
+          localStream.getVideoTracks().forEach(t => { if (!t.enabled) t.enabled = true; });
+        }
+        const status = hasLiveAudioAndVideo();
+        const bothLive = status.audio && status.video;
+        const overlay = document.getElementById('mandatoryDeviceOverlay');
+        if (!bothLive && !devicePaused) {
+          devicePaused = true;
+          overlay.classList.remove('hidden');
+          if (mediaRecorder && mediaRecorder.state === 'recording') {
+            try { mediaRecorder.pause(); } catch (e) {}
+          }
+        } else if (bothLive && devicePaused) {
+          devicePaused = false;
+          overlay.classList.add('hidden');
+          if (mediaRecorder && mediaRecorder.state === 'paused' && !recPaused) {
+            try { mediaRecorder.resume(); } catch (e) {}
+          }
+        }
+      }
+
+      async function initCamera(qualityKey) {
+        const q = QUALITY_PRESETS[qualityKey] || QUALITY_PRESETS['1080p'];
+        document.getElementById('qualityBadgeText').textContent = q.label;
+        if (localStream) {
+          localStream.getTracks().forEach(t => t.stop());
+          localStream = null;
+        }
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            const isInsecure = window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+            throw new Error(isInsecure ? 'HTTPS_REQUIRED' : 'API_UNAVAILABLE');
+          }
+          localStream = await navigator.mediaDevices.getUserMedia({
+            video: { width: q.width, height: q.height, frameRate: q.frameRate },
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+          deviceUnavailable = false;
+          const fb = document.getElementById('previewFallbackWrap');
+          if (fb) fb.classList.add('hidden');
+          localStream.getTracks().forEach(t => {
+            t.enabled = true;
+            t.onended = () => { updateJoinGate(); enforceMandatoryDevices(); };
+            t.onmute = () => { updateJoinGate(); enforceMandatoryDevices(); };
+            t.onunmute = () => { updateJoinGate(); enforceMandatoryDevices(); };
+          });
+          document.getElementById('lobbyPreviewVideo').srcObject = localStream;
+          if (inCall) document.getElementById('localCallVideo').srcObject = localStream;
+          document.getElementById('lobbyNoCam').classList.add('hidden');
+        } catch (err) {
+          deviceUnavailable = true;
+          const fb = document.getElementById('previewFallbackWrap');
+          if (fb) fb.classList.remove('hidden');
+          document.getElementById('lobbyNoCam').classList.remove('hidden');
+          const msgEl = document.getElementById('lobbyNoCam').querySelector('p');
+          if (err && err.message === 'HTTPS_REQUIRED') {
+            msgEl.textContent = 'Mobile camera/mic over Wi-Fi requires HTTPS (http://localhost works on PC). Check the Preview Mode box below to test now.';
+          } else if (err && err.name === 'NotAllowedError') {
+            msgEl.textContent = 'Camera & microphone permission denied by browser. Allow permissions in the address bar and click Retry.';
+          } else if (err && err.name === 'NotFoundError') {
+            msgEl.textContent = 'No camera/microphone detected on this device. Connect one and click Retry, or use Preview Mode below.';
+          } else {
+            msgEl.textContent = 'Camera/mic unavailable (' + ((err && err.name) || 'device busy') + '). Retry or check Preview Mode below to open the session.';
+          }
+        }
+        updateJoinGate();
+        enforceMandatoryDevices();
+      }
+
+      // Run access control gate (and pull latest room list from SQLite first if online)
+      evaluateRoomAccess();
+      if (window.HealingMindDB && typeof window.HealingMindDB.pullAll === 'function') {
+        window.HealingMindDB.pullAll(true).then(() => { if (!inCall) evaluateRoomAccess(); }).catch(() => {});
+      }
+      if (!isTherapist && !currentRoom) {
+        roomPollTimer = setInterval(() => {
+          if (window.HealingMindDB && typeof window.HealingMindDB.pullAll === 'function') {
+            window.HealingMindDB.pullAll(true).then(() => evaluateRoomAccess()).catch(() => evaluateRoomAccess());
+          } else {
+            evaluateRoomAccess();
+          }
+        }, 2500);
+        window.addEventListener('storage', (e) => {
+          if (e.key === ROOMS_KEY && !inCall) evaluateRoomAccess();
+        });
+      }
+
+      document.getElementById('qualitySelect').addEventListener('change', (e) => {
+        initCamera(e.target.value);
+      });
+      document.getElementById('retryDevicesBtn').addEventListener('click', () => {
+        initCamera(document.getElementById('qualitySelect').value);
+      });
+      document.getElementById('reconnectDevicesBtn').addEventListener('click', () => {
+        initCamera(document.getElementById('qualitySelect').value);
+      });
+
+      // Gate join on mandatory live audio/video (or explicit preview fallback) AND explicit recording consent
+      document.getElementById('consentCheck').addEventListener('change', updateJoinGate);
+      const allowPrevEl = document.getElementById('allowPreviewModeCheck');
+      if (allowPrevEl) allowPrevEl.addEventListener('change', updateJoinGate);
+
+      function startRecording(qKey) {
+        if (!localStream || typeof MediaRecorder === 'undefined') return false;
+        recordedChunks = [];
+        const q = QUALITY_PRESETS[qKey] || QUALITY_PRESETS['1080p'];
+        const mimeOptions = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+        const mimeType = mimeOptions.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+        try {
+          mediaRecorder = new MediaRecorder(localStream, {
+            ...(mimeType ? { mimeType } : {}),
+            videoBitsPerSecond: q.bitrate
+          });
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+          };
+          mediaRecorder.start(1000);
+          return true;
+        } catch (err) {
+          console.warn('MediaRecorder start failed:', err);
+          return false;
+        }
+      }
+
+      document.getElementById('joinSessionBtn').addEventListener('click', () => {
+        const status = hasLiveAudioAndVideo();
+        const allowPreview = !!(document.getElementById('allowPreviewModeCheck') && document.getElementById('allowPreviewModeCheck').checked);
+        if (!(status.audio && status.video) && !(deviceUnavailable && allowPreview)) {
+          alert('Both camera and microphone must be ON to join the session (or enable Preview Mode if no device/HTTPS is available).');
+          return;
+        }
+        previewModeActive = !(status.audio && status.video) && deviceUnavailable && allowPreview;
+        if (!document.getElementById('consentCheck').checked) return;
+        inCall = true;
+        devicePaused = false;
+        const cName = document.getElementById('vsClientName').value.trim() || 'Client';
+        const tName = document.getElementById('vsTherapistName').value.trim() || 'Therapist';
+        const qKey = document.getElementById('qualitySelect').value;
+
+        document.getElementById('lobbyView').classList.add('hidden');
+        document.getElementById('callView').classList.remove('hidden');
+        document.getElementById('qualityBadge').classList.remove('hidden');
+        document.getElementById('callTimer').classList.remove('hidden');
+        document.getElementById('vsSubtitle').textContent = `${cName} & ${tName} • Video & Audio Locked ON`;
+
+        const remoteName = isTherapist ? cName : tName;
+        document.getElementById('remoteLabel').textContent = remoteName;
+        document.getElementById('remoteLiveName').textContent = remoteName;
+        document.getElementById('remoteInitials').textContent = remoteName.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+        document.getElementById('localNameTag').textContent = isTherapist ? tName : cName;
+
+        if (localStream) {
+          document.getElementById('localCallVideo').srcObject = localStream;
+        }
+
+        // Start real two-way WebRTC peer connection + live chat relay
+        startRtcSession();
+
+        const recStarted = startRecording(qKey);
+        if (recStarted) {
+          document.getElementById('recBadge').classList.remove('hidden');
+          document.getElementById('recBadge').classList.add('flex');
+          document.getElementById('inCallRecNotice').classList.remove('hidden');
+        }
+
+        callSec = 0;
+        recSec = 0;
+        let warn5Fired = false;
+        let endFired = false;
+        const SESSION_TOTAL_SEC = 50 * 60; // 50-minute standard therapy session
+        const WARN_AT_SEC = SESSION_TOTAL_SEC - 5 * 60; // 5 min remaining wrap-up reminder
+
+        function playWrapChime() {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ctx = new Ctx();
+            [523.25, 659.25].forEach((f, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.16);
+              g.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.16);
+              g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.45);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(ctx.currentTime + i * 0.16);
+              osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+            });
+          } catch (e) {}
+        }
+
+        timerHandle = setInterval(() => {
+          enforceMandatoryDevices();
+          if (devicePaused) return;
+          callSec++;
+          document.getElementById('callTimer').textContent = fmtTime(callSec);
+          if (mediaRecorder && mediaRecorder.state === 'recording' && !recPaused) {
+            recSec++;
+            document.getElementById('recTimer').textContent = fmtTime(recSec);
+          }
+          // Therapist wrap-up reminder 5 minutes before end
+          if (isTherapist && !warn5Fired && callSec >= WARN_AT_SEC) {
+            warn5Fired = true;
+            const b = document.getElementById('endSessionBanner');
+            if (b) b.classList.remove('hidden');
+            playWrapChime();
+            if ('Notification' in window && Notification.permission === 'granted') {
+              try { new Notification('Reminder to End Session', { body: '5 minutes remaining in this therapy session. Please begin wrapping up.' }); } catch (e) {}
+            }
+          }
+          if (isTherapist && !endFired && callSec >= SESSION_TOTAL_SEC) {
+            endFired = true;
+            const b = document.getElementById('endSessionBanner');
+            const t = document.getElementById('endSessionBannerText');
+            if (b) { b.classList.remove('hidden'); b.className = 'absolute top-3 right-3 max-w-xs rounded-xl bg-red-600 text-white px-3.5 py-2 shadow-xl border border-red-200 flex items-center gap-2 text-xs font-bold'; }
+            if (t) t.textContent = 'Session time reached (50:00) — please End & Save Session.';
+            playWrapChime();
+          }
+        }, 1000);
+        if (devicesMonitor) clearInterval(devicesMonitor);
+        devicesMonitor = setInterval(enforceMandatoryDevices, 1000);
+      });
+
+      document.getElementById('ctrlRecBtn').addEventListener('click', () => {
+        if (!mediaRecorder) return;
+        if (mediaRecorder.state === 'recording') {
+          mediaRecorder.pause();
+          recPaused = true;
+          document.getElementById('ctrlRecLabel').textContent = 'Resume Rec';
+        } else if (mediaRecorder.state === 'paused') {
+          mediaRecorder.resume();
+          recPaused = false;
+          document.getElementById('ctrlRecLabel').textContent = 'Pause Rec';
+        }
+      });
+
+      document.getElementById('ctrlShareBtn').addEventListener('click', async () => {
+        const restoreCam = () => {
+          if (localStream) {
+            document.getElementById('localCallVideo').srcObject = localStream;
+            const camTrack = localStream.getVideoTracks()[0];
+            if (pc && camTrack) {
+              const sender = pc.getSenders().find(s => s.track && s.track.kind === 'video');
+              if (sender) sender.replaceTrack(camTrack).catch(() => {});
+            }
+          }
+        };
+        if (screenStream) {
+          screenStream.getTracks().forEach(t => t.stop());
+          screenStream = null;
+          restoreCam();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+          alert('Screen sharing is not supported in this browser.');
+          return;
+        }
+        try {
+          screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+          const scTrack = screenStream.getVideoTracks()[0];
+          document.getElementById('localCallVideo').srcObject = screenStream;
+          if (pc && scTrack) {
+            const sender = pc.getSenders().find(s => s.track && s.track.kind === 'video');
+            if (sender) sender.replaceTrack(scTrack).catch(() => {});
+          }
+          scTrack.onended = () => {
+            screenStream = null;
+            restoreCam();
+          };
+        } catch (e) {}
+      });
+
+      // Real Two-Way Session Chat (relayed via /api/rtc/:roomId/signal)
+      document.getElementById('chatForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chatInput');
+        const msg = inp.value.trim();
+        if (!msg) return;
+        const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        const senderName = (activeUser && activeUser.name) || (isTherapist ? 'Therapist' : 'Client');
+        appendChatBubble('You', msg, timeStr, true);
+        inp.value = '';
+        await sendSignal('chat', { senderName, text: msg, time: timeStr });
+      });
+
+      // End Call & Save Consented Recording to Server Disk Vault + SQLite + IndexedDB
+      document.getElementById('endCallBtn').addEventListener('click', async () => {
+        if (rtcPollTimer) { clearInterval(rtcPollTimer); rtcPollTimer = null; }
+        await sendSignal('hangup', { reason: 'ended' });
+        if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+        inCall = false;
+        if (devicesMonitor) { clearInterval(devicesMonitor); devicesMonitor = null; }
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+        const cName = document.getElementById('vsClientName').value.trim() || 'Client';
+        const tName = document.getElementById('vsTherapistName').value.trim() || 'Therapist';
+        const dateISO = new Date().toISOString().slice(0, 10);
+        const durLabel = fmtTime(recSec || callSec);
+
+        let savedMsg = `Call ended (${durLabel}).`;
+
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          await new Promise(resolve => {
+            mediaRecorder.onstop = resolve;
+            mediaRecorder.stop();
+          });
+          if (recordedChunks.length > 0 && window.HealingMindFilesDB) {
+            const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'video/webm' });
+            const fname = `session-${cName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${dateISO}.webm`;
+            try {
+              const meta = await window.HealingMindFilesDB.saveFile({
+                blob,
+                name: fname,
+                type: blob.type,
+                size: blob.size,
+                category: 'session_video',
+                clientName: cName,
+                dateISO,
+                uploadedBy: `Session Archive (${tName})`
+              });
+              // Link video to Admin Client Master File (PT-1001 default for Anu or matched key)
+              const clientIdMap = { 'anu': 'PT-1001', 'sarah j.': 'PT-1002', 'mark d.': 'PT-1003', 'michael r.': 'PT-1004', 'olivia m.': 'PT-1007', 'david l.': 'PT-1009' };
+              const targetClientId = clientIdMap[cName.toLowerCase()] || 'PT-1001';
+              let vidsMap = {};
+              try { vidsMap = JSON.parse(localStorage.getItem(VIDEOS_META_KEY)) || {}; } catch (e) {}
+              if (!Array.isArray(vidsMap[targetClientId])) vidsMap[targetClientId] = [];
+              vidsMap[targetClientId].unshift({
+                id: 'vid-' + Date.now(),
+                fileId: meta.id,
+                title: `Video Session — ${cName} (${dateISO})`,
+                date: dateISO,
+                duration: durLabel,
+                therapist: tName
+              });
+              localStorage.setItem(VIDEOS_META_KEY, JSON.stringify(vidsMap));
+              let serverNote = '';
+              // Also upload recording centrally to database/uploads/ + SQLite session_recordings
+              if (window.HealingMindDB && typeof window.HealingMindDB.uploadFileBlob === 'function') {
+                try {
+                  const up = await window.HealingMindDB.uploadFileBlob({
+                    blob, name: fname, category: 'session_video',
+                    clientName: cName, uploadedBy: `Session Archive (${tName})`
+                  });
+                  if (up && up.ok && up.id) {
+                    await fetch('/api/recordings', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        room_id: currentRoom ? currentRoom.roomId : null,
+                        client_code: targetClientId,
+                        client_name: cName,
+                        therapist_name: tName,
+                        file_id: up.id,
+                        title: `Video Session — ${cName} (${dateISO})`,
+                        session_date: dateISO,
+                        duration: durLabel
+                      })
+                    });
+                    serverNote = ' and uploaded to central SQLite archive';
+                  }
+                } catch (e) {}
+              }
+              savedMsg = `Consented HD recording (${durLabel}, ${(blob.size / (1024 * 1024)).toFixed(2)} MB) saved locally${serverNote} (5-year retention policy).`;
+            } catch (err) {
+              console.warn('Could not save video recording:', err);
+            }
+          }
+        }
+
+        if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+        if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
+
+        if (currentRoom) {
+          const rooms = loadRooms();
+          if (rooms[currentRoom.roomId]) {
+            rooms[currentRoom.roomId].status = 'ended';
+            rooms[currentRoom.roomId].endedAt = new Date().toISOString();
+            saveRooms(rooms);
+          }
+          // Return therapist availability back to Free when session ends
+          let av = null;
+          try {
+            const AVAIL_KEY = 'healingMindAvailability_v1';
+            av = JSON.parse(localStorage.getItem(AVAIL_KEY)) || { therapists: {}, clients: {} };
+            if (!av.therapists) av.therapists = {};
+            const tid = currentRoom.therapistId || uid || 'john123';
+            av.therapists[tid] = {
+              name: currentRoom.therapistName || tName,
+              status: 'free',
+              activeRoomId: null,
+              updatedAt: new Date().toISOString()
+            };
+            localStorage.setItem(AVAIL_KEY, JSON.stringify(av));
+          } catch (e) {}
+          if (window.HealingMindDB && typeof window.HealingMindDB.flushNow === 'function') {
+            const payload = { [ROOMS_KEY]: rooms };
+            if (av) payload.healingMindAvailability_v1 = av;
+            await window.HealingMindDB.flushNow(payload);
+          }
+        }
+        document.getElementById('callView').classList.add('hidden');
+        document.getElementById('recBadge').classList.add('hidden');
+        document.getElementById('postCallSummary').textContent = savedMsg;
+        document.getElementById('postCallView').classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

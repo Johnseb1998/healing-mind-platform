@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Sleep Cycle &amp; Health Track</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#410004",
+            "on-tertiary-fixed-variant": "#454748",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#1f5daf",
+            "on-surface": "#330043",
+            "on-error-container": "#93000a",
+            error: "#ba1a1a",
+            "secondary-fixed": "#ffdad7",
+            "on-tertiary-fixed": "#191c1d",
+            "tertiary-container": "#535657",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            "error-container": "#ffdad6",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-secondary": "#ffffff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            tertiary: "#3c3f40",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "secondary-container": "#ff716b",
+            "on-primary-container": "#b1cbff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container": "#ffe6ff",
+            "tertiary-fixed": "#e1e3e4",
+            "inverse-on-surface": "#ffebfe",
+            "surface-variant": "#fbd7ff",
+            outline: "#727783",
+            "inverse-surface": "#54006c",
+            "on-primary-fixed": "#001b3e",
+            "on-secondary-container": "#70040e",
+            "primary-fixed-dim": "#aac7ff",
+            "on-tertiary-container": "#cacbcc",
+            surface: "#fff7fb",
+            primary: "#003d7e",
+            "surface-dim": "#f8cbff",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed-dim": "#ffb3ae",
+            "tertiary-fixed-dim": "#c5c7c8"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            xl: "48px",
+            base: "8px",
+            gutter: "24px",
+            sm: "8px",
+            "margin-desktop": "40px",
+            xs: "4px",
+            lg: "24px",
+            "margin-mobile": "16px",
+            md: "16px"
+          },
+          fontFamily: {
+            "label-sm": ["Public Sans"],
+            "headline-lg": ["Public Sans"],
+            "display-lg": ["Public Sans"],
+            "headline-md": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "headline-lg-mobile": ["Public Sans"],
+            "body-sm": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "body-lg": ["Public Sans"],
+            headline: ["Public Sans"],
+            display: ["Public Sans"],
+            body: ["Public Sans"],
+            label: ["Public Sans"]
+          },
+          fontSize: {
+            "label-sm": ["12px", { lineHeight: "14px", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "label-md": ["14px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    @keyframes gentleGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(129, 140, 248, 0); }
+    }
+    .sleeping-pulse {
+      animation: gentleGlow 2.8s ease-in-out infinite;
+    }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- Desktop Top App Bar -->
+  <header class="bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 justify-between items-center w-full px-4 h-16 sticky hidden md:flex">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 cursor-pointer border border-outline-variant/30" onclick="window.location.href='../client_dashboard/code.html'">
+        <img id="desktopProfileImage" alt="Client Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+      </div>
+      <a href="../client_dashboard/code.html" class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Healing Mind</a>
+    </div>
+    <nav class="hidden md:flex gap-6 items-center">
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_dashboard/code.html">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_schedule/code.html">
+        <span class="material-symbols-outlined">calendar_today</span>
+        Schedule
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+        <span class="material-symbols-outlined">groups</span>
+        Therapists
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../daily_tasks_progress/code.html">
+        <span class="material-symbols-outlined">assignment_turned_in</span>
+        Tasks
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_profile/code.html">
+        <span class="material-symbols-outlined">person</span>
+        Profile
+      </a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <div class="relative group">
+        <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="absolute right-0 top-full mt-1 w-48 bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-lg hidden group-hover:block z-50 overflow-hidden">
+          <div class="py-2 flex flex-col">
+            <a href="#" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">settings</span>Settings</a>
+            <a href="#" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">help</span>Help</a>
+            <div class="h-[1px] bg-outline-variant/30 my-1"></div>
+            <a href="../index.html" class="px-4 py-2 font-body-sm text-error hover:bg-error/10 flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">logout</span>Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Top App Bar -->
+  <header class="md:hidden bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 flex justify-between items-center w-full px-4 h-16 sticky">
+    <div class="flex items-center gap-3">
+      <a href="../client_dashboard/code.html" class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full flex items-center justify-center" aria-label="Back to Dashboard">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 class="font-headline-md text-headline-lg-mobile font-bold text-primary">Sleep Track</h1>
+    </div>
+    <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-outline-variant/30">
+      <img id="mobileProfileImage" alt="Client Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Page Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded-full mb-2">
+          <span class="material-symbols-outlined text-[15px]">bedtime</span>
+          Health Track &bull; Sleep Cycle Monitoring
+        </div>
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Sleep Cycle Monitor</h2>
+        <p class="font-body-md text-on-surface-variant mt-1">Bedtime and awake time are recorded automatically from the exact moment you tap in the app.</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl px-4 py-2.5 text-right shadow-sm">
+        <p class="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Current App Time</p>
+        <p id="liveClockDisplay" class="font-mono text-xl font-bold text-primary">--:--:--</p>
+        <p id="liveDateDisplay" class="text-xs text-on-surface-variant">--</p>
+      </div>
+    </div>
+
+    <!-- Live Bedtime / Awake Check-In Card -->
+    <section id="checkInCard" class="rounded-2xl p-6 sm:p-8 shadow-md transition-all border-2">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+    <!-- Quick Wake-Up Rested Rating Banner (shown right after marking Awake) -->
+    <section id="wakeQualityPrompt" class="hidden rounded-xl bg-amber-50 border-2 border-amber-400 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-3xl text-amber-600">wb_sunny</span>
+        <div>
+          <h3 class="font-bold text-amber-950 text-sm">Good morning! How rested do you feel?</h3>
+          <p id="wakeSummaryText" class="text-xs text-amber-900 mt-0.5">--</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-quality="Refreshed" class="quality-btn px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold transition-colors">Refreshed</button>
+        <button type="button" data-quality="Okay" class="quality-btn px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition-colors">Okay</button>
+        <button type="button" data-quality="Tired" class="quality-btn px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors">Tired</button>
+      </div>
+    </section>
+
+    <!-- Summary Metrics -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 shadow-sm">
+        <p class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Current Status</p>
+        <p id="statStatus" class="text-2xl font-bold text-on-surface mt-1">Awake</p>
+        <p id="statStatusSub" class="text-xs text-on-surface-variant mt-0.5">Ready for bedtime check-in</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 shadow-sm">
+        <p class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Last Sleep</p>
+        <p id="statLastDuration" class="text-2xl font-bold text-primary mt-1">--</p>
+        <p id="statLastTimes" class="text-xs text-on-surface-variant mt-0.5">No log yet</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 shadow-sm">
+        <p class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Avg. Sleep (7 Days)</p>
+        <p id="statAvgDuration" class="text-2xl font-bold text-green-700 mt-1">--</p>
+        <p class="text-xs text-on-surface-variant mt-0.5">Recommended: 7h – 9h</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 shadow-sm">
+        <p class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Avg. Sleep Cycles</p>
+        <p id="statAvgCycles" class="text-2xl font-bold text-indigo-700 mt-1">--</p>
+        <p class="text-xs text-on-surface-variant mt-0.5">1 cycle ≈ 90 min</p>
+      </div>
+    </div>
+
+    <!-- 7-Day Sleep Duration Chart -->
+    <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="font-headline-md text-lg font-bold text-on-surface">Last 7 Recorded Sleep Sessions</h3>
+          <p class="text-xs text-on-surface-variant">Calculated from your in-app Bedtime and Awake check-ins</p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs font-medium">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-green-500"></span>Optimal (7–9h)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span>Short / Long</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-500"></span>Very Low (&lt;5h)</span>
+        </div>
+      </div>
+      <div id="sleepChart" class="relative h-52 flex items-end justify-between gap-2 sm:gap-4 pt-6 pb-2 border-b border-outline-variant/30">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Sleep History Log Table -->
+    <section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">history</span>
+          <h3 class="font-headline-md text-lg font-bold text-on-surface">Sleep Check-In History</h3>
+        </div>
+        <span id="logCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary">0 logs</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-body-sm">
+          <thead class="bg-surface-container-low/60 text-xs uppercase tracking-wider text-on-surface-variant border-b border-outline-variant/20">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Date</th>
+              <th class="px-4 py-3 font-semibold">Bedtime (App Mark)</th>
+              <th class="px-4 py-3 font-semibold">Awake Time (App Mark)</th>
+              <th class="px-4 py-3 font-semibold">Duration</th>
+              <th class="px-4 py-3 font-semibold">90m Cycles</th>
+              <th class="px-4 py-3 font-semibold">Status</th>
+              <th class="px-4 py-3 font-semibold">Feeling</th>
+              <th class="px-4 py-3 font-semibold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="sleepLogBody" class="divide-y divide-outline-variant/20">
+            <!-- Populated dynamically by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_12px_rgba(26,37,48,0.08)] docked full-width bottom-0 z-50 fixed w-full flex justify-around items-center px-4 py-2 border-t border-outline-variant/20">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_dashboard/code.html">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_schedule/code.html">
+      <span class="material-symbols-outlined">calendar_today</span>
+      <span class="font-label-sm text-label-sm mt-1">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+      <span class="material-symbols-outlined">groups</span>
+      <span class="font-label-sm text-label-sm mt-1">Therapists</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../daily_tasks_progress/code.html">
+      <span class="material-symbols-outlined">assignment_turned_in</span>
+      <span class="font-label-sm text-label-sm mt-1">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_profile/code.html">
+      <span class="material-symbols-outlined">person</span>
+      <span class="font-label-sm text-label-sm mt-1">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'healingMindSleepLogs_v1';
+
+      function buildSeedLogs() {
+        const now = new Date();
+        function makeNight(daysAgo, bedH, bedM, wakeH, wakeM, feeling) {
+          const wake = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo, wakeH, wakeM, 0);
+          const bed = new Date(wake.getFullYear(), wake.getMonth(), wake.getDate() - (bedH >= 12 ? 1 : 0), bedH, bedM, 0);
+          const durationMin = Math.round((wake - bed) / 60000);
+          return {
+            id: `seed-${daysAgo}`,
+            bedtimeISO: bed.toISOString(),
+            awakeISO: wake.toISOString(),
+            durationMinutes: durationMin,
+            feeling: feeling || null,
+            source: 'app_mark'
+          };
+        }
+        return {
+          activeBedtimeISO: null,
+          logs: [
+            makeNight(0, 22, 45, 6, 30, 'Refreshed'),
+            makeNight(1, 23, 30, 6, 15, 'Okay'),
+            makeNight(2, 22, 15, 6, 0, 'Refreshed'),
+            makeNight(3, 1, 10, 5, 40, 'Tired'),
+            makeNight(4, 23, 0, 7, 10, 'Refreshed')
+          ]
+        };
+      }
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.logs)) return parsed;
+          }
+        } catch (e) {}
+        const seed = buildSeedLogs();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+
+      function saveStore(s) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      }
+
+      let store = loadStore();
+      let lastCompletedLogId = null;
+
+      // DOM elements
+      const liveClockDisplay = document.getElementById('liveClockDisplay');
+      const liveDateDisplay = document.getElementById('liveDateDisplay');
+      const checkInCard = document.getElementById('checkInCard');
+      const wakeQualityPrompt = document.getElementById('wakeQualityPrompt');
+      const wakeSummaryText = document.getElementById('wakeSummaryText');
+      const statStatus = document.getElementById('statStatus');
+      const statStatusSub = document.getElementById('statStatusSub');
+      const statLastDuration = document.getElementById('statLastDuration');
+      const statLastTimes = document.getElementById('statLastTimes');
+      const statAvgDuration = document.getElementById('statAvgDuration');
+      const statAvgCycles = document.getElementById('statAvgCycles');
+      const sleepChart = document.getElementById('sleepChart');
+      const sleepLogBody = document.getElementById('sleepLogBody');
+      const logCountBadge = document.getElementById('logCountBadge');
+
+      function loadUserAvatar() {
+        const loggedInUserId = localStorage.getItem('loggedInUser');
+        const users = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+        const currentUser = users[loggedInUserId];
+        const desktopImg = document.getElementById('desktopProfileImage');
+        const mobileImg = document.getElementById('mobileProfileImage');
+        if (!currentUser) return;
+        const gender = (currentUser.gender || currentUser.sex || '').toLowerCase();
+        let src = '';
+        if (currentUser.profilePhoto && currentUser.profilePhotoStatus === 'approved') {
+          src = currentUser.profilePhoto;
+        } else if (gender === 'male' || gender === 'm' || gender === 'man') {
+          src = 'https://i.pravatar.cc/150?img=11';
+        } else if (gender === 'female' || gender === 'f' || gender === 'woman') {
+          src = 'https://i.pravatar.cc/150?img=5';
+        } else {
+          const firstName = currentUser.name ? currentUser.name.split(' ')[0] : 'U';
+          src = `https://ui-avatars.com/api/?name=${encodeURIComponent(firstName)}&background=0d54a5&color=fff&size=128`;
+        }
+        if (desktopImg) desktopImg.src = src;
+        if (mobileImg) mobileImg.src = src;
+      }
+
+      function formatTime(iso) {
+        return new Date(iso).toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+
+      function formatTimeWithSeconds(dateObj) {
+        return dateObj.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+      }
+
+      function formatDateShort(iso) {
+        return new Date(iso).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric'
+        });
+      }
+
+      function formatDateFull(iso) {
+        return new Date(iso).toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function formatDuration(mins) {
+        if (mins < 1) return '< 1m';
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        if (h === 0) return `${m}m`;
+        return `${h}h ${m}m`;
+      }
+
+      function formatElapsedHMS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+      }
+
+      function getDurationStatus(mins) {
+        if (mins >= 420 && mins <= 540) {
+          return { label: 'Optimal', badge: 'bg-green-100 text-green-800 border-green-300', bar: 'bg-green-500' };
+        }
+        if (mins < 300) {
+          return { label: 'Very Low', badge: 'bg-red-100 text-red-800 border-red-300', bar: 'bg-red-500' };
+        }
+        if (mins < 420) {
+          return { label: 'Short', badge: 'bg-amber-100 text-amber-800 border-amber-300', bar: 'bg-amber-500' };
+        }
+        return { label: 'Long', badge: 'bg-amber-100 text-amber-800 border-amber-300', bar: 'bg-amber-500' };
+      }
+
+      function estimateCycles(mins) {
+        return (mins / 90).toFixed(1);
+      }
+
+      function updateLiveClock() {
+        const now = new Date();
+        liveClockDisplay.textContent = formatTimeWithSeconds(now);
+        liveDateDisplay.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+        if (store.activeBedtimeISO) {
+          const timerEl = document.getElementById('activeSleepTimer');
+          if (timerEl) {
+            timerEl.textContent = formatElapsedHMS(now - new Date(store.activeBedtimeISO));
+          }
+        }
+      }
+
+      function renderCheckInCard() {
+        if (store.activeBedtimeISO) {
+          const bedTimeStr = formatTime(store.activeBedtimeISO);
+          const bedDateStr = formatDateShort(store.activeBedtimeISO);
+          const elapsedStr = formatElapsedHMS(Date.now() - new Date(store.activeBedtimeISO));
+
+          checkInCard.className = 'sleeping-pulse rounded-2xl p-6 sm:p-8 shadow-md transition-all border-2 border-indigo-400 bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#1e3a8a] text-white';
+          checkInCard.innerHTML = `
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-300 animate-pulse"></span>
+                  Sleep Tracking Active
+                </div>
+                <h3 class="font-headline-md text-2xl sm:text-3xl font-bold">Bedtime Marked at ${bedTimeStr}</h3>
+                <p class="text-sm text-indigo-100">Recorded on ${bedDateStr} via in-app check-in. Tap <strong>Mark Awake</strong> when you wake up.</p>
+                <div class="pt-2">
+                  <span class="text-[11px] uppercase tracking-wider text-indigo-200 block">Time Since Bedtime</span>
+                  <span id="activeSleepTimer" class="font-mono text-3xl sm:text-4xl font-bold text-white tracking-wide">${elapsedStr}</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2.5 lg:min-w-[250px]">
+                <button id="markAwakeBtn" type="button" class="h-14 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-base flex items-center justify-center gap-2 shadow-lg transition-colors">
+                  <span class="material-symbols-outlined text-2xl">wb_sunny</span>
+                  Mark Awake Time
+                </button>
+                <button id="cancelBedtimeBtn" type="button" class="h-10 px-4 rounded-lg bg-white/10 hover:bg-white/20 text-white/90 text-xs font-semibold transition-colors">
+                  Cancel Active Check-In
+                </button>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('markAwakeBtn').addEventListener('click', markAwake);
+          document.getElementById('cancelBedtimeBtn').addEventListener('click', () => {
+            if (!window.confirm('Discard the current bedtime mark?')) return;
+            store.activeBedtimeISO = null;
+            saveStore(store);
+            renderAll();
+          });
+        } else {
+          checkInCard.className = 'rounded-2xl p-6 sm:p-8 shadow-md transition-all border-2 border-primary/30 bg-gradient-to-br from-white via-blue-50/60 to-indigo-50/70 text-on-surface';
+          checkInCard.innerHTML = `
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-900 px-3 py-1 rounded-full">
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                  Currently Awake
+                </div>
+                <h3 class="font-headline-md text-2xl sm:text-3xl font-bold text-primary">Ready to Mark Your Bedtime?</h3>
+                <p class="text-sm text-on-surface-variant max-w-xl">Tap <strong>Mark Bedtime</strong> when you are going to sleep. When you wake up, open the app and tap <strong>Mark Awake Time</strong> — your exact sleep duration and 90-minute cycles will be logged automatically.</p>
+              </div>
+              <div class="flex flex-col gap-2 lg:min-w-[250px]">
+                <button id="markBedtimeBtn" type="button" class="h-14 px-6 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-base flex items-center justify-center gap-2 shadow-lg transition-colors">
+                  <span class="material-symbols-outlined text-2xl">bedtime</span>
+                  Mark Bedtime Now
+                </button>
+                <span class="text-[11px] text-center text-on-surface-variant">Uses exact current app timestamp</span>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('markBedtimeBtn').addEventListener('click', markBedtime);
+        }
+      }
+
+      function markBedtime() {
+        wakeQualityPrompt.classList.add('hidden');
+        store.activeBedtimeISO = new Date().toISOString();
+        saveStore(store);
+        renderAll();
+      }
+
+      function markAwake() {
+        if (!store.activeBedtimeISO) return;
+        const awakeDate = new Date();
+        const bedDate = new Date(store.activeBedtimeISO);
+        const durationMinutes = Math.max(1, Math.round((awakeDate - bedDate) / 60000));
+
+        const newLog = {
+          id: 'sleep-' + Date.now(),
+          bedtimeISO: store.activeBedtimeISO,
+          awakeISO: awakeDate.toISOString(),
+          durationMinutes,
+          feeling: null,
+          source: 'app_mark'
+        };
+
+        store.logs.unshift(newLog);
+        store.activeBedtimeISO = null;
+        lastCompletedLogId = newLog.id;
+        saveStore(store);
+
+        wakeSummaryText.textContent = `Bedtime: ${formatTime(newLog.bedtimeISO)} → Awake: ${formatTime(newLog.awakeISO)} (${formatDuration(durationMinutes)}, ~${estimateCycles(durationMinutes)} cycles)`;
+        wakeQualityPrompt.classList.remove('hidden');
+        renderAll();
+      }
+
+      function renderMetrics() {
+        if (store.activeBedtimeISO) {
+          statStatus.textContent = 'Sleeping';
+          statStatus.className = 'text-2xl font-bold text-indigo-700 mt-1';
+          statStatusSub.textContent = `Marked at ${formatTime(store.activeBedtimeISO)}`;
+        } else {
+          statStatus.textContent = 'Awake';
+          statStatus.className = 'text-2xl font-bold text-green-700 mt-1';
+          statStatusSub.textContent = 'Ready for bedtime check-in';
+        }
+
+        if (store.logs.length > 0) {
+          const latest = store.logs[0];
+          statLastDuration.textContent = formatDuration(latest.durationMinutes);
+          statLastTimes.textContent = `${formatTime(latest.bedtimeISO)} → ${formatTime(latest.awakeISO)}`;
+
+          const recent = store.logs.slice(0, 7);
+          const avgMins = Math.round(recent.reduce((sum, l) => sum + l.durationMinutes, 0) / recent.length);
+          statAvgDuration.textContent = formatDuration(avgMins);
+          statAvgCycles.textContent = `${estimateCycles(avgMins)} cycles`;
+        } else {
+          statLastDuration.textContent = '--';
+          statLastTimes.textContent = 'No log yet';
+          statAvgDuration.textContent = '--';
+          statAvgCycles.textContent = '--';
+        }
+      }
+
+      function renderChart() {
+        const recent = store.logs.slice(0, 7).reverse();
+        if (recent.length === 0) {
+          sleepChart.innerHTML = `<div class="w-full text-center text-sm text-on-surface-variant pb-10">No sleep sessions recorded yet.</div>`;
+          return;
+        }
+        const maxMins = Math.max(600, ...recent.map(l => l.durationMinutes)); // at least 10h scale
+        sleepChart.innerHTML = recent.map(log => {
+          const st = getDurationStatus(log.durationMinutes);
+          const heightPct = Math.max(10, Math.round((log.durationMinutes / maxMins) * 100));
+          const hrs = (log.durationMinutes / 60).toFixed(1) + 'h';
+          return `
+            <div class="flex-1 flex flex-col items-center justify-end h-full min-w-[36px]" title="${formatDateFull(log.awakeISO)}: ${formatDuration(log.durationMinutes)} (${formatTime(log.bedtimeISO)} → ${formatTime(log.awakeISO)})">
+              <span class="text-[11px] font-bold text-on-surface mb-1">${hrs}</span>
+              <div class="w-full max-w-[48px] rounded-t-lg ${st.bar} transition-all duration-300 shadow-sm" style="height: ${heightPct}%"></div>
+              <span class="text-[10px] sm:text-[11px] font-semibold text-on-surface-variant mt-2 whitespace-nowrap">${formatDateShort(log.awakeISO)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTable() {
+        logCountBadge.textContent = `${store.logs.length} ${store.logs.length === 1 ? 'log' : 'logs'}`;
+        if (store.logs.length === 0) {
+          sleepLogBody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-on-surface-variant">No sleep records yet. Tap <strong>Mark Bedtime Now</strong> to start tracking.</td></tr>`;
+          return;
+        }
+
+        sleepLogBody.innerHTML = store.logs.map(log => {
+          const st = getDurationStatus(log.durationMinutes);
+          const feelingText = log.feeling ? log.feeling : '—';
+          return `
+            <tr class="hover:bg-surface-container-low/40 transition-colors">
+              <td class="px-4 py-3 font-semibold text-on-surface whitespace-nowrap">${formatDateFull(log.awakeISO)}</td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-flex items-center gap-1 text-indigo-800 font-medium"><span class="material-symbols-outlined text-[15px]">bedtime</span>${formatTime(log.bedtimeISO)}</span>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-flex items-center gap-1 text-amber-700 font-medium"><span class="material-symbols-outlined text-[15px]">wb_sunny</span>${formatTime(log.awakeISO)}</span>
+              </td>
+              <td class="px-4 py-3 font-bold text-on-surface whitespace-nowrap">${formatDuration(log.durationMinutes)}</td>
+              <td class="px-4 py-3 text-on-surface-variant whitespace-nowrap">${estimateCycles(log.durationMinutes)}</td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${st.badge}">${st.label}</span>
+              </td>
+              <td class="px-4 py-3 text-on-surface-variant whitespace-nowrap">${feelingText}</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" data-delete-log="${log.id}" class="p-1.5 rounded-lg text-on-surface-variant/70 hover:text-red-700 hover:bg-red-50 transition-colors" title="Delete log" aria-label="Delete log">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        sleepLogBody.querySelectorAll('[data-delete-log]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!window.confirm('Delete this sleep log entry?')) return;
+            store.logs = store.logs.filter(l => l.id !== btn.dataset.deleteLog);
+            saveStore(store);
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderCheckInCard();
+        renderMetrics();
+        renderChart();
+        renderTable();
+      }
+
+      document.querySelectorAll('.quality-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = store.logs.find(l => l.id === lastCompletedLogId) || store.logs[0];
+          if (target) {
+            target.feeling = btn.dataset.quality;
+            saveStore(store);
+          }
+          wakeQualityPrompt.classList.add('hidden');
+          renderTable();
+        });
+      });
+
+      // Initialize
+      loadUserAvatar();
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+      renderAll();
+    })();
+  </script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

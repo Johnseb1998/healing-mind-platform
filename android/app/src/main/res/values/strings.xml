@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Healing Mind</string>
+    <string name="title_activity_main">Healing Mind</string>
+    <string name="package_name">com.healingmind.platform</string>
+    <string name="custom_url_scheme">com.healingmind.platform</string>
+</resources>

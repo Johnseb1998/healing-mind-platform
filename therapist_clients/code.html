@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Therapist Clients &amp; Clinical Records</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#b1cbff",
+            secondary: "#ab3332",
+            error: "#ba1a1a",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            "primary-fixed": "#d6e3ff",
+            surface: "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#330043",
+            outline: "#727783",
+            primary: "#003d7e",
+            "outline-variant": "#c2c6d3"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <script src="../shared/therapist_theme.js"></script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; min-height: max(884px, 100dvh); }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+  <script src="../shared/therapist_scope.js"></script>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top Navigation Bar -->
+  <header data-dynamic-header="true" class="bg-surface/95 docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-3 md:px-6 h-16 w-full max-w-7xl mx-auto gap-2">
+      <div class="flex items-center gap-2.5 flex-shrink-0">
+        <a href="../therapist_dashboard_home/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="thClientsAvatar" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+        </a>
+        <a href="../therapist_dashboard_home/code.html" class="font-bold text-lg lg:text-xl text-primary whitespace-nowrap">Healing Mind</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-0.5 lg:gap-1.5 overflow-x-auto">
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-2.5 lg:px-3 py-2 rounded-full flex items-center gap-1 whitespace-nowrap" href="../therapist_dashboard_home/code.html">
+          <span class="material-symbols-outlined text-[18px]">calendar_today</span>Schedule
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-2.5 lg:px-3 py-2 rounded-full flex items-center gap-1 whitespace-nowrap" href="../therapist_start_meeting/code.html">
+          <span class="material-symbols-outlined text-[18px]">video_call</span>Start Meeting
+        </a>
+        <a class="text-primary font-bold text-xs lg:text-sm bg-primary/10 rounded-full px-3 lg:px-3.5 py-2 flex items-center gap-1 whitespace-nowrap" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">groups</span>Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-2.5 lg:px-3 py-2 rounded-full flex items-center gap-1 whitespace-nowrap" href="../practice_analytics/code.html">
+          <span class="material-symbols-outlined text-[18px]">monitoring</span>Analytics
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-2.5 lg:px-3 py-2 rounded-full flex items-center gap-1 whitespace-nowrap" href="../daily_task_assignment_cbt_plan/code.html">
+          <span class="material-symbols-outlined text-[18px]">assignment</span>Tasks
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-2.5 lg:px-3 py-2 rounded-full flex items-center gap-1 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[18px]">psychology</span>Tools
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-2.5 lg:px-3 py-2 rounded-full flex items-center gap-1 whitespace-nowrap" href="../therapist_daily_report/code.html">
+          <span class="material-symbols-outlined text-[18px]">description</span>Daily Report
+        </a>
+        <a class="text-on-surface-variant font-semibold text-xs lg:text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-2.5 lg:px-3 py-2 rounded-full flex items-center gap-1 whitespace-nowrap" href="../therapist_profile/code.html">
+          <span class="material-symbols-outlined text-[18px]">person</span>Profile
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-2.5 py-2 rounded-lg transition-colors whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">logout</span>Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- ==================== CLIENT LIST VIEW ==================== -->
+    <section id="clientListView" class="space-y-6">
+
+      <!-- Hero Banner + KPIs -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 md:p-7 shadow-lg">
+        <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white">
+              <span class="material-symbols-outlined text-[14px]">folder_shared</span>
+              Clinical Client Directory
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-bold leading-tight">Clients &amp; Clinical Records</h1>
+            <p class="text-xs sm:text-sm text-blue-100 max-w-2xl">View client ID, registration date, first and last session dates, age, and gender. Click <strong>Read / View Records</strong> on any client to inspect their full case history, MSE, daily reports, tasks, documents, and consented session recordings.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 lg:min-w-[380px]">
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3.5 py-2.5 text-center">
+              <span id="kpiTotalClients" class="block text-2xl font-bold">0</span>
+              <span class="block text-[10px] uppercase tracking-wide text-blue-100 font-semibold">Clients</span>
+            </div>
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3.5 py-2.5 text-center">
+              <span id="kpiActiveClients" class="block text-2xl font-bold">0</span>
+              <span class="block text-[10px] uppercase tracking-wide text-blue-100 font-semibold">Active</span>
+            </div>
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3.5 py-2.5 text-center">
+              <span id="kpiNewClients" class="block text-2xl font-bold">0</span>
+              <span class="block text-[10px] uppercase tracking-wide text-blue-100 font-semibold">New</span>
+            </div>
+            <div class="rounded-xl bg-white/15 backdrop-blur-sm px-3.5 py-2.5 text-center">
+              <span id="kpiTotalSessions" class="block text-2xl font-bold">0</span>
+              <span class="block text-[10px] uppercase tracking-wide text-blue-100 font-semibold">Sessions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar (Strictly Own Clients Only) -->
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/25 text-primary text-xs font-bold">
+            <span class="material-symbols-outlined text-[16px]">lock_person</span>
+            My Assigned Clients Only
+          </span>
+          <span id="activeTherapistScopeLabel" class="text-xs font-medium text-slate-500 px-1"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 sm:flex-none">
+            <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input id="clSearchInput" type="text" placeholder="Search ID, name, phone, diagnosis..." class="h-9 pl-9 pr-3 rounded-lg border border-outline-variant/70 bg-white text-xs font-medium w-full sm:w-64 focus:border-primary"/>
+          </div>
+          <select id="clGenderFilter" class="h-9 rounded-lg border border-outline-variant/70 bg-white px-2.5 text-xs font-semibold text-slate-700 focus:border-primary">
+            <option value="all">All Genders</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="clStatusFilter" class="h-9 rounded-lg border border-outline-variant/70 bg-white px-2.5 text-xs font-semibold text-slate-700 focus:border-primary">
+            <option value="all">All Status</option>
+            <option value="Active">Active</option>
+            <option value="New">New</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Desktop Client List Table -->
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-outline-variant/20 bg-white flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+            Client Roster
+            <span id="clShownCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-primary border border-blue-200">0</span>
+          </h2>
+          <span class="text-[11px] text-slate-500">Click any row or button to read and view complete clinical records</span>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px] font-bold tracking-wider">
+              <tr>
+                <th class="py-3 px-4">Client ID</th>
+                <th class="py-3 px-4">Name</th>
+                <th class="py-3 px-4">Registration Date</th>
+                <th class="py-3 px-4">First Session</th>
+                <th class="py-3 px-4">Last Session</th>
+                <th class="py-3 px-3 text-center">Age</th>
+                <th class="py-3 px-3 text-center">Gender</th>
+                <th class="py-3 px-4 text-right">Records</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Card List -->
+        <div id="clientsMobileCards" class="md:hidden p-3 space-y-3 bg-slate-50/60"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FULL RECORD VIEW ==================== -->
+    <section id="clientRecordView" class="hidden space-y-5">
+
+      <!-- Top Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <button id="backToClientsBtn" type="button" class="h-10 px-4 rounded-xl bg-white border border-outline-variant/70 hover:bg-slate-50 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>Back to Clients List
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="recAssignTestBtn" type="button" class="h-10 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">quiz</span>Assign Psychometric Test
+          </button>
+          <a id="recAssignTaskLink" href="../daily_task_assignment_cbt_plan/code.html" class="h-10 px-3.5 rounded-xl bg-white border border-primary/40 text-primary hover:bg-primary/5 text-xs font-bold inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">assignment_add</span>Assign Task
+          </a>
+          <a id="recStartMeetLink" href="../therapist_start_meeting/code.html" class="h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">video_call</span>Start Meeting
+          </a>
+          <button id="printRecordBtn" type="button" class="h-10 px-3.5 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">print</span>Print Record
+          </button>
+        </div>
+      </div>
+
+      <!-- Record Header Summary Card -->
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div id="recAvatar" class="w-16 h-16 rounded-2xl bg-primary/15 text-primary font-bold text-xl flex items-center justify-center flex-shrink-0 overflow-hidden border border-primary/20">AN</div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="recIdBadge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-800">PT-0000</span>
+                <span id="recStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Active</span>
+                <span id="recRetentionBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-primary border border-blue-200 inline-flex items-center gap-1"></span>
+              </div>
+              <h2 id="recName" class="text-2xl font-bold text-slate-900 mt-1 truncate">--</h2>
+              <p id="recSubtitle" class="text-xs text-slate-600 mt-0.5">--</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+              <span class="block text-[10px] font-bold uppercase text-slate-500">Registered</span>
+              <span id="recRegDate" class="block font-mono text-xs font-bold text-slate-900 mt-0.5">--</span>
+            </div>
+            <div class="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2">
+              <span class="block text-[10px] font-bold uppercase text-blue-700">First Session</span>
+              <span id="recFirstDate" class="block font-mono text-xs font-bold text-blue-950 mt-0.5">--</span>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2">
+              <span class="block text-[10px] font-bold uppercase text-emerald-700">Last Session</span>
+              <span id="recLastDate" class="block font-mono text-xs font-bold text-emerald-950 mt-0.5">--</span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+              <span class="block text-[10px] font-bold uppercase text-slate-500">Total Sessions</span>
+              <span id="recSessionCount" class="block text-sm font-bold text-primary mt-0.5">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Record Sub-Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-slate-100 no-print" role="tablist">
+          <button type="button" data-rtab="overview" class="rec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-primary text-white inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">person</span>Overview &amp; Profile
+          </button>
+          <button type="button" data-rtab="clinical" class="rec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">psychology</span>Case History &amp; MSE
+          </button>
+          <button type="button" data-rtab="sessions" class="rec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">history_edu</span>Sessions &amp; Reports
+          </button>
+          <button type="button" data-rtab="docs" class="rec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">folder_open</span>Documents &amp; Tasks
+          </button>
+          <button type="button" data-rtab="videos" class="rec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">video_library</span>Video Recordings
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panel Content -->
+      <div id="recTabPanel" class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-1 py-2 bg-surface border-t border-outline-variant/20 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-1.5 py-1" href="../therapist_dashboard_home/code.html">
+      <span class="material-symbols-outlined text-xl">calendar_today</span><span class="text-[10px] mt-0.5">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-1.5 py-1" href="../therapist_start_meeting/code.html">
+      <span class="material-symbols-outlined text-xl">video_call</span><span class="text-[10px] mt-0.5">Meet</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-2.5 py-1 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">groups</span><span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-1.5 py-1" href="../daily_task_assignment_cbt_plan/code.html">
+      <span class="material-symbols-outlined text-xl">assignment</span><span class="text-[10px] mt-0.5">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-1.5 py-1" href="../therapist_daily_report/code.html">
+      <span class="material-symbols-outlined text-xl">description</span><span class="text-[10px] mt-0.5">Report</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-1.5 py-1" href="../therapist_profile/code.html">
+      <span class="material-symbols-outlined text-xl">person</span><span class="text-[10px] mt-0.5">Profile</span>
+    </a>
+  </nav>
+
+  <!-- Assign Psychometric Test Modal -->
+  <div id="clAssignTestModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-indigo-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Assign Psychometric Test</h3>
+          <p id="clAssignTestClientLabel" class="text-[11px] text-indigo-100">Client: --</p>
+        </div>
+        <button id="clAssignTestCloseBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <form id="clAssignTestForm" class="p-5 space-y-3.5 text-xs">
+        <div>
+          <label for="clAssignToolSelect" class="block font-bold text-slate-700 mb-1">Select Psychometric Tool *</label>
+          <select id="clAssignToolSelect" required class="w-full h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold"></select>
+          <p id="clAssignToolStatusHint" class="mt-1 text-[11px] text-slate-500"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="clAssignDueDate" class="block font-bold text-slate-700 mb-1">Due Date *</label>
+            <input id="clAssignDueDate" type="date" required class="w-full h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold"/>
+          </div>
+          <div>
+            <label for="clAssignDueTime" class="block font-bold text-slate-700 mb-1">Due Time *</label>
+            <input id="clAssignDueTime" type="time" value="20:00" required class="w-full h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold"/>
+          </div>
+        </div>
+        <div>
+          <label for="clAssignDuration" class="block font-bold text-slate-700 mb-1">Time to Complete (Duration) *</label>
+          <select id="clAssignDuration" required class="w-full h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold">
+            <option value="10 min">10 Minutes</option>
+            <option value="15 min">15 Minutes</option>
+            <option value="20 min" selected>20 Minutes</option>
+            <option value="30 min">30 Minutes</option>
+            <option value="45 min">45 Minutes</option>
+            <option value="60 min">60 Minutes</option>
+            <option value="90 min">90 Minutes</option>
+          </select>
+        </div>
+        <div>
+          <label for="clAssignNote" class="block font-bold text-slate-700 mb-1">Instructions for Client</label>
+          <textarea id="clAssignNote" rows="2" placeholder="Complete before our next session..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
+        </div>
+        <div class="flex justify-between items-center gap-2 pt-1">
+          <a href="../psychometric_assessments/code.html" class="text-[11px] font-bold text-primary hover:underline">Request locked tool</a>
+          <div class="flex gap-2">
+            <button id="clAssignTestCancelBtn" type="button" class="h-9 px-4 rounded-lg border border-slate-300 font-bold text-slate-700">Cancel</button>
+            <button id="clAssignTestSubmitBtn" type="submit" class="h-9 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold">Assign Test</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="clToast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px] text-emerald-400">check_circle</span>
+    <span id="clToastMsg">Done</span>
+  </div>
+
+  <script src="../shared/files_db.js"></script>
+  <script src="../shared/psychometric_permissions.js"></script>
+  <script>
+    (function () {
+      const VIDEOS_META_KEY = 'healingMindSessionVideos_v1';
+      const REPORTS_KEY = 'healingMindDailyReports_v1';
+      const TASKS_KEY = 'healingMindDailyTasks_v2';
+
+      function escapeHtml(s) {
+        return String(s === null || s === undefined ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function readJSON(k, fallback) {
+        try {
+          const v = JSON.parse(localStorage.getItem(k));
+          return v !== null && v !== undefined ? v : fallback;
+        } catch (e) { return fallback; }
+      }
+      function addYears(iso, yrs) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '—';
+        const [y, m, d] = iso.split('-').map(Number);
+        return `${y + yrs}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+      function calcAge(dob) {
+        if (!dob) return '—';
+        const dt = new Date(dob);
+        if (isNaN(dt.getTime())) return '—';
+        return Math.floor((Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24 * 365.25));
+      }
+
+      // Active logged-in therapist
+      const users = readJSON('healingMindUsers', {});
+      const thId = localStorage.getItem('loggedInUser') || 'john123';
+      const thUser = users[thId] || {};
+      const thName = thUser.name || 'Dr. John Sebastian';
+      if (thUser.profilePhoto && document.getElementById('thClientsAvatar')) {
+        document.getElementById('thClientsAvatar').src = thUser.profilePhoto;
+      }
+      document.getElementById('activeTherapistScopeLabel').textContent = `Signed in as ${thName}`;
+
+      // Shared clinical seed consistent with Admin Client Master File (client_management/code.html)
+      const SEED_CLIENTS = [
+        {
+          id: 'PT-1001', name: 'Anu', therapist: 'Dr. John Sebastian', age: 26, gender: 'Female',
+          status: 'Active', regDate: '2026-08-10', firstSession: '2026-08-10', lastSession: '2026-12-24', sessions: 9,
+          phone: '9876543210', altPhone: '+91 94471 00221', email: 'anu@example.com',
+          address: 'Rose Garden, Kakkanad, Kochi, Ernakulam, Kerala 682030, India',
+          emergency: 'Sita Devi (Mother) — +91 98471 33445; Arun K. (Brother) — +91 98471 33446',
+          policeStation: 'Thrikkakara Police Station (10.0159, 76.3419)',
+          diagnosis: 'Generalized Anxiety & Sleep Disturbance',
+          chiefComplaint: 'Persistent work stress, racing thoughts at bedtime, and daytime fatigue over the last 4 months.',
+          caseHistory: 'Client presented with difficulty initiating sleep and recurring anxious worry. Initiated JPMR daily morning audio, sleep hygiene log, and CBT thought records. Steady improvement reported across sessions 4–9.',
+          mse: {
+            appearance: 'Well-groomed, calm posture, maintains good eye contact.',
+            speech: 'Normal rate, tone, and volume; coherent.',
+            mood: 'Euthymic to mildly anxious; congruent affect.',
+            thought: 'Logical and goal-directed; mild anticipatory worry; no delusions.',
+            perception: 'No hallucinations or perceptual disturbances.',
+            cognition: 'Alert and oriented x3 (time, place, person); intact memory.',
+            insight: 'Good insight into triggers and therapy goals; intact judgment.',
+            risk: 'Low risk — no suicidal or self-harm ideation reported.'
+          },
+          documents: [
+            { name: 'Signed_Clinical_Consent.pdf', type: 'Consent Form', date: '2026-08-10', size: '310 KB' },
+            { name: 'PHQ9_Baseline_Report.pdf', type: 'Assessment', date: '2026-08-12', size: '185 KB' },
+            { name: 'CBT_Thought_Record_Wk6.pdf', type: 'Homework', date: '2026-12-18', size: '142 KB' }
+          ],
+          recordings: [
+            { id: 'vid-anu-9', title: 'Session #9 — CBT & Sleep Review', date: '2026-12-24', duration: '48:12', therapist: 'Dr. John Sebastian' },
+            { id: 'vid-anu-8', title: 'Session #8 — JPMR Check-in & Worry Mapping', date: '2026-12-10', duration: '46:40', therapist: 'Dr. John Sebastian' }
+          ],
+          history: [
+            { date: '2026-12-24', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'Reviewed JPMR adherence and sleep diary; reduced bedtime latency.', tasks: 'JPMR + Sleep Log' },
+            { date: '2026-12-10', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'CBT cognitive restructuring for work perfectionism.', tasks: 'Thought Record' },
+            { date: '2026-08-10', type: 'New Case / Intake', therapist: 'Dr. John Sebastian', summary: 'Initial clinical intake, MSE baseline, consent signed.', tasks: 'PHQ-9 Screening' }
+          ]
+        },
+        {
+          id: 'PT-1002', name: 'Sarah J.', therapist: 'Dr. John Sebastian', age: 29, gender: 'Female',
+          status: 'Active', regDate: '2025-11-04', firstSession: '2025-11-04', lastSession: '2026-12-26', sessions: 14,
+          phone: '+91 98950 22311', altPhone: '', email: 'sarah.j@example.com',
+          address: 'Panampilly Nagar, Kochi, Kerala 682036, India',
+          emergency: 'Thomas J. (Father) — +91 94460 12345',
+          policeStation: 'Ernakulam South PS (9.9675, 76.2907)',
+          diagnosis: 'Panic Disorder (Improving)',
+          chiefComplaint: 'Episodic palpitations and fear of crowded commutes.',
+          caseHistory: 'Long-term CBT + graded exposure client over 13 months. Significant reduction in panic frequency (from 4/week to 1/month).',
+          mse: {
+            appearance: 'Neat, cooperative, relaxed demeanor.',
+            speech: 'Fluent, normal volume.',
+            mood: 'Calm; broad appropriate affect.',
+            thought: 'Goal-directed; minimal somatic catastrophizing.',
+            perception: 'Intact.',
+            cognition: 'Oriented x3; attention strong.',
+            insight: 'Excellent insight & coping awareness.',
+            risk: 'Low risk.'
+          },
+          documents: [
+            { name: 'GAD7_FollowUp_Dec2026.pdf', type: 'Assessment', date: '2026-12-20', size: '164 KB' },
+            { name: 'Intake_Consent_2025.pdf', type: 'Consent Form', date: '2025-11-04', size: '290 KB' }
+          ],
+          recordings: [
+            { id: 'vid-sarah-14', title: 'Session #14 — Graded Exposure Review', date: '2026-12-26', duration: '50:05', therapist: 'Dr. John Sebastian' }
+          ],
+          history: [
+            { date: '2026-12-26', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'Successfully completed metro commute exposure task.', tasks: 'Exposure Diary' },
+            { date: '2025-11-04', type: 'New Case / Intake', therapist: 'Dr. John Sebastian', summary: 'Baseline intake and psychoeducation on panic cycle.', tasks: 'Breathing Log' }
+          ]
+        },
+        {
+          id: 'PT-1004', name: 'Michael R.', therapist: 'Dr. John Sebastian', age: 31, gender: 'Male',
+          status: 'New', regDate: '2026-12-19', firstSession: '2026-12-19', lastSession: '2026-12-27', sessions: 2,
+          phone: '+91 98470 44312', altPhone: '', email: 'michael.r@example.com',
+          address: 'Edappally, Kochi, Kerala 682024, India',
+          emergency: 'Peter R. (Father) — +91 94460 44310',
+          policeStation: 'Elamakkara PS (10.0185, 76.2981)',
+          diagnosis: 'Adjustment Disorder (Provisional)',
+          chiefComplaint: 'Difficulty adjusting after recent relocation and job change.',
+          caseHistory: 'New intake client. Baseline screening completed; weekly supportive CBT planned.',
+          mse: {
+            appearance: 'Appropriate, engaged.',
+            speech: 'Normal rate and volume.',
+            mood: 'Stressed but hopeful.',
+            thought: 'Clear, realistic concerns.',
+            perception: 'Intact.',
+            cognition: 'Oriented x3.',
+            insight: 'Good.',
+            risk: 'Low risk.'
+          },
+          documents: [{ name: 'EPQR_Assessment_Result.pdf', type: 'Assessment', date: '2026-12-21', size: '215 KB' }],
+          recordings: [{ id: 'vid-mic-2', title: 'Session #2 — Goal Setting & Coping', date: '2026-12-27', duration: '49:00', therapist: 'Dr. John Sebastian' }],
+          history: [
+            { date: '2026-12-27', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'Reviewed EPQ-R results and established therapy goals.', tasks: 'Mindful Breathing' },
+            { date: '2026-12-19', type: 'New Case / Intake', therapist: 'Dr. John Sebastian', summary: 'Full intake & clinical consent completed.', tasks: 'EPQ-R Test' }
+          ]
+        },
+        {
+          id: 'PT-1003', name: 'Mark D.', therapist: 'Dr. Goodwin', age: 34, gender: 'Male',
+          status: 'Active', regDate: '2026-04-18', firstSession: '2026-04-18', lastSession: '2026-12-22', sessions: 11,
+          phone: '+91 97450 88771', altPhone: '', email: 'mark.d@example.com',
+          address: 'Kakkanad, Ernakulam, Kerala 682030, India',
+          emergency: 'Anne D. (Sister) — +91 94471 99881',
+          policeStation: 'Infopark Police Station (10.0102, 76.3601)',
+          diagnosis: 'Work Burnout & Depressive Symptoms',
+          chiefComplaint: 'Emotional exhaustion, irritability, and low motivation.',
+          caseHistory: 'Engaged in DBT distress tolerance and behavioral activation. Mood stabilized over 8 months.',
+          mse: {
+            appearance: 'Casual, slightly tired, cooperative.',
+            speech: 'Measured, coherent.',
+            mood: 'Mildly low; reactive affect.',
+            thought: 'Organized; no hopelessness or intent.',
+            perception: 'No disturbances.',
+            cognition: 'Oriented x3.',
+            insight: 'Good.',
+            risk: 'Low risk.'
+          },
+          documents: [{ name: 'DBT_Workbook_Module2.pdf', type: 'Homework', date: '2026-12-15', size: '420 KB' }],
+          recordings: [{ id: 'vid-mark-11', title: 'Session #11 — Burnout Boundaries', date: '2026-12-22', duration: '44:20', therapist: 'Dr. Goodwin' }],
+          history: [
+            { date: '2026-12-22', type: 'Follow-Up', therapist: 'Dr. Goodwin', summary: 'Work boundary planning and sleep schedule reset.', tasks: 'Daily Walk' },
+            { date: '2026-04-18', type: 'New Case / Intake', therapist: 'Dr. Goodwin', summary: 'Intake assessment completed.', tasks: 'Baseline Mood Log' }
+          ]
+        },
+        {
+          id: 'PT-1007', name: 'Olivia M.', therapist: 'Dr. Sara', age: 27, gender: 'Female',
+          status: 'Active', regDate: '2024-05-11', firstSession: '2024-05-11', lastSession: '2026-12-23', sessions: 26,
+          phone: '+91 98952 66109', altPhone: '', email: 'olivia.m@example.com',
+          address: 'Vazhuthacaud, Thiruvananthapuram, Kerala 695014, India',
+          emergency: 'Claire M. (Mother) — +91 94462 11900',
+          policeStation: 'Museum Police Station (8.5089, 76.9554)',
+          diagnosis: 'OCD (Maintenance Phase)',
+          caseHistory: 'Multi-year ERP/CBT client transitioning to monthly maintenance boosters.',
+          mse: {
+            appearance: 'Well-kept, confident posture.',
+            speech: 'Clear and articulated.',
+            mood: 'Content; full range affect.',
+            thought: 'Logical; intrusive thoughts markedly reduced.',
+            perception: 'Intact.',
+            cognition: 'Oriented x3.',
+            insight: 'High insight.',
+            risk: 'None.'
+          },
+          documents: [{ name: 'YBOCS_Annual_Progress_2026.pdf', type: 'Assessment', date: '2026-12-01', size: '198 KB' }],
+          recordings: [{ id: 'vid-oliv-26', title: 'Session #26 — Maintenance Review', date: '2026-12-23', duration: '42:15', therapist: 'Dr. Sara' }],
+          history: [
+            { date: '2026-12-23', type: 'Follow-Up', therapist: 'Dr. Sara', summary: 'Relapse prevention plan reinforced.', tasks: 'Monthly Booster' },
+            { date: '2024-05-11', type: 'New Case / Intake', therapist: 'Dr. Sara', summary: 'Initial OCD intake & Y-BOCS baseline.', tasks: 'ERP Mapping' }
+          ]
+        },
+        {
+          id: 'PT-1009', name: 'David L.', therapist: 'Dr. Sneha', age: 42, gender: 'Male',
+          status: 'Inactive', regDate: '2022-09-02', firstSession: '2022-09-02', lastSession: '2025-11-18', sessions: 19,
+          phone: '+91 94470 55321', altPhone: '', email: 'david.l@example.com',
+          address: 'Kozhikode Beach Rd, Kerala 673001, India',
+          emergency: 'Rachel L. (Spouse) — +91 94470 55320',
+          policeStation: 'Vellayil PS (11.2683, 75.7704)',
+          diagnosis: 'Major Depressive Episode (In Remission)',
+          caseHistory: 'Archived historical case retained under 5-year clinical retention policy (active until September 2027).',
+          mse: {
+            appearance: 'Neat, comfortable.',
+            speech: 'Normal.',
+            mood: 'Euthymic at discharge.',
+            thought: 'Clear, future-oriented.',
+            perception: 'Intact.',
+            cognition: 'Intact.',
+            insight: 'Excellent.',
+            risk: 'Low risk.'
+          },
+          documents: [{ name: 'Discharge_Summary_2025.pdf', type: 'Discharge Note', date: '2025-11-18', size: '250 KB' }],
+          recordings: [{ id: 'vid-dav-19', title: 'Session #19 — Discharge & Wellness Plan', date: '2025-11-18', duration: '40:00', therapist: 'Dr. Sneha' }],
+          history: [
+            { date: '2025-11-18', type: 'Discharge', therapist: 'Dr. Sneha', summary: 'Completed full treatment goals; discharged with booster access.', tasks: 'Wellness Check' },
+            { date: '2022-09-02', type: 'New Case / Intake', therapist: 'Dr. Sneha', summary: 'Initial psychiatric referral & intake.', tasks: 'PHQ-9' }
+          ]
+        }
+      ];
+
+      function computeFirstSession(c) {
+        if (c.firstSession) return c.firstSession;
+        const dates = (c.history || []).map(h => h.date).filter(Boolean).sort();
+        return dates[0] || c.regDate || 'Pending';
+      }
+
+      function loadAllClients() {
+        const list = SEED_CLIENTS.map(c => ({
+          ...c,
+          documents: (c.documents || []).slice(),
+          recordings: (c.recordings || []).slice(),
+          history: (c.history || []).slice()
+        }));
+
+        // Merge registered clients from healingMindUsers
+        Object.entries(users).forEach(([uid, u]) => {
+          if (!u || (u.role || '').toLowerCase() !== 'client') return;
+          const existing = list.find(c => c.name.toLowerCase() === (u.name || '').toLowerCase() || c.phone === uid);
+          if (existing) {
+            if (u.altPhone) existing.altPhone = u.altPhone;
+            if (u.houseName || u.city) {
+              existing.address = [u.houseName, u.streetName, u.city, u.postOffice, u.pinCode, u.district, u.state, u.country].filter(Boolean).join(', ');
+            } else if (u.address) {
+              existing.address = u.address;
+            }
+            if (Array.isArray(u.emergencyContacts) && u.emergencyContacts.length) {
+              existing.emergency = u.emergencyContacts.map(ec => `${ec.name} (${ec.relation || 'Contact'}) — ${ec.phone}`).join('; ');
+            }
+            if (u.policeStation) existing.policeStation = u.policeStation + (u.policeGps ? ` (${u.policeGps})` : '');
+            if (u.dob) existing.age = calcAge(u.dob);
+            if (u.gender || u.sex) existing.gender = u.gender || u.sex;
+            if (u.profilePhotoStatus === 'approved' && u.profilePhoto) existing.photo = u.profilePhoto;
+          } else {
+            const reg = (u.registrationDate || new Date().toISOString()).slice(0, 10);
+            list.unshift({
+              id: u.clientId || ('PT-' + String(uid).slice(-4)),
+              name: u.name || uid,
+              therapist: localStorage.getItem('selectedTherapist') || thName,
+              age: calcAge(u.dob),
+              gender: u.gender || u.sex || '—',
+              status: 'New',
+              regDate: reg,
+              firstSession: 'Pending',
+              lastSession: 'Pending',
+              sessions: 0,
+              phone: uid,
+              altPhone: u.altPhone || '',
+              email: u.email || '',
+              address: u.address || '—',
+              emergency: '—',
+              policeStation: '—',
+              diagnosis: 'Pending Initial Assessment',
+              chiefComplaint: 'New registered client awaiting first session.',
+              caseHistory: 'Registered via Healing Mind onboarding portal.',
+              mse: { appearance: 'Pending', speech: 'Pending', mood: 'Pending', thought: 'Pending', perception: 'Pending', cognition: 'Pending', insight: 'Pending', risk: 'Not screened' },
+              documents: [],
+              recordings: [],
+              history: []
+            });
+          }
+        });
+
+        // Attach IndexedDB documents meta
+        const filesMeta = readJSON('healingMindFilesMeta_v1', []);
+        if (Array.isArray(filesMeta)) {
+          filesMeta.forEach(fm => {
+            const match = list.find(c => (fm.clientName || '').toLowerCase().includes(c.name.toLowerCase()));
+            if (match && !match.documents.some(d => d.fileId === fm.id)) {
+              match.documents.unshift({
+                fileId: fm.id,
+                name: fm.name,
+                type: fm.category === 'homework_submission' ? 'Client Homework' : (fm.category === 'audio_note' ? 'Audio Note' : 'Reference Doc'),
+                date: (fm.uploadedAt || '').slice(0, 10),
+                size: fm.size ? `${Math.round(fm.size / 1024)} KB` : ''
+              });
+            }
+          });
+        }
+
+        // Attach session recordings metadata
+        const vidsMap = readJSON(VIDEOS_META_KEY, {});
+        list.forEach(c => {
+          if (Array.isArray(vidsMap[c.id])) {
+            vidsMap[c.id].forEach(v => {
+              if (!c.recordings.some(r => r.id === v.id)) c.recordings.unshift(v);
+            });
+          }
+          c.firstSession = computeFirstSession(c);
+        });
+
+        // Merge any daily report cases for this client into history
+        const dailyReports = readJSON(REPORTS_KEY, {});
+        if (dailyReports && typeof dailyReports === 'object') {
+          Object.entries(dailyReports).forEach(([dateISO, rep]) => {
+            if (!rep || !Array.isArray(rep.cases)) return;
+            rep.cases.forEach(cs => {
+              const match = list.find(c => (cs.patientId && c.id === cs.patientId) || (cs.patientName && c.name.toLowerCase() === cs.patientName.toLowerCase()));
+              if (match && !match.history.some(h => h.date === dateISO && h.fromReport)) {
+                match.history.unshift({
+                  date: dateISO,
+                  type: cs.caseType || 'Daily Report',
+                  therapist: rep.therapistName || thName,
+                  summary: [cs.chiefProblem, cs.symptoms, cs.briefHistory].filter(Boolean).join(' — ') || 'Daily clinical report logged.',
+                  tasks: cs.tasks || '—',
+                  followUp: cs.followUpDate || '',
+                  fromReport: true
+                });
+              }
+            });
+          });
+        }
+
+        return list;
+      }
+
+      let allClients = loadAllClients();
+      let selectedClientId = null;
+      let activeRTab = 'overview';
+      let assignModalClient = null;
+
+      function showClToast(msg) {
+        const t = document.getElementById('clToast');
+        document.getElementById('clToastMsg').textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(showClToast._t);
+        showClToast._t = setTimeout(() => t.classList.add('hidden'), 3400);
+      }
+
+      // STRICT OWN-CLIENTS-ONLY: Other therapists' clients are never listed
+      function getScopedClients() {
+        const me = (thName || '').trim().toLowerCase();
+        return allClients.filter(c => {
+          const assignedTh = (c.therapist || '').trim().toLowerCase();
+          if (!assignedTh) return false;
+          return assignedTh === me || (me.includes('john') && assignedTh.includes('john'));
+        });
+      }
+
+      function statusBadgeClass(st) {
+        if (st === 'Active') return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        if (st === 'New') return 'bg-blue-100 text-blue-800 border-blue-300';
+        return 'bg-slate-200 text-slate-700 border-slate-300';
+      }
+
+      function renderRoster() {
+        const scoped = getScopedClients();
+        document.getElementById('kpiTotalClients').textContent = scoped.length;
+        document.getElementById('kpiActiveClients').textContent = scoped.filter(c => c.status === 'Active').length;
+        document.getElementById('kpiNewClients').textContent = scoped.filter(c => c.status === 'New').length;
+        document.getElementById('kpiTotalSessions').textContent = scoped.reduce((sum, c) => sum + (Number(c.sessions) || 0), 0);
+
+        const q = (document.getElementById('clSearchInput').value || '').trim().toLowerCase();
+        const gf = document.getElementById('clGenderFilter').value;
+        const sf = document.getElementById('clStatusFilter').value;
+
+        const filtered = scoped.filter(c => {
+          if (gf !== 'all' && (c.gender || '').toLowerCase() !== gf.toLowerCase()) return false;
+          if (sf !== 'all' && c.status !== sf) return false;
+          if (q && !`${c.id} ${c.name} ${c.phone} ${c.diagnosis} ${c.therapist}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('clShownCount').textContent = filtered.length;
+
+        const tbody = document.getElementById('clientsTableBody');
+        const mcards = document.getElementById('clientsMobileCards');
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-500">No clients match your search or filters.</td></tr>';
+          mcards.innerHTML = '<div class="text-center py-8 text-xs text-slate-500">No clients match your search or filters.</div>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(c => {
+          const initials = (c.name || '?').split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+          return `
+            <tr data-open-id="${escapeHtml(c.id)}" class="hover:bg-blue-50/60 transition-colors cursor-pointer">
+              <td class="py-3.5 px-4 font-mono font-bold text-slate-700 whitespace-nowrap">${escapeHtml(c.id)}</td>
+              <td class="py-3.5 px-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    ${c.photo ? `<img src="${escapeHtml(c.photo)}" class="w-full h-full object-cover" alt=""/>` : escapeHtml(initials)}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-bold text-primary hover:underline truncate">${escapeHtml(c.name)}</p>
+                    <p class="text-[10px] text-slate-500 truncate">${escapeHtml(c.diagnosis || '')}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-slate-700 whitespace-nowrap">${escapeHtml(c.regDate)}</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-blue-900 font-semibold whitespace-nowrap">${escapeHtml(c.firstSession)}</td>
+              <td class="py-3.5 px-4 font-mono text-xs text-emerald-800 font-semibold whitespace-nowrap">${escapeHtml(c.lastSession)}</td>
+              <td class="py-3.5 px-3 text-center font-semibold text-slate-800">${escapeHtml(c.age)}</td>
+              <td class="py-3.5 px-3 text-center">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 border border-slate-200 text-slate-700">${escapeHtml(c.gender)}</span>
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+                <button type="button" data-assign-id="${escapeHtml(c.id)}" class="h-8 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm" title="Assign Psychometric Test">
+                  <span class="material-symbols-outlined text-[15px]">quiz</span>Assign Test
+                </button>
+                <button type="button" data-view-id="${escapeHtml(c.id)}" class="h-8 px-3 rounded-lg bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm">
+                  <span class="material-symbols-outlined text-[15px]">visibility</span>Read / View
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        mcards.innerHTML = filtered.map(c => {
+          const initials = (c.name || '?').split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+          return `
+            <article class="rounded-xl bg-white border border-slate-200 p-3.5 space-y-2.5 shadow-sm">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    ${c.photo ? `<img src="${escapeHtml(c.photo)}" class="w-full h-full object-cover" alt=""/>` : escapeHtml(initials)}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm text-primary truncate">${escapeHtml(c.name)}</p>
+                    <p class="text-[11px] font-mono text-slate-500">${escapeHtml(c.id)} &bull; ${escapeHtml(c.age)} yrs &bull; ${escapeHtml(c.gender)}</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadgeClass(c.status)}">${escapeHtml(c.status)}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[10px] bg-slate-50 rounded-lg p-2">
+                <div><span class="block text-slate-400 uppercase font-bold">Reg. Date</span><span class="font-mono font-bold text-slate-800">${escapeHtml(c.regDate)}</span></div>
+                <div><span class="block text-blue-600 uppercase font-bold">1st Session</span><span class="font-mono font-bold text-blue-950">${escapeHtml(c.firstSession)}</span></div>
+                <div><span class="block text-emerald-700 uppercase font-bold">Last Session</span><span class="font-mono font-bold text-emerald-950">${escapeHtml(c.lastSession)}</span></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-assign-id="${escapeHtml(c.id)}" class="h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">quiz</span>Assign Test
+                </button>
+                <button type="button" data-view-id="${escapeHtml(c.id)}" class="h-9 rounded-lg bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center justify-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">folder_open</span>Records
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-open-id]').forEach(el => {
+          el.addEventListener('click', () => openClientRecord(el.getAttribute('data-open-id')));
+        });
+        document.querySelectorAll('[data-view-id]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openClientRecord(btn.getAttribute('data-view-id'));
+          });
+        });
+        document.querySelectorAll('[data-assign-id]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cl = getScopedClients().find(x => x.id === btn.getAttribute('data-assign-id'));
+            if (cl) openAssignTestModal(cl);
+          });
+        });
+      }
+
+      function openClientRecord(id) {
+        selectedClientId = id;
+        activeRTab = 'overview';
+        document.getElementById('clientListView').classList.add('hidden');
+        document.getElementById('clientRecordView').classList.remove('hidden');
+        renderRecordView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderRecordView() {
+        const c = allClients.find(x => x.id === selectedClientId);
+        if (!c) return;
+        const initials = (c.name || '?').split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+        document.getElementById('recAvatar').innerHTML = c.photo ? `<img src="${escapeHtml(c.photo)}" class="w-full h-full object-cover" alt=""/>` : escapeHtml(initials);
+        document.getElementById('recIdBadge').textContent = c.id;
+        const stBadge = document.getElementById('recStatusBadge');
+        stBadge.textContent = c.status;
+        stBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusBadgeClass(c.status)}`;
+        document.getElementById('recRetentionBadge').innerHTML = `<span class="material-symbols-outlined text-[13px]">verified_user</span>5-Yr Archive till ${escapeHtml(addYears(c.regDate, 5))}`;
+        document.getElementById('recName').textContent = c.name;
+        document.getElementById('recSubtitle').textContent = `${c.age} yrs • ${c.gender} • Therapist: ${c.therapist} • ${c.diagnosis || 'Clinical Record'}`;
+        document.getElementById('recRegDate').textContent = c.regDate;
+        document.getElementById('recFirstDate').textContent = c.firstSession;
+        document.getElementById('recLastDate').textContent = c.lastSession;
+        document.getElementById('recSessionCount').textContent = Number(c.sessions) || 0;
+
+        document.querySelectorAll('.rec-tab-btn').forEach(b => {
+          const isAct = b.getAttribute('data-rtab') === activeRTab;
+          b.className = isAct
+            ? 'rec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-primary text-white inline-flex items-center gap-1.5'
+            : 'rec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5';
+        });
+
+        const panel = document.getElementById('recTabPanel');
+        if (activeRTab === 'overview') {
+          panel.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+              <div class="rounded-xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40">
+                <h3 class="text-sm font-bold text-primary flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">contact_phone</span>Demographics &amp; Contact</h3>
+                <dl class="space-y-2">
+                  <div class="flex justify-between gap-2"><dt class="text-slate-500 font-semibold">Client ID:</dt><dd class="font-mono font-bold text-slate-900">${escapeHtml(c.id)}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-slate-500 font-semibold">Full Name:</dt><dd class="font-bold text-slate-900">${escapeHtml(c.name)}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-slate-500 font-semibold">Age / Gender:</dt><dd class="font-semibold text-slate-900">${escapeHtml(c.age)} years &bull; ${escapeHtml(c.gender)}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-slate-500 font-semibold">Primary Phone:</dt><dd class="font-mono font-semibold text-slate-900">${escapeHtml(c.phone || '—')}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-slate-500 font-semibold">Alt. Phone:</dt><dd class="font-mono text-slate-800">${escapeHtml(c.altPhone || '—')}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-slate-500 font-semibold">Email:</dt><dd class="text-slate-800">${escapeHtml(c.email || '—')}</dd></div>
+                </dl>
+              </div>
+              <div class="rounded-xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40">
+                <h3 class="text-sm font-bold text-primary flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">home_pin</span>Safety, Address &amp; Care Timeline</h3>
+                <dl class="space-y-2">
+                  <div><dt class="text-slate-500 font-semibold">Address:</dt><dd class="font-medium text-slate-900 mt-0.5">${escapeHtml(c.address || '—')}</dd></div>
+                  <div><dt class="text-slate-500 font-semibold">Emergency Contacts:</dt><dd class="font-medium text-slate-900 mt-0.5">${escapeHtml(c.emergency || '—')}</dd></div>
+                  <div><dt class="text-slate-500 font-semibold">Nearest Police Station:</dt><dd class="font-medium text-slate-900 mt-0.5">${escapeHtml(c.policeStation || '—')}</dd></div>
+                  <div class="pt-1 border-t border-slate-200 flex justify-between gap-2"><dt class="text-slate-500 font-semibold">Registration → 1st → Last:</dt><dd class="font-mono font-bold text-slate-900">${escapeHtml(c.regDate)} → ${escapeHtml(c.firstSession)} → ${escapeHtml(c.lastSession)}</dd></div>
+                </dl>
+              </div>
+            </div>
+          `;
+        } else if (activeRTab === 'clinical') {
+          const mse = c.mse || {};
+          const mseItems = [
+            ['Appearance & Behavior', mse.appearance],
+            ['Speech', mse.speech],
+            ['Mood & Affect', mse.mood],
+            ['Thought Process & Content', mse.thought],
+            ['Perception', mse.perception],
+            ['Cognition & Orientation', mse.cognition],
+            ['Insight & Judgment', mse.insight],
+            ['Risk Assessment', mse.risk]
+          ];
+          panel.innerHTML = `
+            <div class="space-y-5 text-xs">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-4">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Provisional Diagnosis / Focus</p>
+                  <p class="text-sm font-bold text-slate-900 mt-1">${escapeHtml(c.diagnosis || '—')}</p>
+                </div>
+                <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Chief Complaint</p>
+                  <p class="text-xs font-medium text-slate-900 mt-1 leading-relaxed">${escapeHtml(c.chiefComplaint || '—')}</p>
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-200 p-4 bg-white">
+                <h3 class="text-sm font-bold text-primary mb-1.5">Case History &amp; Clinical Formulation</h3>
+                <p class="text-slate-700 leading-relaxed">${escapeHtml(c.caseHistory || '—')}</p>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-primary mb-3 flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">fact_check</span>Mental Status Examination (MSE)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  ${mseItems.map(([k, v]) => `
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                      <span class="block text-[10px] font-bold uppercase text-slate-500">${escapeHtml(k)}</span>
+                      <p class="text-xs font-medium text-slate-900 mt-1 leading-snug">${escapeHtml(v || 'Pending')}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (activeRTab === 'sessions') {
+          const hist = (c.history || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+          panel.innerHTML = `
+            <div class="space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-primary">Session History &amp; Daily Reports (${hist.length})</h3>
+                <span class="text-[11px] text-slate-500">Includes synced entries from Therapist Daily Reports</span>
+              </div>
+              ${!hist.length ? '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-slate-500">No session history logged yet.</div>' : hist.map(h => `
+                <div class="rounded-xl border border-slate-200 p-4 bg-white hover:border-primary/40 transition-colors space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono font-bold text-primary">${escapeHtml(h.date)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">${escapeHtml(h.type || 'Session')}</span>
+                      ${h.fromReport ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Daily Report</span>' : ''}
+                    </div>
+                    <span class="text-[11px] text-slate-500">${escapeHtml(h.therapist || c.therapist)}</span>
+                  </div>
+                  <p class="text-slate-800 leading-relaxed">${escapeHtml(h.summary || '—')}</p>
+                  <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-600 pt-1">
+                    <span><strong>Tasks:</strong> ${escapeHtml(h.tasks || '—')}</span>
+                    ${h.followUp ? `<span><strong>Follow-up:</strong> ${escapeHtml(h.followUp)}</span>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (activeRTab === 'docs') {
+          const docs = c.documents || [];
+          const allTasks = readJSON(TASKS_KEY, []);
+          const clientTasks = Array.isArray(allTasks)
+            ? allTasks.filter(t => (t.clientName || '').toLowerCase() === c.name.toLowerCase() || (t.assignedTo || '').toLowerCase() === c.name.toLowerCase())
+            : [];
+          panel.innerHTML = `
+            <div class="space-y-6 text-xs">
+              <div>
+                <h3 class="text-sm font-bold text-primary mb-3 flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">description</span>Documents, Consent Forms &amp; Assessments (${docs.length})</h3>
+                ${!docs.length ? '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-slate-500">No documents uploaded for this client yet.</div>' : `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    ${docs.map(d => `
+                      <div class="rounded-xl border border-slate-200 p-3.5 bg-white flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                          <p class="font-bold text-slate-900 truncate">${escapeHtml(d.name)}</p>
+                          <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(d.type || 'Document')} &bull; ${escapeHtml(d.date || '—')}${d.size ? ' &bull; ' + escapeHtml(d.size) : ''}</p>
+                        </div>
+                        ${d.fileId ? `<button type="button" data-dl-fileid="${escapeHtml(d.fileId)}" data-dl-name="${escapeHtml(d.name)}" class="h-8 px-3 rounded-lg bg-primary text-white text-[11px] font-bold flex-shrink-0 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">download</span>Open</button>` : '<span class="text-[10px] font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600 flex-shrink-0">Archived</span>'}
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-primary mb-3 flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">task_alt</span>Assigned Therapeutic Tasks (${clientTasks.length})</h3>
+                ${!clientTasks.length ? '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-slate-500">No synced tasks found in local task log for this client.</div>' : `
+                  <div class="space-y-2">
+                    ${clientTasks.map(t => `
+                      <div class="rounded-xl border border-slate-200 p-3 bg-white flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="font-bold text-slate-900 truncate">${escapeHtml(t.title || t.name || 'Task')}</p>
+                          <p class="text-[11px] text-slate-500 truncate">${escapeHtml(t.dueDate || '')} ${escapeHtml(t.description || '')}</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === 'completed' ? 'bg-slate-200 text-slate-700' : (t.status === 'expired' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800')}">${escapeHtml(t.status || 'pending')}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+          panel.querySelectorAll('[data-dl-fileid]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const fid = btn.getAttribute('data-dl-fileid');
+              const fname = btn.getAttribute('data-dl-name') || 'file';
+              if (!window.HealingMindFilesDB) return;
+              const rec = await window.HealingMindFilesDB.getFile(fid);
+              if (!rec || !rec.blob) { alert('File blob is not available in this browser.'); return; }
+              const url = URL.createObjectURL(rec.blob);
+              const a = document.createElement('a');
+              a.href = url; a.download = fname; a.target = '_blank'; a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 5000);
+            });
+          });
+        } else if (activeRTab === 'videos') {
+          const vids = c.recordings || [];
+          panel.innerHTML = `
+            <div class="space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-primary flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">video_library</span>Consented Session Video Recordings (${vids.length})</h3>
+                <span class="text-[11px] text-slate-500">5-year archive policy &bull; Visible-consent recordings only</span>
+              </div>
+              ${!vids.length ? '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-slate-500">No video recordings archived yet.</div>' : vids.map(v => `
+                <div class="rounded-xl border border-slate-200 p-4 bg-white space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-slate-900">${escapeHtml(v.title)}</p>
+                      <p class="text-[11px] text-slate-500">${escapeHtml(v.date || '—')} &bull; Duration: ${escapeHtml(v.duration || '—')} &bull; ${escapeHtml(v.therapist || c.therapist)}</p>
+                    </div>
+                    ${v.fileId ? `<button type="button" data-play-vid="${escapeHtml(v.fileId)}" data-play-wrap="wrap-${escapeHtml(v.id)}" class="h-8 px-3 rounded-lg bg-primary text-white text-[11px] font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">play_arrow</span>Play Recording</button>` : '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Archive Metadata</span>'}
+                  </div>
+                  <div id="wrap-${escapeHtml(v.id)}" class="hidden"></div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          panel.querySelectorAll('[data-play-vid]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const fid = btn.getAttribute('data-play-vid');
+              const wrap = document.getElementById(btn.getAttribute('data-play-wrap'));
+              if (!wrap || !window.HealingMindFilesDB) return;
+              const rec = await window.HealingMindFilesDB.getFile(fid);
+              if (!rec || !rec.blob) { alert('Recording blob not found in local IndexedDB.'); return; }
+              const url = URL.createObjectURL(rec.blob);
+              wrap.innerHTML = `<video controls playsinline class="w-full max-h-[380px] rounded-xl bg-black" src="${url}"></video>`;
+              wrap.classList.remove('hidden');
+            });
+          });
+        }
+      }
+
+      function updateAssignToolStatus() {
+        const P = window.HealingMindPsych;
+        const sel = document.getElementById('clAssignToolSelect');
+        const hint = document.getElementById('clAssignToolStatusHint');
+        const sub = document.getElementById('clAssignTestSubmitBtn');
+        if (!P || !sel) return;
+        const ev = P.evaluateTherapistAccess(sel.value, thId);
+        if (ev.allowed) {
+          hint.className = 'mt-1 text-[11px] font-semibold text-emerald-700';
+          hint.textContent = `Active Permission: ${ev.detail}`;
+          sub.disabled = false;
+        } else {
+          hint.className = 'mt-1 text-[11px] font-semibold text-amber-800';
+          hint.textContent = `${ev.label} — ${ev.detail}`;
+          sub.disabled = true;
+        }
+      }
+
+      function openAssignTestModal(clientObj) {
+        const P = window.HealingMindPsych;
+        if (!P || !clientObj) return;
+        assignModalClient = clientObj;
+        document.getElementById('clAssignTestClientLabel').textContent = `Client: ${clientObj.name} (${clientObj.id})`;
+        const sel = document.getElementById('clAssignToolSelect');
+        sel.innerHTML = P.TOOLS.map(t => {
+          const ev = P.evaluateTherapistAccess(t.id, thId);
+          return `<option value="${escapeHtml(t.id)}">${escapeHtml(t.shortName)} — ${ev.allowed ? 'Approved' : ev.label}</option>`;
+        }).join('');
+        document.getElementById('clAssignDueDate').value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+        document.getElementById('clAssignDueTime').value = '20:00';
+        document.getElementById('clAssignNote').value = '';
+        updateAssignToolStatus();
+        document.getElementById('clAssignTestModal').classList.remove('hidden');
+      }
+
+      // Wire events
+      document.getElementById('clAssignToolSelect').addEventListener('change', updateAssignToolStatus);
+      document.getElementById('clAssignTestCloseBtn').addEventListener('click', () => document.getElementById('clAssignTestModal').classList.add('hidden'));
+      document.getElementById('clAssignTestCancelBtn').addEventListener('click', () => document.getElementById('clAssignTestModal').classList.add('hidden'));
+      document.getElementById('recAssignTestBtn').addEventListener('click', () => {
+        const cl = getScopedClients().find(x => x.id === selectedClientId);
+        if (cl) openAssignTestModal(cl);
+      });
+      document.getElementById('clAssignTestForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const P = window.HealingMindPsych;
+        if (!P || !assignModalClient) return;
+        const toolId = document.getElementById('clAssignToolSelect').value;
+        const dueDate = document.getElementById('clAssignDueDate').value;
+        const dueTime = document.getElementById('clAssignDueTime').value;
+        const timeToComplete = document.getElementById('clAssignDuration').value;
+        const note = document.getElementById('clAssignNote').value.trim();
+        const res = P.assignToolToClient({
+          toolId,
+          clientName: assignModalClient.name,
+          clientId: assignModalClient.phone || assignModalClient.id,
+          therapistId: thId,
+          therapistName: thName,
+          dueDate,
+          dueTime,
+          timeToComplete,
+          note
+        });
+        if (!res.ok) { alert(res.error); return; }
+        document.getElementById('clAssignTestModal').classList.add('hidden');
+        const tool = P.getToolById(toolId);
+        showClToast(`Assigned ${tool ? tool.shortName : toolId} to ${assignModalClient.name} (Est. ${timeToComplete}, due ${dueDate} ${dueTime}).`);
+      });
+      document.getElementById('clSearchInput').addEventListener('input', renderRoster);
+      document.getElementById('clGenderFilter').addEventListener('change', renderRoster);
+      document.getElementById('clStatusFilter').addEventListener('change', renderRoster);
+      document.getElementById('backToClientsBtn').addEventListener('click', () => {
+        selectedClientId = null;
+        document.getElementById('clientRecordView').classList.add('hidden');
+        document.getElementById('clientListView').classList.remove('hidden');
+      });
+      document.getElementById('printRecordBtn').addEventListener('click', () => window.print());
+      document.querySelectorAll('.rec-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRTab = btn.getAttribute('data-rtab');
+          renderRecordView();
+        });
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (['healingMindUsers', 'healingMindFilesMeta_v1', 'healingMindSessionVideos_v1', 'healingMindDailyReports_v1', 'healingMindDailyTasks_v2'].includes(e.key)) {
+          allClients = loadAllClients();
+          if (selectedClientId) renderRecordView();
+          else renderRoster();
+        }
+      });
+
+      renderRoster();
+    })();
+  </script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

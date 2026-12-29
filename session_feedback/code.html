@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Rate Your Session &amp; Feedback</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            error: "#ba1a1a",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            surface: "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#330043",
+            outline: "#727783",
+            primary: "#003d7e",
+            "outline-variant": "#c2c6d3"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; min-height: max(884px, 100dvh); }
+    .star-btn {
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star-btn:hover { transform: scale(1.18); }
+    .star-filled { font-variation-settings: 'FILL' 1; color: #f59e0b; }
+    .star-empty { font-variation-settings: 'FILL' 0; color: #cbd5e1; }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top App Bar -->
+  <header data-dynamic-header="true" class="bg-surface/95 docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-6xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../client_dashboard/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="fbUserAvatar" alt="Client Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+        </a>
+        <a href="../client_dashboard/code.html" class="font-bold text-xl text-primary">Healing Mind</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../client_dashboard/code.html">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>Dashboard
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../client_schedule/code.html">
+          <span class="material-symbols-outlined text-[20px]">calendar_today</span>Schedule
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../daily_tasks_progress/code.html">
+          <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>Tasks
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>Feedback
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../client_profile/code.html">
+          <span class="material-symbols-outlined text-[20px]">person</span>Profile
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Hero Heading & Live Average Score -->
+    <section class="rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 md:p-7 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">
+          <span class="material-symbols-outlined text-[14px]">rate_review</span>
+          Post-Session Feedback
+        </span>
+        <h1 class="text-2xl md:text-3xl font-bold">Rate Your Therapist &amp; Session Experience</h1>
+        <p class="text-sm text-blue-100 max-w-2xl">Your honest feedback helps us improve therapy quality, communication, and video conference experience after every session.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 px-5 py-4 text-center min-w-[180px]">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Current Rating</p>
+        <p id="liveAvgScore" class="text-4xl font-bold mt-0.5">0.0<span class="text-lg font-medium text-blue-200">/5</span></p>
+        <p id="liveAvgLabel" class="text-xs font-semibold text-amber-200 mt-0.5">Select stars below</p>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div id="fbToast" class="hidden rounded-xl bg-green-50 border-2 border-green-500 px-4 py-3 flex items-center gap-2.5 text-sm text-green-900 font-medium shadow-sm">
+      <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      <span id="fbToastText">Thank you! Your feedback has been submitted.</span>
+    </div>
+
+    <!-- Rating Form -->
+    <form id="sessionFeedbackForm" class="bg-white rounded-2xl border border-outline-variant/40 p-5 md:p-6 shadow-sm space-y-6">
+
+      <!-- 1. Select Session & Therapist -->
+      <div class="space-y-3 pb-4 border-b border-outline-variant/20">
+        <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">event_available</span>
+          1. Select Session to Rate
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <label for="fbSessionSelect" class="block text-xs font-bold text-on-surface-variant mb-1">Recent Session</label>
+            <select id="fbSessionSelect" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-slate-50 text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"></select>
+          </div>
+          <div class="md:col-span-4">
+            <label for="fbTherapistName" class="block text-xs font-bold text-on-surface-variant mb-1">Therapist Name *</label>
+            <input id="fbTherapistName" type="text" required placeholder="e.g. Mr. John Mathew" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="md:col-span-3">
+            <label for="fbSessionDate" class="block text-xs font-bold text-on-surface-variant mb-1">Session Date *</label>
+            <input id="fbSessionDate" type="date" required class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Five-Star Rating Questions -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
+            2. Rate Each Area (5-Star Scale)
+          </h2>
+          <span class="text-[11px] font-semibold text-on-surface-variant">1 = Poor &bull; 2 = Fair &bull; 3 = Good &bull; 4 = Very Good &bull; 5 = Excellent</span>
+        </div>
+
+        <div id="questionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 3. Quick Recommendation & Privacy -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-outline-variant/20">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+          <p class="text-xs font-bold text-on-surface">Would you recommend this therapist / continue follow-up sessions?</p>
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-300 text-xs font-bold has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
+              <input type="radio" name="recommend" value="Yes" checked class="sr-only"/>Yes, definitely
+            </label>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-300 text-xs font-bold has-[:checked]:bg-amber-500 has-[:checked]:text-white has-[:checked]:border-amber-500">
+              <input type="radio" name="recommend" value="Maybe" class="sr-only"/>Maybe / Unsure
+            </label>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-300 text-xs font-bold has-[:checked]:bg-red-600 has-[:checked]:text-white has-[:checked]:border-red-600">
+              <input type="radio" name="recommend" value="No" class="sr-only"/>No
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-primary">Submit Anonymously</p>
+            <p class="text-[11px] text-blue-900 mt-0.5">Hide your name when sharing feedback with your therapist.</p>
+          </div>
+          <input id="fbAnonymous" type="checkbox" class="h-5 w-5 rounded border-outline text-primary focus:ring-primary cursor-pointer"/>
+        </div>
+      </div>
+
+      <!-- 4. Feedback & Suggestions Text Boxes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <div>
+          <label for="fbFeedbackText" class="block text-xs font-bold text-on-surface-variant mb-1">Session Feedback (What went well / How did you feel?)</label>
+          <textarea id="fbFeedbackText" rows="4" placeholder="Share your honest thoughts about the session, therapist support, and how comfortable you felt..." class="w-full px-3 py-2.5 rounded-xl border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+        </div>
+        <div>
+          <label for="fbSuggestionsText" class="block text-xs font-bold text-on-surface-variant mb-1">Suggestions for Improvement (Session / Video Conference)</label>
+          <textarea id="fbSuggestionsText" rows="4" placeholder="Any suggestions to improve future sessions, topics to focus on, audio/video call quality, or platform features..." class="w-full px-3 py-2.5 rounded-xl border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant/20">
+        <span id="fbFormWarning" class="text-xs font-semibold text-red-700 hidden">Please rate all 6 questions using the 5-star scale before submitting.</span>
+        <button type="submit" class="ml-auto h-11 px-7 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold inline-flex items-center gap-2 shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[20px]">send</span>
+          Submit Rating &amp; Feedback
+        </button>
+      </div>
+    </form>
+
+    <!-- Submitted Feedback History -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">history</span>
+          Your Submitted Session Ratings &amp; Feedback
+        </h2>
+        <span id="fbHistoryCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900">0 reviews</span>
+      </div>
+      <div id="fbHistoryList" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface border-t border-outline-variant/20 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../client_dashboard/code.html">
+      <span class="material-symbols-outlined text-xl">dashboard</span><span class="text-[10px] mt-0.5">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../client_schedule/code.html">
+      <span class="material-symbols-outlined text-xl">calendar_today</span><span class="text-[10px] mt-0.5">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../daily_tasks_progress/code.html">
+      <span class="material-symbols-outlined text-xl">assignment_turned_in</span><span class="text-[10px] mt-0.5">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-3 py-1.5 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span><span class="text-[10px] mt-0.5">Feedback</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../client_profile/code.html">
+      <span class="material-symbols-outlined text-xl">person</span><span class="text-[10px] mt-0.5">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const RATINGS_KEY = 'healingMindSessionRatings_v1';
+      const SCALE_LABELS = { 0: 'Not rated', 1: 'Poor', 2: 'Fair', 3: 'Good', 4: 'Very Good', 5: 'Excellent' };
+
+      const QUESTIONS = [
+        { key: 'overall', icon: 'mood', title: 'Overall Session Experience', prompt: 'How satisfied are you with the overall therapy session?' },
+        { key: 'problemAddressed', icon: 'psychology', title: 'Problem Addressed Well', prompt: 'Were your main problems and concerns addressed effectively?' },
+        { key: 'listening', icon: 'hearing', title: 'Therapist Listened Well', prompt: 'Did the therapist listen attentively, empathetically, and make you feel heard?' },
+        { key: 'communication', icon: 'forum', title: 'Overall Communication', prompt: 'How clear, respectful, and supportive was the communication?' },
+        { key: 'videoQuality', icon: 'videocam', title: 'Video Conference Experience', prompt: 'How smooth was the video call quality, audio clarity, and connection?' },
+        { key: 'satisfaction', icon: 'verified', title: 'Satisfaction & Guidance', prompt: 'How satisfied are you with the advice, tools, and follow-up plan given?' }
+      ];
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      const todayISO = toISO(new Date());
+      const loggedInId = localStorage.getItem('loggedInUser') || '9876543210';
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const activeUser = users[loggedInId] || null;
+      const clientName = (activeUser && activeUser.name) ? activeUser.name : 'Client';
+
+      if (activeUser && activeUser.profilePhoto && activeUser.profilePhotoStatus === 'approved') {
+        document.getElementById('fbUserAvatar').src = activeUser.profilePhoto;
+      } else {
+        document.getElementById('fbUserAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(clientName.split(' ')[0] || 'U')}&background=0d54a5&color=fff&size=128`;
+      }
+
+      const scores = { overall: 0, problemAddressed: 0, listening: 0, communication: 0, videoQuality: 0, satisfaction: 0 };
+
+      function loadRatings() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(RATINGS_KEY));
+          if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+        return [];
+      }
+      function saveRatings(list) {
+        localStorage.setItem(RATINGS_KEY, JSON.stringify(list));
+      }
+
+      function populateSessionsDropdown() {
+        const options = [];
+        try {
+          const up = JSON.parse(localStorage.getItem('upcomingAppointment'));
+          if (up && up.therapist) {
+            options.push({ id: 'appt-upcoming', therapist: up.therapist, date: up.dateISO || todayISO, label: `${up.therapist} — ${up.date || up.dateISO || 'Recent'} (${up.time || 'Session'})` });
+          }
+        } catch (e) {}
+
+        const selTh = localStorage.getItem('selectedTherapist');
+        if (selTh && !options.some(o => o.therapist === selTh)) {
+          options.push({ id: 'sel-th', therapist: selTh, date: todayISO, label: `${selTh} — Recent Session` });
+        }
+
+        // Default completed session options so clients can always rate easily
+        const defaults = [
+          { id: 'sess-demo-1', therapist: 'Mr. John Mathew', date: todayISO, label: `Mr. John Mathew — ${todayISO} (CBT Video Session)` },
+          { id: 'sess-demo-2', therapist: 'Dr. Sarah Jenkins', date: todayISO, label: `Dr. Sarah Jenkins — Recent Follow-up` }
+        ];
+        defaults.forEach(d => {
+          if (!options.some(o => o.therapist.toLowerCase() === d.therapist.toLowerCase())) options.push(d);
+        });
+        options.push({ id: 'custom', therapist: '', date: todayISO, label: '— Enter Other Therapist / Session —' });
+
+        const sel = document.getElementById('fbSessionSelect');
+        sel.innerHTML = options.map(o => `<option value="${escapeHtml(o.id)}" data-therapist="${escapeHtml(o.therapist)}" data-date="${escapeHtml(o.date)}">${escapeHtml(o.label)}</option>`).join('');
+
+        const applyChoice = () => {
+          const opt = sel.selectedOptions[0];
+          if (!opt) return;
+          if (opt.value !== 'custom') {
+            document.getElementById('fbTherapistName').value = opt.dataset.therapist || '';
+            document.getElementById('fbSessionDate').value = opt.dataset.date || todayISO;
+          }
+        };
+        sel.addEventListener('change', applyChoice);
+        applyChoice();
+      }
+
+      function updateLiveAvg() {
+        const vals = QUESTIONS.map(q => scores[q.key]).filter(v => v > 0);
+        const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+        document.getElementById('liveAvgScore').innerHTML = `${avg.toFixed(1)}<span class="text-lg font-medium text-blue-200">/5</span>`;
+        const rounded = Math.round(avg);
+        document.getElementById('liveAvgLabel').textContent = vals.length === 0
+          ? 'Select stars below'
+          : `${SCALE_LABELS[rounded] || ''} (${vals.length}/${QUESTIONS.length} answered)`;
+      }
+
+      function renderStarsForQuestion(qKey, hoverVal) {
+        const display = hoverVal || scores[qKey] || 0;
+        const wrap = document.querySelector(`[data-star-group="${qKey}"]`);
+        if (wrap) {
+          wrap.querySelectorAll('.star-btn').forEach(btn => {
+            const v = Number(btn.dataset.val);
+            const ic = btn.querySelector('.material-symbols-outlined');
+            if (ic) {
+              ic.className = `material-symbols-outlined text-[28px] sm:text-[30px] ${v <= display ? 'star-filled' : 'star-empty'}`;
+            }
+          });
+        }
+        const lbl = document.getElementById(`qLabel-${qKey}`);
+        if (lbl) {
+          lbl.textContent = display ? `${display}/5 — ${SCALE_LABELS[display]}` : 'Tap a star';
+          lbl.className = display >= 4
+            ? 'text-xs font-bold text-green-700'
+            : display === 3
+            ? 'text-xs font-bold text-amber-700'
+            : display > 0
+            ? 'text-xs font-bold text-red-700'
+            : 'text-xs font-semibold text-slate-400';
+        }
+      }
+
+      function renderQuestions() {
+        const grid = document.getElementById('questionsGrid');
+        grid.innerHTML = QUESTIONS.map(q => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-[20px]">${q.icon}</span>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm text-on-surface">${escapeHtml(q.title)}</h3>
+                <p class="text-xs text-on-surface-variant">${escapeHtml(q.prompt)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-0.5" data-star-group="${q.key}" role="radiogroup" aria-label="${escapeHtml(q.title)}">
+                ${[1, 2, 3, 4, 5].map(n => `
+                  <button type="button" class="star-btn p-0.5 focus:outline-none" data-q="${q.key}" data-val="${n}" aria-label="Rate ${n} out of 5">
+                    <span class="material-symbols-outlined text-[28px] sm:text-[30px] star-empty">star</span>
+                  </button>
+                `).join('')}
+              </div>
+              <span id="qLabel-${q.key}" class="text-xs font-semibold text-slate-400">Tap a star</span>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.star-btn').forEach(btn => {
+          const qKey = btn.dataset.q;
+          const val = Number(btn.dataset.val);
+          btn.addEventListener('click', () => {
+            scores[qKey] = val;
+            document.getElementById('fbFormWarning').classList.add('hidden');
+            renderStarsForQuestion(qKey, 0);
+            updateLiveAvg();
+          });
+          btn.addEventListener('mouseenter', () => renderStarsForQuestion(qKey, val));
+        });
+
+        grid.querySelectorAll('[data-star-group]').forEach(grp => {
+          grp.addEventListener('mouseleave', () => renderStarsForQuestion(grp.dataset.starGroup, 0));
+        });
+      }
+
+      function renderHistory() {
+        const list = loadRatings();
+        document.getElementById('fbHistoryCount').textContent = `${list.length} review${list.length !== 1 ? 's' : ''}`;
+        const box = document.getElementById('fbHistoryList');
+        if (!list.length) {
+          box.innerHTML = '<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 p-8 text-center text-sm text-on-surface-variant">You haven\'t submitted any session ratings yet.</div>';
+          return;
+        }
+        box.innerHTML = list.map(r => {
+          const starIcons = [1, 2, 3, 4, 5].map(n =>
+            `<span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' ${n <= Math.round(r.average) ? 1 : 0};color:${n <= Math.round(r.average) ? '#f59e0b' : '#cbd5e1'};">star</span>`
+          ).join('');
+          return `
+            <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-bold text-sm text-on-surface">${escapeHtml(r.therapistName)}</h3>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${escapeHtml(r.sessionDate)}</span>
+                    ${r.anonymous ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">Anonymous</span>' : ''}
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${r.recommend === 'Yes' ? 'bg-green-100 text-green-800' : (r.recommend === 'No' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">Recommend: ${escapeHtml(r.recommend)}</span>
+                  </div>
+                  <div class="flex items-center gap-1 mt-1">${starIcons}<span class="text-xs font-bold text-slate-700 ml-1">${Number(r.average).toFixed(1)} / 5.0</span></div>
+                </div>
+                <button type="button" data-del-fb="${escapeHtml(r.id)}" class="text-xs font-bold text-red-700 hover:underline">Delete</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-[11px]">
+                ${QUESTIONS.map(q => `
+                  <div class="bg-white border border-slate-200 rounded-lg px-2 py-1 flex justify-between gap-1">
+                    <span class="text-slate-600 truncate">${escapeHtml(q.title.split(' ')[0])}</span>
+                    <strong class="text-amber-600">${(r.scores && r.scores[q.key]) || 0}★</strong>
+                  </div>
+                `).join('')}
+              </div>
+              ${r.feedback ? `<p class="text-xs text-slate-800 bg-white border border-slate-200 rounded-lg px-3 py-2"><strong>Feedback:</strong> ${escapeHtml(r.feedback)}</p>` : ''}
+              ${r.suggestions ? `<p class="text-xs text-blue-950 bg-blue-50/70 border border-blue-200 rounded-lg px-3 py-2"><strong>Suggestions:</strong> ${escapeHtml(r.suggestions)}</p>` : ''}
+            </article>
+          `;
+        }).join('');
+
+        box.querySelectorAll('[data-del-fb]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!window.confirm('Delete this submitted feedback?')) return;
+            saveRatings(loadRatings().filter(x => x.id !== btn.dataset.delFb));
+            renderHistory();
+          });
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('fbToast');
+        document.getElementById('fbToastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+      }
+
+      document.getElementById('sessionFeedbackForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const unanswered = QUESTIONS.some(q => !scores[q.key]);
+        if (unanswered) {
+          document.getElementById('fbFormWarning').classList.remove('hidden');
+          return;
+        }
+        const therapistName = document.getElementById('fbTherapistName').value.trim();
+        const sessionDate = document.getElementById('fbSessionDate').value || todayISO;
+        const recommend = (document.querySelector('input[name="recommend"]:checked') || {}).value || 'Yes';
+        const anonymous = document.getElementById('fbAnonymous').checked;
+        const feedback = document.getElementById('fbFeedbackText').value.trim();
+        const suggestions = document.getElementById('fbSuggestionsText').value.trim();
+        const total = QUESTIONS.reduce((sum, q) => sum + scores[q.key], 0);
+        const average = Number((total / QUESTIONS.length).toFixed(2));
+
+        const rec = {
+          id: 'fb-' + Date.now(),
+          clientId: anonymous ? 'anonymous' : loggedInId,
+          clientName: anonymous ? 'Anonymous Client' : clientName,
+          anonymous,
+          therapistName,
+          sessionDate,
+          scores: { ...scores },
+          average,
+          recommend,
+          feedback,
+          suggestions,
+          submittedAt: new Date().toISOString()
+        };
+
+        const list = loadRatings();
+        list.unshift(rec);
+        saveRatings(list);
+
+        if (typeof window.pushTherapistNotification === 'function') {
+          window.pushTherapistNotification(
+            rec.clientName,
+            `New Session Rating: ${average.toFixed(1)}/5 ★`,
+            `${therapistName} (${sessionDate}) — ${feedback ? feedback.slice(0, 80) : 'Rated all 6 session questions.'}`
+          );
+        }
+
+        QUESTIONS.forEach(q => { scores[q.key] = 0; renderStarsForQuestion(q.key, 0); });
+        document.getElementById('fbFeedbackText').value = '';
+        document.getElementById('fbSuggestionsText').value = '';
+        document.getElementById('fbAnonymous').checked = false;
+        updateLiveAvg();
+        renderHistory();
+        showToast(`Thank you! Rated ${therapistName} ${average.toFixed(1)}/5.0 stars.`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      populateSessionsDropdown();
+      renderQuestions();
+      updateLiveAvg();
+      renderHistory();
+    })();
+  </script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

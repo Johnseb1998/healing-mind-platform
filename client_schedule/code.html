@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Schedule &amp; Kerala Calendar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#410004",
+            "on-tertiary-fixed-variant": "#454748",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#1f5daf",
+            "on-surface": "#330043",
+            "on-error-container": "#93000a",
+            error: "#ba1a1a",
+            "secondary-fixed": "#ffdad7",
+            "on-tertiary-fixed": "#191c1d",
+            "tertiary-container": "#535657",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            "error-container": "#ffdad6",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-secondary": "#ffffff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            tertiary: "#3c3f40",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "secondary-container": "#ff716b",
+            "on-primary-container": "#b1cbff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container": "#ffe6ff",
+            "tertiary-fixed": "#e1e3e4",
+            "inverse-on-surface": "#ffebfe",
+            "surface-variant": "#fbd7ff",
+            outline: "#727783",
+            "inverse-surface": "#54006c",
+            "on-primary-fixed": "#001b3e",
+            "on-secondary-container": "#70040e",
+            "primary-fixed-dim": "#aac7ff",
+            "on-tertiary-container": "#cacbcc",
+            surface: "#fff7fb",
+            primary: "#003d7e",
+            "surface-dim": "#f8cbff",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed-dim": "#ffb3ae",
+            "tertiary-fixed-dim": "#c5c7c8"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            xl: "48px",
+            base: "8px",
+            gutter: "24px",
+            sm: "8px",
+            "margin-desktop": "40px",
+            xs: "4px",
+            lg: "24px",
+            "margin-mobile": "16px",
+            md: "16px"
+          },
+          fontFamily: {
+            "label-sm": ["Public Sans"],
+            "headline-lg": ["Public Sans"],
+            "display-lg": ["Public Sans"],
+            "headline-md": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "headline-lg-mobile": ["Public Sans"],
+            "body-sm": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "body-lg": ["Public Sans"],
+            headline: ["Public Sans"],
+            display: ["Public Sans"],
+            body: ["Public Sans"],
+            label: ["Public Sans"]
+          },
+          fontSize: {
+            "label-sm": ["12px", { lineHeight: "14px", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "label-md": ["14px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    .calendar-cell {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .calendar-cell:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 61, 126, 0.12);
+    }
+    .roster-item {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- Desktop Top App Bar -->
+  <header class="bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 justify-between items-center w-full px-4 h-16 sticky hidden md:flex">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 cursor-pointer border border-outline-variant/30" onclick="window.location.href='../client_dashboard/code.html'">
+        <img id="desktopProfileImage" alt="Client Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+      </div>
+      <a href="../client_dashboard/code.html" class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Healing Mind</a>
+    </div>
+    <nav class="hidden md:flex gap-6 items-center">
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_dashboard/code.html">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </a>
+      <a class="text-primary font-label-md text-label-md flex flex-col items-center gap-1 border-b-2 border-primary pb-1 px-2" href="code.html" aria-current="page">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+        Schedule
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+        <span class="material-symbols-outlined">groups</span>
+        Therapists
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../daily_tasks_progress/code.html">
+        <span class="material-symbols-outlined">assignment_turned_in</span>
+        Tasks
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_profile/code.html">
+        <span class="material-symbols-outlined">person</span>
+        Profile
+      </a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <div class="relative group">
+        <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="absolute right-0 top-full mt-1 w-48 bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-lg hidden group-hover:block z-50 overflow-hidden">
+          <div class="py-2 flex flex-col">
+            <a href="#" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">settings</span>Settings</a>
+            <a href="#" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">help</span>Help</a>
+            <div class="h-[1px] bg-outline-variant/30 my-1"></div>
+            <a href="../index.html" class="px-4 py-2 font-body-sm text-error hover:bg-error/10 flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">logout</span>Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Top App Bar -->
+  <header class="md:hidden bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 flex justify-between items-center w-full px-4 h-16 sticky">
+    <div class="flex items-center gap-3">
+      <a href="../client_dashboard/code.html" class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full flex items-center justify-center" aria-label="Back to Dashboard">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 class="font-headline-md text-headline-lg-mobile font-bold text-primary">Schedule</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-outline-variant/30">
+        <img id="mobileProfileImage" alt="Client Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 md:px-6 py-5 md:py-7">
+    <!-- Page Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Schedule &amp; Calendar</h2>
+        <p class="font-body-sm text-on-surface-variant mt-0.5">Select the Company Calendar (Kerala, India Govt. Holidays) or choose a therapist from the list on the left to view their calendar and book slots.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="todayBtn" type="button" class="px-4 py-2 rounded-lg border border-primary text-primary font-label-md text-label-md hover:bg-primary-fixed/40 transition-colors flex items-center gap-1.5 h-10 bg-surface-container-lowest">
+          <span class="material-symbols-outlined text-[18px]">today</span>
+          Today
+        </button>
+        <a href="../book_an_appointment_therapist_select/code.html" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-1.5 h-10 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">groups</span>
+          Full Profiles
+        </a>
+      </div>
+    </div>
+
+    <!-- Upcoming Appointment Summary Strip -->
+    <div id="upcomingSummaryBanner" class="mb-5 hidden rounded-xl bg-green-50 border border-green-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined">event_available</span>
+        </div>
+        <div>
+          <p class="font-label-sm text-green-800 uppercase tracking-wider font-semibold">Your Booked Appointment</p>
+          <p id="upcomingBannerText" class="font-body-md text-green-950 font-medium">--</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="jumpToApptBtn" type="button" class="px-4 py-2 rounded-lg bg-green-600 text-white font-label-sm hover:bg-green-700 transition-colors">
+          View on Calendar
+        </button>
+        <button id="cancelApptBannerBtn" type="button" class="px-4 py-2 rounded-lg border border-red-300 bg-white text-red-700 font-label-sm hover:bg-red-50 transition-colors">
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- Two-Column Layout: Left Therapist List | Right Calendar & Slots -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT SIDEBAR: Company Calendar + Therapist List -->
+      <aside class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm overflow-hidden lg:sticky lg:top-20">
+        <!-- Sidebar Title -->
+        <div class="px-4 py-3.5 border-b border-outline-variant/20 bg-surface-container-low/50">
+          <h3 class="font-label-md text-sm font-bold text-primary flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            Calendars &amp; Therapists
+          </h3>
+        </div>
+
+        <!-- Default Company Calendar Item -->
+        <div class="p-2.5 border-b border-outline-variant/20">
+          <button id="companyCalendarBtn" type="button" class="roster-item w-full text-left rounded-lg px-3 py-2.5 border-2 flex items-center gap-3 focus:outline-none">
+            <div class="w-9 h-9 rounded-full bg-red-100 text-red-700 flex items-center justify-center flex-shrink-0 border border-red-200">
+              <span class="material-symbols-outlined text-[20px]">account_balance</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-label-md text-sm font-bold text-on-surface truncate">Company Calendar</p>
+              <p class="text-[11px] text-on-surface-variant truncate">Kerala Govt. Holidays</p>
+            </div>
+            <span id="companyActiveIcon" class="material-symbols-outlined text-primary text-[18px] hidden" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </button>
+        </div>
+
+        <!-- Search Input for Therapists -->
+        <div class="px-3 pt-3 pb-2">
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Therapists</span>
+            <span id="therapistCountBadge" class="text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary">12</span>
+          </div>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[17px] text-outline absolute left-2.5 top-1/2 -translate-y-1/2">search</span>
+            <input id="therapistSearch" type="text" placeholder="Search therapist..." class="w-full h-9 pl-8 pr-3 text-body-sm rounded-lg border border-outline-variant/50 bg-background focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+        </div>
+
+        <!-- Scrollable Vertical Therapist List -->
+        <div id="therapistList" class="px-2 pb-2.5 space-y-1 max-h-[340px] lg:max-h-[calc(100vh-300px)] overflow-y-auto">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL: Active Calendar (Company Kerala Govt. Calendar by default, or Therapist Calendar) -->
+      <section id="calendarArea" class="lg:col-span-9 space-y-5 scroll-mt-20">
+        <!-- Context Banner -->
+        <div id="calendarBanner" class="rounded-xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Color Status Legend -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl px-4 py-3 shadow-sm">
+          <div id="statusLegend" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Calendar + Side Details Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <!-- Monthly Calendar Grid -->
+          <div class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm">
+            <!-- Month Controls -->
+            <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-outline-variant/20 bg-white">
+              <button id="prevMonthBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant/50 flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors" aria-label="Previous Month">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <div class="text-center">
+                <h3 id="calendarMonthLabel" class="font-headline-md text-xl sm:text-2xl font-bold text-on-surface">December 2026</h3>
+                <p id="calendarSubtitle" class="font-label-sm text-primary font-semibold mt-0.5">--</p>
+              </div>
+              <button id="nextMonthBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant/50 flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors" aria-label="Next Month">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 bg-slate-100 border-b border-outline-variant/30">
+              <div class="py-2 text-center font-label-sm font-bold text-red-700">SUN</div>
+              <div class="py-2 text-center font-label-sm font-bold text-slate-700">MON</div>
+              <div class="py-2 text-center font-label-sm font-bold text-slate-700">TUE</div>
+              <div class="py-2 text-center font-label-sm font-bold text-slate-700">WED</div>
+              <div class="py-2 text-center font-label-sm font-bold text-slate-700">THU</div>
+              <div class="py-2 text-center font-label-sm font-bold text-slate-700">FRI</div>
+              <div class="py-2 text-center font-label-sm font-bold text-slate-700">SAT</div>
+            </div>
+
+            <!-- Days Grid -->
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 p-2 sm:p-3 bg-white">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Right Side Panel: Holiday Info (Company mode) OR Time Slots (Therapist mode) -->
+          <div class="xl:col-span-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm overflow-hidden">
+            <div class="px-4 py-3.5 border-b border-outline-variant/20 flex items-start justify-between gap-2 bg-white">
+              <div>
+                <p id="sidePanelEyebrow" class="font-label-sm text-primary font-semibold uppercase tracking-wider">Date Details</p>
+                <h3 id="selectedDateHeading" class="font-headline-md text-lg font-bold text-on-surface mt-0.5">Select a date</h3>
+              </div>
+              <span id="selectedDateBadge" class="px-2.5 py-1 rounded-full font-label-sm font-semibold whitespace-nowrap hidden">--</span>
+            </div>
+            <div id="sidePanelBody" class="p-4">
+              <!-- Populated dynamically by JS -->
+            </div>
+            <div id="sidePanelFooter" class="px-4 py-2.5 bg-gray-50 border-t border-outline-variant/20 text-xs text-gray-600">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Kerala Govt. Holidays List Table (shown in Company Calendar view) -->
+        <div id="keralaHolidayListCard" class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-2 bg-red-50/70">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-red-700">event_note</span>
+              <h3 id="holidayListTitle" class="font-label-md text-sm font-bold text-red-900">Kerala Government Holidays</h3>
+            </div>
+            <span class="text-xs text-red-800 font-medium">All Sundays &amp; 2nd Saturdays are closed holidays</span>
+          </div>
+          <div id="holidayListBody" class="p-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_12px_rgba(26,37,48,0.08)] docked full-width bottom-0 z-50 fixed w-full flex justify-around items-center px-4 py-2 border-t border-outline-variant/20">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_dashboard/code.html">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1.5 active:scale-95 duration-150 ease-in-out" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+      <span class="font-label-md text-label-md mt-1">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+      <span class="material-symbols-outlined">groups</span>
+      <span class="font-label-sm text-label-sm mt-1">Therapists</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../daily_tasks_progress/code.html">
+      <span class="material-symbols-outlined">assignment_turned_in</span>
+      <span class="font-label-sm text-label-sm mt-1">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_profile/code.html">
+      <span class="material-symbols-outlined">person</span>
+      <span class="font-label-sm text-label-sm mt-1">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+
+      // Official Kerala Government Public Holidays (2026: G.O. (P) No. 14/2025/GAD; 2027: G.O. (P) No. 22/2026/GAD)
+      const KERALA_GOVT_HOLIDAYS = {
+        // 2026
+        '2026-01-02': 'Mannam Jayanthi',
+        '2026-01-26': 'Republic Day',
+        '2026-03-20': 'Id-ul-Fitr (Ramzan)*',
+        '2026-04-02': 'Maundy Thursday',
+        '2026-04-03': 'Good Friday',
+        '2026-04-14': 'Dr. B. R. Ambedkar Jayanthi',
+        '2026-04-15': 'Vishu',
+        '2026-05-01': 'May Day (Labour Day)',
+        '2026-05-27': "Id-ul-Ad'ha (Bakrid)*",
+        '2026-06-25': 'Muharram*',
+        '2026-08-12': 'Karkadaka Vavu',
+        '2026-08-15': 'Independence Day',
+        '2026-08-25': 'Milad-i-Sherif*',
+        '2026-08-26': 'First Onam',
+        '2026-08-27': 'Thiruvonam',
+        '2026-08-28': 'Fourth Onam / Sree Narayana Guru Jayanthi / Ayyankali Jayanthi',
+        '2026-09-21': 'Sree Narayana Guru Samadhi Day',
+        '2026-10-02': 'Gandhi Jayanthi',
+        '2026-10-20': 'Mahanavami',
+        '2026-10-21': 'Vijayadasami',
+        '2026-12-25': 'Christmas',
+        // 2027
+        '2027-01-02': 'Mannam Jayanthi',
+        '2027-01-26': 'Republic Day',
+        '2027-03-06': 'Maha Sivarathri',
+        '2027-03-10': 'Id-ul-Fitr (Ramzan)*',
+        '2027-03-25': 'Maundy Thursday',
+        '2027-03-26': 'Good Friday',
+        '2027-04-14': 'Dr. B. R. Ambedkar Jayanthi',
+        '2027-04-15': 'Vishu',
+        '2027-05-01': 'May Day (Labour Day)',
+        '2027-05-17': "Id-ul-Ad'ha (Bakrid)*",
+        '2027-06-15': 'Muharram*',
+        '2027-08-02': 'Karkadaka Vavu',
+        '2027-08-15': 'Independence Day',
+        '2027-08-24': 'Sreekrishna Jayanthi',
+        '2027-08-28': 'Ayyankali Jayanthi',
+        '2027-09-13': 'Third Onam',
+        '2027-09-14': 'Fourth Onam',
+        '2027-09-15': 'Sree Narayana Guru Jayanthi',
+        '2027-09-22': 'Sree Narayana Guru Samadhi Day',
+        '2027-10-02': 'Mahatma Gandhi Jayanthi',
+        '2027-10-28': 'Deepavali',
+        '2027-12-25': 'Christmas'
+      };
+
+      // Fixed annual national/state dates fallback for other years
+      const RECURRING_FIXED_HOLIDAYS = {
+        '01-02': 'Mannam Jayanthi',
+        '01-26': 'Republic Day',
+        '04-14': 'Dr. B. R. Ambedkar Jayanthi',
+        '04-15': 'Vishu',
+        '05-01': 'May Day (Labour Day)',
+        '08-15': 'Independence Day',
+        '10-02': 'Gandhi Jayanthi',
+        '12-25': 'Christmas'
+      };
+
+      // Personalized therapist roster (matches book_an_appointment_therapist_select/code.html)
+      const THERAPISTS = [
+        {
+          name: 'John Sebastian',
+          title: 'Master in Psychology (5 years exp)',
+          specialties: 'Anxiety, Depression, CBT, Stress, Trauma',
+          offDays: [0],
+          hoursLabel: '9:00 AM – 6:00 PM',
+          fee: '₹1500',
+          avatarBg: 'bg-blue-100 text-blue-800',
+          slots: [
+            { time: '09:00 AM', period: 'Morning' },
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:00 AM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:00 PM', period: 'Afternoon' },
+            { time: '04:00 PM', period: 'Afternoon' },
+            { time: '05:00 PM', period: 'Evening' }
+          ]
+        },
+        {
+          name: 'Goodwin',
+          title: 'Master in Psychology (8 years exp)',
+          specialties: 'PTSD, Grief, Family Therapy, Relationships, Anger Management',
+          offDays: [0, 3],
+          hoursLabel: '10:00 AM – 7:00 PM',
+          fee: '₹1600',
+          avatarBg: 'bg-indigo-100 text-indigo-800',
+          slots: [
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:30 AM', period: 'Morning' },
+            { time: '02:30 PM', period: 'Afternoon' },
+            { time: '04:00 PM', period: 'Afternoon' },
+            { time: '05:30 PM', period: 'Evening' },
+            { time: '06:30 PM', period: 'Evening' }
+          ]
+        },
+        {
+          name: 'Sara',
+          title: 'Master in Psychology (12 years exp)',
+          specialties: 'Child Psychology, Adolescents, ADHD, Autism, Behavioral Issues',
+          offDays: [0, 2],
+          hoursLabel: '8:30 AM – 4:30 PM',
+          fee: '₹1800',
+          avatarBg: 'bg-rose-100 text-rose-800',
+          slots: [
+            { time: '08:30 AM', period: 'Morning' },
+            { time: '09:30 AM', period: 'Morning' },
+            { time: '10:30 AM', period: 'Morning' },
+            { time: '11:30 AM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:30 PM', period: 'Afternoon' }
+          ]
+        },
+        {
+          name: 'Anu',
+          title: 'Master in Psychology (3 years exp)',
+          specialties: 'Addiction, Substance Abuse, OCD, Phobias, Panic Attacks',
+          offDays: [0],
+          hoursLabel: '11:00 AM – 7:00 PM',
+          fee: '₹1200',
+          avatarBg: 'bg-teal-100 text-teal-800',
+          slots: [
+            { time: '11:00 AM', period: 'Morning' },
+            { time: '12:00 PM', period: 'Morning' },
+            { time: '03:00 PM', period: 'Afternoon' },
+            { time: '04:00 PM', period: 'Afternoon' },
+            { time: '05:00 PM', period: 'Evening' },
+            { time: '06:00 PM', period: 'Evening' }
+          ]
+        },
+        {
+          name: 'Sneha',
+          title: 'Master in Psychology (15 years exp)',
+          specialties: 'Career Counseling, Life Transitions, Self-Esteem, Eating Disorders, Bipolar Disorder',
+          offDays: [0, 5],
+          hoursLabel: '9:00 AM – 5:00 PM',
+          fee: '₹2000',
+          avatarBg: 'bg-purple-100 text-purple-800',
+          slots: [
+            { time: '09:00 AM', period: 'Morning' },
+            { time: '10:30 AM', period: 'Morning' },
+            { time: '12:00 PM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:30 PM', period: 'Afternoon' },
+            { time: '04:30 PM', period: 'Afternoon' }
+          ]
+        },
+        {
+          name: 'Arun',
+          title: 'Master in Psychology (6 years exp)',
+          specialties: 'Couples Counseling, Divorce, Parenting, Intimacy, Communication',
+          offDays: [0, 4],
+          hoursLabel: '10:00 AM – 6:30 PM',
+          fee: '₹1500',
+          avatarBg: 'bg-cyan-100 text-cyan-800',
+          slots: [
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:00 AM', period: 'Morning' },
+            { time: '01:30 PM', period: 'Afternoon' },
+            { time: '03:00 PM', period: 'Afternoon' },
+            { time: '04:30 PM', period: 'Afternoon' },
+            { time: '06:00 PM', period: 'Evening' }
+          ]
+        },
+        {
+          name: 'Abhi',
+          title: 'Master in Psychology (10 years exp)',
+          specialties: 'Anxiety, Depression, PTSD, Trauma, Stress',
+          offDays: [0, 6],
+          hoursLabel: '9:00 AM – 6:00 PM',
+          fee: '₹1700',
+          avatarBg: 'bg-sky-100 text-sky-800',
+          slots: [
+            { time: '09:00 AM', period: 'Morning' },
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:30 AM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:30 PM', period: 'Afternoon' },
+            { time: '05:00 PM', period: 'Evening' }
+          ]
+        },
+        {
+          name: 'Akhil',
+          title: 'Master in Psychology (4 years exp)',
+          specialties: 'CBT, DBT, Mindfulness, ACT, EMDR',
+          offDays: [0, 1],
+          hoursLabel: '11:00 AM – 8:00 PM',
+          fee: '₹1300',
+          avatarBg: 'bg-emerald-100 text-emerald-800',
+          slots: [
+            { time: '11:00 AM', period: 'Morning' },
+            { time: '12:30 PM', period: 'Afternoon' },
+            { time: '03:00 PM', period: 'Afternoon' },
+            { time: '04:30 PM', period: 'Afternoon' },
+            { time: '06:00 PM', period: 'Evening' },
+            { time: '07:15 PM', period: 'Evening' }
+          ]
+        },
+        {
+          name: 'Alan',
+          title: 'Master in Psychology (7 years exp)',
+          specialties: 'Grief, Loss, Chronic Illness, Pain Management, Insomnia',
+          offDays: [0, 6],
+          hoursLabel: '9:00 AM – 5:00 PM',
+          fee: '₹1500',
+          avatarBg: 'bg-amber-100 text-amber-800',
+          slots: [
+            { time: '09:00 AM', period: 'Morning' },
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:00 AM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:00 PM', period: 'Afternoon' },
+            { time: '04:00 PM', period: 'Afternoon' }
+          ]
+        },
+        {
+          name: 'Paru',
+          title: 'Master in Psychology (9 years exp)',
+          specialties: 'Self-Harm, Suicidal Ideation, BPD, Mood Disorders, Personality Disorders',
+          offDays: [0, 3],
+          hoursLabel: '10:00 AM – 6:00 PM',
+          fee: '₹1700',
+          avatarBg: 'bg-fuchsia-100 text-fuchsia-800',
+          slots: [
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:00 AM', period: 'Morning' },
+            { time: '12:00 PM', period: 'Morning' },
+            { time: '02:30 PM', period: 'Afternoon' },
+            { time: '04:00 PM', period: 'Afternoon' },
+            { time: '05:15 PM', period: 'Evening' }
+          ]
+        },
+        {
+          name: 'Reshma',
+          title: 'Master in Psychology (11 years exp)',
+          specialties: 'Sports Psychology, Performance Anxiety, Motivation, Goal Setting, Focus',
+          offDays: [0, 2],
+          hoursLabel: '8:00 AM – 4:00 PM',
+          fee: '₹1800',
+          avatarBg: 'bg-orange-100 text-orange-800',
+          slots: [
+            { time: '08:00 AM', period: 'Morning' },
+            { time: '09:00 AM', period: 'Morning' },
+            { time: '10:30 AM', period: 'Morning' },
+            { time: '12:00 PM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:15 PM', period: 'Afternoon' }
+          ]
+        },
+        {
+          name: 'Akash',
+          title: 'Master in Psychology (14 years exp)',
+          specialties: 'LGBTQ+, Gender Identity, Sexual Orientation, Discrimination, Trauma',
+          offDays: [0, 4],
+          hoursLabel: '10:00 AM – 7:00 PM',
+          fee: '₹1900',
+          avatarBg: 'bg-violet-100 text-violet-800',
+          slots: [
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:30 AM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:30 PM', period: 'Afternoon' },
+            { time: '05:00 PM', period: 'Evening' },
+            { time: '06:15 PM', period: 'Evening' }
+          ]
+        }
+      ];
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      // Determine default view: Company Calendar (Kerala Govt.) unless ?therapist=<Name> is explicitly passed
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramTherapist = urlParams.get('therapist');
+
+      let activeMode = paramTherapist ? 'therapist' : 'company';
+      let selectedTherapist = paramTherapist || null;
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
+      let selectedDateISO = toISO(today);
+      let selectedSlotTime = null;
+      let searchQuery = '';
+
+      // DOM elements
+      const companyCalendarBtn = document.getElementById('companyCalendarBtn');
+      const companyActiveIcon = document.getElementById('companyActiveIcon');
+      const therapistList = document.getElementById('therapistList');
+      const therapistCountBadge = document.getElementById('therapistCountBadge');
+      const therapistSearch = document.getElementById('therapistSearch');
+      const calendarArea = document.getElementById('calendarArea');
+      const calendarBanner = document.getElementById('calendarBanner');
+      const statusLegend = document.getElementById('statusLegend');
+      const calendarGrid = document.getElementById('calendarGrid');
+      const calendarMonthLabel = document.getElementById('calendarMonthLabel');
+      const calendarSubtitle = document.getElementById('calendarSubtitle');
+      const sidePanelEyebrow = document.getElementById('sidePanelEyebrow');
+      const selectedDateHeading = document.getElementById('selectedDateHeading');
+      const selectedDateBadge = document.getElementById('selectedDateBadge');
+      const sidePanelBody = document.getElementById('sidePanelBody');
+      const sidePanelFooter = document.getElementById('sidePanelFooter');
+      const prevMonthBtn = document.getElementById('prevMonthBtn');
+      const nextMonthBtn = document.getElementById('nextMonthBtn');
+      const todayBtn = document.getElementById('todayBtn');
+      const upcomingSummaryBanner = document.getElementById('upcomingSummaryBanner');
+      const upcomingBannerText = document.getElementById('upcomingBannerText');
+      const jumpToApptBtn = document.getElementById('jumpToApptBtn');
+      const cancelApptBannerBtn = document.getElementById('cancelApptBannerBtn');
+      const keralaHolidayListCard = document.getElementById('keralaHolidayListCard');
+      const holidayListTitle = document.getElementById('holidayListTitle');
+      const holidayListBody = document.getElementById('holidayListBody');
+
+      // Helpers
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toISO(dateObj) {
+        return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+      }
+
+      function parseISO(isoStr) {
+        const [y, m, d] = isoStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatReadableDate(isoStr) {
+        return parseISO(isoStr).toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+      }
+
+      function formatShortDate(isoStr) {
+        return parseISO(isoStr).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getInitials(name) {
+        return name.split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase();
+      }
+
+      function isSecondSaturday(dateObj) {
+        return dateObj.getDay() === 6 && dateObj.getDate() >= 8 && dateObj.getDate() <= 14;
+      }
+
+      function getKeralaHoliday(dateObj) {
+        const iso = toISO(dateObj);
+        const year = dateObj.getFullYear();
+        const mmdd = `${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+        let publicName = KERALA_GOVT_HOLIDAYS[iso];
+        if (!publicName && year !== 2026 && year !== 2027) {
+          publicName = RECURRING_FIXED_HOLIDAYS[mmdd];
+        }
+        if (publicName) {
+          return { type: 'public', name: publicName, badge: 'Govt Holiday' };
+        }
+        if (isSecondSaturday(dateObj)) {
+          return { type: 'second_sat', name: 'Second Saturday (Govt. Holiday)', badge: '2nd Sat' };
+        }
+        if (dateObj.getDay() === 0) {
+          return { type: 'sunday', name: 'Sunday (Weekly Holiday)', badge: 'Sunday' };
+        }
+        return null;
+      }
+
+      function getTherapistProfile(name) {
+        const found = THERAPISTS.find(t => t.name.toLowerCase() === String(name).toLowerCase());
+        if (found) return found;
+        return {
+          name: name,
+          title: 'Clinical Psychologist',
+          specialties: localStorage.getItem('selectedSpecialties') || 'General Therapy, CBT',
+          offDays: [0],
+          hoursLabel: '9:00 AM – 6:00 PM',
+          fee: '₹1500',
+          avatarBg: 'bg-primary/15 text-primary',
+          slots: [
+            { time: '09:00 AM', period: 'Morning' },
+            { time: '10:00 AM', period: 'Morning' },
+            { time: '11:00 AM', period: 'Morning' },
+            { time: '02:00 PM', period: 'Afternoon' },
+            { time: '03:00 PM', period: 'Afternoon' },
+            { time: '04:00 PM', period: 'Afternoon' },
+            { time: '05:00 PM', period: 'Evening' }
+          ]
+        };
+      }
+
+      function loadUserAvatar() {
+        const loggedInUserId = localStorage.getItem('loggedInUser');
+        const users = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+        const currentUser = users[loggedInUserId];
+        const desktopImg = document.getElementById('desktopProfileImage');
+        const mobileImg = document.getElementById('mobileProfileImage');
+        if (!currentUser) return;
+        const gender = (currentUser.gender || currentUser.sex || '').toLowerCase();
+        let src = '';
+        if (currentUser.profilePhoto && currentUser.profilePhotoStatus === 'approved') {
+          src = currentUser.profilePhoto;
+        } else if (gender === 'male' || gender === 'm' || gender === 'man') {
+          src = 'https://i.pravatar.cc/150?img=11';
+        } else if (gender === 'female' || gender === 'f' || gender === 'woman') {
+          src = 'https://i.pravatar.cc/150?img=5';
+        } else {
+          const firstName = currentUser.name ? currentUser.name.split(' ')[0] : 'U';
+          src = `https://ui-avatars.com/api/?name=${encodeURIComponent(firstName)}&background=0d54a5&color=fff&size=128`;
+        }
+        if (desktopImg) desktopImg.src = src;
+        if (mobileImg) mobileImg.src = src;
+      }
+
+      function getUpcomingAppointment() {
+        const raw = localStorage.getItem('upcomingAppointment');
+        if (!raw) return null;
+        try {
+          const appt = JSON.parse(raw);
+          if (!appt) return null;
+          if (!appt.dateISO && appt.date) {
+            const match = String(appt.date).match(/\d+/);
+            if (match) {
+              const dayNum = parseInt(match[0], 10);
+              if (dayNum >= 1 && dayNum <= 31) {
+                appt.dateISO = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(dayNum)}`;
+              }
+            }
+          }
+          return appt;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function hashString(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) {
+          h = ((h << 5) - h) + str.charCodeAt(i);
+          h |= 0;
+        }
+        return Math.abs(h);
+      }
+
+      // Unified day info for either Company Calendar or Therapist Calendar
+      function getCompanyDayInfo(isoStr) {
+        const dateObj = parseISO(isoStr);
+        const upcoming = getUpcomingAppointment();
+        const isAppointment = !!(upcoming && upcoming.dateISO === isoStr);
+        const holiday = getKeralaHoliday(dateObj);
+        return {
+          status: isAppointment ? 'appointment' : (holiday ? 'holiday' : 'working'),
+          appointment: isAppointment ? upcoming : null,
+          holiday
+        };
+      }
+
+      function getTherapistDayInfo(isoStr, therapistName) {
+        const profile = getTherapistProfile(therapistName);
+        const dateObj = parseISO(isoStr);
+        const upcoming = getUpcomingAppointment();
+        const isAppointment = !!(
+          upcoming &&
+          upcoming.dateISO === isoStr &&
+          String(upcoming.therapist || '').toLowerCase() === profile.name.toLowerCase()
+        );
+
+        if (isAppointment) {
+          const slotExists = profile.slots.some(s => s.time === upcoming.time);
+          const mergedSlots = slotExists
+            ? profile.slots
+            : [...profile.slots, { time: upcoming.time, period: 'Booked' }];
+          return {
+            status: 'appointment',
+            appointment: upcoming,
+            holiday: null,
+            slots: mergedSlots.map(s => ({
+              ...s,
+              booked: s.time !== upcoming.time,
+              isUserBooking: s.time === upcoming.time
+            })),
+            availableCount: 0
+          };
+        }
+
+        const keralaHoliday = getKeralaHoliday(dateObj);
+        if (keralaHoliday) {
+          return {
+            status: 'holiday',
+            appointment: null,
+            holiday: keralaHoliday,
+            slots: [],
+            availableCount: 0
+          };
+        }
+
+        const dow = dateObj.getDay();
+        if (profile.offDays.includes(dow)) {
+          return {
+            status: 'holiday',
+            appointment: null,
+            holiday: {
+              type: 'therapist_off',
+              name: `${profile.name}'s Weekly Off (${WEEKDAYS[dow]})`,
+              badge: 'Off Day'
+            },
+            slots: [],
+            availableCount: 0
+          };
+        }
+
+        const seed = hashString(`${isoStr}::${profile.name}`);
+        const isFullyBooked = (seed % 5) === 0;
+        const slots = profile.slots.map((s, idx) => {
+          if (isFullyBooked) return { ...s, booked: true, isUserBooking: false };
+          return { ...s, booked: ((seed + idx * 7) % 3) === 0, isUserBooking: false };
+        });
+
+        let availableCount = slots.filter(s => !s.booked).length;
+        if (!isFullyBooked && availableCount === 0 && slots.length > 0) {
+          slots[seed % slots.length].booked = false;
+          availableCount = 1;
+        }
+
+        return {
+          status: availableCount === 0 ? 'full' : 'available',
+          appointment: null,
+          holiday: null,
+          slots,
+          availableCount
+        };
+      }
+
+      // Render left sidebar (Company Calendar + Therapist vertical list)
+      function renderSidebar() {
+        const isCompanyActive = activeMode === 'company';
+        companyCalendarBtn.className = `roster-item w-full text-left rounded-lg px-3 py-2.5 border-2 flex items-center gap-3 focus:outline-none ${
+          isCompanyActive
+            ? 'border-primary bg-primary/5 ring-2 ring-primary/15'
+            : 'border-outline-variant/30 bg-white hover:border-primary/40 hover:bg-blue-50/40'
+        }`;
+        companyActiveIcon.classList.toggle('hidden', !isCompanyActive);
+
+        const appt = getUpcomingAppointment();
+        const query = searchQuery.trim().toLowerCase();
+        const filtered = THERAPISTS.filter(t => {
+          if (!query) return true;
+          return t.name.toLowerCase().includes(query) || t.specialties.toLowerCase().includes(query);
+        });
+
+        therapistCountBadge.textContent = `${filtered.length}`;
+        therapistList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          therapistList.innerHTML = `<p class="text-center text-xs text-on-surface-variant py-4">No therapists match "${escapeHtml(searchQuery)}"</p>`;
+          return;
+        }
+
+        filtered.forEach(t => {
+          const isActive = activeMode === 'therapist' && selectedTherapist && t.name.toLowerCase() === selectedTherapist.toLowerCase();
+          const hasAppt = !!(appt && String(appt.therapist || '').toLowerCase() === t.name.toLowerCase());
+          const firstSpec = t.specialties.split(',')[0].trim();
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `roster-item w-full text-left rounded-lg px-2.5 py-2 border flex items-center gap-2.5 focus:outline-none ${
+            isActive
+              ? 'border-primary bg-primary/10 text-primary font-semibold shadow-sm'
+              : 'border-transparent hover:border-outline-variant/40 hover:bg-slate-50 text-on-surface'
+          }`;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+          btn.innerHTML = `
+            <div class="w-8 h-8 rounded-full ${t.avatarBg} font-bold text-xs flex items-center justify-center flex-shrink-0 border border-black/5">
+              ${getInitials(t.name)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-semibold truncate">${t.name}</span>
+                ${hasAppt ? '<span class="w-2 h-2 rounded-full bg-green-600 flex-shrink-0" title="Booked appointment"></span>' : ''}
+              </div>
+              <p class="text-[11px] text-on-surface-variant truncate">${firstSpec} &bull; ${t.hoursLabel}</p>
+            </div>
+            ${isActive ? '<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">chevron_right</span>' : ''}
+          `;
+
+          btn.addEventListener('click', () => {
+            activeMode = 'therapist';
+            selectedTherapist = t.name;
+            selectedSlotTime = null;
+            localStorage.setItem('selectedTherapist', t.name);
+            localStorage.setItem('selectedSpecialties', t.specialties);
+            localStorage.setItem('isNewUser', 'false');
+            renderAll();
+            if (window.innerWidth < 1024 && calendarArea) {
+              calendarArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+
+          therapistList.appendChild(btn);
+        });
+      }
+
+      // Render top appointment banner
+      function renderUpcomingBanner() {
+        const appt = getUpcomingAppointment();
+        if (appt && appt.dateISO) {
+          upcomingBannerText.textContent = `${appt.therapist} — ${formatShortDate(appt.dateISO)} at ${appt.time}`;
+          upcomingSummaryBanner.classList.remove('hidden');
+        } else {
+          upcomingSummaryBanner.classList.add('hidden');
+        }
+      }
+
+      // Render banner + legend depending on Company vs Therapist mode
+      function renderBannerAndLegend() {
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        if (activeMode === 'company') {
+          let workingDays = 0;
+          let publicHolidays = 0;
+          let weekendHolidays = 0;
+          for (let d = 1; d <= daysInMonth; d++) {
+            const h = getKeralaHoliday(new Date(viewYear, viewMonth, d));
+            if (!h) workingDays++;
+            else if (h.type === 'public') publicHolidays++;
+            else weekendHolidays++;
+          }
+
+          calendarBanner.className = 'rounded-xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-[#8b1e24] via-[#a6262d] to-[#003d7e] text-white';
+          calendarBanner.innerHTML = `
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/15 text-white flex items-center justify-center flex-shrink-0 border border-white/25">
+                <span class="material-symbols-outlined text-3xl">account_balance</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-[11px] uppercase tracking-wider font-bold bg-white/20 px-2 py-0.5 rounded-full">Government Calendar &bull; Kerala, India</span>
+                </div>
+                <h3 class="font-headline-md text-xl sm:text-2xl font-bold leading-tight">Company Calendar — ${MONTH_NAMES[viewMonth]} ${viewYear}</h3>
+                <p class="text-sm text-white/85 mt-0.5">Official Kerala Govt. public holidays, all Sundays &amp; 2nd Saturdays marked in red. Click any therapist on the left to book slots.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 md:min-w-[290px]">
+              <div class="rounded-lg bg-white/15 px-3 py-2 text-center">
+                <span class="block text-xl font-bold">${workingDays}</span>
+                <span class="block text-[11px] text-white/85">Working</span>
+              </div>
+              <div class="rounded-lg bg-white/15 px-3 py-2 text-center">
+                <span class="block text-xl font-bold">${publicHolidays}</span>
+                <span class="block text-[11px] text-white/85">Public Hol.</span>
+              </div>
+              <div class="rounded-lg bg-white/15 px-3 py-2 text-center">
+                <span class="block text-xl font-bold">${weekendHolidays}</span>
+                <span class="block text-[11px] text-white/85">Sun / 2nd Sat</span>
+              </div>
+            </div>
+          `;
+
+          statusLegend.innerHTML = `
+            <span class="font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Calendar Key:</span>
+            <span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-red-100 border-2 border-red-500"></span>Holiday (Kerala Govt. / Sun / 2nd Sat)</span>
+            <span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-green-100 border-2 border-green-600"></span>Your Appointment Date</span>
+            <span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-white border-2 border-slate-300"></span>Working Day</span>
+          `;
+          return;
+        }
+
+        // Therapist personalized mode
+        const profile = getTherapistProfile(selectedTherapist);
+        let openDays = 0;
+        let fullDays = 0;
+        let offDays = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const info = getTherapistDayInfo(toISO(new Date(viewYear, viewMonth, d)), profile.name);
+          if (info.status === 'available') openDays++;
+          else if (info.status === 'full') fullDays++;
+          else if (info.status === 'holiday') offDays++;
+        }
+        const offDayNames = profile.offDays.map(d => WEEKDAYS[d].slice(0, 3)).join(', ');
+        const specTags = profile.specialties
+          .split(',')
+          .slice(0, 4)
+          .map(s => `<span class="text-xs px-2 py-0.5 rounded-full bg-white/15 text-white font-medium">${s.trim()}</span>`)
+          .join('');
+
+        calendarBanner.className = 'rounded-xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-primary to-primary-container text-white';
+        calendarBanner.innerHTML = `
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-white text-primary font-bold text-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+              ${getInitials(profile.name)}
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold">Personalized Schedule</p>
+                <button type="button" id="backToCompanyBtn" class="text-[11px] underline text-white/90 hover:text-white">Back to Company Calendar</button>
+              </div>
+              <h3 class="font-headline-md text-2xl font-bold leading-tight">${profile.name}</h3>
+              <p class="text-sm text-white/85">${profile.title} &bull; ${profile.fee} / session &bull; ${profile.hoursLabel}</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">${specTags}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 md:min-w-[290px]">
+            <div class="rounded-lg bg-white/15 px-3 py-2 text-center">
+              <span class="block text-xl font-bold">${openDays}</span>
+              <span class="block text-[11px] text-white/85">Open Days</span>
+            </div>
+            <div class="rounded-lg bg-white/15 px-3 py-2 text-center">
+              <span class="block text-xl font-bold">${fullDays}</span>
+              <span class="block text-[11px] text-white/85">Full Days</span>
+            </div>
+            <div class="rounded-lg bg-white/15 px-3 py-2 text-center">
+              <span class="block text-xl font-bold">${offDays}</span>
+              <span class="block text-[11px] text-white/85">Off (${offDayNames})</span>
+            </div>
+          </div>
+        `;
+
+        const backBtn = document.getElementById('backToCompanyBtn');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            activeMode = 'company';
+            selectedSlotTime = null;
+            renderAll();
+          });
+        }
+
+        statusLegend.innerHTML = `
+          <span class="font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Slot &amp; Date Status:</span>
+          <span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-red-100 border-2 border-red-500"></span>Holiday / Therapist Off</span>
+          <span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-green-100 border-2 border-green-600"></span>Appointment Date / Slot Selected</span>
+          <span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-blue-100 border-2 border-blue-500"></span>Slots Available</span>
+          <span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-gray-200 border-2 border-gray-400"></span>All Slots Filled</span>
+        `;
+      }
+
+      // Render monthly calendar grid
+      function renderCalendar() {
+        calendarMonthLabel.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+        if (activeMode === 'company') {
+          calendarSubtitle.textContent = 'Kerala, India — Government & Company Holiday Calendar';
+        } else {
+          const profile = getTherapistProfile(selectedTherapist);
+          calendarSubtitle.textContent = `${profile.name}'s Calendar • Hours: ${profile.hoursLabel}`;
+        }
+
+        calendarGrid.innerHTML = '';
+
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const startWeekday = firstDay.getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const todayISO = toISO(today);
+
+        for (let i = 0; i < startWeekday; i++) {
+          const blank = document.createElement('div');
+          blank.className = 'min-h-[64px] sm:min-h-[84px] rounded-lg bg-slate-50/80 border border-dashed border-slate-200/70';
+          calendarGrid.appendChild(blank);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(viewYear, viewMonth, day);
+          const iso = toISO(d);
+          const isSelected = iso === selectedDateISO;
+          const isToday = iso === todayISO;
+          const isPast = d < today;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.iso = iso;
+          btn.className = 'calendar-cell relative min-h-[64px] sm:min-h-[84px] rounded-lg p-1.5 sm:p-2 flex flex-col justify-between items-start text-left border-2 focus:outline-none overflow-hidden';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'w-full flex items-center justify-between gap-1';
+
+          const dayNumSpan = document.createElement('span');
+          dayNumSpan.className = `text-sm sm:text-base font-bold leading-none ${isToday ? 'bg-primary text-white px-1.5 py-0.5 rounded-md' : ''}`;
+          dayNumSpan.textContent = day;
+          topRow.appendChild(dayNumSpan);
+
+          const bottomArea = document.createElement('div');
+          bottomArea.className = 'w-full mt-auto';
+
+          if (activeMode === 'company') {
+            const info = getCompanyDayInfo(iso);
+            if (info.status === 'appointment') {
+              btn.classList.add('bg-green-100', 'border-green-600', 'text-green-950');
+              topRow.insertAdjacentHTML('beforeend', '<span class="material-symbols-outlined text-[15px] text-green-700 hidden sm:inline" style="font-variation-settings:\'FILL\' 1;">check_circle</span>');
+              bottomArea.innerHTML = `<span class="block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-green-600 text-white truncate">${info.appointment.time}</span>`;
+              btn.title = `${formatShortDate(iso)} — Appointment with ${info.appointment.therapist} at ${info.appointment.time}`;
+            } else if (info.status === 'holiday') {
+              btn.classList.add('bg-red-50', 'border-red-400', 'text-red-800');
+              const isPublic = info.holiday.type === 'public';
+              bottomArea.innerHTML = isPublic
+                ? `<span class="block text-[10px] font-bold leading-tight text-red-700 line-clamp-2">${info.holiday.name}</span>`
+                : `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-red-500 text-white">${info.holiday.badge}</span>`;
+              btn.title = `${formatShortDate(iso)} — ${info.holiday.name}`;
+            } else {
+              btn.classList.add('bg-white', 'border-slate-200', 'text-slate-800', 'hover:border-primary/50', 'hover:bg-blue-50/40');
+              bottomArea.innerHTML = `<span class="hidden sm:inline text-[10px] font-medium text-slate-500">Working</span>`;
+              btn.title = `${formatShortDate(iso)} — Working Day`;
+            }
+          } else {
+            const profile = getTherapistProfile(selectedTherapist);
+            const info = getTherapistDayInfo(iso, profile.name);
+            if (info.status === 'appointment') {
+              btn.classList.add('bg-green-100', 'border-green-600', 'text-green-950');
+              topRow.insertAdjacentHTML('beforeend', '<span class="material-symbols-outlined text-[15px] text-green-700 hidden sm:inline" style="font-variation-settings:\'FILL\' 1;">check_circle</span>');
+              bottomArea.innerHTML = `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-green-600 text-white truncate max-w-full">${info.appointment.time.replace(':00 ', '')}</span>`;
+              btn.title = `${profile.name} • Appointment at ${info.appointment.time}`;
+            } else if (info.status === 'holiday') {
+              btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+              bottomArea.innerHTML = `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-red-500 text-white truncate max-w-full">${info.holiday.badge}</span>`;
+              btn.title = `${profile.name} • ${info.holiday.name}`;
+            } else if (info.status === 'full') {
+              btn.classList.add('bg-gray-200', 'border-gray-400', 'text-gray-700');
+              bottomArea.innerHTML = `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-gray-500 text-white">Full</span>`;
+              btn.title = `${profile.name} • All slots filled`;
+            } else {
+              btn.classList.add('bg-blue-50', 'border-blue-400', 'text-blue-950', 'hover:bg-blue-100');
+              bottomArea.innerHTML = `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-blue-600 text-white">${info.availableCount} open</span>`;
+              btn.title = `${profile.name} • ${info.availableCount} slots available`;
+            }
+            if (isPast && info.status !== 'appointment') {
+              btn.classList.add('opacity-60');
+            }
+          }
+
+          if (isSelected) {
+            btn.classList.add('ring-2', 'ring-offset-1', 'ring-primary', 'shadow-md');
+          }
+
+          btn.appendChild(topRow);
+          btn.appendChild(bottomArea);
+
+          btn.addEventListener('click', () => {
+            selectedDateISO = iso;
+            selectedSlotTime = null;
+            renderCalendar();
+            renderSidePanel();
+          });
+
+          calendarGrid.appendChild(btn);
+        }
+      }
+
+      // Render right-side panel (Company Date Info OR Therapist Time Slots)
+      function renderSidePanel() {
+        selectedDateHeading.textContent = formatReadableDate(selectedDateISO);
+        selectedDateBadge.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800', 'bg-gray-200', 'text-gray-800', 'bg-blue-100', 'text-blue-800', 'bg-slate-100', 'text-slate-700');
+
+        if (activeMode === 'company') {
+          sidePanelEyebrow.textContent = 'Company Calendar';
+          const info = getCompanyDayInfo(selectedDateISO);
+
+          if (info.status === 'appointment') {
+            const appt = info.appointment;
+            selectedDateBadge.textContent = 'Appointment';
+            selectedDateBadge.classList.add('bg-green-100', 'text-green-800');
+            sidePanelBody.innerHTML = `
+              <div class="rounded-xl bg-green-50 border-2 border-green-500 p-4 mb-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-green-800 mb-1">Your Booked Session</p>
+                <h4 class="font-bold text-lg text-green-950">${appt.therapist}</h4>
+                <p class="text-sm text-green-900 mt-1 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]">schedule</span>
+                  ${appt.time} &bull; ${appt.price || '₹1500'}
+                </p>
+              </div>
+              <button type="button" id="openApptTherapistBtn" class="w-full h-11 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-md flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                Open ${appt.therapist}'s Calendar
+              </button>
+            `;
+            document.getElementById('openApptTherapistBtn').addEventListener('click', () => {
+              activeMode = 'therapist';
+              selectedTherapist = appt.therapist;
+              renderAll();
+            });
+          } else if (info.status === 'holiday') {
+            selectedDateBadge.textContent = info.holiday.badge;
+            selectedDateBadge.classList.add('bg-red-100', 'text-red-800');
+            sidePanelBody.innerHTML = `
+              <div class="rounded-xl bg-red-50 border-2 border-red-300 p-5 text-center">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-2xl">celebration</span>
+                </div>
+                <h4 class="font-bold text-red-900 text-base">${info.holiday.name}</h4>
+                <p class="text-xs text-red-700 mt-1">Closed Holiday as per Kerala, India Government Calendar.</p>
+              </div>
+            `;
+          } else {
+            selectedDateBadge.textContent = 'Working Day';
+            selectedDateBadge.classList.add('bg-blue-100', 'text-blue-800');
+            sidePanelBody.innerHTML = `
+              <div class="rounded-xl bg-blue-50/60 border border-blue-200 p-4 text-center">
+                <span class="material-symbols-outlined text-3xl text-primary mb-2">event_available</span>
+                <h4 class="font-bold text-on-surface text-base">Open Clinic Working Day</h4>
+                <p class="text-sm text-on-surface-variant mt-1">Click any therapist in the list on the left to view their personalized availability and book a time slot for this date.</p>
+              </div>
+              <div class="mt-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Quick Select Therapist</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${THERAPISTS.slice(0, 6).map(t => `<button type="button" data-quick="${t.name}" class="quick-therapist-btn text-xs px-2.5 py-1.5 rounded-lg border border-primary/30 bg-white text-primary font-semibold hover:bg-primary hover:text-white transition-colors">${t.name}</button>`).join('')}
+                </div>
+              </div>
+            `;
+            sidePanelBody.querySelectorAll('.quick-therapist-btn').forEach(b => {
+              b.addEventListener('click', () => {
+                activeMode = 'therapist';
+                selectedTherapist = b.dataset.quick;
+                localStorage.setItem('selectedTherapist', selectedTherapist);
+                selectedSlotTime = null;
+                renderAll();
+              });
+            });
+          }
+
+          sidePanelFooter.innerHTML = 'Default view: <strong>Government of Kerala</strong> public holiday calendar (*lunar dates subject to moon sighting).';
+          return;
+        }
+
+        // Therapist mode time slot panel
+        const profile = getTherapistProfile(selectedTherapist);
+        const info = getTherapistDayInfo(selectedDateISO, profile.name);
+        const isPast = parseISO(selectedDateISO) < today;
+
+        sidePanelEyebrow.textContent = `${profile.name}'s Time Slots`;
+
+        if (info.status === 'appointment') {
+          const appt = info.appointment;
+          selectedDateBadge.textContent = 'Booked';
+          selectedDateBadge.classList.add('bg-green-100', 'text-green-800');
+          sidePanelBody.innerHTML = `
+            <div class="rounded-xl bg-green-50 border-2 border-green-500 p-4 mb-3">
+              <div class="flex items-center gap-1.5 text-green-800 text-xs font-bold uppercase tracking-wider mb-1.5">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+                Confirmed Session
+              </div>
+              <h4 class="font-bold text-lg text-green-950">${appt.therapist}</h4>
+              <p class="text-sm text-green-900 mt-1 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">schedule</span>
+                ${appt.time} &bull; 45 min session
+              </p>
+              <p class="text-xs text-green-800 mt-1">Fee: ${appt.price || profile.fee}</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <button type="button" onclick="window.location.href='../client_dashboard/code.html'" class="w-full h-10 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-md flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-[18px]">videocam</span>
+                Go to Dashboard
+              </button>
+              <button type="button" id="cancelSelectedApptBtn" class="w-full h-10 rounded-lg border border-red-300 bg-white text-red-700 hover:bg-red-50 font-label-md flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-[18px]">event_busy</span>
+                Cancel Appointment
+              </button>
+            </div>
+          `;
+          document.getElementById('cancelSelectedApptBtn').addEventListener('click', cancelAppointment);
+        } else if (info.status === 'holiday') {
+          selectedDateBadge.textContent = info.holiday.badge;
+          selectedDateBadge.classList.add('bg-red-100', 'text-red-800');
+          sidePanelBody.innerHTML = `
+            <div class="rounded-xl bg-red-50 border-2 border-red-300 p-5 text-center">
+              <span class="material-symbols-outlined text-3xl text-red-600 mb-2">beach_access</span>
+              <h4 class="font-bold text-red-900 text-base">${info.holiday.name}</h4>
+              <p class="text-xs text-red-700 mt-1">${profile.name} is unavailable on this date.</p>
+              <p class="text-xs text-on-surface-variant mt-3">Choose a <strong class="text-blue-700">blue date</strong> or another therapist on the left.</p>
+            </div>
+          `;
+        } else if (info.status === 'full') {
+          selectedDateBadge.textContent = 'All Filled';
+          selectedDateBadge.classList.add('bg-gray-200', 'text-gray-800');
+          sidePanelBody.innerHTML = `
+            <div class="rounded-lg bg-gray-100 border border-gray-300 p-3 mb-3 text-xs text-gray-700">
+              <strong class="text-gray-900">${profile.name} is fully booked</strong> on this date. Pick another blue date or therapist.
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${info.slots.map(s => `<button type="button" disabled class="h-10 rounded-lg bg-gray-200 border border-gray-400 text-gray-500 text-xs font-medium cursor-not-allowed line-through">${s.time}</button>`).join('')}
+            </div>
+          `;
+        } else {
+          selectedDateBadge.textContent = `${info.availableCount} Open`;
+          selectedDateBadge.classList.add('bg-blue-100', 'text-blue-800');
+
+          const periods = ['Morning', 'Afternoon', 'Evening'];
+          let html = `
+            <div class="mb-3 rounded-lg bg-blue-50/70 border border-blue-200 px-3 py-2 flex items-center justify-between text-xs text-blue-950">
+              <span class="font-semibold">${profile.hoursLabel}</span>
+              <span class="font-bold">${profile.fee}</span>
+            </div>
+          `;
+
+          if (isPast) {
+            html += `<div class="mb-3 rounded-lg bg-amber-50 border border-amber-300 px-3 py-2 text-xs text-amber-900 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">history</span>Past date — select today or a future date to book.</div>`;
+          }
+
+          periods.forEach(period => {
+            const group = info.slots.filter(s => s.period === period);
+            if (!group.length) return;
+            html += `
+              <div class="mb-3">
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-1.5">${period}</h4>
+                <div class="grid grid-cols-2 gap-2">
+                  ${group.map(s => {
+                    const isPicked = selectedSlotTime === s.time;
+                    if (s.booked) {
+                      return `<button type="button" disabled class="h-10 rounded-lg bg-gray-200 border border-gray-400 text-gray-500 text-xs font-medium cursor-not-allowed line-through">${s.time}</button>`;
+                    }
+                    if (isPicked) {
+                      return `<button type="button" data-slot="${s.time}" class="slot-btn h-10 rounded-lg bg-green-600 border-2 border-green-700 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm"><span class="material-symbols-outlined text-[15px]">check</span>${s.time}</button>`;
+                    }
+                    return `<button type="button" data-slot="${s.time}" ${isPast ? 'disabled' : ''} class="slot-btn h-10 rounded-lg bg-blue-50 border-2 border-blue-500 text-blue-900 hover:bg-blue-600 hover:text-white text-xs font-semibold transition-colors ${isPast ? 'opacity-50 cursor-not-allowed hover:bg-blue-50 hover:text-blue-900' : ''}">${s.time}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          });
+
+          if (selectedSlotTime && !isPast) {
+            html += `
+              <div class="mt-3 pt-3 border-t border-outline-variant/30">
+                <div class="rounded-lg bg-green-50 border border-green-300 px-3 py-2 mb-2.5 flex items-center justify-between text-xs text-green-900">
+                  <span><strong class="font-bold">${profile.name}</strong> &bull; <strong>${selectedSlotTime}</strong></span>
+                  <span class="font-bold text-green-800">${profile.fee}</span>
+                </div>
+                <button type="button" id="proceedToBookBtn" class="w-full h-11 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-md flex items-center justify-center gap-2 transition-colors shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]">event_available</span>
+                  Confirm &amp; Pay
+                </button>
+              </div>
+            `;
+          }
+
+          sidePanelBody.innerHTML = html;
+
+          sidePanelBody.querySelectorAll('.slot-btn:not(:disabled)').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const t = btn.dataset.slot;
+              selectedSlotTime = (selectedSlotTime === t) ? null : t;
+              renderSidePanel();
+            });
+          });
+
+          const proceedBtn = document.getElementById('proceedToBookBtn');
+          if (proceedBtn) {
+            proceedBtn.addEventListener('click', () => {
+              const appointmentData = {
+                therapist: profile.name,
+                date: formatShortDate(selectedDateISO),
+                dateISO: selectedDateISO,
+                time: selectedSlotTime,
+                price: profile.fee
+              };
+              localStorage.setItem('selectedTherapist', profile.name);
+              localStorage.setItem('selectedSpecialties', profile.specialties);
+              localStorage.setItem('pendingAppointment', JSON.stringify(appointmentData));
+              window.location.href = '../payment_gateway/code.html';
+            });
+          }
+        }
+
+        sidePanelFooter.innerHTML = `
+          <div class="flex flex-wrap gap-x-3 gap-y-1">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-100 border border-blue-500"></span>Available</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-green-600 border border-green-700"></span>Selected</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-gray-200 border border-gray-400"></span>Filled</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-100 border border-red-500"></span>Off/Holiday</span>
+          </div>
+        `;
+      }
+
+      // Render Kerala Govt. holidays table for the displayed month (visible in Company Calendar view)
+      function renderKeralaHolidayList() {
+        if (activeMode !== 'company') {
+          keralaHolidayListCard.classList.add('hidden');
+          return;
+        }
+        keralaHolidayListCard.classList.remove('hidden');
+        holidayListTitle.textContent = `Kerala Government Holidays — ${MONTH_NAMES[viewMonth]} ${viewYear}`;
+
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const holidays = [];
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(viewYear, viewMonth, day);
+          const h = getKeralaHoliday(d);
+          if (h) {
+            holidays.push({ iso: toISO(d), day, weekday: WEEKDAYS[d.getDay()], ...h });
+          }
+        }
+
+        const publicOnes = holidays.filter(h => h.type === 'public');
+        const otherOnes = holidays.filter(h => h.type !== 'public');
+
+        let html = '';
+        if (publicOnes.length > 0) {
+          html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-3">
+            ${publicOnes.map(h => `
+              <button type="button" data-jump="${h.iso}" class="holiday-jump-btn text-left rounded-lg border border-red-300 bg-red-50 hover:bg-red-100 px-3 py-2.5 flex items-center gap-3 transition-colors">
+                <div class="w-10 h-10 rounded-lg bg-red-600 text-white flex flex-col items-center justify-center flex-shrink-0 leading-none">
+                  <span class="text-sm font-bold">${h.day}</span>
+                  <span class="text-[9px] uppercase">${MONTH_NAMES[viewMonth].slice(0, 3)}</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-red-950 truncate">${h.name}</p>
+                  <p class="text-[11px] text-red-700">${h.weekday} &bull; Public Holiday</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>`;
+        } else {
+          html += `<p class="text-sm text-on-surface-variant mb-3">No special public festival holidays in ${MONTH_NAMES[viewMonth]} ${viewYear}. Standard Sundays &amp; 2nd Saturday apply.</p>`;
+        }
+
+        if (otherOnes.length > 0) {
+          html += `<div class="flex flex-wrap gap-2 pt-2 border-t border-outline-variant/20">
+            <span class="text-xs font-semibold text-on-surface-variant self-center">Weekly Offs:</span>
+            ${otherOnes.map(h => `<button type="button" data-jump="${h.iso}" class="holiday-jump-btn text-xs px-2.5 py-1 rounded-full bg-red-100 text-red-800 border border-red-200 hover:bg-red-200 font-medium transition-colors">${h.day} ${MONTH_NAMES[viewMonth].slice(0, 3)} (${h.badge})</button>`).join('')}
+          </div>`;
+        }
+
+        html += `<p class="text-[11px] text-on-surface-variant mt-3">* Lunar-based holidays (Id-ul-Fitr, Bakrid, Muharram, Milad-i-Sherif) are subject to moon sighting. Based on Kerala Govt. G.O. (P) No. 14/2025/GAD (2026) &amp; G.O. (P) No. 22/2026/GAD (2027).</p>`;
+
+        holidayListBody.innerHTML = html;
+
+        holidayListBody.querySelectorAll('.holiday-jump-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedDateISO = btn.dataset.jump;
+            renderCalendar();
+            renderSidePanel();
+          });
+        });
+      }
+
+      function cancelAppointment() {
+        const confirmed = window.confirm('Are you sure you want to cancel your booked appointment?');
+        if (!confirmed) return;
+        localStorage.removeItem('upcomingAppointment');
+        localStorage.setItem('isFollowUpState', 'false');
+        selectedSlotTime = null;
+        renderAll();
+      }
+
+      function renderAll() {
+        renderUpcomingBanner();
+        renderSidebar();
+        renderBannerAndLegend();
+        renderCalendar();
+        renderSidePanel();
+        renderKeralaHolidayList();
+      }
+
+      // Wire controls
+      companyCalendarBtn.addEventListener('click', () => {
+        activeMode = 'company';
+        selectedSlotTime = null;
+        renderAll();
+        if (window.innerWidth < 1024 && calendarArea) {
+          calendarArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      therapistSearch.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderSidebar();
+      });
+
+      prevMonthBtn.addEventListener('click', () => {
+        viewMonth--;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear--;
+        }
+        renderBannerAndLegend();
+        renderCalendar();
+        renderKeralaHolidayList();
+      });
+
+      nextMonthBtn.addEventListener('click', () => {
+        viewMonth++;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear++;
+        }
+        renderBannerAndLegend();
+        renderCalendar();
+        renderKeralaHolidayList();
+      });
+
+      todayBtn.addEventListener('click', () => {
+        viewYear = today.getFullYear();
+        viewMonth = today.getMonth();
+        selectedDateISO = toISO(today);
+        selectedSlotTime = null;
+        renderAll();
+      });
+
+      jumpToApptBtn.addEventListener('click', () => {
+        const appt = getUpcomingAppointment();
+        if (!appt || !appt.dateISO) return;
+        const d = parseISO(appt.dateISO);
+        viewYear = d.getFullYear();
+        viewMonth = d.getMonth();
+        selectedDateISO = appt.dateISO;
+        if (appt.therapist) {
+          activeMode = 'therapist';
+          selectedTherapist = appt.therapist;
+          localStorage.setItem('selectedTherapist', appt.therapist);
+        }
+        selectedSlotTime = null;
+        renderAll();
+      });
+
+      cancelApptBannerBtn.addEventListener('click', cancelAppointment);
+
+      // Initialize
+      loadUserAvatar();
+      renderAll();
+    })();
+  </script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

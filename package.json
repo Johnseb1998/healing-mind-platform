@@ -1,0 +1,20 @@
+{
+  "name": "healing-mind-platform",
+  "version": "2.1.0",
+  "description": "Healing Mind cross-platform tele-psychology, psychometric assessment, and clinic management platform (Windows, macOS, Android, iOS).",
+  "scripts": {
+    "db:init": "node database/db.js",
+    "db:stats": "node database/db.js",
+    "pwa:inject": "node scripts/inject_pwa.js",
+    "build:www": "node scripts/build_web.js",
+    "cap:sync": "npm run build:www && npx cap sync android",
+    "start": "node database/server.js",
+    "start:lan": "node database/server.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "jsdom": "^30.0.1"
+  }
+}

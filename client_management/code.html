@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Admin Client Records (5-Year Archive)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#c2c6d3",
+            "on-primary": "#ffffff",
+            "primary-container": "#0d54a5",
+            error: "#ba1a1a",
+            "on-background": "#330043",
+            outline: "#727783",
+            "on-surface": "#330043",
+            background: "#f4f7fc",
+            "surface-container-high": "#e8effa",
+            "surface-container": "#eef3fb",
+            "on-surface-variant": "#424751",
+            surface: "#ffffff",
+            primary: "#003d7e"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; background-color: #f4f7fc; min-height: max(884px, 100dvh); }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top Navigation Bar -->
+  <header data-dynamic-header="true" class="bg-white/95 docked full-width top-0 z-40 sticky border-b border-outline-variant/40 shadow-sm">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../admin_dashboard_overview/code.html" class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0">
+          <img class="w-full h-full object-cover" alt="Clinical Administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw7qhdH4b6D787ZU6rUqo082DGfctXa3eFUUNKrUhzgPWZmgGEezjScTY_S-rYLp53HYE6OLkP1ml8fO2ShTVCzPXBEb0y6E2KX_4-f1U09TTvxnqVA4z7zwCCy8T7u_i3pm5WGbLS_buNZlOnfQi49vrkJ_nEJNFIA4zTURdupf5BJRnln8UkhyeV7pbzFUG1J0ofW1raCwPhsfuBGZHRhNWGQbUZK5Z2gN3aSjl1fX20xyx7r6Mw"/>
+        </a>
+        <div class="leading-tight">
+          <a href="../admin_dashboard_overview/code.html" class="font-bold text-lg text-primary block">Healing Mind</a>
+          <span class="text-[11px] font-semibold text-on-surface-variant block">Admin Portal</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../admin_dashboard_overview/code.html">
+          <span class="material-symbols-outlined text-[20px]">leaderboard</span>Overview
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../admin_therapist_directory/code.html">
+          <span class="material-symbols-outlined text-[20px]">medical_information</span>Therapists
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">groups</span>Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>Tools List
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../admin_psychometric_permissions/code.html">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>Permissions
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_presence_monitor/code.html">
+          <span class="material-symbols-outlined text-[20px]">record_voice_over</span>Presence
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../clinical_oversight_qa/code.html">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>Clinical QA
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../operations_hr_management/code.html">
+          <span class="material-symbols-outlined text-[20px]">badge</span>HR
+        </a>
+      </nav>
+
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs font-bold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Logout</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Page Title + 5-Year Retention Notice -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+            <span class="material-symbols-outlined text-[14px]">folder_shared</span>
+            Admin Client Master Records
+          </span>
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-green-100 text-green-900 border border-green-300">
+            <span class="material-symbols-outlined text-[14px]">verified_user</span>
+            5-Year History Retention Policy
+          </span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-on-surface">All Clients Directory &amp; Clinical Archives</h1>
+        <p class="text-sm text-on-surface-variant mt-0.5">Click any client name to open their full case history, MSE, updated profile details, uploaded documents, and session video recordings (archived for 5 years).</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-xl bg-white border border-outline-variant/60 text-primary shadow-sm">Total Clients: <span id="clTotalCount">0</span></span>
+        <span class="px-3 py-1.5 rounded-xl bg-white border border-outline-variant/60 text-green-800 shadow-sm">Total Sessions: <span id="clTotalSessions">0</span></span>
+      </div>
+    </div>
+
+    <!-- LIST VIEW -->
+    <section id="clientListView" class="bg-white rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden">
+      <!-- Search & Filter Bar -->
+      <div class="p-4 border-b border-outline-variant/20 bg-slate-50/70 flex flex-col md:flex-row gap-3 md:items-center justify-between">
+        <div class="relative flex-1 max-w-md">
+          <span class="material-symbols-outlined text-[19px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="clientSearchInput" type="text" placeholder="Search by Client ID, Name, Therapist, or Concern..." class="w-full h-10 pl-10 pr-3 rounded-xl border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="clientTherapistFilter" class="h-10 pl-3 pr-8 rounded-xl border border-outline-variant bg-white text-xs font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="__ALL__">All Therapists</option>
+          </select>
+          <select id="clientStatusFilter" class="h-10 pl-3 pr-8 rounded-xl border border-outline-variant bg-white text-xs font-bold text-slate-700 focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="New">New</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Master Client Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="text-[11px] uppercase tracking-wider text-slate-600 bg-slate-50 border-b border-slate-200">
+            <tr>
+              <th class="py-3 px-4 font-bold">Client ID</th>
+              <th class="py-3 px-4 font-bold">Name</th>
+              <th class="py-3 px-4 font-bold">Assigned Therapist</th>
+              <th class="py-3 px-4 font-bold text-center">Age</th>
+              <th class="py-3 px-4 font-bold text-center">No. of Sessions</th>
+              <th class="py-3 px-4 font-bold">Registration Date</th>
+              <th class="py-3 px-4 font-bold">Last Session</th>
+              <th class="py-3 px-4 font-bold text-right">Archive</th>
+            </tr>
+          </thead>
+          <tbody id="clientsTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DETAIL VIEW (Hidden until a client is clicked) -->
+    <section id="clientDetailView" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button id="backToListBtn" type="button" class="h-9 px-4 rounded-xl bg-white border border-outline-variant hover:bg-slate-50 text-xs font-bold text-primary inline-flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          Back to All Clients
+        </button>
+        <span id="detailRetentionBanner" class="text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-900 border border-green-300 inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px]">history_toggle_off</span>
+          5-Year Archive Active
+        </span>
+      </div>
+
+      <!-- Client Hero Summary -->
+      <div id="detailHeroCard" class="rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-5 md:p-6 shadow-md"></div>
+
+      <!-- Detail Sub-Tabs -->
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-2 shadow-sm flex flex-wrap gap-1.5">
+        <button type="button" data-dtab="mse" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">clinical_notes</span>Case History &amp; MSE
+        </button>
+        <button type="button" data-dtab="videos" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">video_library</span>Session Video Recordings
+        </button>
+        <button type="button" data-dtab="docs" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">folder</span>Documents &amp; Files
+        </button>
+        <button type="button" data-dtab="profile" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">badge</span>Updated Details &amp; Audit
+        </button>
+        <button type="button" data-dtab="history" class="dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">timeline</span>5-Year Session History
+        </button>
+      </div>
+
+      <!-- Detail Tab Content -->
+      <div id="detailTabContent" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Video Recording Player Modal -->
+  <div id="videoPlayerModal" class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-700">
+      <div class="px-5 py-3.5 border-b border-slate-700 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="vpTitle" class="font-bold text-sm sm:text-base truncate">Session Recording</h3>
+          <p id="vpMeta" class="text-[11px] text-slate-300">--</p>
+        </div>
+        <button id="vpCloseBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close player">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-4 flex flex-col items-center justify-center bg-black min-h-[260px]">
+        <video id="vpVideoEl" controls class="hidden w-full max-h-[60vh] rounded-lg bg-black"></video>
+        <div id="vpSimulatedStage" class="w-full py-12 px-6 text-center space-y-3 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700">
+          <span class="material-symbols-outlined text-5xl text-sky-400">videocam</span>
+          <p class="font-bold text-base">Archived Encrypted Session Video Preview</p>
+          <p id="vpSimDesc" class="text-xs text-slate-300 max-w-md mx-auto">No binary video file uploaded yet for this demo session. Click "Upload Session Video" in the recordings tab to archive and play a real .mp4 / .webm file in IndexedDB.</p>
+          <div class="w-full max-w-md mx-auto pt-2">
+            <div class="w-full h-1.5 rounded-full bg-slate-700 overflow-hidden">
+              <div id="vpSimBar" class="h-full bg-sky-400 w-0 transition-all duration-300"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400 font-mono mt-1">
+              <span id="vpSimTime">00:00</span><span id="vpSimDur">45:00</span>
+            </div>
+            <button id="vpSimPlayBtn" type="button" class="mt-3 h-9 px-5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">play_arrow</span>Simulate Playback
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-2.5 bg-slate-800/80 text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <span>Encrypted Archive • Retained for 5 Years from Session Date</span>
+        <span id="vpExpiryTag" class="font-bold text-green-400">Retention Verified</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Video Upload Input -->
+  <input id="sessionVideoUploadInput" type="file" accept="video/*" class="hidden"/>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-white border-t border-outline-variant/40 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../admin_dashboard_overview/code.html">
+      <span class="material-symbols-outlined text-xl">leaderboard</span><span class="text-[10px] mt-0.5">Overview</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../admin_therapist_directory/code.html">
+      <span class="material-symbols-outlined text-xl">medical_information</span><span class="text-[10px] mt-0.5">Therapists</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-xl px-3 py-1 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">groups</span><span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_presence_monitor/code.html">
+      <span class="material-symbols-outlined text-xl">record_voice_over</span><span class="text-[10px] mt-0.5">Presence</span>
+    </a>
+  </nav>
+
+  <script src="../shared/files_db.js"></script>
+  <script>
+    (function () {
+      const VIDEOS_META_KEY = 'healingMindSessionVideos_v1';
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function addYears(iso, yrs) {
+        if (!iso) return '—';
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3) return '—';
+        return `${parts[0] + yrs}-${String(parts[1]).padStart(2, '0')}-${String(parts[2]).padStart(2, '0')}`;
+      }
+      function calcAge(dob) {
+        if (!dob) return '—';
+        const d = new Date(dob);
+        if (isNaN(d.getTime())) return '—';
+        return Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24 * 365.25));
+      }
+
+      const SEED_CLIENTS = [
+        {
+          id: 'PT-1001', name: 'Anu', therapist: 'Dr. John Sebastian', age: 26, gender: 'Female',
+          status: 'Active', regDate: '2026-08-10', lastSession: '2026-12-24', sessions: 9,
+          phone: '9876543210', altPhone: '+91 94471 00221', email: 'anu@example.com',
+          address: 'Rose Garden, Kakkanad, Kochi, Ernakulam, Kerala 682030, India',
+          emergency: 'Sita Devi (Mother) — +91 98471 33445; Arun K. (Brother) — +91 98471 33446',
+          policeStation: 'Thrikkakara Police Station (10.0159, 76.3419)',
+          diagnosis: 'Generalized Anxiety & Sleep Disturbance',
+          chiefComplaint: 'Persistent work stress, racing thoughts at bedtime, and daytime fatigue over the last 4 months.',
+          caseHistory: 'Client presented with difficulty initiating sleep and recurring anxious worry. Initiated JPMR daily morning audio, sleep hygiene log, and CBT thought records. Steady improvement reported across sessions 4–9.',
+          mse: {
+            appearance: 'Well-groomed, calm posture, maintains good eye contact.',
+            speech: 'Normal rate, tone, and volume; coherent.',
+            mood: 'Euthymic to mildly anxious; congruent affect.',
+            thought: 'Logical and goal-directed; mild anticipatory worry; no delusions.',
+            perception: 'No hallucinations or perceptual disturbances.',
+            cognition: 'Alert and oriented x3 (time, place, person); intact memory.',
+            insight: 'Good insight into triggers and therapy goals; intact judgment.',
+            risk: 'Low risk — no suicidal or self-harm ideation reported.'
+          },
+          documents: [
+            { name: 'Signed_Clinical_Consent.pdf', type: 'Consent Form', date: '2026-08-10', size: '310 KB' },
+            { name: 'PHQ9_Baseline_Report.pdf', type: 'Assessment', date: '2026-08-12', size: '185 KB' },
+            { name: 'CBT_Thought_Record_Wk6.pdf', type: 'Homework', date: '2026-12-18', size: '142 KB' }
+          ],
+          recordings: [
+            { id: 'vid-anu-9', title: 'Session #9 — CBT & Sleep Review', date: '2026-12-24', duration: '48:12', therapist: 'Dr. John Sebastian' },
+            { id: 'vid-anu-8', title: 'Session #8 — JPMR Check-in & Worry Mapping', date: '2026-12-10', duration: '46:40', therapist: 'Dr. John Sebastian' }
+          ],
+          updates: [
+            { date: '2026-12-20', field: 'Address & Emergency Contacts', by: 'Client Portal Update' },
+            { date: '2026-12-24', field: 'MSE & Session #9 Notes', by: 'Dr. John Sebastian' }
+          ],
+          history: [
+            { date: '2026-12-24', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'Reviewed JPMR adherence and sleep diary; reduced bedtime latency.', tasks: 'JPMR + Sleep Log' },
+            { date: '2026-12-10', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'CBT cognitive restructuring for work perfectionism.', tasks: 'Thought Record' },
+            { date: '2026-08-10', type: 'New Case / Intake', therapist: 'Dr. John Sebastian', summary: 'Initial clinical intake, MSE baseline, consent signed.', tasks: 'PHQ-9 Screening' }
+          ]
+        },
+        {
+          id: 'PT-1002', name: 'Sarah J.', therapist: 'Dr. John Sebastian', age: 29, gender: 'Female',
+          status: 'Active', regDate: '2025-11-04', lastSession: '2026-12-26', sessions: 14,
+          phone: '+91 98950 22311', altPhone: '', email: 'sarah.j@example.com',
+          address: 'Panampilly Nagar, Kochi, Kerala 682036, India',
+          emergency: 'Thomas J. (Father) — +91 94460 12345',
+          policeStation: 'Ernakulam South PS (9.9675, 76.2907)',
+          diagnosis: 'Panic Disorder (Improving)',
+          chiefComplaint: 'Episodic palpitations and fear of crowded commutes.',
+          caseHistory: 'Long-term CBT + graded exposure client over 13 months. Significant reduction in panic frequency (from 4/week to 1/month).',
+          mse: {
+            appearance: 'Neat, cooperative, relaxed demeanor.',
+            speech: 'Fluent, normal volume.',
+            mood: 'Calm; broad appropriate affect.',
+            thought: 'Goal-directed; minimal somatic catastrophizing.',
+            perception: 'Intact.',
+            cognition: 'Oriented x3; attention strong.',
+            insight: 'Excellent insight & coping awareness.',
+            risk: 'Low risk.'
+          },
+          documents: [
+            { name: 'GAD7_FollowUp_Dec2026.pdf', type: 'Assessment', date: '2026-12-20', size: '164 KB' },
+            { name: 'Intake_Consent_2025.pdf', type: 'Consent Form', date: '2025-11-04', size: '290 KB' }
+          ],
+          recordings: [
+            { id: 'vid-sarah-14', title: 'Session #14 — Graded Exposure Review', date: '2026-12-26', duration: '50:05', therapist: 'Dr. John Sebastian' }
+          ],
+          updates: [{ date: '2026-12-26', field: 'Progress Notes & GAD-7 Score', by: 'Dr. John Sebastian' }],
+          history: [
+            { date: '2026-12-26', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'Successfully completed metro commute exposure task.', tasks: 'Exposure Diary' },
+            { date: '2025-11-04', type: 'New Case / Intake', therapist: 'Dr. John Sebastian', summary: 'Baseline intake and psychoeducation on panic cycle.', tasks: 'Breathing Log' }
+          ]
+        },
+        {
+          id: 'PT-1003', name: 'Mark D.', therapist: 'Dr. Goodwin', age: 34, gender: 'Male',
+          status: 'Active', regDate: '2026-04-18', lastSession: '2026-12-22', sessions: 11,
+          phone: '+91 97450 88771', altPhone: '', email: 'mark.d@example.com',
+          address: 'Kakkanad, Ernakulam, Kerala 682030, India',
+          emergency: 'Anne D. (Sister) — +91 94471 99881',
+          policeStation: 'Infopark Police Station (10.0102, 76.3601)',
+          diagnosis: 'Work Burnout & Depressive Symptoms',
+          chiefComplaint: 'Emotional exhaustion, irritability, and low motivation.',
+          caseHistory: 'Engaged in DBT distress tolerance and behavioral activation. Mood stabilized over 8 months.',
+          mse: {
+            appearance: 'Casual, slightly tired, cooperative.',
+            speech: 'Measured, coherent.',
+            mood: 'Mildly low; reactive affect.',
+            thought: 'Organized; no hopelessness or intent.',
+            perception: 'No disturbances.',
+            cognition: 'Oriented x3.',
+            insight: 'Good.',
+            risk: 'Low risk.'
+          },
+          documents: [{ name: 'DBT_Workbook_Module2.pdf', type: 'Homework', date: '2026-12-15', size: '420 KB' }],
+          recordings: [{ id: 'vid-mark-11', title: 'Session #11 — Burnout Boundaries', date: '2026-12-22', duration: '44:20', therapist: 'Dr. Goodwin' }],
+          updates: [{ date: '2026-12-22', field: 'DBT Plan Updated', by: 'Dr. Goodwin' }],
+          history: [
+            { date: '2026-12-22', type: 'Follow-Up', therapist: 'Dr. Goodwin', summary: 'Work boundary planning and sleep schedule reset.', tasks: 'Daily Walk' },
+            { date: '2026-04-18', type: 'New Case / Intake', therapist: 'Dr. Goodwin', summary: 'Intake assessment completed.', tasks: 'Baseline Mood Log' }
+          ]
+        },
+        {
+          id: 'PT-1004', name: 'Michael R.', therapist: 'Dr. John Sebastian', age: 31, gender: 'Male',
+          status: 'New', regDate: '2026-12-19', lastSession: '2026-12-27', sessions: 2,
+          phone: '+91 98470 44312', altPhone: '', email: 'michael.r@example.com',
+          address: 'Edappally, Kochi, Kerala 682024, India',
+          emergency: 'Peter R. (Father) — +91 94460 44310',
+          policeStation: 'Elamakkara PS (10.0185, 76.2981)',
+          diagnosis: 'Adjustment Disorder (Provisional)',
+          chiefComplaint: 'Difficulty adjusting after recent relocation and job change.',
+          caseHistory: 'New intake client. Baseline screening completed; weekly supportive CBT planned.',
+          mse: {
+            appearance: 'Appropriate, engaged.',
+            speech: 'Normal rate and volume.',
+            mood: 'Stressed but hopeful.',
+            thought: 'Clear, realistic concerns.',
+            perception: 'Intact.',
+            cognition: 'Oriented x3.',
+            insight: 'Good.',
+            risk: 'Low risk.'
+          },
+          documents: [{ name: 'EPQR_Assessment_Result.pdf', type: 'Assessment', date: '2026-12-21', size: '215 KB' }],
+          recordings: [{ id: 'vid-mic-2', title: 'Session #2 — Goal Setting & Coping', date: '2026-12-27', duration: '49:00', therapist: 'Dr. John Sebastian' }],
+          updates: [{ date: '2026-12-27', field: 'Initial Formulation Saved', by: 'Dr. John Sebastian' }],
+          history: [
+            { date: '2026-12-27', type: 'Follow-Up', therapist: 'Dr. John Sebastian', summary: 'Reviewed EPQ-R results and established therapy goals.', tasks: 'Mindful Breathing' },
+            { date: '2026-12-19', type: 'New Case / Intake', therapist: 'Dr. John Sebastian', summary: 'Full intake & clinical consent completed.', tasks: 'EPQ-R Test' }
+          ]
+        },
+        {
+          id: 'PT-1007', name: 'Olivia M.', therapist: 'Dr. Sara', age: 27, gender: 'Female',
+          status: 'Active', regDate: '2024-05-11', lastSession: '2026-12-23', sessions: 26,
+          phone: '+91 98952 66109', altPhone: '', email: 'olivia.m@example.com',
+          address: 'Vazhuthacaud, Thiruvananthapuram, Kerala 695014, India',
+          emergency: 'Claire M. (Mother) — +91 94462 11900',
+          policeStation: 'Museum Police Station (8.5089, 76.9554)',
+          diagnosis: 'OCD (Maintenance Phase)',
+          caseHistory: 'Multi-year ERP/CBT client transitioning to monthly maintenance boosters.',
+          mse: {
+            appearance: 'Well-kept, confident posture.',
+            speech: 'Clear and articulated.',
+            mood: 'Content; full range affect.',
+            thought: 'Logical; intrusive thoughts markedly reduced.',
+            perception: 'Intact.',
+            cognition: 'Oriented x3.',
+            insight: 'High insight.',
+            risk: 'None.'
+          },
+          documents: [{ name: 'YBOCS_Annual_Progress_2026.pdf', type: 'Assessment', date: '2026-12-01', size: '198 KB' }],
+          recordings: [{ id: 'vid-oliv-26', title: 'Session #26 — Maintenance Review', date: '2026-12-23', duration: '42:15', therapist: 'Dr. Sara' }],
+          updates: [{ date: '2026-12-01', field: 'Annual Review Uploaded', by: 'Dr. Sara' }],
+          history: [
+            { date: '2026-12-23', type: 'Follow-Up', therapist: 'Dr. Sara', summary: 'Relapse prevention plan reinforced.', tasks: 'Monthly Booster' },
+            { date: '2024-05-11', type: 'New Case / Intake', therapist: 'Dr. Sara', summary: 'Initial OCD intake & Y-BOCS baseline.', tasks: 'ERP Mapping' }
+          ]
+        },
+        {
+          id: 'PT-1009', name: 'David L.', therapist: 'Dr. Sneha', age: 42, gender: 'Male',
+          status: 'Inactive', regDate: '2022-09-02', lastSession: '2025-11-18', sessions: 19,
+          phone: '+91 94470 55321', altPhone: '', email: 'david.l@example.com',
+          address: 'Kozhikode Beach Rd, Kerala 673001, India',
+          emergency: 'Rachel L. (Spouse) — +91 94470 55320',
+          policeStation: 'Vellayil PS (11.2683, 75.7704)',
+          diagnosis: 'Major Depressive Episode (In Remission)',
+          caseHistory: 'Archived historical case retained under 5-year clinical retention policy (active until September 2027).',
+          mse: {
+            appearance: 'Neat, comfortable.',
+            speech: 'Normal.',
+            mood: 'Euthymic at discharge.',
+            thought: 'Clear, future-oriented.',
+            perception: 'Intact.',
+            cognition: 'Intact.',
+            insight: 'Excellent.',
+            risk: 'Low risk.'
+          },
+          documents: [{ name: 'Discharge_Summary_2025.pdf', type: 'Discharge Note', date: '2025-11-18', size: '250 KB' }],
+          recordings: [{ id: 'vid-dav-19', title: 'Session #19 — Discharge & Wellness Plan', date: '2025-11-18', duration: '40:00', therapist: 'Dr. Sneha' }],
+          updates: [{ date: '2025-11-18', field: 'Case Moved to 5-Year Archive', by: 'Admin' }],
+          history: [
+            { date: '2025-11-18', type: 'Discharge', therapist: 'Dr. Sneha', summary: 'Completed full treatment goals; discharged with booster access.', tasks: 'Wellness Check' },
+            { date: '2022-09-02', type: 'New Case / Intake', therapist: 'Dr. Sneha', summary: 'Initial psychiatric referral & intake.', tasks: 'PHQ-9' }
+          ]
+        }
+      ];
+
+      // Merge live registered clients from localStorage.healingMindUsers
+      function loadAllClients() {
+        const list = SEED_CLIENTS.map(c => ({ ...c, recordings: (c.recordings || []).slice(), documents: (c.documents || []).slice() }));
+        try {
+          const users = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+          Object.entries(users).forEach(([uid, u]) => {
+            if (!u || (u.role || '').toLowerCase() !== 'client') return;
+            const existing = list.find(c => c.name.toLowerCase() === (u.name || '').toLowerCase() || c.phone === uid);
+            if (existing) {
+              // Overlay live updated profile fields from Client Profile page
+              if (u.altPhone) existing.altPhone = u.altPhone;
+              if (u.address) existing.address = u.address;
+              if (u.houseName || u.city) {
+                existing.address = [u.houseName, u.streetName, u.city, u.postOffice, u.pinCode, u.district, u.state, u.country].filter(Boolean).join(', ');
+              }
+              if (Array.isArray(u.emergencyContacts) && u.emergencyContacts.length) {
+                existing.emergency = u.emergencyContacts.map(ec => `${ec.name} (${ec.relation || 'Contact'}) — ${ec.phone}`).join('; ');
+              }
+              if (u.policeStation) {
+                existing.policeStation = u.policeStation + (u.policeGps ? ` (${u.policeGps})` : '');
+              }
+              if (u.dob) existing.age = calcAge(u.dob);
+              if (u.gender || u.sex) existing.gender = u.gender || u.sex;
+              if (u.profilePhotoStatus === 'approved' && u.profilePhoto) existing.photo = u.profilePhoto;
+            } else {
+              list.unshift({
+                id: u.clientId || ('PT-' + String(uid).slice(-4)),
+                name: u.name || uid,
+                therapist: localStorage.getItem('selectedTherapist') || 'Unassigned',
+                age: calcAge(u.dob),
+                gender: u.gender || u.sex || '—',
+                status: 'New',
+                regDate: (u.registrationDate || new Date().toISOString()).slice(0, 10),
+                lastSession: 'Pending',
+                sessions: 0,
+                phone: uid,
+                altPhone: u.altPhone || '',
+                email: u.email || '',
+                address: u.address || '—',
+                emergency: '—',
+                policeStation: '—',
+                diagnosis: 'Pending Initial Assessment',
+                chiefComplaint: 'New registered client awaiting first session.',
+                caseHistory: 'Profile registered via Healing Mind onboarding portal.',
+                mse: { appearance: 'Pending', speech: 'Pending', mood: 'Pending', thought: 'Pending', perception: 'Pending', cognition: 'Pending', insight: 'Pending', risk: 'Not screened' },
+                documents: [],
+                recordings: [],
+                updates: [{ date: (u.registrationDate || new Date().toISOString()).slice(0, 10), field: 'Client Registration', by: 'Self-Onboarding' }],
+                history: []
+              });
+            }
+          });
+        } catch (e) {}
+
+        // Attach uploaded IndexedDB files metadata to matching clients
+        try {
+          const filesMeta = JSON.parse(localStorage.getItem('healingMindFilesMeta_v1')) || [];
+          filesMeta.forEach(fm => {
+            const match = list.find(c => (fm.clientName || '').toLowerCase().includes(c.name.toLowerCase()));
+            if (match && !match.documents.some(d => d.fileId === fm.id)) {
+              match.documents.unshift({
+                fileId: fm.id,
+                name: fm.name,
+                type: fm.category === 'homework_submission' ? 'Client Homework' : (fm.category === 'audio_note' ? 'Audio Note' : 'Reference Doc'),
+                date: (fm.uploadedAt || '').slice(0, 10),
+                size: fm.size ? `${Math.round(fm.size / 1024)} KB` : ''
+              });
+            }
+          });
+        } catch (e) {}
+
+        // Attach uploaded session video metadata
+        try {
+          const vidsMap = JSON.parse(localStorage.getItem(VIDEOS_META_KEY)) || {};
+          list.forEach(c => {
+            if (Array.isArray(vidsMap[c.id])) {
+              vidsMap[c.id].forEach(v => {
+                if (!c.recordings.some(r => r.id === v.id)) c.recordings.unshift(v);
+              });
+            }
+          });
+        } catch (e) {}
+
+        return list;
+      }
+
+      let clients = loadAllClients();
+      let selectedClientId = null;
+      let activeDTab = 'mse';
+      let historyFilterYears = 5;
+
+      // Populate Therapist Filter
+      const thFilter = document.getElementById('clientTherapistFilter');
+      const uniqueTh = [...new Set(clients.map(c => c.therapist).filter(Boolean))];
+      thFilter.innerHTML = `<option value="__ALL__">All Therapists</option>` +
+        uniqueTh.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+
+      function renderTable() {
+        const q = document.getElementById('clientSearchInput').value.trim().toLowerCase();
+        const th = thFilter.value;
+        const st = document.getElementById('clientStatusFilter').value;
+
+        document.getElementById('clTotalCount').textContent = clients.length;
+        document.getElementById('clTotalSessions').textContent = clients.reduce((s, c) => s + (Number(c.sessions) || 0), 0);
+
+        const filtered = clients.filter(c => {
+          if (th !== '__ALL__' && c.therapist !== th) return false;
+          if (st !== 'all' && c.status !== st) return false;
+          if (q && !`${c.id} ${c.name} ${c.therapist} ${c.diagnosis}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('clientsTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-500">No clients match your search or filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(c => `
+          <tr data-open-client="${escapeHtml(c.id)}" class="hover:bg-blue-50/70 transition-colors cursor-pointer">
+            <td class="py-3.5 px-4 font-mono font-bold text-slate-700">${escapeHtml(c.id)}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center flex-shrink-0 overflow-hidden">
+                  ${c.photo ? `<img src="${c.photo}" class="w-full h-full object-cover" alt=""/>` : escapeHtml((c.name || '?').slice(0, 2).toUpperCase())}
+                </div>
+                <div>
+                  <p class="font-bold text-primary hover:underline">${escapeHtml(c.name)}</p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(c.gender)} &bull; ${escapeHtml(c.status)}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 font-medium">${escapeHtml(c.therapist)}</td>
+            <td class="py-3.5 px-4 text-center font-semibold">${escapeHtml(c.age)}</td>
+            <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-primary font-bold text-xs">${Number(c.sessions) || 0}</span></td>
+            <td class="py-3.5 px-4 font-mono text-xs">${escapeHtml(c.regDate)}</td>
+            <td class="py-3.5 px-4 font-mono text-xs">${escapeHtml(c.lastSession)}</td>
+            <td class="py-3.5 px-4 text-right">
+              <button type="button" class="h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">folder_open</span>View
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-open-client]').forEach(tr => {
+          tr.addEventListener('click', () => openClient(tr.dataset.openClient));
+        });
+      }
+
+      function openClient(id) {
+        selectedClientId = id;
+        activeDTab = 'mse';
+        document.getElementById('clientListView').classList.add('hidden');
+        document.getElementById('clientDetailView').classList.remove('hidden');
+        renderDetail();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('backToListBtn').addEventListener('click', () => {
+        selectedClientId = null;
+        document.getElementById('clientDetailView').classList.add('hidden');
+        document.getElementById('clientListView').classList.remove('hidden');
+      });
+
+      function renderDetail() {
+        const c = clients.find(x => x.id === selectedClientId);
+        if (!c) return;
+        const retUntil = addYears(c.regDate, 5);
+        document.getElementById('detailRetentionBanner').innerHTML = `<span class="material-symbols-outlined text-[15px]">verified_user</span>5-Year Archive • Retained until <strong>${escapeHtml(retUntil)}</strong>`;
+
+        document.getElementById('detailHeroCard').innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-full bg-white/20 border-2 border-white/70 flex items-center justify-center text-2xl font-bold overflow-hidden flex-shrink-0">
+                ${c.photo ? `<img src="${c.photo}" class="w-full h-full object-cover" alt=""/>` : escapeHtml((c.name || '?').slice(0, 2).toUpperCase())}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20">${escapeHtml(c.id)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-green-400/30">${escapeHtml(c.status)}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/15">Age: ${escapeHtml(c.age)} &bull; ${escapeHtml(c.gender)}</span>
+                </div>
+                <h2 class="text-2xl font-bold mt-1">${escapeHtml(c.name)}</h2>
+                <p class="text-xs text-blue-100">Therapist: <strong>${escapeHtml(c.therapist)}</strong> &bull; Registered: ${escapeHtml(c.regDate)} &bull; Last Session: ${escapeHtml(c.lastSession)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-center">
+              <div class="bg-white/15 rounded-xl px-4 py-2"><span class="block text-xl font-bold">${Number(c.sessions) || 0}</span><span class="text-[10px] uppercase text-blue-100">Sessions</span></div>
+              <div class="bg-white/15 rounded-xl px-4 py-2"><span class="block text-xl font-bold">${c.recordings.length}</span><span class="text-[10px] uppercase text-blue-100">Videos</span></div>
+              <div class="bg-white/15 rounded-xl px-4 py-2"><span class="block text-xl font-bold">${c.documents.length}</span><span class="text-[10px] uppercase text-blue-100">Docs</span></div>
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('.dtab-btn').forEach(b => {
+          const act = b.dataset.dtab === activeDTab;
+          b.className = act
+            ? 'dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 bg-primary text-white shadow-sm'
+            : 'dtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 text-slate-600 hover:bg-slate-100';
+        });
+
+        const box = document.getElementById('detailTabContent');
+        if (activeDTab === 'mse') {
+          const m = c.mse || {};
+          box.innerHTML = `
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+              <h3 class="font-bold text-base text-on-surface border-b border-slate-100 pb-2">Case History &amp; Provisional Formulation</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-4">
+                  <p class="text-[11px] font-bold uppercase text-primary">Diagnosis / Clinical Impression</p>
+                  <p class="font-bold text-on-surface mt-1">${escapeHtml(c.diagnosis)}</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                  <p class="text-[11px] font-bold uppercase text-slate-600">Chief Complaint</p>
+                  <p class="text-xs text-slate-800 mt-1">${escapeHtml(c.chiefComplaint)}</p>
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs leading-relaxed text-slate-800">
+                <p class="text-[11px] font-bold uppercase text-slate-600 mb-1">Longitudinal Case History</p>
+                ${escapeHtml(c.caseHistory)}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-base text-on-surface border-b border-slate-100 pb-2 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">psychology</span>
+                Mental Status Examination (MSE)
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                ${[
+                  ['Appearance & Behavior', m.appearance],
+                  ['Speech', m.speech],
+                  ['Mood & Affect', m.mood],
+                  ['Thought Process / Content', m.thought],
+                  ['Perception', m.perception],
+                  ['Cognition & Orientation', m.cognition],
+                  ['Insight & Judgment', m.insight],
+                  ['Risk Assessment', m.risk]
+                ].map(([k, v]) => `
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                    <p class="font-bold text-primary text-[11px] uppercase">${k}</p>
+                    <p class="text-slate-800 mt-1">${escapeHtml(v || '—')}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeDTab === 'videos') {
+          box.innerHTML = `
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                  <h3 class="font-bold text-base text-on-surface">Session Video Recordings Archive (5-Year Retention)</h3>
+                  <p class="text-xs text-on-surface-variant">Play archived session recordings or upload a new .mp4 / .webm recording into the local IndexedDB vault.</p>
+                </div>
+                <button id="uploadVidBtn" type="button" class="h-9 px-4 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">video_call</span>Upload Session Video
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${c.recordings.length === 0 ? '<p class="col-span-full text-sm text-slate-500 py-6 text-center">No session recordings stored yet.</p>' : c.recordings.map(v => `
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0">
+                      <div class="w-11 h-11 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined">play_circle</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm text-on-surface truncate">${escapeHtml(v.title)}</p>
+                        <p class="text-[11px] text-slate-600">${escapeHtml(v.date)} &bull; ${escapeHtml(v.duration)} &bull; ${escapeHtml(v.therapist)}</p>
+                        <p class="text-[10px] font-bold text-green-800 mt-0.5">Retained until ${escapeHtml(addYears(v.date, 5))}</p>
+                      </div>
+                    </div>
+                    <button type="button" data-play-vid="${escapeHtml(v.id)}" class="h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container whitespace-nowrap">Watch</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          document.getElementById('uploadVidBtn').addEventListener('click', () => {
+            document.getElementById('sessionVideoUploadInput').click();
+          });
+          box.querySelectorAll('[data-play-vid]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const rec = c.recordings.find(x => x.id === btn.dataset.playVid);
+              if (rec) openVideoPlayer(rec);
+            });
+          });
+        } else if (activeDTab === 'docs') {
+          box.innerHTML = `
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-base text-on-surface border-b border-slate-100 pb-2">Clinical Documents, Consents &amp; Homework Submissions</h3>
+              <div class="divide-y divide-slate-100">
+                ${c.documents.length === 0 ? '<p class="py-6 text-center text-sm text-slate-500">No documents uploaded yet.</p>' : c.documents.map(d => `
+                  <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="material-symbols-outlined text-primary text-2xl">description</span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm text-on-surface truncate">${escapeHtml(d.name)}</p>
+                        <p class="text-[11px] text-slate-500">${escapeHtml(d.type)} &bull; ${escapeHtml(d.date)} ${d.size ? '• ' + escapeHtml(d.size) : ''} &bull; Retained until ${escapeHtml(addYears(d.date, 5))}</p>
+                      </div>
+                    </div>
+                    ${d.fileId
+                      ? `<button type="button" data-dl-doc="${escapeHtml(d.fileId)}" class="h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">download</span>Download</button>`
+                      : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Archived Record</span>`
+                    }
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          box.querySelectorAll('[data-dl-doc]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (window.HealingMindFilesDB) window.HealingMindFilesDB.openOrDownloadFile(btn.dataset.dlDoc);
+            });
+          });
+        } else if (activeDTab === 'profile') {
+          box.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-2.5 text-xs">
+                <h3 class="font-bold text-base text-on-surface border-b border-slate-100 pb-2">Updated Personal &amp; Safety Details</h3>
+                <p><strong>Phone:</strong> <span class="font-mono">${escapeHtml(c.phone)}</span></p>
+                <p><strong>Alt Phone:</strong> <span class="font-mono">${escapeHtml(c.altPhone || '—')}</span></p>
+                <p><strong>Email:</strong> ${escapeHtml(c.email || '—')}</p>
+                <p><strong>Address:</strong> ${escapeHtml(c.address)}</p>
+                <p><strong>Emergency Contacts:</strong> <span class="text-red-800 font-semibold">${escapeHtml(c.emergency)}</span></p>
+                <p><strong>Nearest Police Station:</strong> ${escapeHtml(c.policeStation)}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3 text-xs">
+                <h3 class="font-bold text-base text-on-surface border-b border-slate-100 pb-2">Profile &amp; Record Update Audit Log</h3>
+                ${(c.updates || []).map(u => `
+                  <div class="rounded-lg bg-slate-50 border border-slate-200 p-3 flex justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-on-surface">${escapeHtml(u.field)}</p>
+                      <p class="text-slate-500">Updated by: ${escapeHtml(u.by)}</p>
+                    </div>
+                    <span class="font-mono font-bold text-primary whitespace-nowrap">${escapeHtml(u.date)}</span>
+                  </div>
+                `).join('') || '<p class="text-slate-500">No update log entries.</p>'}
+              </div>
+            </div>
+          `;
+        } else {
+          const cutoff = new Date();
+          cutoff.setFullYear(cutoff.getFullYear() - historyFilterYears);
+          const filteredH = (c.history || []).filter(h => !h.date || new Date(h.date) >= cutoff);
+          box.innerHTML = `
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <h3 class="font-bold text-base text-on-surface">Chronological Session History (Stored 5 Years)</h3>
+                <div class="flex gap-1 text-xs font-bold">
+                  ${[5, 1].map(y => `<button type="button" data-hyr="${y}" class="px-3 py-1 rounded-lg border ${historyFilterYears === y ? 'bg-primary text-white border-primary' : 'bg-white text-slate-600 border-slate-300'}">Last ${y} Year${y > 1 ? 's' : ''}</button>`).join('')}
+                </div>
+              </div>
+              <div class="space-y-2.5">
+                ${filteredH.length === 0 ? '<p class="py-6 text-center text-sm text-slate-500">No sessions in this range.</p>' : filteredH.map(h => `
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono font-bold text-primary">${escapeHtml(h.date)}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-bold text-[10px]">${escapeHtml(h.type)}</span>
+                        <span class="text-slate-500">${escapeHtml(h.therapist)}</span>
+                      </div>
+                      <p class="text-slate-800 mt-1">${escapeHtml(h.summary)}</p>
+                    </div>
+                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 whitespace-nowrap">Tasks: ${escapeHtml(h.tasks)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          box.querySelectorAll('[data-hyr]').forEach(b => {
+            b.addEventListener('click', () => { historyFilterYears = Number(b.dataset.hyr) || 5; renderDetail(); });
+          });
+        }
+      }
+
+      document.querySelectorAll('.dtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDTab = btn.dataset.dtab;
+          renderDetail();
+        });
+      });
+
+      // Video Modal Controller
+      let vpUrl = null;
+      let simTimer = null;
+      const vpModal = document.getElementById('videoPlayerModal');
+      const vpVideoEl = document.getElementById('vpVideoEl');
+      const vpSimStage = document.getElementById('vpSimulatedStage');
+
+      async function openVideoPlayer(rec) {
+        stopSim();
+        if (vpUrl) { URL.revokeObjectURL(vpUrl); vpUrl = null; }
+        document.getElementById('vpTitle').textContent = rec.title;
+        document.getElementById('vpMeta').textContent = `${rec.date} • ${rec.duration} • ${rec.therapist}`;
+        document.getElementById('vpExpiryTag').textContent = `Retained until ${addYears(rec.date, 5)}`;
+
+        if (rec.fileId && window.HealingMindFilesDB) {
+          const fileRec = await window.HealingMindFilesDB.getFile(rec.fileId);
+          if (fileRec && fileRec.blob) {
+            vpUrl = URL.createObjectURL(fileRec.blob);
+            vpVideoEl.src = vpUrl;
+            vpVideoEl.classList.remove('hidden');
+            vpSimStage.classList.add('hidden');
+            vpModal.classList.remove('hidden');
+            vpVideoEl.play().catch(() => {});
+            return;
+          }
+        }
+        vpVideoEl.classList.add('hidden');
+        vpVideoEl.removeAttribute('src');
+        vpSimStage.classList.remove('hidden');
+        document.getElementById('vpSimBar').style.width = '0%';
+        document.getElementById('vpSimTime').textContent = '00:00';
+        document.getElementById('vpSimDur').textContent = rec.duration || '45:00';
+        vpModal.classList.remove('hidden');
+      }
+
+      function stopSim() {
+        if (simTimer) { clearInterval(simTimer); simTimer = null; }
+        vpVideoEl.pause();
+      }
+      document.getElementById('vpCloseBtn').addEventListener('click', () => {
+        stopSim();
+        vpModal.classList.add('hidden');
+      });
+      document.getElementById('vpSimPlayBtn').addEventListener('click', () => {
+        if (simTimer) { stopSim(); return; }
+        let sec = 0;
+        simTimer = setInterval(() => {
+          sec += 1;
+          const pct = Math.min(100, (sec / 30) * 100);
+          document.getElementById('vpSimBar').style.width = pct + '%';
+          document.getElementById('vpSimTime').textContent = `00:${String(sec).padStart(2, '0')}`;
+          if (sec >= 30) stopSim();
+        }, 1000);
+      });
+
+      // Real video upload persisted into IndexedDB HealingMindFilesDB
+      document.getElementById('sessionVideoUploadInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file || !selectedClientId) return;
+        const c = clients.find(x => x.id === selectedClientId);
+        if (!c || !window.HealingMindFilesDB) return;
+
+        const meta = await window.HealingMindFilesDB.saveFile({
+          blob: file,
+          name: file.name,
+          type: file.type,
+          size: file.size,
+          category: 'session_video',
+          clientName: c.name,
+          dateISO: new Date().toISOString().slice(0, 10),
+          uploadedBy: 'Admin Archive'
+        });
+
+        const entry = {
+          id: 'vid-' + Date.now(),
+          fileId: meta.id,
+          title: file.name.replace(/\.[^/.]+$/, ''),
+          date: new Date().toISOString().slice(0, 10),
+          duration: 'Recorded',
+          therapist: c.therapist
+        };
+        c.recordings.unshift(entry);
+
+        let vidsMap = {};
+        try { vidsMap = JSON.parse(localStorage.getItem(VIDEOS_META_KEY)) || {}; } catch (err) {}
+        if (!Array.isArray(vidsMap[c.id])) vidsMap[c.id] = [];
+        vidsMap[c.id].unshift(entry);
+        localStorage.setItem(VIDEOS_META_KEY, JSON.stringify(vidsMap));
+        renderDetail();
+      });
+
+      // Filters
+      document.getElementById('clientSearchInput').addEventListener('input', renderTable);
+      thFilter.addEventListener('change', renderTable);
+      document.getElementById('clientStatusFilter').addEventListener('change', renderTable);
+
+      renderTable();
+
+      // Open client directly if ?id=... passed
+      const qId = new URLSearchParams(window.location.search).get('id');
+      if (qId) {
+        const match = clients.find(c => c.id === qId || c.id.includes(qId));
+        if (match) openClient(match.id);
+      }
+    })();
+  </script>
+  <script src="../shared/therapist_nav.js"></script>
+</body>
+</html>

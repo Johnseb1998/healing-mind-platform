@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Therapist Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#410004",
+            "on-tertiary-fixed-variant": "#454748",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#1f5daf",
+            "on-surface": "#330043",
+            "on-error-container": "#93000a",
+            error: "#ba1a1a",
+            "secondary-fixed": "#ffdad7",
+            "on-tertiary-fixed": "#191c1d",
+            "tertiary-container": "#535657",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            "error-container": "#ffdad6",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-secondary": "#ffffff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            tertiary: "#3c3f40",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "secondary-container": "#ff716b",
+            "on-primary-container": "#b1cbff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container": "#ffe6ff",
+            "tertiary-fixed": "#e1e3e4",
+            "inverse-on-surface": "#ffebfe",
+            "surface-variant": "#fbd7ff",
+            outline: "#727783",
+            "inverse-surface": "#54006c",
+            "on-primary-fixed": "#001b3e",
+            "on-secondary-container": "#70040e",
+            "primary-fixed-dim": "#aac7ff",
+            "on-tertiary-container": "#cacbcc",
+            surface: "#fff7fb",
+            primary: "#003d7e",
+            "surface-dim": "#f8cbff",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed-dim": "#ffb3ae",
+            "tertiary-fixed-dim": "#c5c7c8"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            sans: ["Public Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    input:disabled, select:disabled, textarea:disabled,
+    input[readonly], textarea[readonly] {
+      background-color: #f8fafc !important;
+      color: #334155 !important;
+      cursor: not-allowed;
+    }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      .print-card { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top Navigation Bar -->
+  <header data-dynamic-header="true" class="bg-surface/95 dark:bg-surface-container-low docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../therapist_dashboard_home/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="thProfileHeaderAvatar" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+        </a>
+        <a href="../therapist_dashboard_home/code.html" class="font-bold text-xl text-primary">Healing Mind</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_dashboard_home/code.html">
+          <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+          Schedule
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_start_meeting/code.html">
+          <span class="material-symbols-outlined text-[20px]">video_call</span>
+          Start Meeting
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_clients/code.html">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../practice_analytics/code.html">
+          <span class="material-symbols-outlined text-[20px]">monitoring</span>
+          Analytics
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../daily_task_assignment_cbt_plan/code.html">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          Tasks
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>
+          Tools
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_daily_report/code.html">
+          <span class="material-symbols-outlined text-[20px]">description</span>
+          Daily Report
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">person</span>
+          Profile
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Scroll-Spy Section Tabs -->
+  <div data-sticky-subbar="true" data-scroll-spy-bar="true" class="no-print bg-surface/90 border-b border-outline-variant/20">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <a href="#secIdentity" data-spy-target="secIdentity" class="th-spy-tab th-spy-active px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">badge</span>Identity
+      </a>
+      <a href="#secContact" data-spy-target="secContact" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">contact_phone</span>Address &amp; Contact
+      </a>
+      <a href="#secEmergency" data-spy-target="secEmergency" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">local_police</span>Emergency &amp; GPS
+      </a>
+      <a href="#secEducation" data-spy-target="secEducation" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">school</span>Education
+      </a>
+      <a href="#secExperience" data-spy-target="secExperience" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">work_history</span>Experience
+      </a>
+      <a href="#secSkills" data-spy-target="secSkills" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">psychology</span>Skills &amp; Interests
+      </a>
+      <a href="#secAbout" data-spy-target="secAbout" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">article</span>About (250w)
+      </a>
+      <a href="#secRequests" data-spy-target="secRequests" class="th-spy-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">admin_panel_settings</span>Admin Requests
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Profile Hero Banner -->
+    <section class="print-card relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 md:p-8 shadow-lg">
+      <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/80 shadow-xl bg-white/15 flex-shrink-0">
+            <img id="heroProfilePhoto" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="heroLockBadge" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950">
+                <span class="material-symbols-outlined text-[14px]">lock</span>
+                Submitted &amp; Locked
+              </span>
+              <span id="heroPronounsPill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 text-white">He/Him</span>
+              <span id="heroLicensePill" class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-blue-50">RCI-A78421</span>
+            </div>
+            <h1 id="heroFullName" class="text-2xl sm:text-3xl font-bold leading-tight">Mr. John Mathew</h1>
+            <p id="heroSubtitle" class="text-sm text-blue-100">Clinical Psychologist &bull; 8+ Years Experience &bull; Healing Mind Wellness Center</p>
+            <div id="heroSkillPills" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print">
+          <button id="openRequestModalBtn" type="button" class="h-10 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]">edit_note</span>
+            Request Admin Update
+          </button>
+          <button id="printProfileBtn" type="button" class="h-10 px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">print</span>
+            Print Profile
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lock Policy Notice Banner -->
+    <div id="lockNoticeBanner" class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-amber-700 text-2xl flex-shrink-0">verified_user</span>
+        <div>
+          <p id="lockNoticeTitle" class="font-bold text-sm text-amber-950">Profile Submitted &amp; Locked by Policy</p>
+          <p id="lockNoticeDesc" class="text-xs text-amber-900 mt-0.5">Once submitted, personal credentials, educational qualifications, experience, and verified profile details cannot be modified directly by the therapist. To update any detail, click <strong>"Request Admin Update"</strong> to submit a change request for Admin review.</p>
+        </div>
+      </div>
+      <span id="submittedDateBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 whitespace-nowrap self-start sm:self-center">Submitted</span>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div id="profileToast" class="hidden no-print rounded-xl bg-green-50 border-2 border-green-500 px-4 py-3 flex items-center gap-2.5 text-sm text-green-900 font-medium shadow-sm">
+      <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      <span id="profileToastText">Saved successfully!</span>
+    </div>
+
+    <!-- 1. Personal & Identity Details -->
+    <section id="secIdentity" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">badge</span>
+          Personal &amp; Identity Details
+        </h2>
+        <span class="sec-lock-tag inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+          <span class="material-symbols-outlined text-[13px]">lock</span>Locked
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2">
+          <label for="pfFullName" class="block text-xs font-bold text-on-surface-variant mb-1">Full Name *</label>
+          <input id="pfFullName" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div>
+          <label for="pfPronouns" class="block text-xs font-bold text-on-surface-variant mb-1">Pronouns</label>
+          <select id="pfPronouns" class="lockable-field w-full h-10 px-2.5 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="He/Him">He/Him</option>
+            <option value="She/Her">She/Her</option>
+            <option value="They/Them">They/Them</option>
+            <option value="She/They">She/They</option>
+            <option value="He/They">He/They</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+        <div>
+          <label for="pfSex" class="block text-xs font-bold text-on-surface-variant mb-1">Sex (Biological)</label>
+          <select id="pfSex" class="lockable-field w-full h-10 px-2.5 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Intersex">Intersex</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+        <div>
+          <label for="pfGender" class="block text-xs font-bold text-on-surface-variant mb-1">Gender Identity</label>
+          <select id="pfGender" class="lockable-field w-full h-10 px-2.5 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Man">Man</option>
+            <option value="Woman">Woman</option>
+            <option value="Non-binary">Non-binary</option>
+            <option value="Transgender">Transgender</option>
+            <option value="Other">Other</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+        <div>
+          <label for="pfDob" class="block text-xs font-bold text-on-surface-variant mb-1">Date of Birth</label>
+          <input id="pfDob" type="date" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div>
+          <label for="pfLicenseNo" class="block text-xs font-bold text-on-surface-variant mb-1">RCI / License Registration No.</label>
+          <input id="pfLicenseNo" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-mono font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div>
+          <label for="pfRoleTitle" class="block text-xs font-bold text-on-surface-variant mb-1">Designation / Title</label>
+          <input id="pfRoleTitle" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div>
+          <label for="pfLanguages" class="block text-xs font-bold text-on-surface-variant mb-1">Languages Spoken</label>
+          <input id="pfLanguages" type="text" placeholder="e.g. English, Malayalam, Hindi" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Address & Contact Details -->
+    <section id="secContact" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">contact_phone</span>
+          Address &amp; Contact Details
+        </h2>
+        <span class="sec-lock-tag inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+          <span class="material-symbols-outlined text-[13px]">lock</span>Locked
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <label for="pfPhone" class="block text-xs font-bold text-on-surface-variant mb-1">Primary Phone Number *</label>
+          <input id="pfPhone" type="tel" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div>
+          <label for="pfAltPhone" class="block text-xs font-bold text-on-surface-variant mb-1">Alternative Phone Number</label>
+          <input id="pfAltPhone" type="tel" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div>
+          <label for="pfEmail" class="block text-xs font-bold text-on-surface-variant mb-1">Official Email Address *</label>
+          <input id="pfEmail" type="email" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-outline-variant/15">
+        <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-3">Residential / Full Address</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="addrHouse" class="block text-xs font-semibold text-on-surface-variant mb-1">House Name / Flat No.</label>
+            <input id="addrHouse" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="addrStreet" class="block text-xs font-semibold text-on-surface-variant mb-1">Street Name</label>
+            <input id="addrStreet" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="addrCity" class="block text-xs font-semibold text-on-surface-variant mb-1">City</label>
+            <input id="addrCity" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="addrPostOffice" class="block text-xs font-semibold text-on-surface-variant mb-1">Post Office Name</label>
+            <input id="addrPostOffice" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="addrPin" class="block text-xs font-semibold text-on-surface-variant mb-1">PIN Code</label>
+            <input id="addrPin" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="addrDistrict" class="block text-xs font-semibold text-on-surface-variant mb-1">District</label>
+            <input id="addrDistrict" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="addrState" class="block text-xs font-semibold text-on-surface-variant mb-1">State</label>
+            <input id="addrState" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="addrCountry" class="block text-xs font-semibold text-on-surface-variant mb-1">Country</label>
+            <input id="addrCountry" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Emergency Contact & Nearest Police Station GPS Location History -->
+    <section id="secEmergency" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-red-700">local_police</span>
+          Emergency Contact &amp; Nearest Police Station GPS
+        </h2>
+        <span class="sec-lock-tag inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+          <span class="material-symbols-outlined text-[13px]">lock</span>Locked
+        </span>
+      </div>
+
+      <!-- Emergency Contacts -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Emergency Contact Numbers</h3>
+          <button id="addEmergencyBtn" type="button" class="draft-only-btn hidden h-7 px-3 rounded-lg bg-primary/10 text-primary text-xs font-bold inline-flex items-center gap-1 hover:bg-primary/20">
+            <span class="material-symbols-outlined text-[15px]">add</span>Add Contact
+          </button>
+        </div>
+        <div id="emergencyContactsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Nearest Police Station & GPS Coordinates -->
+      <div class="pt-4 border-t border-outline-variant/20 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+            Nearest Police Station &amp; GPS Coordinates
+          </h3>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="captureGpsBtn" type="button" class="h-8 px-3 rounded-lg bg-blue-50 hover:bg-blue-100 text-primary border border-blue-300 text-xs font-bold inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">my_location</span>Log Current GPS Check
+            </button>
+            <a id="openMapsLink" href="#" target="_blank" rel="noopener" class="h-8 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">map</span>Open in Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="lg:col-span-2">
+            <label for="psName" class="block text-xs font-semibold text-on-surface-variant mb-1">Nearest Police Station Name</label>
+            <input id="psName" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="psPhone" class="block text-xs font-semibold text-on-surface-variant mb-1">Station Phone / Helpline</label>
+            <input id="psPhone" type="tel" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label for="psCoords" class="block text-xs font-semibold text-on-surface-variant mb-1">Registered GPS (Lat, Lng)</label>
+            <input id="psCoords" type="text" placeholder="e.g. 9.9312, 76.2673" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-4">
+            <label for="psAddress" class="block text-xs font-semibold text-on-surface-variant mb-1">Police Station Location / Address</label>
+            <input id="psAddress" type="text" class="lockable-field w-full h-10 px-3 rounded-lg border border-outline-variant text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+        </div>
+
+        <!-- GPS Location History Table -->
+        <div class="rounded-xl border border-slate-200 overflow-hidden mt-2">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-primary">history</span>
+              GPS Location History
+            </span>
+            <span id="gpsHistoryCount" class="text-[11px] font-bold text-slate-600">0 logs</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200 bg-white">
+                <tr>
+                  <th class="py-2 px-3 font-bold">Date &amp; Time</th>
+                  <th class="py-2 px-3 font-bold">Coordinates (Lat, Lng)</th>
+                  <th class="py-2 px-3 font-bold">Reference / Police Station</th>
+                  <th class="py-2 px-3 font-bold">Source</th>
+                  <th class="py-2 px-3 font-bold text-right">Map</th>
+                </tr>
+              </thead>
+              <tbody id="gpsHistoryBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Educational Qualifications (Locked Once Submitted) -->
+    <section id="secEducation" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">school</span>
+            Educational Qualifications
+          </h2>
+          <p class="text-xs text-on-surface-variant">Once submitted, educational records cannot be edited directly. Use "Request Admin Update" for corrections or new degrees.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="addEducationBtn" type="button" class="draft-only-btn hidden h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold inline-flex items-center gap-1 hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[15px]">add</span>Add Qualification
+          </button>
+          <span class="sec-lock-tag inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+            <span class="material-symbols-outlined text-[13px]">lock</span>Locked
+          </span>
+        </div>
+      </div>
+
+      <div id="educationListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- 5. Experience & Clinical History (Locked Once Submitted) -->
+    <section id="secExperience" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">work_history</span>
+            Professional Experience &amp; Work History
+          </h2>
+          <p class="text-xs text-on-surface-variant">Once submitted, experience entries are locked and require Admin approval to update.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-lg">
+            <span>Total Years:</span>
+            <input id="pfTotalExp" type="text" class="lockable-field w-14 h-6 px-1.5 rounded border border-primary/30 bg-white text-xs font-bold text-center"/>
+          </div>
+          <button id="addExperienceBtn" type="button" class="draft-only-btn hidden h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold inline-flex items-center gap-1 hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[15px]">add</span>Add Experience
+          </button>
+          <span class="sec-lock-tag inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+            <span class="material-symbols-outlined text-[13px]">lock</span>Locked
+          </span>
+        </div>
+      </div>
+
+      <div id="experienceListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- 6. Areas of Interest & Therapy Skills -->
+    <section id="secSkills" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">psychology</span>
+            Areas of Interest &amp; Skills in Therapy
+          </h2>
+          <p class="text-xs text-on-surface-variant">Therapeutic modalities (e.g., CBT, REBT, DBT, JPMR) and clinical areas of interest (e.g., Couple &amp; Relationship, Anxiety, Depression).</p>
+        </div>
+        <span class="sec-lock-tag inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+          <span class="material-symbols-outlined text-[13px]">lock</span>Locked
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-xl bg-blue-50/60 border border-blue-200 p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">healing</span>
+            Therapy Skills &amp; Modalities
+          </h3>
+          <div id="therapySkillsGrid" class="flex flex-wrap gap-2"></div>
+          <div id="addSkillRow" class="draft-only-btn hidden flex gap-2 pt-2">
+            <input id="customSkillInput" type="text" placeholder="Add another therapy skill..." class="flex-1 h-8 px-2.5 rounded-lg border border-blue-300 bg-white text-xs"/>
+            <button id="addCustomSkillBtn" type="button" class="h-8 px-3 rounded-lg bg-primary text-white text-xs font-bold">Add</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-green-50/60 border border-green-200 p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-green-900 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">interests</span>
+            Clinical Areas of Interest
+          </h3>
+          <div id="interestsGrid" class="flex flex-wrap gap-2"></div>
+          <div id="addInterestRow" class="draft-only-btn hidden flex gap-2 pt-2">
+            <input id="customInterestInput" type="text" placeholder="Add another area of interest..." class="flex-1 h-8 px-2.5 rounded-lg border border-green-300 bg-white text-xs"/>
+            <button id="addCustomInterestBtn" type="button" class="h-8 px-3 rounded-lg bg-green-700 text-white text-xs font-bold">Add</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Brief About Information (Max 250 Words) -->
+    <section id="secAbout" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">article</span>
+            Brief About Information (Clinical Bio)
+          </h2>
+          <p class="text-xs text-on-surface-variant">Short professional introduction visible to clients &amp; admins (maximum 250 words).</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="aboutWordCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 / 250 words</span>
+          <span class="sec-lock-tag inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+            <span class="material-symbols-outlined text-[13px]">lock</span>Locked
+          </span>
+        </div>
+      </div>
+
+      <textarea id="pfAbout" rows="6" placeholder="Write a concise overview of your clinical background, therapy style, specialties, and approach to client care (max 250 words)..." class="lockable-field w-full px-3.5 py-2.5 rounded-xl border border-outline-variant text-sm leading-relaxed focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+    </section>
+
+    <!-- First-Time Submit & Lock Action Bar (Hidden once submitted) -->
+    <div id="submitLockBar" class="hidden no-print rounded-2xl bg-blue-50 border-2 border-primary/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="text-xs text-blue-950">
+        <p class="font-bold text-sm">Ready to submit your profile?</p>
+        <p>Once you click <strong>Submit &amp; Lock Profile</strong>, your details (including education &amp; experience) will be locked. Future edits require Admin approval.</p>
+      </div>
+      <button id="submitLockProfileBtn" type="button" class="h-11 px-6 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+        <span class="material-symbols-outlined text-[20px]">verified</span>
+        Submit &amp; Lock Profile
+      </button>
+    </div>
+
+    <!-- 8. Admin Profile Update Requests -->
+    <section id="secRequests" class="scroll-mt-32 print-card no-print bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-700">admin_panel_settings</span>
+            Request Admin to Update Details
+          </h2>
+          <p class="text-xs text-on-surface-variant">Track all profile update requests sent to the clinic administrator for verification and approval.</p>
+        </div>
+        <button id="openRequestModalBtn2" type="button" class="h-9 px-4 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[17px]">send</span>
+          New Update Request
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="text-[11px] uppercase tracking-wider text-on-surface-variant border-b border-outline-variant/30 bg-slate-50">
+            <tr>
+              <th class="py-2.5 px-3 font-bold">Req ID</th>
+              <th class="py-2.5 px-3 font-bold">Section / Field</th>
+              <th class="py-2.5 px-3 font-bold">Requested Update</th>
+              <th class="py-2.5 px-3 font-bold">Reason</th>
+              <th class="py-2.5 px-3 font-bold">Submitted On</th>
+              <th class="py-2.5 px-3 font-bold">Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminRequestsBody" class="divide-y divide-outline-variant/15"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Request Admin Update Modal -->
+  <div id="requestUpdateModal" class="hidden fixed inset-0 z-[110] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-outline-variant/40">
+      <div class="px-5 py-4 border-b border-outline-variant/20 bg-amber-50 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-amber-700">admin_panel_settings</span>
+          <h3 class="font-bold text-base text-amber-950">Request Admin to Update Profile</h3>
+        </div>
+        <button id="closeRequestModalBtn" type="button" class="p-1 rounded-full hover:bg-black/5 text-slate-600" aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="requestUpdateForm" class="p-5 space-y-4">
+        <div>
+          <label for="reqSectionSelect" class="block text-xs font-bold text-on-surface-variant mb-1">Section / Detail to Update *</label>
+          <select id="reqSectionSelect" required class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Personal / Identity Details">Personal / Identity Details (Name, Pronouns, Sex, Gender)</option>
+            <option value="Address & Contact Details">Address &amp; Contact Details</option>
+            <option value="Emergency Contact / Police Station GPS">Emergency Contact / Nearest Police Station GPS</option>
+            <option value="Educational Qualifications">Educational Qualifications</option>
+            <option value="Experience & Work History">Experience &amp; Work History</option>
+            <option value="Areas of Interest & Therapy Skills">Areas of Interest &amp; Therapy Skills</option>
+            <option value="Brief About Information">Brief About Information (Bio)</option>
+            <option value="License / RCI Registration">License / RCI Registration No.</option>
+          </select>
+        </div>
+        <div>
+          <label for="reqNewValue" class="block text-xs font-bold text-on-surface-variant mb-1">Requested New Value / Details *</label>
+          <textarea id="reqNewValue" rows="3" required placeholder="Describe the exact correction or new qualification/experience/contact details to add..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+        </div>
+        <div>
+          <label for="reqReason" class="block text-xs font-bold text-on-surface-variant mb-1">Reason for Change / Supporting Note *</label>
+          <textarea id="reqReason" rows="2" required placeholder="e.g. Completed M.Phil degree / Relocated to new address / Updated emergency contact..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+        </div>
+        <div class="rounded-lg bg-blue-50 border border-blue-200 px-3 py-2 text-[11px] text-blue-950">
+          Your request will be logged and sent to the Admin dashboard for verification before locked details are updated.
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancelRequestModalBtn" type="button" class="h-9 px-4 rounded-lg border border-outline-variant text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="h-9 px-5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">send</span>
+            Submit Request to Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-1.5 py-2 bg-surface border-t border-outline-variant/20 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_dashboard_home/code.html">
+      <span class="material-symbols-outlined text-xl">calendar_today</span>
+      <span class="text-[10px] mt-0.5">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_start_meeting/code.html">
+      <span class="material-symbols-outlined text-xl">video_call</span>
+      <span class="text-[10px] mt-0.5">Meet</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_clients/code.html">
+      <span class="material-symbols-outlined text-xl">groups</span>
+      <span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../practice_analytics/code.html">
+      <span class="material-symbols-outlined text-xl">monitoring</span>
+      <span class="text-[10px] mt-0.5">Analytics</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../daily_task_assignment_cbt_plan/code.html">
+      <span class="material-symbols-outlined text-xl">assignment</span>
+      <span class="text-[10px] mt-0.5">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_daily_report/code.html">
+      <span class="material-symbols-outlined text-xl">description</span>
+      <span class="text-[10px] mt-0.5">Report</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-3 py-1.5 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">person</span>
+      <span class="text-[10px] mt-0.5">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const PROFILE_KEY_PREFIX = 'healingMindTherapistProfile_v1_';
+      const REQUESTS_DB_KEY = 'healingMindProfileChangeRequests_v1';
+
+      const SUGGESTED_SKILLS = [
+        'CBT', 'REBT', 'DBT', 'ACT', 'JPMR / Relaxation',
+        'Mindfulness-Based Therapy', 'EMDR', 'Psychodynamic Therapy',
+        'Family Systems Therapy', 'Narrative Therapy', 'Motivational Interviewing',
+        'Trauma-Informed Care', 'Play Therapy'
+      ];
+
+      const SUGGESTED_INTERESTS = [
+        'Couple & Relationship Counseling', 'Anxiety Disorders', 'Depression & Mood',
+        'Stress & Burnout', 'PTSD & Trauma', 'Grief & Loss',
+        'Adolescent & Youth', 'Child Psychology', 'Sleep Disorders',
+        'OCD', 'ADHD', 'Self-Esteem & Identity', 'Career & Academic Stress'
+      ];
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function countWords(text) {
+        const t = (text || '').trim();
+        return t ? t.split(/\s+/).length : 0;
+      }
+
+      const loggedInId = localStorage.getItem('loggedInUser') || 'john123';
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const activeUser = users[loggedInId] || null;
+      const STORAGE_KEY = PROFILE_KEY_PREFIX + loggedInId;
+
+      if (activeUser && activeUser.profilePhoto && activeUser.profilePhotoStatus === 'approved') {
+        document.getElementById('thProfileHeaderAvatar').src = activeUser.profilePhoto;
+        document.getElementById('heroProfilePhoto').src = activeUser.profilePhoto;
+      }
+
+      const DEFAULT_SUBMITTED_PROFILE = {
+        submitted: true,
+        submittedAt: '2026-08-15T10:30:00.000Z',
+        fullName: (activeUser && activeUser.name) ? activeUser.name : 'Mr. John Mathew',
+        pronouns: 'He/Him',
+        sex: 'Male',
+        gender: 'Man',
+        dob: '1990-05-14',
+        licenseNo: 'RCI-A78421',
+        roleTitle: 'Senior Clinical Psychologist',
+        languages: 'English, Malayalam, Hindi',
+        phone: (activeUser && activeUser.phone) ? activeUser.phone : '+91 98470 55120',
+        altPhone: '+91 94460 11890',
+        email: (activeUser && activeUser.email) ? activeUser.email : 'john.mathew@healingmind.clinic',
+        address: {
+          house: 'Shanti Villa, 14B',
+          street: 'MG Road, Panampilly Nagar',
+          city: 'Kochi',
+          postOffice: 'Panampilly Nagar PO',
+          pin: '682036',
+          district: 'Ernakulam',
+          state: 'Kerala',
+          country: 'India'
+        },
+        emergencyContacts: [
+          { name: 'Mary Mathew', relation: 'Spouse', phone: '+91 98471 22340', email: 'mary.m@example.com' },
+          { name: 'Dr. Thomas Kurian', relation: 'Colleague / Clinical Lead', phone: '+91 98950 77412', email: 'thomas.k@healingmind.clinic' }
+        ],
+        policeStation: {
+          name: 'Ernakulam South Police Station',
+          phone: '0484-2314333',
+          coords: '9.9675, 76.2907',
+          address: 'Thevara Junction, Ernakulam South, Kochi, Kerala 682016'
+        },
+        gpsHistory: [
+          {
+            timestamp: '2026-12-20T09:10:00.000Z',
+            coords: '9.9675, 76.2907',
+            label: 'Ernakulam South Police Station (Clinic Zone)',
+            source: 'Verified Onboarding GPS'
+          },
+          {
+            timestamp: '2026-08-15T10:25:00.000Z',
+            coords: '9.9619, 76.2952',
+            label: 'Panampilly Nagar Residence Verification',
+            source: 'Initial Registration GPS'
+          }
+        ],
+        education: [
+          { degree: 'M.Phil in Clinical Psychology', institution: 'NIMHANS, Bengaluru', year: '2018', regNote: 'First Class with Distinction' },
+          { degree: 'M.Sc. Applied Psychology', institution: 'University of Kerala', year: '2016', regNote: 'Gold Medalist' },
+          { degree: 'B.Sc. Psychology', institution: 'Mahatma Gandhi University', year: '2014', regNote: 'CGPA 8.9' }
+        ],
+        totalExperience: '8+ yrs',
+        experience: [
+          { role: 'Senior Clinical Psychologist', org: 'Healing Mind Wellness Center, Kochi', period: '2021 – Present', notes: 'Leads CBT, REBT, couple & anxiety therapy programs and clinical supervision.' },
+          { role: 'Clinical Psychologist', org: 'Lisie Hospital Psychiatry Dept.', period: '2018 – 2021', notes: 'Inpatient & outpatient psychotherapy, psychometric assessments, crisis support.' }
+        ],
+        therapySkills: ['CBT', 'REBT', 'DBT', 'ACT', 'JPMR / Relaxation', 'Mindfulness-Based Therapy'],
+        interests: ['Couple & Relationship Counseling', 'Anxiety Disorders', 'Depression & Mood', 'Stress & Burnout', 'Sleep Disorders'],
+        about: 'I am a licensed Clinical Psychologist with over 8 years of experience helping adults, couples, and young professionals navigate anxiety, relationship challenges, mood concerns, and work-related stress. Trained at NIMHANS, I integrate evidence-based modalities including Cognitive Behavioral Therapy (CBT), Rational Emotive Behavior Therapy (REBT), ACT, DBT skills, and JPMR relaxation techniques tailored to each individual. My sessions focus on creating a warm, non-judgmental, collaborative space where clients gain practical tools, emotional clarity, and lasting resilience. I strongly believe in holistic, culturally sensitive mental healthcare rooted in empathy, measurable progress, and clear goal-setting.'
+      };
+
+      function loadProfile() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (parsed && typeof parsed === 'object') return parsed;
+        } catch (e) {}
+        // Seed submitted profile for the demo therapist so locked state & Admin request workflow are immediately visible
+        const seed = JSON.parse(JSON.stringify(DEFAULT_SUBMITTED_PROFILE));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+
+      function saveProfile(p) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+      }
+
+      function loadRequests() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(REQUESTS_DB_KEY));
+          if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+        const seed = [
+          {
+            id: 'REQ-2041',
+            therapistId: loggedInId,
+            therapistName: DEFAULT_SUBMITTED_PROFILE.fullName,
+            section: 'Educational Qualifications',
+            requestedValue: 'Add Certified Couples Therapy Fellowship (Gottman Level 1, 2026)',
+            reason: 'Completed new accredited clinical certification this quarter.',
+            submittedAt: '2026-12-18T14:20:00.000Z',
+            status: 'Pending Admin Review'
+          }
+        ];
+        localStorage.setItem(REQUESTS_DB_KEY, JSON.stringify(seed));
+        return seed;
+      }
+
+      function saveRequests(list) {
+        localStorage.setItem(REQUESTS_DB_KEY, JSON.stringify(list));
+      }
+
+      let profile = loadProfile();
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('profileToast');
+        document.getElementById('profileToastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+      }
+
+      function updateAboutWords() {
+        const wc = countWords(document.getElementById('pfAbout').value);
+        const badge = document.getElementById('aboutWordCount');
+        badge.textContent = `${wc} / 250 words`;
+        badge.className = wc > 250
+          ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-800 border border-red-300'
+          : 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700';
+      }
+
+      function updateMapsLink() {
+        const coords = (document.getElementById('psCoords').value || '').trim();
+        const link = document.getElementById('openMapsLink');
+        if (coords) {
+          link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}`;
+        } else {
+          const addr = (document.getElementById('psName').value || '') + ' ' + (document.getElementById('psAddress').value || '');
+          link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr.trim() || 'Kochi Kerala')}`;
+        }
+      }
+
+      function renderEmergencyContacts() {
+        const isLocked = !!profile.submitted;
+        const container = document.getElementById('emergencyContactsContainer');
+        const list = profile.emergencyContacts || [];
+        container.innerHTML = list.map((ec, i) => `
+          <div class="rounded-xl border border-red-200 bg-red-50/40 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-red-900">Emergency Contact #${i + 1}</span>
+              ${(!isLocked && list.length > 1) ? `<button type="button" data-del-ec="${i}" class="text-xs font-bold text-red-700 hover:underline">Remove</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ec-idx="${i}" data-ec-field="name" value="${escapeHtml(ec.name)}" placeholder="Full Name" class="h-9 px-2.5 rounded-lg border border-outline-variant bg-white text-xs font-semibold"/>
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ec-idx="${i}" data-ec-field="relation" value="${escapeHtml(ec.relation)}" placeholder="Relationship" class="h-9 px-2.5 rounded-lg border border-outline-variant bg-white text-xs"/>
+              <input type="tel" ${isLocked ? 'disabled' : ''} data-ec-idx="${i}" data-ec-field="phone" value="${escapeHtml(ec.phone)}" placeholder="Phone Number" class="h-9 px-2.5 rounded-lg border border-outline-variant bg-white text-xs font-mono font-semibold"/>
+              <input type="email" ${isLocked ? 'disabled' : ''} data-ec-idx="${i}" data-ec-field="email" value="${escapeHtml(ec.email)}" placeholder="Email (optional)" class="h-9 px-2.5 rounded-lg border border-outline-variant bg-white text-xs"/>
+            </div>
+          </div>
+        `).join('');
+
+        if (!isLocked) {
+          container.querySelectorAll('[data-ec-field]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              profile.emergencyContacts[Number(inp.dataset.ecIdx)][inp.dataset.ecField] = inp.value;
+            });
+          });
+          container.querySelectorAll('[data-del-ec]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              profile.emergencyContacts.splice(Number(btn.dataset.delEc), 1);
+              renderEmergencyContacts();
+            });
+          });
+        }
+      }
+
+      function renderGpsHistory() {
+        const list = Array.isArray(profile.gpsHistory) ? profile.gpsHistory : [];
+        document.getElementById('gpsHistoryCount').textContent = `${list.length} log${list.length !== 1 ? 's' : ''}`;
+        const tbody = document.getElementById('gpsHistoryBody');
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-slate-500">No GPS location checks recorded yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(item => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 whitespace-nowrap">${new Date(item.timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+            <td class="py-2 px-3 font-mono font-semibold text-primary">${escapeHtml(item.coords)}</td>
+            <td class="py-2 px-3">${escapeHtml(item.label || '--')}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200 text-[10px] font-bold">${escapeHtml(item.source || 'GPS')}</span></td>
+            <td class="py-2 px-3 text-right">
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.coords)}" target="_blank" rel="noopener" class="text-primary font-bold hover:underline">View</a>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function renderEducation() {
+        const isLocked = !!profile.submitted;
+        const container = document.getElementById('educationListContainer');
+        const list = profile.education || [];
+        if (list.length === 0) {
+          container.innerHTML = '<p class="text-xs text-on-surface-variant italic">No educational qualifications added yet.</p>';
+          return;
+        }
+        container.innerHTML = list.map((ed, i) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-primary flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">workspace_premium</span>
+                Qualification #${i + 1}
+              </span>
+              ${!isLocked ? `<button type="button" data-del-ed="${i}" class="text-xs font-bold text-red-700 hover:underline">Remove</button>` : '<span class="text-[10px] font-bold text-slate-500">Locked — Admin update only</span>'}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ed-idx="${i}" data-ed-field="degree" value="${escapeHtml(ed.degree)}" placeholder="Degree / Certification" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold"/>
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ed-idx="${i}" data-ed-field="institution" value="${escapeHtml(ed.institution)}" placeholder="University / Institution" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm"/>
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ed-idx="${i}" data-ed-field="year" value="${escapeHtml(ed.year)}" placeholder="Year" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm"/>
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ed-idx="${i}" data-ed-field="regNote" value="${escapeHtml(ed.regNote)}" placeholder="Grade / Reg. Note" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm"/>
+            </div>
+          </div>
+        `).join('');
+
+        if (!isLocked) {
+          container.querySelectorAll('[data-ed-field]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              profile.education[Number(inp.dataset.edIdx)][inp.dataset.edField] = inp.value;
+            });
+          });
+          container.querySelectorAll('[data-del-ed]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              profile.education.splice(Number(btn.dataset.delEd), 1);
+              renderEducation();
+            });
+          });
+        }
+      }
+
+      function renderExperience() {
+        const isLocked = !!profile.submitted;
+        const container = document.getElementById('experienceListContainer');
+        const list = profile.experience || [];
+        if (list.length === 0) {
+          container.innerHTML = '<p class="text-xs text-on-surface-variant italic">No experience entries added yet.</p>';
+          return;
+        }
+        container.innerHTML = list.map((ex, i) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-primary flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">business_center</span>
+                Experience #${i + 1}
+              </span>
+              ${!isLocked ? `<button type="button" data-del-ex="${i}" class="text-xs font-bold text-red-700 hover:underline">Remove</button>` : '<span class="text-[10px] font-bold text-slate-500">Locked — Admin update only</span>'}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ex-idx="${i}" data-ex-field="role" value="${escapeHtml(ex.role)}" placeholder="Role / Designation" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold"/>
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ex-idx="${i}" data-ex-field="org" value="${escapeHtml(ex.org)}" placeholder="Hospital / Clinic / Org" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm"/>
+              <input type="text" ${isLocked ? 'disabled' : ''} data-ex-idx="${i}" data-ex-field="period" value="${escapeHtml(ex.period)}" placeholder="e.g. 2021 – Present" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm"/>
+              <textarea rows="2" ${isLocked ? 'disabled' : ''} data-ex-idx="${i}" data-ex-field="notes" placeholder="Key responsibilities, populations served, achievements..." class="sm:col-span-3 px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm resize-y">${escapeHtml(ex.notes)}</textarea>
+            </div>
+          </div>
+        `).join('');
+
+        if (!isLocked) {
+          container.querySelectorAll('[data-ex-field]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              profile.experience[Number(inp.dataset.exIdx)][inp.dataset.exField] = inp.value;
+            });
+          });
+          container.querySelectorAll('[data-del-ex]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              profile.experience.splice(Number(btn.dataset.delEx), 1);
+              renderExperience();
+            });
+          });
+        }
+      }
+
+      function renderSkillChips() {
+        const isLocked = !!profile.submitted;
+        const activeSkills = profile.therapySkills || [];
+        const allSkills = [...new Set([...SUGGESTED_SKILLS, ...activeSkills])];
+        const skillGrid = document.getElementById('therapySkillsGrid');
+        skillGrid.innerHTML = allSkills.map(sk => {
+          const on = activeSkills.includes(sk);
+          if (isLocked && !on) return '';
+          return `<button type="button" data-toggle-skill="${escapeHtml(sk)}" ${isLocked ? 'disabled' : ''} class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${on ? 'bg-primary text-white border-primary' : 'bg-white text-slate-700 border-slate-300 hover:border-primary'} ${isLocked ? 'cursor-default' : ''}">${on ? '✓ ' : '+ '}${escapeHtml(sk)}</button>`;
+        }).join('');
+
+        const activeInterests = profile.interests || [];
+        const allInterests = [...new Set([...SUGGESTED_INTERESTS, ...activeInterests])];
+        const intGrid = document.getElementById('interestsGrid');
+        intGrid.innerHTML = allInterests.map(it => {
+          const on = activeInterests.includes(it);
+          if (isLocked && !on) return '';
+          return `<button type="button" data-toggle-interest="${escapeHtml(it)}" ${isLocked ? 'disabled' : ''} class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${on ? 'bg-green-700 text-white border-green-700' : 'bg-white text-slate-700 border-slate-300 hover:border-green-600'} ${isLocked ? 'cursor-default' : ''}">${on ? '✓ ' : '+ '}${escapeHtml(it)}</button>`;
+        }).join('');
+
+        document.getElementById('heroSkillPills').innerHTML = [...activeSkills.slice(0, 4), ...activeInterests.slice(0, 2)]
+          .map(tag => `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${escapeHtml(tag)}</span>`)
+          .join('');
+
+        if (!isLocked) {
+          skillGrid.querySelectorAll('[data-toggle-skill]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const sk = btn.dataset.toggleSkill;
+              const idx = profile.therapySkills.indexOf(sk);
+              if (idx >= 0) profile.therapySkills.splice(idx, 1);
+              else profile.therapySkills.push(sk);
+              renderSkillChips();
+            });
+          });
+          intGrid.querySelectorAll('[data-toggle-interest]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const it = btn.dataset.toggleInterest;
+              const idx = profile.interests.indexOf(it);
+              if (idx >= 0) profile.interests.splice(idx, 1);
+              else profile.interests.push(it);
+              renderSkillChips();
+            });
+          });
+        }
+      }
+
+      function renderRequests() {
+        const list = loadRequests().filter(r => r.therapistId === loggedInId || !r.therapistId);
+        const tbody = document.getElementById('adminRequestsBody');
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-on-surface-variant">No profile update requests submitted yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(r => {
+          const stCls = r.status === 'Approved'
+            ? 'bg-green-100 text-green-800 border-green-300'
+            : r.status === 'Rejected'
+            ? 'bg-red-100 text-red-800 border-red-300'
+            : 'bg-amber-100 text-amber-900 border-amber-300';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2.5 px-3 font-mono font-bold text-primary whitespace-nowrap">${escapeHtml(r.id)}</td>
+              <td class="py-2.5 px-3 font-semibold text-on-surface">${escapeHtml(r.section)}</td>
+              <td class="py-2.5 px-3 max-w-xs">${escapeHtml(r.requestedValue)}</td>
+              <td class="py-2.5 px-3 text-on-surface-variant max-w-xs">${escapeHtml(r.reason)}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap text-xs">${new Date(r.submittedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${stCls}">${escapeHtml(r.status)}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function applyLockState() {
+        const locked = !!profile.submitted;
+        document.querySelectorAll('.lockable-field').forEach(el => {
+          el.disabled = locked;
+        });
+        document.querySelectorAll('.sec-lock-tag').forEach(tag => {
+          tag.classList.toggle('hidden', !locked);
+        });
+        document.querySelectorAll('.draft-only-btn').forEach(btn => {
+          btn.classList.toggle('hidden', locked);
+        });
+        document.getElementById('submitLockBar').classList.toggle('hidden', locked);
+        document.getElementById('lockNoticeBanner').classList.toggle('hidden', !locked);
+
+        const heroLock = document.getElementById('heroLockBadge');
+        if (locked) {
+          heroLock.className = 'inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950';
+          heroLock.innerHTML = '<span class="material-symbols-outlined text-[14px]">lock</span>Submitted &amp; Locked';
+          document.getElementById('submittedDateBadge').textContent = profile.submittedAt
+            ? 'Submitted: ' + new Date(profile.submittedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            : 'Submitted';
+        } else {
+          heroLock.className = 'inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-green-400 text-green-950';
+          heroLock.innerHTML = '<span class="material-symbols-outlined text-[14px]">edit</span>Draft — Editable';
+        }
+      }
+
+      function hydrateUI() {
+        document.getElementById('heroFullName').textContent = profile.fullName || 'Therapist Profile';
+        document.getElementById('heroPronounsPill').textContent = profile.pronouns || '—';
+        document.getElementById('heroLicensePill').textContent = profile.licenseNo || '—';
+        document.getElementById('heroSubtitle').textContent = `${profile.roleTitle || 'Therapist'} • ${profile.totalExperience || ''} Experience • Healing Mind Wellness Center`;
+
+        document.getElementById('pfFullName').value = profile.fullName || '';
+        document.getElementById('pfPronouns').value = profile.pronouns || 'He/Him';
+        document.getElementById('pfSex').value = profile.sex || 'Male';
+        document.getElementById('pfGender').value = profile.gender || 'Man';
+        document.getElementById('pfDob').value = profile.dob || '';
+        document.getElementById('pfLicenseNo').value = profile.licenseNo || '';
+        document.getElementById('pfRoleTitle').value = profile.roleTitle || '';
+        document.getElementById('pfLanguages').value = profile.languages || '';
+
+        document.getElementById('pfPhone').value = profile.phone || '';
+        document.getElementById('pfAltPhone').value = profile.altPhone || '';
+        document.getElementById('pfEmail').value = profile.email || '';
+
+        const a = profile.address || {};
+        document.getElementById('addrHouse').value = a.house || '';
+        document.getElementById('addrStreet').value = a.street || '';
+        document.getElementById('addrCity').value = a.city || '';
+        document.getElementById('addrPostOffice').value = a.postOffice || '';
+        document.getElementById('addrPin').value = a.pin || '';
+        document.getElementById('addrDistrict').value = a.district || '';
+        document.getElementById('addrState').value = a.state || '';
+        document.getElementById('addrCountry').value = a.country || '';
+
+        const ps = profile.policeStation || {};
+        document.getElementById('psName').value = ps.name || '';
+        document.getElementById('psPhone').value = ps.phone || '';
+        document.getElementById('psCoords').value = ps.coords || '';
+        document.getElementById('psAddress').value = ps.address || '';
+
+        document.getElementById('pfTotalExp').value = profile.totalExperience || '';
+        document.getElementById('pfAbout').value = profile.about || '';
+
+        applyLockState();
+        updateAboutWords();
+        updateMapsLink();
+        renderEmergencyContacts();
+        renderGpsHistory();
+        renderEducation();
+        renderExperience();
+        renderSkillChips();
+        renderRequests();
+      }
+
+      // Live word counter & map link
+      document.getElementById('pfAbout').addEventListener('input', updateAboutWords);
+      document.getElementById('psCoords').addEventListener('input', updateMapsLink);
+
+      // Add buttons for draft mode (before first submit)
+      document.getElementById('addEmergencyBtn').addEventListener('click', () => {
+        if (profile.submitted) return;
+        profile.emergencyContacts.push({ name: '', relation: '', phone: '', email: '' });
+        renderEmergencyContacts();
+      });
+      document.getElementById('addEducationBtn').addEventListener('click', () => {
+        if (profile.submitted) return;
+        profile.education.push({ degree: '', institution: '', year: '', regNote: '' });
+        renderEducation();
+      });
+      document.getElementById('addExperienceBtn').addEventListener('click', () => {
+        if (profile.submitted) return;
+        profile.experience.push({ role: '', org: '', period: '', notes: '' });
+        renderExperience();
+      });
+      document.getElementById('addCustomSkillBtn').addEventListener('click', () => {
+        if (profile.submitted) return;
+        const val = document.getElementById('customSkillInput').value.trim();
+        if (val && !profile.therapySkills.includes(val)) {
+          profile.therapySkills.push(val);
+          document.getElementById('customSkillInput').value = '';
+          renderSkillChips();
+        }
+      });
+      document.getElementById('addCustomInterestBtn').addEventListener('click', () => {
+        if (profile.submitted) return;
+        const val = document.getElementById('customInterestInput').value.trim();
+        if (val && !profile.interests.includes(val)) {
+          profile.interests.push(val);
+          document.getElementById('customInterestInput').value = '';
+          renderSkillChips();
+        }
+      });
+
+      // Log Current GPS Check (appends to GPS Location History without unlocking locked police station registration)
+      document.getElementById('captureGpsBtn').addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          alert('Geolocation is not supported by this browser.');
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const coords = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+            if (!Array.isArray(profile.gpsHistory)) profile.gpsHistory = [];
+            profile.gpsHistory.unshift({
+              timestamp: new Date().toISOString(),
+              coords,
+              label: profile.policeStation && profile.policeStation.name ? `Check-in near ${profile.policeStation.name}` : 'Live Check-in Location',
+              source: `GPS (±${Math.round(pos.coords.accuracy)}m)`
+            });
+            if (!profile.submitted) {
+              profile.policeStation.coords = coords;
+              document.getElementById('psCoords').value = coords;
+              updateMapsLink();
+            }
+            saveProfile(profile);
+            renderGpsHistory();
+            showToast(`Current GPS location (${coords}) logged to GPS History.`);
+          },
+          () => {
+            alert('Location access was denied or unavailable. Please allow GPS permission in your browser.');
+          }
+        );
+      });
+
+      // First-time Submit & Lock (only active if profile.submitted is false)
+      document.getElementById('submitLockProfileBtn').addEventListener('click', () => {
+        const aboutText = document.getElementById('pfAbout').value.trim();
+        if (countWords(aboutText) > 250) {
+          alert('Brief About Information exceeds 250 words. Please shorten it before submitting.');
+          document.getElementById('pfAbout').focus();
+          return;
+        }
+        if (!window.confirm('Submit and lock your therapist profile? After submission, you will not be able to edit these details yourself and must request Admin approval for any changes.')) return;
+        profile.fullName = document.getElementById('pfFullName').value.trim();
+        profile.pronouns = document.getElementById('pfPronouns').value;
+        profile.sex = document.getElementById('pfSex').value;
+        profile.gender = document.getElementById('pfGender').value;
+        profile.dob = document.getElementById('pfDob').value;
+        profile.licenseNo = document.getElementById('pfLicenseNo').value.trim();
+        profile.roleTitle = document.getElementById('pfRoleTitle').value.trim();
+        profile.languages = document.getElementById('pfLanguages').value.trim();
+        profile.phone = document.getElementById('pfPhone').value.trim();
+        profile.altPhone = document.getElementById('pfAltPhone').value.trim();
+        profile.email = document.getElementById('pfEmail').value.trim();
+        profile.address = {
+          house: document.getElementById('addrHouse').value.trim(),
+          street: document.getElementById('addrStreet').value.trim(),
+          city: document.getElementById('addrCity').value.trim(),
+          postOffice: document.getElementById('addrPostOffice').value.trim(),
+          pin: document.getElementById('addrPin').value.trim(),
+          district: document.getElementById('addrDistrict').value.trim(),
+          state: document.getElementById('addrState').value.trim(),
+          country: document.getElementById('addrCountry').value.trim()
+        };
+        profile.policeStation = {
+          name: document.getElementById('psName').value.trim(),
+          phone: document.getElementById('psPhone').value.trim(),
+          coords: document.getElementById('psCoords').value.trim(),
+          address: document.getElementById('psAddress').value.trim()
+        };
+        profile.totalExperience = document.getElementById('pfTotalExp').value.trim();
+        profile.about = aboutText;
+        profile.submitted = true;
+        profile.submittedAt = new Date().toISOString();
+        saveProfile(profile);
+        hydrateUI();
+        showToast('Profile submitted and locked! Future changes require an Admin update request.');
+      });
+
+      // Print
+      document.getElementById('printProfileBtn').addEventListener('click', () => window.print());
+
+      // Request Admin Update Modal
+      const reqModal = document.getElementById('requestUpdateModal');
+      const openReq = () => reqModal.classList.remove('hidden');
+      const closeReq = () => reqModal.classList.add('hidden');
+      document.getElementById('openRequestModalBtn').addEventListener('click', openReq);
+      document.getElementById('openRequestModalBtn2').addEventListener('click', openReq);
+      document.getElementById('closeRequestModalBtn').addEventListener('click', closeReq);
+      document.getElementById('cancelRequestModalBtn').addEventListener('click', closeReq);
+
+      document.getElementById('requestUpdateForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const section = document.getElementById('reqSectionSelect').value;
+        const requestedValue = document.getElementById('reqNewValue').value.trim();
+        const reason = document.getElementById('reqReason').value.trim();
+        if (!requestedValue || !reason) return;
+
+        const req = {
+          id: 'REQ-' + Math.floor(2100 + Math.random() * 7800),
+          therapistId: loggedInId,
+          therapistName: profile.fullName || 'Therapist',
+          section,
+          requestedValue,
+          reason,
+          submittedAt: new Date().toISOString(),
+          status: 'Pending Admin Review'
+        };
+        const list = loadRequests();
+        list.unshift(req);
+        saveRequests(list);
+
+        if (typeof window.pushTherapistNotification === 'function') {
+          window.pushTherapistNotification(
+            profile.fullName || 'Therapist',
+            `Admin Profile Update Request (${req.id})`,
+            `Section: ${section}. Requested change sent for Admin approval.`
+          );
+        }
+
+        e.target.reset();
+        closeReq();
+        renderRequests();
+        showToast(`Request ${req.id} sent to Admin for review!`);
+      });
+
+      hydrateUI();
+    })();
+  </script>
+  <script src="../shared/therapist_theme.js"></script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Therapist Daily Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#410004",
+            "on-tertiary-fixed-variant": "#454748",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#1f5daf",
+            "on-surface": "#330043",
+            "on-error-container": "#93000a",
+            error: "#ba1a1a",
+            "secondary-fixed": "#ffdad7",
+            "on-tertiary-fixed": "#191c1d",
+            "tertiary-container": "#535657",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            "error-container": "#ffdad6",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-secondary": "#ffffff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            tertiary: "#3c3f40",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "secondary-container": "#ff716b",
+            "on-primary-container": "#b1cbff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container": "#ffe6ff",
+            "tertiary-fixed": "#e1e3e4",
+            "inverse-on-surface": "#ffebfe",
+            "surface-variant": "#fbd7ff",
+            outline: "#727783",
+            "inverse-surface": "#54006c",
+            "on-primary-fixed": "#001b3e",
+            "on-secondary-container": "#70040e",
+            "primary-fixed-dim": "#aac7ff",
+            "on-tertiary-container": "#cacbcc",
+            surface: "#fff7fb",
+            primary: "#003d7e",
+            "surface-dim": "#f8cbff",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed-dim": "#ffb3ae",
+            "tertiary-fixed-dim": "#c5c7c8"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            sans: ["Public Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    @media print {
+      header, nav, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .print-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+  <script src="../shared/therapist_scope.js"></script>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+
+  <!-- Top App Bar -->
+  <header class="bg-surface dark:bg-surface-container-low docked full-width top-0 z-40 sticky shadow-sm border-b border-outline-variant/20">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../therapist_dashboard_home/code.html" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+          <img id="thReportAvatar" alt="Therapist Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+        </a>
+        <a href="../therapist_dashboard_home/code.html" class="font-bold text-xl text-primary">Healing Mind</a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_dashboard_home/code.html">
+          <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+          Schedule
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_start_meeting/code.html">
+          <span class="material-symbols-outlined text-[20px]">video_call</span>
+          Start Meeting
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../therapist_clients/code.html">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../practice_analytics/code.html">
+          <span class="material-symbols-outlined text-[20px]">monitoring</span>
+          Analytics
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../daily_task_assignment_cbt_plan/code.html">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          Tasks
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>
+          Tools
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">description</span>
+          Daily Report
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_profile/code.html">
+          <span class="material-symbols-outlined text-[20px]">person</span>
+          Profile
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          Logout
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Dynamic Section Tabs (Scroll-Spy) -->
+  <div data-sticky-subbar="true" data-scroll-spy-bar="true" class="no-print bg-surface/90 border-b border-outline-variant/20">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <a href="#secShift" data-spy-target="secShift" class="th-spy-tab th-spy-active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px]">schedule</span>Shift Time
+      </a>
+      <a href="#secKPIs" data-spy-target="secKPIs" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px]">analytics</span>Case Counts
+      </a>
+      <a href="#secCases" data-spy-target="secCases" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px]">folder_shared</span>Cases &amp; History
+      </a>
+      <a href="#secSummary" data-spy-target="secSummary" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px]">summarize</span>Daily Summary
+      </a>
+      <a href="#secArchive" data-spy-target="secArchive" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px]">history</span>Saved Reports
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Page Heading & Date / Action Bar -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+            <span class="material-symbols-outlined text-[14px]">clinical_notes</span>
+            <span id="reportTherapistBadge">Therapist Daily Clinical Report</span>
+          </span>
+          <span id="reportStatusPill" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Draft</span>
+          <span id="reportLastSavedText" class="text-[11px] text-on-surface-variant"></span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-on-surface">Daily Report &amp; Case Log</h1>
+        <p class="text-sm text-on-surface-variant mt-0.5">Record check-in &amp; possible check-out time, new vs follow-up case counts, brief case histories, symptoms, chief problems, follow-up dates, and tasks scheduled for each case.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button id="prevDateBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant bg-white hover:bg-slate-50 flex items-center justify-center" aria-label="Previous day">
+          <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+        </button>
+        <input id="reportDateInput" type="date" class="h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary"/>
+        <button id="nextDateBtn" type="button" class="w-9 h-9 rounded-lg border border-outline-variant bg-white hover:bg-slate-50 flex items-center justify-center" aria-label="Next day">
+          <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+        </button>
+        <button id="todayDateBtn" type="button" class="h-9 px-3 rounded-lg border border-primary/40 text-primary hover:bg-primary/5 text-xs font-bold">Today</button>
+        <button id="printReportBtn" type="button" class="h-9 px-3 rounded-lg border border-outline-variant bg-white hover:bg-slate-50 text-xs font-bold inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">print</span>Print
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback Toast -->
+    <div id="reportToast" class="hidden no-print rounded-xl bg-green-50 border-2 border-green-500 px-4 py-3 flex items-center gap-2.5 text-sm text-green-900 font-medium shadow-sm">
+      <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      <span id="reportToastText">Daily report saved!</span>
+    </div>
+
+    <!-- Check-In Time, Possible Check-Out Time & Shift Overview -->
+    <section id="secShift" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-outline-variant/20">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">schedule</span>
+          <h2 class="font-bold text-base text-on-surface">Shift Timing: Check-In &amp; Possible Check-Out</h2>
+        </div>
+        <span id="shiftDurationBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-primary">Est. Duty Duration: --</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-3">
+          <label for="checkInInput" class="block text-xs font-bold text-on-surface-variant mb-1">Check-In Time</label>
+          <div class="flex gap-1.5">
+            <input id="checkInInput" type="time" value="09:00" class="flex-1 h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+            <button id="stampCheckInBtn" type="button" class="no-print h-10 px-2.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 text-xs font-bold whitespace-nowrap" title="Set check-in to current time">Now</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="checkOutInput" class="block text-xs font-bold text-on-surface-variant mb-1">Possible Check-Out Time</label>
+          <div class="flex gap-1.5">
+            <input id="checkOutInput" type="time" value="17:30" class="flex-1 h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+            <button id="autoCheckOutBtn" type="button" class="no-print h-10 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold whitespace-nowrap" title="Estimate possible check-out based on cases & last session">Auto</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="shiftModeSelect" class="block text-xs font-bold text-on-surface-variant mb-1">Work Mode / Attendance</label>
+          <select id="shiftModeSelect" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="In Clinic">On-Duty (In Clinic)</option>
+            <option value="Online / Telehealth">Online / Telehealth</option>
+            <option value="Hybrid">Hybrid (Clinic + Online)</option>
+            <option value="Half Day">Half Day</option>
+            <option value="Holiday / Leave">Holiday / Leave</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="therapistNoteShort" class="block text-xs font-bold text-on-surface-variant mb-1">Duty / Handover Remark</label>
+          <input id="therapistNoteShort" type="text" placeholder="e.g. Extended for urgent follow-up" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Case Count KPI Row -->
+    <section id="secKPIs" class="scroll-mt-32 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="print-card bg-white rounded-2xl border-2 border-primary/30 p-4 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-primary">Total Cases Taken</p>
+        <p id="kpiTotalCases" class="text-3xl font-bold text-primary mt-1">0</p>
+        <p class="text-[11px] text-on-surface-variant mt-0.5">Logged today</p>
+      </div>
+      <div class="print-card bg-blue-50 rounded-2xl border-2 border-blue-400 p-4 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-900">New Cases</p>
+        <p id="kpiNewCases" class="text-3xl font-bold text-blue-700 mt-1">0</p>
+        <p class="text-[11px] text-blue-800 mt-0.5">Initial consults</p>
+      </div>
+      <div class="print-card bg-green-50 rounded-2xl border-2 border-green-500 p-4 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-green-900">Follow-Up Cases</p>
+        <p id="kpiFollowUpCases" class="text-3xl font-bold text-green-700 mt-1">0</p>
+        <p class="text-[11px] text-green-800 mt-0.5">Revisit sessions</p>
+      </div>
+      <div class="print-card bg-purple-50 rounded-2xl border-2 border-purple-300 p-4 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-purple-900">Follow-Ups Scheduled</p>
+        <p id="kpiFollowUpsSet" class="text-3xl font-bold text-purple-700 mt-1">0</p>
+        <p class="text-[11px] text-purple-800 mt-0.5">With next date</p>
+      </div>
+      <div class="print-card bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 shadow-sm col-span-2 sm:col-span-1">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Tasks Scheduled</p>
+        <p id="kpiTotalTasks" class="text-3xl font-bold text-amber-700 mt-1">0</p>
+        <p class="text-[11px] text-amber-800 mt-0.5">Across all cases</p>
+      </div>
+    </section>
+
+    <!-- Autocomplete datalist for known patients -->
+    <datalist id="knownPatientsDatalist"></datalist>
+
+    <!-- Per-Case Brief Case History Section -->
+    <section id="secCases" class="scroll-mt-32 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">folder_shared</span>
+            Cases Taken &amp; Brief Case History
+          </h2>
+          <p class="text-xs text-on-surface-variant">Include Patient ID, Name, New/Follow-Up status, Symptoms, Chief Problem, Brief Case History, Follow-Up Date Schedule, and Tasks Scheduled To Do.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="syncScheduleBtn" type="button" class="h-9 px-3.5 rounded-lg border border-primary/40 bg-white hover:bg-primary/5 text-primary text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[16px]">sync</span>
+            Load Sessions from Schedule
+          </button>
+          <button id="addCaseBtn" type="button" class="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            Add Case
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Cards Container -->
+      <div id="casesContainer" class="space-y-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Daily Summary & Handover Notes -->
+    <section id="secSummary" class="scroll-mt-32 print-card bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant/20">
+        <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">summarize</span>
+          Overall Daily Summary &amp; Tomorrow's Plan
+        </h2>
+        <span id="summaryWordCount" class="text-xs font-semibold text-on-surface-variant">0 / 500 words</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="dailySummaryInput" class="block text-xs font-bold text-on-surface-variant mb-1">Daily Summary / Clinical Observations (max 500 words)</label>
+          <textarea id="dailySummaryInput" rows="6" placeholder="Summarize today's caseload, progress highlights, challenges, or key clinical observations..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+        </div>
+        <div>
+          <label for="tomorrowPlanInput" class="block text-xs font-bold text-on-surface-variant mb-1">Urgent Flags / Tomorrow's Follow-Up Priority</label>
+          <textarea id="tomorrowPlanInput" rows="4" placeholder="Note any high-risk follow-ups, pending assessments, missing case histories, or reminders for next shift..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-3 pt-3 border-t border-outline-variant/20 no-print">
+        <button id="saveDraftBtn" type="button" class="h-10 px-5 rounded-xl border-2 border-primary/40 text-primary hover:bg-primary/5 text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px]">save</span>
+          Save Draft
+        </button>
+        <button id="submitReportBtn" type="button" class="h-10 px-6 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[19px]">check_circle</span>
+          Submit Final Daily Report
+        </button>
+      </div>
+    </section>
+
+    <!-- Previous Daily Reports Archive -->
+    <section id="secArchive" class="scroll-mt-32 print-card no-print bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant/20">
+        <h2 class="font-bold text-base text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">history</span>
+          Saved &amp; Submitted Daily Reports History
+        </h2>
+        <span id="archiveCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 reports</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="text-[11px] uppercase tracking-wider text-on-surface-variant border-b border-outline-variant/30 bg-slate-50">
+            <tr>
+              <th class="py-2.5 px-3 font-bold">Date</th>
+              <th class="py-2.5 px-3 font-bold">Status</th>
+              <th class="py-2.5 px-3 font-bold">Check-In</th>
+              <th class="py-2.5 px-3 font-bold">Est. Check-Out</th>
+              <th class="py-2.5 px-3 font-bold text-center">Total</th>
+              <th class="py-2.5 px-3 font-bold text-center">New</th>
+              <th class="py-2.5 px-3 font-bold text-center">Follow-Up</th>
+              <th class="py-2.5 px-3 font-bold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="archiveTableBody" class="divide-y divide-outline-variant/15">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface border-t border-outline-variant/20 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_dashboard_home/code.html">
+      <span class="material-symbols-outlined text-xl">calendar_today</span>
+      <span class="text-[10px] mt-0.5">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_start_meeting/code.html">
+      <span class="material-symbols-outlined text-xl">video_call</span>
+      <span class="text-[10px] mt-0.5">Meet</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_clients/code.html">
+      <span class="material-symbols-outlined text-xl">groups</span>
+      <span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="../practice_analytics/code.html">
+      <span class="material-symbols-outlined text-2xl">monitoring</span>
+      <span class="text-[11px] mt-0.5">Analytics</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="../daily_task_assignment_cbt_plan/code.html">
+      <span class="material-symbols-outlined text-2xl">assignment</span>
+      <span class="text-[11px] mt-0.5">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-3 py-1.5 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">description</span>
+      <span class="text-[10px] mt-0.5">Report</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_profile/code.html">
+      <span class="material-symbols-outlined text-xl">person</span>
+      <span class="text-[10px] mt-0.5">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const REPORTS_DB_KEY = 'healingMindDailyReports_v1';
+      const SESSIONS_DB_KEY = 'healingMindSessionsDB_v1';
+      const TASKS_DB_KEY = 'healingMindDailyTasks_v2';
+
+      const QUICK_SYMPTOMS = [
+        'Anxiety', 'Low Mood', 'Insomnia', 'Stress', 'Panic Attacks',
+        'Fatigue', 'Irritability', 'Lack of Focus', 'Overthinking', 'Social Withdrawal'
+      ];
+
+      // STRICT PER-THERAPIST ISOLATION: Only own clients mapped to IDs
+      const DEFAULT_ROSTER_IDS = {};
+      if (window.HealingMindScope) {
+        window.HealingMindScope.getOwnClients().forEach(c => { DEFAULT_ROSTER_IDS[c.name] = c.id; });
+      }
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+      function addDaysISO(iso, delta) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + delta);
+        return toISO(dt);
+      }
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function formatTime12(hhmm) {
+        if (!hhmm || !hhmm.includes(':')) return '--';
+        const [hS, mS] = hhmm.split(':');
+        let h = parseInt(hS, 10);
+        const suf = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${mS || '00'} ${suf}`;
+      }
+      function to24Time(timeStr) {
+        if (!timeStr) return '09:00';
+        const m = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+        if (!m) return '09:00';
+        let h = parseInt(m[1], 10);
+        const min = m[2];
+        const mer = (m[3] || '').toUpperCase();
+        if (mer === 'PM' && h < 12) h += 12;
+        if (mer === 'AM' && h === 12) h = 0;
+        return `${pad(h)}:${min}`;
+      }
+      function countWords(text) {
+        const trimmed = (text || '').trim();
+        return trimmed ? trimmed.split(/\s+/).length : 0;
+      }
+
+      const todayISO = toISO(new Date());
+
+      // Therapist identity
+      const loggedInId = localStorage.getItem('loggedInUser');
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('healingMindUsers')) || {}; } catch (e) {}
+      const activeUser = loggedInId ? users[loggedInId] : null;
+      const therapistName = (activeUser && activeUser.name) ? activeUser.name : 'Mr. John';
+      document.getElementById('reportTherapistBadge').textContent = `Therapist Daily Report • ${therapistName}`;
+      if (activeUser && activeUser.profilePhoto && activeUser.profilePhotoStatus === 'approved') {
+        document.getElementById('thReportAvatar').src = activeUser.profilePhoto;
+      }
+
+      // Build patient directory for ID resolution + autocomplete
+      function buildPatientDirectory() {
+        const map = {}; // lowercase name -> { id, name }
+        Object.keys(users).forEach(uid => {
+          const u = users[uid];
+          if (!u || !u.name) return;
+          if ((u.role || 'client').toLowerCase() !== 'client') return;
+          const pid = u.clientId || ('PT-' + String(uid).slice(-4).padStart(4, '0'));
+          map[u.name.trim().toLowerCase()] = { id: pid, name: u.name.trim() };
+        });
+        Object.keys(DEFAULT_ROSTER_IDS).forEach(name => {
+          const k = name.toLowerCase();
+          if (!map[k]) map[k] = { id: DEFAULT_ROSTER_IDS[name], name };
+        });
+        return map;
+      }
+
+      const patientDir = buildPatientDirectory();
+      document.getElementById('knownPatientsDatalist').innerHTML = Object.values(patientDir)
+        .map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.id)}</option>`)
+        .join('');
+
+      function resolvePatientId(name, fallbackIdx) {
+        if (!name) return `PT-${1001 + (fallbackIdx || 0)}`;
+        const hit = patientDir[name.trim().toLowerCase()];
+        return hit ? hit.id : `PT-${1010 + (fallbackIdx || 0)}`;
+      }
+
+      function inferCaseType(sessionType) {
+        const s = (sessionType || '').toLowerCase();
+        if (s.includes('initial') || s.includes('new') || s.includes('intake') || s.includes('first')) {
+          return 'new';
+        }
+        return 'follow_up';
+      }
+
+      function pullClientTasksFromDB(clientName, dateISO) {
+        try {
+          const store = JSON.parse(localStorage.getItem(TASKS_DB_KEY));
+          if (!store || !Array.isArray(store.tasks)) return [];
+          const lower = (clientName || '').trim().toLowerCase();
+          return store.tasks
+            .filter(t => {
+              const target = (t.assignedFor || '').trim().toLowerCase();
+              if (!target || target.startsWith('all clients')) return !!t.isDefaultJpmr;
+              return lower && target === lower;
+            })
+            .map(t => ({
+              id: 'task-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              title: t.title,
+              dueDate: t.dueDate || t.dateISO || addDaysISO(dateISO || todayISO, 1),
+              dueTime: t.dueTime || '20:00',
+              done: !!((store.completions && store.completions[dateISO] || {})[t.id])
+            }));
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function loadReportsDB() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(REPORTS_DB_KEY));
+          if (parsed && typeof parsed === 'object') return parsed;
+        } catch (e) {}
+        return {};
+      }
+      function saveReportsDB(db) {
+        localStorage.setItem(REPORTS_DB_KEY, JSON.stringify(db));
+      }
+
+      function buildDefaultCasesFromSchedule(dateISO) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(SESSIONS_DB_KEY));
+          if (raw && Array.isArray(raw[dateISO])) {
+            const booked = raw[dateISO].filter(s => s.state === 'booked' || s.state === 'new_booking');
+            if (booked.length > 0) {
+              return booked.map((s, idx) => ({
+                caseId: 'case-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+                patientId: resolvePatientId(s.clientName, idx),
+                patientName: s.clientName || '',
+                sessionTime: to24Time(s.time),
+                sessionStatus: s.status === 'Completed' ? 'Completed' : (s.status === 'On Going' ? 'In Progress' : 'Pending'),
+                caseType: inferCaseType(s.sessionType),
+                diagnosis: '',
+                approach: s.sessionType && s.sessionType.toLowerCase().includes('cbt') ? 'CBT' : '',
+                symptoms: '',
+                chiefProblem: '',
+                briefHistory: '',
+                followUpDate: addDaysISO(dateISO, 7),
+                followUpTime: to24Time(s.time),
+                followUpNote: '',
+                tasks: pullClientTasksFromDB(s.clientName, dateISO)
+              }));
+            }
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function seedExampleReportIfNeeded(dateISO) {
+        const db = loadReportsDB();
+        if (Object.keys(db).length > 0) return db;
+        // Seed one realistic report for today only for the therapist who actually owns those clients
+        const fromSched = buildDefaultCasesFromSchedule(dateISO).filter(c => !window.HealingMindScope || window.HealingMindScope.isOwnClient(c.patientName));
+        const seedCases = fromSched.length > 0 ? fromSched : [
+          {
+            caseId: 'seed-case-1',
+            patientId: 'PT-1002',
+            patientName: 'Sarah J.',
+            sessionTime: '09:30',
+            sessionStatus: 'Completed',
+            caseType: 'follow_up',
+            diagnosis: 'Generalized Anxiety Disorder',
+            approach: 'CBT',
+            symptoms: 'Anxiety, Overthinking, Insomnia',
+            chiefProblem: 'Persistent worry about work deadlines disrupting sleep for the past 2 months.',
+            briefHistory: 'Third CBT follow-up. Reviewed thought diary and sleep hygiene adherence. Moderate improvement reported in morning restlessness.',
+            followUpDate: addDaysISO(dateISO, 7),
+            followUpTime: '10:00',
+            followUpNote: 'Review PHQ-9 / GAD-7 & thought record progress.',
+            tasks: [
+              { id: 'st-1', title: 'Daily JPMR (15 min morning audio)', dueDate: addDaysISO(dateISO, 1), dueTime: '08:00', done: false },
+              { id: 'st-2', title: 'Complete CBT Thought Record worksheet (3 entries)', dueDate: addDaysISO(dateISO, 5), dueTime: '20:00', done: false }
+            ]
+          },
+          {
+            caseId: 'seed-case-2',
+            patientId: 'PT-1004',
+            patientName: 'Michael R.',
+            sessionTime: '11:00',
+            sessionStatus: 'Completed',
+            caseType: 'new',
+            diagnosis: 'Adjustment Disorder (Provisional)',
+            approach: 'Supportive / Intake',
+            symptoms: 'Stress, Fatigue, Lack of Focus',
+            chiefProblem: 'Difficulty adjusting after recent job relocation; low energy and poor concentration.',
+            briefHistory: 'Initial intake completed including family & occupational history. No acute safety risk identified. Baseline screening assigned.',
+            followUpDate: addDaysISO(dateISO, 7),
+            followUpTime: '11:00',
+            followUpNote: 'Complete intake assessment review and set therapy goals.',
+            tasks: [
+              { id: 'st-3', title: '5-Minute Mindful Breathing audio daily', dueDate: addDaysISO(dateISO, 1), dueTime: '18:00', done: false },
+              { id: 'st-4', title: 'Evening Mood Journal upload (PDF/Image)', dueDate: addDaysISO(dateISO, 6), dueTime: '21:00', done: false }
+            ]
+          }
+        ].filter(c => !window.HealingMindScope || window.HealingMindScope.isOwnClient(c.patientName));
+
+        db[dateISO] = {
+          dateISO,
+          status: 'draft',
+          checkInTime: '09:00',
+          checkOutTime: '17:00',
+          shiftMode: 'In Clinic',
+          dutyRemark: '',
+          cases: seedCases,
+          dailySummary: 'Completed initial intake and follow-up review smoothly. Clients responded well to structured breathing and CBT homework.',
+          tomorrowPlan: 'Confirm Michael R. assessment upload and send follow-up reminders.',
+          updatedAt: new Date().toISOString()
+        };
+        saveReportsDB(db);
+        return db;
+      }
+
+      function createBlankCase(idx) {
+        return {
+          caseId: 'case-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          patientId: `PT-${1001 + idx}`,
+          patientName: '',
+          sessionTime: '10:00',
+          sessionStatus: 'Pending',
+          caseType: 'new',
+          diagnosis: '',
+          approach: '',
+          symptoms: '',
+          chiefProblem: '',
+          briefHistory: '',
+          followUpDate: '',
+          followUpTime: '10:00',
+          followUpNote: '',
+          tasks: []
+        };
+      }
+
+      function createEmptyReport(dateISO) {
+        return {
+          dateISO,
+          status: 'draft',
+          checkInTime: '09:00',
+          checkOutTime: '17:30',
+          shiftMode: 'In Clinic',
+          dutyRemark: '',
+          cases: [],
+          dailySummary: '',
+          tomorrowPlan: '',
+          updatedAt: null
+        };
+      }
+
+      // DOM Refs
+      const reportDateInput = document.getElementById('reportDateInput');
+      const reportStatusPill = document.getElementById('reportStatusPill');
+      const reportLastSavedText = document.getElementById('reportLastSavedText');
+      const checkInInput = document.getElementById('checkInInput');
+      const checkOutInput = document.getElementById('checkOutInput');
+      const shiftModeSelect = document.getElementById('shiftModeSelect');
+      const therapistNoteShort = document.getElementById('therapistNoteShort');
+      const shiftDurationBadge = document.getElementById('shiftDurationBadge');
+      const casesContainer = document.getElementById('casesContainer');
+      const dailySummaryInput = document.getElementById('dailySummaryInput');
+      const tomorrowPlanInput = document.getElementById('tomorrowPlanInput');
+      const summaryWordCount = document.getElementById('summaryWordCount');
+
+      let currentDateISO = todayISO;
+      let currentReport = null;
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('reportToast');
+        document.getElementById('reportToastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function updateDurationBadge() {
+        const inVal = checkInInput.value;
+        const outVal = checkOutInput.value;
+        if (!inVal || !outVal) {
+          shiftDurationBadge.textContent = 'Est. Duty Duration: --';
+          return;
+        }
+        const [ih, im] = inVal.split(':').map(Number);
+        const [oh, om] = outVal.split(':').map(Number);
+        const diff = (oh * 60 + om) - (ih * 60 + im);
+        if (diff <= 0) {
+          shiftDurationBadge.textContent = 'Check-out must be after check-in';
+          shiftDurationBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-red-50 border border-red-300 text-red-800';
+          return;
+        }
+        const hrs = Math.floor(diff / 60);
+        const mins = diff % 60;
+        shiftDurationBadge.textContent = `Est. Duty Duration: ${hrs} hr${hrs !== 1 ? 's' : ''}${mins ? ' ' + mins + ' min' : ''}`;
+        shiftDurationBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-primary';
+      }
+
+      function updateSummaryWords() {
+        const wc = countWords(dailySummaryInput.value);
+        summaryWordCount.textContent = `${wc} / 500 words`;
+        summaryWordCount.className = wc > 500 ? 'text-xs font-bold text-red-700' : 'text-xs font-semibold text-on-surface-variant';
+      }
+
+      function updateKPIs() {
+        const cases = currentReport.cases || [];
+        const total = cases.length;
+        const newCount = cases.filter(c => c.caseType === 'new').length;
+        const followUpCount = cases.filter(c => c.caseType !== 'new').length;
+        const followUpsSet = cases.filter(c => !!c.followUpDate).length;
+        const totalTasks = cases.reduce((acc, c) => acc + ((c.tasks || []).length), 0);
+
+        document.getElementById('kpiTotalCases').textContent = total;
+        document.getElementById('kpiNewCases').textContent = newCount;
+        document.getElementById('kpiFollowUpCases').textContent = followUpCount;
+        document.getElementById('kpiFollowUpsSet').textContent = followUpsSet;
+        document.getElementById('kpiTotalTasks').textContent = totalTasks;
+      }
+
+      function renderStatusHeader() {
+        if (currentReport.status === 'submitted') {
+          reportStatusPill.textContent = 'Submitted';
+          reportStatusPill.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-green-600 text-white';
+        } else {
+          reportStatusPill.textContent = 'Draft';
+          reportStatusPill.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+        }
+        reportLastSavedText.textContent = currentReport.updatedAt
+          ? `Last saved: ${new Date(currentReport.updatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`
+          : 'Not saved yet';
+      }
+
+      function renderCases() {
+        const cases = currentReport.cases || [];
+        if (cases.length === 0) {
+          casesContainer.innerHTML = `
+            <div class="bg-white rounded-2xl border-2 border-dashed border-outline-variant p-10 text-center space-y-2">
+              <span class="material-symbols-outlined text-4xl text-outline">folder_open</span>
+              <h3 class="font-bold text-base text-on-surface">No cases logged for ${escapeHtml(currentDateISO)}</h3>
+              <p class="text-xs text-on-surface-variant">Click <strong>"Load Sessions from Schedule"</strong> or <strong>"Add Case"</strong> to start logging today's brief case histories.</p>
+            </div>
+          `;
+          updateKPIs();
+          return;
+        }
+
+        casesContainer.innerHTML = cases.map((c, idx) => {
+          const isNew = c.caseType === 'new';
+          const borderCls = isNew ? 'border-blue-300 border-l-[6px] border-l-blue-600' : 'border-green-300 border-l-[6px] border-l-green-600';
+          const badgeCls = isNew ? 'bg-blue-600 text-white' : 'bg-green-600 text-white';
+          const taskList = Array.isArray(c.tasks) ? c.tasks : [];
+
+          return `
+            <article class="print-card bg-white rounded-2xl border shadow-sm overflow-hidden ${borderCls}" data-case-card="${escapeHtml(c.caseId)}">
+              <!-- Card Header -->
+              <div class="px-5 py-3.5 bg-slate-50 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                  <h3 class="font-bold text-sm sm:text-base text-on-surface">
+                    Case #${idx + 1}${c.patientName ? ' — ' + escapeHtml(c.patientName) : ''}
+                  </h3>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeCls}">${isNew ? 'New Case' : 'Follow-Up Case'}</span>
+                  ${c.patientId ? `<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700">${escapeHtml(c.patientId)}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                  <select data-case-id="${escapeHtml(c.caseId)}" data-field="caseType" class="h-8 pl-2 pr-7 rounded-lg border border-outline-variant bg-white text-xs font-bold text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="new" ${isNew ? 'selected' : ''}>New Case</option>
+                    <option value="follow_up" ${!isNew ? 'selected' : ''}>Follow-Up Case</option>
+                  </select>
+                  <select data-case-id="${escapeHtml(c.caseId)}" data-field="sessionStatus" class="h-8 pl-2 pr-7 rounded-lg border border-outline-variant bg-white text-xs font-semibold text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="Completed" ${c.sessionStatus === 'Completed' ? 'selected' : ''}>Completed</option>
+                    <option value="In Progress" ${c.sessionStatus === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                    <option value="Pending" ${c.sessionStatus === 'Pending' ? 'selected' : ''}>Pending</option>
+                    <option value="No-Show" ${c.sessionStatus === 'No-Show' ? 'selected' : ''}>No-Show</option>
+                  </select>
+                  <button type="button" data-remove-case="${escapeHtml(c.caseId)}" class="p-1.5 rounded-lg text-slate-500 hover:text-red-700 hover:bg-red-100 transition-colors" title="Remove case">
+                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <!-- Patient Identity & Session Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                  <div class="lg:col-span-2">
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1">Patient ID *</label>
+                    <input type="text" data-case-id="${escapeHtml(c.caseId)}" data-field="patientId" value="${escapeHtml(c.patientId)}" placeholder="PT-1001" class="w-full h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm font-mono font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary"/>
+                  </div>
+                  <div class="lg:col-span-4">
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1">Patient Name *</label>
+                    <input type="text" list="knownPatientsDatalist" data-case-id="${escapeHtml(c.caseId)}" data-field="patientName" value="${escapeHtml(c.patientName)}" placeholder="Select or enter patient name" class="w-full h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+                  </div>
+                  <div class="lg:col-span-2">
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1">Session Time</label>
+                    <input type="time" data-case-id="${escapeHtml(c.caseId)}" data-field="sessionTime" value="${escapeHtml(c.sessionTime || '10:00')}" class="w-full h-9 px-2.5 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+                  </div>
+                  <div class="lg:col-span-2">
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1">Impression / Diagnosis</label>
+                    <input type="text" data-case-id="${escapeHtml(c.caseId)}" data-field="diagnosis" value="${escapeHtml(c.diagnosis)}" placeholder="e.g. Anxiety, Depression" class="w-full h-9 px-3 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+                  </div>
+                  <div class="lg:col-span-2">
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1">Approach</label>
+                    <select data-case-id="${escapeHtml(c.caseId)}" data-field="approach" class="w-full h-9 px-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option value="">Select</option>
+                      ${['CBT', 'DBT', 'ACT', 'Humanistic', 'JPMR / Relaxation', 'Supportive / Intake', 'Other'].map(opt => `<option value="${opt}" ${c.approach === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Symptoms & Chief Problem -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-on-surface-variant">Symptoms Observed / Reported</label>
+                    <textarea rows="2" data-case-id="${escapeHtml(c.caseId)}" data-field="symptoms" placeholder="e.g. Anxiety, Insomnia, Low Mood, Fatigue..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y">${escapeHtml(c.symptoms)}</textarea>
+                    <div class="flex flex-wrap gap-1 no-print">
+                      ${QUICK_SYMPTOMS.map(sym => `<button type="button" data-add-symptom="${escapeHtml(sym)}" data-case-id="${escapeHtml(c.caseId)}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-slate-300 bg-slate-50 hover:bg-primary/10 hover:border-primary/40 hover:text-primary transition-colors">+ ${sym}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1.5">Chief Problem / Presenting Complaint</label>
+                    <textarea rows="3" data-case-id="${escapeHtml(c.caseId)}" data-field="chiefProblem" placeholder="Main concern stated by the patient in this session (onset, duration, severity)..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y">${escapeHtml(c.chiefProblem)}</textarea>
+                  </div>
+                </div>
+
+                <!-- Brief Case History -->
+                <div>
+                  <label class="block text-xs font-bold text-on-surface-variant mb-1">Brief Case History &amp; Session Notes</label>
+                  <textarea rows="3" data-case-id="${escapeHtml(c.caseId)}" data-field="briefHistory" placeholder="Relevant background, MSE notes, intervention given, client response, risk check, and progress..." class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-white text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-y">${escapeHtml(c.briefHistory)}</textarea>
+                </div>
+
+                <!-- Follow-Up Schedule + Tasks Scheduled To Do -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  <!-- Follow-Up Date Schedule -->
+                  <div class="lg:col-span-5 rounded-xl bg-purple-50/70 border border-purple-200 p-3.5 space-y-2.5">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-purple-900 flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px]">event_repeat</span>
+                      Follow-Up Date Schedule
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[11px] font-semibold text-purple-900 mb-0.5">Next Date</label>
+                        <input type="date" data-case-id="${escapeHtml(c.caseId)}" data-field="followUpDate" value="${escapeHtml(c.followUpDate || '')}" class="w-full h-9 px-2.5 rounded-lg border border-purple-200 bg-white text-xs font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-semibold text-purple-900 mb-0.5">Time</label>
+                        <input type="time" data-case-id="${escapeHtml(c.caseId)}" data-field="followUpTime" value="${escapeHtml(c.followUpTime || '10:00')}" class="w-full h-9 px-2.5 rounded-lg border border-purple-200 bg-white text-xs font-semibold focus:border-primary focus:ring-1 focus:ring-primary"/>
+                      </div>
+                    </div>
+                    <input type="text" data-case-id="${escapeHtml(c.caseId)}" data-field="followUpNote" value="${escapeHtml(c.followUpNote || '')}" placeholder="Follow-up goal (e.g. review thought record)" class="w-full h-9 px-2.5 rounded-lg border border-purple-200 bg-white text-xs focus:border-primary focus:ring-1 focus:ring-primary"/>
+                  </div>
+
+                  <!-- Tasks Scheduled To Do for This Case -->
+                  <div class="lg:col-span-7 rounded-xl bg-amber-50/60 border border-amber-200 p-3.5 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[16px]">checklist</span>
+                        Tasks Scheduled To Do (${taskList.length})
+                      </p>
+                      <div class="flex items-center gap-1.5 no-print">
+                        <button type="button" data-pull-tasks="${escapeHtml(c.caseId)}" class="h-7 px-2 rounded-md bg-white border border-amber-300 hover:bg-amber-100 text-amber-950 text-[11px] font-bold inline-flex items-center gap-1" title="Import tasks assigned to this patient in the Task Hub">
+                          <span class="material-symbols-outlined text-[14px]">download</span>Pull Assigned
+                        </button>
+                        <button type="button" data-add-task="${escapeHtml(c.caseId)}" class="h-7 px-2.5 rounded-md bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold inline-flex items-center gap-1">
+                          <span class="material-symbols-outlined text-[14px]">add</span>Add Task
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      ${taskList.length === 0 ? `<p class="text-xs text-amber-900/75 italic">No tasks scheduled for this case yet. Click "Add Task" or "Pull Assigned".</p>` : taskList.map(t => `
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white border border-amber-200 rounded-lg px-2.5 py-1.5">
+                          <input type="checkbox" data-case-id="${escapeHtml(c.caseId)}" data-task-id="${escapeHtml(t.id)}" data-task-field="done" ${t.done ? 'checked' : ''} class="w-4 h-4 rounded border-outline text-primary focus:ring-primary"/>
+                          <input type="text" data-case-id="${escapeHtml(c.caseId)}" data-task-id="${escapeHtml(t.id)}" data-task-field="title" value="${escapeHtml(t.title)}" placeholder="Task / homework description..." class="flex-1 min-w-[140px] h-7 px-2 rounded border border-transparent hover:border-slate-300 focus:border-primary focus:ring-0 text-xs ${t.done ? 'line-through text-gray-500' : 'text-on-surface font-medium'}"/>
+                          <input type="date" data-case-id="${escapeHtml(c.caseId)}" data-task-id="${escapeHtml(t.id)}" data-task-field="dueDate" value="${escapeHtml(t.dueDate || '')}" class="h-7 px-1.5 rounded border border-slate-200 text-[11px]"/>
+                          <input type="time" data-case-id="${escapeHtml(c.caseId)}" data-task-id="${escapeHtml(t.id)}" data-task-field="dueTime" value="${escapeHtml(t.dueTime || '')}" class="h-7 px-1.5 rounded border border-slate-200 text-[11px]"/>
+                          <button type="button" data-remove-task="${escapeHtml(t.id)}" data-case-id="${escapeHtml(c.caseId)}" class="no-print text-slate-400 hover:text-red-600 p-0.5" title="Remove task">
+                            <span class="material-symbols-outlined text-[16px]">close</span>
+                          </button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind case field events
+        casesContainer.querySelectorAll('[data-field]').forEach(el => {
+          const isText = el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type === 'text');
+          el.addEventListener(isText ? 'input' : 'change', () => {
+            const c = currentReport.cases.find(item => item.caseId === el.dataset.caseId);
+            if (!c) return;
+            const field = el.dataset.field;
+            c[field] = el.value;
+            if (field === 'patientName') {
+              const hit = patientDir[el.value.trim().toLowerCase()];
+              if (hit && (!c.patientId || /^PT-10\d\d$/.test(c.patientId))) {
+                c.patientId = hit.id;
+                const pidEl = casesContainer.querySelector(`[data-case-id="${c.caseId}"][data-field="patientId"]`);
+                if (pidEl) pidEl.value = hit.id;
+              }
+            }
+            if (field === 'caseType' || field === 'sessionStatus') {
+              renderCases();
+            } else if (field === 'followUpDate') {
+              updateKPIs();
+            }
+          });
+        });
+
+        // Quick symptom tags
+        casesContainer.querySelectorAll('[data-add-symptom]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = currentReport.cases.find(item => item.caseId === btn.dataset.caseId);
+            if (!c) return;
+            const sym = btn.dataset.addSymptom;
+            const existing = (c.symptoms || '').split(',').map(s => s.trim()).filter(Boolean);
+            if (!existing.some(s => s.toLowerCase() === sym.toLowerCase())) {
+              existing.push(sym);
+              c.symptoms = existing.join(', ');
+              const ta = casesContainer.querySelector(`textarea[data-case-id="${c.caseId}"][data-field="symptoms"]`);
+              if (ta) ta.value = c.symptoms;
+            }
+          });
+        });
+
+        // Remove case
+        casesContainer.querySelectorAll('[data-remove-case]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!window.confirm('Remove this case from the daily report?')) return;
+            currentReport.cases = currentReport.cases.filter(item => item.caseId !== btn.dataset.removeCase);
+            renderCases();
+          });
+        });
+
+        // Add task to case
+        casesContainer.querySelectorAll('[data-add-task]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = currentReport.cases.find(item => item.caseId === btn.dataset.addTask);
+            if (!c) return;
+            if (!Array.isArray(c.tasks)) c.tasks = [];
+            c.tasks.push({
+              id: 'task-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+              title: '',
+              dueDate: addDaysISO(currentDateISO, 1),
+              dueTime: '20:00',
+              done: false
+            });
+            renderCases();
+          });
+        });
+
+        // Pull assigned tasks from healingMindDailyTasks_v2
+        casesContainer.querySelectorAll('[data-pull-tasks]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = currentReport.cases.find(item => item.caseId === btn.dataset.pullTasks);
+            if (!c) return;
+            const pulled = pullClientTasksFromDB(c.patientName, currentDateISO);
+            if (pulled.length === 0) {
+              showToast(`No matching tasks found in Task Hub for ${c.patientName || 'this patient'}.`);
+              return;
+            }
+            if (!Array.isArray(c.tasks)) c.tasks = [];
+            const existingTitles = new Set(c.tasks.map(t => (t.title || '').trim().toLowerCase()));
+            let added = 0;
+            pulled.forEach(t => {
+              if (!existingTitles.has(t.title.trim().toLowerCase())) {
+                c.tasks.push(t);
+                added++;
+              }
+            });
+            renderCases();
+            showToast(added > 0 ? `Pulled ${added} assigned task(s) for ${c.patientName || 'case'}.` : 'All assigned tasks are already listed.');
+          });
+        });
+
+        // Bind task fields inside case
+        casesContainer.querySelectorAll('[data-task-field]').forEach(el => {
+          const isText = el.type === 'text';
+          el.addEventListener(isText ? 'input' : 'change', () => {
+            const c = currentReport.cases.find(item => item.caseId === el.dataset.caseId);
+            if (!c || !Array.isArray(c.tasks)) return;
+            const t = c.tasks.find(item => item.id === el.dataset.taskId);
+            if (!t) return;
+            const f = el.dataset.taskField;
+            t[f] = el.type === 'checkbox' ? el.checked : el.value;
+            if (f === 'done') renderCases();
+          });
+        });
+
+        // Remove task from case
+        casesContainer.querySelectorAll('[data-remove-task]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = currentReport.cases.find(item => item.caseId === btn.dataset.caseId);
+            if (!c || !Array.isArray(c.tasks)) return;
+            c.tasks = c.tasks.filter(t => t.id !== btn.dataset.removeTask);
+            renderCases();
+          });
+        });
+
+        updateKPIs();
+      }
+
+      function renderArchive() {
+        const db = loadReportsDB();
+        const keys = Object.keys(db).sort().reverse();
+        document.getElementById('archiveCountBadge').textContent = `${keys.length} report${keys.length !== 1 ? 's' : ''}`;
+        const tbody = document.getElementById('archiveTableBody');
+        if (keys.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-6 text-center text-on-surface-variant">No saved daily reports yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = keys.map(dateKey => {
+          const r = db[dateKey];
+          const cases = Array.isArray(r.cases) ? r.cases : [];
+          const newCount = cases.filter(c => c.caseType === 'new').length;
+          const fuCount = cases.length - newCount;
+          const isCurrent = dateKey === currentDateISO;
+          return `
+            <tr class="${isCurrent ? 'bg-primary/5 font-semibold' : 'hover:bg-slate-50'}">
+              <td class="py-2.5 px-3 font-mono font-bold text-primary">${escapeHtml(dateKey)}</td>
+              <td class="py-2.5 px-3">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${r.status === 'submitted' ? 'bg-green-600 text-white' : 'bg-amber-100 text-amber-900'}">${r.status === 'submitted' ? 'Submitted' : 'Draft'}</span>
+              </td>
+              <td class="py-2.5 px-3">${formatTime12(r.checkInTime)}</td>
+              <td class="py-2.5 px-3">${formatTime12(r.checkOutTime)}</td>
+              <td class="py-2.5 px-3 text-center font-bold">${cases.length}</td>
+              <td class="py-2.5 px-3 text-center text-blue-700 font-bold">${newCount}</td>
+              <td class="py-2.5 px-3 text-center text-green-700 font-bold">${fuCount}</td>
+              <td class="py-2.5 px-3 text-right">
+                <button type="button" data-open-report="${escapeHtml(dateKey)}" class="text-xs font-bold text-primary hover:underline">${isCurrent ? 'Viewing' : 'View / Edit'}</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-open-report]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            loadDateReport(btn.dataset.openReport);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      function syncFormFromCurrentReport() {
+        reportDateInput.value = currentDateISO;
+        checkInInput.value = currentReport.checkInTime || '09:00';
+        checkOutInput.value = currentReport.checkOutTime || '17:30';
+        shiftModeSelect.value = currentReport.shiftMode || 'In Clinic';
+        therapistNoteShort.value = currentReport.dutyRemark || '';
+        dailySummaryInput.value = currentReport.dailySummary || '';
+        tomorrowPlanInput.value = currentReport.tomorrowPlan || '';
+        updateDurationBadge();
+        updateSummaryWords();
+        renderStatusHeader();
+        renderCases();
+        renderArchive();
+      }
+
+      function loadDateReport(dateISO) {
+        currentDateISO = dateISO;
+        const db = loadReportsDB();
+        if (db[dateISO]) {
+          currentReport = JSON.parse(JSON.stringify(db[dateISO]));
+        } else {
+          currentReport = createEmptyReport(dateISO);
+          currentReport.cases = buildDefaultCasesFromSchedule(dateISO);
+        }
+        syncFormFromCurrentReport();
+      }
+
+      function persistReport(statusOverride) {
+        currentReport.dateISO = currentDateISO;
+        currentReport.checkInTime = checkInInput.value;
+        currentReport.checkOutTime = checkOutInput.value;
+        currentReport.shiftMode = shiftModeSelect.value;
+        currentReport.dutyRemark = therapistNoteShort.value.trim();
+        currentReport.dailySummary = dailySummaryInput.value.trim();
+        currentReport.tomorrowPlan = tomorrowPlanInput.value.trim();
+        if (statusOverride) currentReport.status = statusOverride;
+        currentReport.updatedAt = new Date().toISOString();
+
+        const db = loadReportsDB();
+        db[currentDateISO] = JSON.parse(JSON.stringify(currentReport));
+        saveReportsDB(db);
+        renderStatusHeader();
+        renderArchive();
+      }
+
+      // Event bindings
+      checkInInput.addEventListener('change', updateDurationBadge);
+      checkOutInput.addEventListener('change', updateDurationBadge);
+      dailySummaryInput.addEventListener('input', updateSummaryWords);
+
+      document.getElementById('stampCheckInBtn').addEventListener('click', () => {
+        const now = new Date();
+        checkInInput.value = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        updateDurationBadge();
+        showToast(`Check-in time stamped at ${formatTime12(checkInInput.value)}.`);
+      });
+
+      document.getElementById('autoCheckOutBtn').addEventListener('click', () => {
+        const inVal = checkInInput.value || '09:00';
+        const [ih, im] = inVal.split(':').map(Number);
+        let maxEndMin = ih * 60 + im + 60 * Math.max(1, currentReport.cases.length) + 45;
+        currentReport.cases.forEach(c => {
+          if (c.sessionTime && c.sessionTime.includes(':')) {
+            const [sh, sm] = c.sessionTime.split(':').map(Number);
+            maxEndMin = Math.max(maxEndMin, sh * 60 + sm + 90); // 60m session + 30m notes
+          }
+        });
+        maxEndMin = Math.min(23 * 60 + 45, maxEndMin);
+        checkOutInput.value = `${pad(Math.floor(maxEndMin / 60))}:${pad(maxEndMin % 60)}`;
+        updateDurationBadge();
+        showToast(`Possible check-out estimated at ${formatTime12(checkOutInput.value)}.`);
+      });
+
+      document.getElementById('prevDateBtn').addEventListener('click', () => loadDateReport(addDaysISO(currentDateISO, -1)));
+      document.getElementById('nextDateBtn').addEventListener('click', () => loadDateReport(addDaysISO(currentDateISO, 1)));
+      document.getElementById('todayDateBtn').addEventListener('click', () => loadDateReport(todayISO));
+      reportDateInput.addEventListener('change', () => {
+        if (reportDateInput.value) loadDateReport(reportDateInput.value);
+      });
+
+      document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('addCaseBtn').addEventListener('click', () => {
+        currentReport.cases.push(createBlankCase(currentReport.cases.length));
+        renderCases();
+        const cards = casesContainer.querySelectorAll('[data-case-card]');
+        if (cards.length > 0) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      document.getElementById('syncScheduleBtn').addEventListener('click', () => {
+        const fromSched = buildDefaultCasesFromSchedule(currentDateISO);
+        if (fromSched.length === 0) {
+          showToast(`No booked sessions found in the schedule database for ${currentDateISO}.`);
+          return;
+        }
+        const existingKeys = new Set(currentReport.cases.map(c => `${(c.patientName || '').trim().toLowerCase()}__${c.sessionTime}`));
+        let added = 0;
+        fromSched.forEach(sc => {
+          const k = `${(sc.patientName || '').trim().toLowerCase()}__${sc.sessionTime}`;
+          if (!existingKeys.has(k)) {
+            currentReport.cases.push(sc);
+            added++;
+          }
+        });
+        renderCases();
+        showToast(added > 0 ? `Loaded ${added} booked session(s) from schedule.` : 'All scheduled sessions are already loaded.');
+      });
+
+      document.getElementById('saveDraftBtn').addEventListener('click', () => {
+        persistReport('draft');
+        showToast(`Daily report draft saved for ${currentDateISO}.`);
+      });
+
+      document.getElementById('submitReportBtn').addEventListener('click', () => {
+        if (!checkInInput.value) {
+          alert('Please enter your Check-In Time before submitting.');
+          return;
+        }
+        if (!checkOutInput.value) {
+          alert('Please enter your Possible Check-Out Time before submitting.');
+          return;
+        }
+        const missingName = currentReport.cases.findIndex(c => !c.patientName || !c.patientName.trim());
+        if (missingName !== -1) {
+          alert(`Please enter the Patient Name for Case #${missingName + 1}.`);
+          return;
+        }
+        if (countWords(dailySummaryInput.value) > 500) {
+          alert('Daily Summary exceeds the 500-word limit. Please shorten it before submitting.');
+          dailySummaryInput.focus();
+          return;
+        }
+        persistReport('submitted');
+        if (typeof window.pushTherapistNotification === 'function') {
+          const newCount = currentReport.cases.filter(c => c.caseType === 'new').length;
+          const fuCount = currentReport.cases.length - newCount;
+          window.pushTherapistNotification(
+            therapistName,
+            `Daily Report Submitted (${currentDateISO})`,
+            `Check-in ${formatTime12(currentReport.checkInTime)}, Est. Check-out ${formatTime12(currentReport.checkOutTime)} • ${currentReport.cases.length} case(s) (${newCount} New, ${fuCount} Follow-up).`
+          );
+        }
+        showToast(`Final Daily Report submitted for ${currentDateISO}!`);
+      });
+
+      // Initialize
+      seedExampleReportIfNeeded(todayISO);
+      loadDateReport(todayISO);
+    })();
+  </script>
+  <script src="../shared/therapist_theme.js"></script>
+  <script src="../shared/therapist_nav.js"></script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

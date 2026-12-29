@@ -1,0 +1,337 @@
+erDiagram
+    USERS {
+        TEXT id PK
+        TEXT name
+        TEXT email UK
+        TEXT phone
+        TEXT role
+        TEXT password_hash
+        TEXT dob
+        TEXT gender
+        TEXT status
+        TEXT registration_date
+    }
+
+    CLIENT_PROFILES {
+        TEXT user_id PK,FK
+        TEXT client_code UK
+        TEXT assigned_therapist_id FK
+        TEXT alt_phone
+        TEXT city
+        TEXT district
+        TEXT state
+        TEXT country
+        TEXT nearest_police_station
+        TEXT police_gps
+        TEXT profile_photo_status
+        INTEGER total_sessions
+        TEXT retention_until
+    }
+
+    EMERGENCY_CONTACTS {
+        INTEGER id PK
+        TEXT client_user_id FK
+        TEXT contact_name
+        TEXT relation
+        TEXT phone
+        INTEGER priority
+    }
+
+    THERAPIST_PROFILES {
+        TEXT user_id PK,FK
+        TEXT rci_number
+        TEXT education
+        TEXT experience
+        TEXT therapy_skills_json
+        TEXT bio_250w
+        INTEGER is_locked
+    }
+
+    THERAPIST_SETTINGS {
+        TEXT therapist_id PK,FK
+        TEXT theme_preset
+        TEXT primary_hex
+        TEXT clinic_start_time
+        TEXT clinic_end_time
+        INTEGER slots_per_day
+        INTEGER annual_leave_quota
+    }
+
+    THERAPIST_LEAVES {
+        TEXT id PK
+        TEXT therapist_id FK
+        TEXT leave_date
+        TEXT end_date
+        TEXT leave_type
+        TEXT status
+        TEXT reviewed_by FK
+    }
+
+    PROFILE_CHANGE_REQUESTS {
+        TEXT id PK
+        TEXT therapist_id FK
+        TEXT requested_fields
+        TEXT status
+        TEXT reviewed_by FK
+    }
+
+    ADMIN_MESSAGES {
+        TEXT id PK
+        TEXT sender_id FK
+        TEXT sender_name
+        TEXT category
+        TEXT priority
+        TEXT subject
+        TEXT status
+    }
+
+    SESSION_SLOTS {
+        INTEGER id PK
+        TEXT therapist_id FK
+        TEXT slot_date
+        TEXT slot_time
+        TEXT client_id FK
+        TEXT slot_state
+        TEXT status_label
+    }
+
+    APPOINTMENTS {
+        TEXT id PK
+        TEXT client_id FK
+        TEXT therapist_id FK
+        TEXT session_date
+        TEXT session_time
+        REAL price
+        TEXT payment_status
+        TEXT status
+    }
+
+    AVAILABILITY_STATUS {
+        TEXT user_id PK,FK
+        TEXT role
+        TEXT status
+        TEXT active_room_id
+    }
+
+    VIDEO_ROOMS {
+        TEXT room_id PK
+        TEXT passcode
+        TEXT therapist_id FK
+        TEXT client_id FK
+        TEXT session_date
+        TEXT session_time
+        TEXT status
+        INTEGER dedicated_app_only
+        INTEGER consent_confirmed
+    }
+
+    SESSION_RECORDINGS {
+        TEXT id PK
+        TEXT room_id FK
+        TEXT client_code
+        TEXT file_id FK
+        TEXT session_date
+        INTEGER consent_visible_rec
+        TEXT retention_until
+    }
+
+    FILES_VAULT {
+        TEXT id PK
+        TEXT file_name
+        TEXT mime_type
+        INTEGER size_bytes
+        TEXT category
+        TEXT client_name
+        TEXT disk_path
+    }
+
+    DAILY_TASKS {
+        TEXT id PK
+        TEXT client_id FK
+        TEXT therapist_id FK
+        TEXT title
+        TEXT completion_type
+        TEXT due_date
+        TEXT due_time
+        TEXT tool_id
+        TEXT reference_file_id FK
+        TEXT audio_note_file_id FK
+        TEXT submission_file_id FK
+        INTEGER is_default_jpmr
+        TEXT status
+    }
+
+    THERAPIST_SELF_TODOS {
+        TEXT id PK
+        TEXT therapist_id FK
+        TEXT title
+        TEXT frequency
+        TEXT priority
+        INTEGER done
+    }
+
+    DAILY_REPORTS {
+        TEXT id PK
+        TEXT therapist_id FK
+        TEXT report_date
+        TEXT check_in_time
+        TEXT check_out_time
+        INTEGER new_cases
+        INTEGER follow_up_cases
+        TEXT summary_text
+    }
+
+    CLINICAL_RECORDS {
+        TEXT id PK
+        TEXT client_code
+        TEXT client_user_id FK
+        TEXT therapist_id FK
+        TEXT diagnosis
+        TEXT mse_json
+        TEXT retention_until
+    }
+
+    PSYCHOMETRIC_TOOLS {
+        TEXT id PK
+        TEXT name
+        TEXT short_name
+        TEXT category
+        TEXT items_label
+        TEXT page_href
+        INTEGER is_interactive
+        TEXT global_mode
+    }
+
+    PSYCHOMETRIC_PERMISSIONS {
+        TEXT therapist_id PK,FK
+        TEXT tool_id PK,FK
+        INTEGER enabled
+        TEXT duration_type
+        INTEGER months
+        INTEGER uses_allowed
+        INTEGER uses_used
+        TEXT expires_at
+    }
+
+    PSYCHOMETRIC_REQUESTS {
+        TEXT id PK
+        TEXT therapist_id FK
+        TEXT tool_id FK
+        TEXT duration_type
+        INTEGER months
+        TEXT status
+    }
+
+    PSYCHOMETRIC_ASSIGNMENTS {
+        TEXT id PK
+        TEXT tool_id FK
+        TEXT client_id FK
+        TEXT therapist_id FK
+        TEXT due_date
+        TEXT due_time
+        TEXT time_to_complete
+        TEXT status
+    }
+
+    PSYCHOMETRIC_RESULTS {
+        TEXT id PK
+        TEXT assignment_id FK
+        TEXT tool_id FK
+        TEXT client_name
+        TEXT score_summary
+        TEXT scores_json
+        TEXT submitted_at
+    }
+
+    SESSION_RATINGS {
+        TEXT id PK
+        TEXT client_name
+        TEXT therapist_name
+        INTEGER overall_score
+        REAL average_score
+        INTEGER recommend
+    }
+
+    SLEEP_LOGS {
+        TEXT id PK
+        TEXT client_id FK
+        TEXT log_date
+        TEXT bed_time
+        TEXT awake_time
+        INTEGER duration_minutes
+    }
+
+    REMINDERS {
+        TEXT id PK
+        TEXT owner_id
+        TEXT title
+        TEXT remind_time
+        TEXT repeat_rule
+        INTEGER snooze_minutes
+    }
+
+    NOTIFICATIONS {
+        TEXT id PK
+        TEXT recipient_id
+        TEXT recipient_role
+        TEXT title
+        TEXT channel
+        INTEGER is_read
+    }
+
+    NOTIFICATION_PREFERENCES {
+        TEXT user_id PK
+        TEXT role
+        INTEGER in_app
+        INTEGER whatsapp
+        INTEGER email
+    }
+
+    KV_SYNC_STORE {
+        TEXT sync_key PK
+        TEXT value_json
+        TEXT updated_at
+    }
+
+    AUDIT_LOG {
+        INTEGER id PK
+        TEXT actor
+        TEXT action
+        TEXT entity
+        TEXT entity_id
+        TEXT created_at
+    }
+
+    USERS ||--o| CLIENT_PROFILES : "has client profile"
+    USERS ||--o{ CLIENT_PROFILES : "assigned therapist"
+    USERS ||--o{ EMERGENCY_CONTACTS : "lists contacts"
+    USERS ||--o| THERAPIST_PROFILES : "has therapist profile"
+    USERS ||--o| THERAPIST_SETTINGS : "configures settings"
+    USERS ||--o{ THERAPIST_LEAVES : "requests leave"
+    USERS ||--o{ THERAPIST_LEAVES : "reviews leave"
+    USERS ||--o{ PROFILE_CHANGE_REQUESTS : "requests unlock"
+    USERS ||--o{ PROFILE_CHANGE_REQUESTS : "reviews unlock"
+    USERS ||--o{ ADMIN_MESSAGES : "sends inbox msg"
+
+    USERS ||--o{ SESSION_SLOTS : "owns slot"
+    USERS ||--o{ APPOINTMENTS : "books / conducts"
+    USERS ||--o| AVAILABILITY_STATUS : "tracks live status"
+    USERS ||--o{ VIDEO_ROOMS : "hosts / joins"
+    VIDEO_ROOMS ||--o{ SESSION_RECORDINGS : "produces recording"
+    FILES_VAULT ||--o{ SESSION_RECORDINGS : "stores video"
+
+    USERS ||--o{ DAILY_TASKS : "assigned / assigns"
+    FILES_VAULT ||--o{ DAILY_TASKS : "attachments"
+    USERS ||--o{ THERAPIST_SELF_TODOS : "tracks self todos"
+    USERS ||--o{ DAILY_REPORTS : "submits report"
+    USERS ||--o{ CLINICAL_RECORDS : "owns / documents"
+
+    USERS ||--o{ PSYCHOMETRIC_PERMISSIONS : "granted access"
+    PSYCHOMETRIC_TOOLS ||--o{ PSYCHOMETRIC_PERMISSIONS : "governed tool"
+    USERS ||--o{ PSYCHOMETRIC_REQUESTS : "requests tool"
+    PSYCHOMETRIC_TOOLS ||--o{ PSYCHOMETRIC_REQUESTS : "requested tool"
+    PSYCHOMETRIC_TOOLS ||--o{ PSYCHOMETRIC_ASSIGNMENTS : "assigned tool"
+    USERS ||--o{ PSYCHOMETRIC_ASSIGNMENTS : "therapist / client"
+    PSYCHOMETRIC_ASSIGNMENTS ||--o{ PSYCHOMETRIC_RESULTS : "yields result"
+    PSYCHOMETRIC_TOOLS ||--o{ PSYCHOMETRIC_RESULTS : "result for tool"
+    USERS ||--o{ SLEEP_LOGS : "logs sleep"

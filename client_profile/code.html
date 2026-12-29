@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - My Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#410004",
+            "on-tertiary-fixed-variant": "#454748",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#1f5daf",
+            "on-surface": "#330043",
+            "on-error-container": "#93000a",
+            error: "#ba1a1a",
+            "secondary-fixed": "#ffdad7",
+            "on-tertiary-fixed": "#191c1d",
+            "tertiary-container": "#535657",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            "error-container": "#ffdad6",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-secondary": "#ffffff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            tertiary: "#3c3f40",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "secondary-container": "#ff716b",
+            "on-primary-container": "#b1cbff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container": "#ffe6ff",
+            "tertiary-fixed": "#e1e3e4",
+            "inverse-on-surface": "#ffebfe",
+            "surface-variant": "#fbd7ff",
+            outline: "#727783",
+            "inverse-surface": "#54006c",
+            "on-primary-fixed": "#001b3e",
+            "on-secondary-container": "#70040e",
+            "primary-fixed-dim": "#aac7ff",
+            "on-tertiary-container": "#cacbcc",
+            surface: "#fff7fb",
+            primary: "#003d7e",
+            "surface-dim": "#f8cbff",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed-dim": "#ffb3ae",
+            "tertiary-fixed-dim": "#c5c7c8"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            xl: "48px",
+            base: "8px",
+            gutter: "24px",
+            sm: "8px",
+            "margin-desktop": "40px",
+            xs: "4px",
+            lg: "24px",
+            "margin-mobile": "16px",
+            md: "16px"
+          },
+          fontFamily: {
+            "label-sm": ["Public Sans"],
+            "headline-lg": ["Public Sans"],
+            "display-lg": ["Public Sans"],
+            "headline-md": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "headline-lg-mobile": ["Public Sans"],
+            "body-sm": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "body-lg": ["Public Sans"],
+            headline: ["Public Sans"],
+            display: ["Public Sans"],
+            body: ["Public Sans"],
+            label: ["Public Sans"]
+          },
+          fontSize: {
+            "label-sm": ["12px", { lineHeight: "14px", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "label-md": ["14px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    .locked-field {
+      background-color: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+    }
+    .editable-view {
+      background-color: #f8fafc;
+      border-color: #e2e8f0;
+      color: #1e293b;
+    }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-12">
+
+  <!-- Desktop Top App Bar -->
+  <header class="bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 justify-between items-center w-full px-4 h-16 sticky hidden md:flex">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 cursor-pointer border border-outline-variant/30" onclick="window.location.href='../client_dashboard/code.html'">
+        <img id="desktopProfileImage" alt="Client Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+      </div>
+      <a href="../client_dashboard/code.html" class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Healing Mind</a>
+    </div>
+    <nav class="hidden md:flex gap-6 items-center">
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_dashboard/code.html">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_schedule/code.html">
+        <span class="material-symbols-outlined">calendar_today</span>
+        Schedule
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+        <span class="material-symbols-outlined">groups</span>
+        Therapists
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../daily_tasks_progress/code.html">
+        <span class="material-symbols-outlined">assignment_turned_in</span>
+        Tasks
+      </a>
+      <a class="text-primary font-label-md text-label-md flex flex-col items-center gap-1 border-b-2 border-primary pb-1 px-2" href="code.html" aria-current="page">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+        Profile
+      </a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <div class="relative group">
+        <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="absolute right-0 top-full mt-1 w-48 bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-lg hidden group-hover:block z-50 overflow-hidden">
+          <div class="py-2 flex flex-col">
+            <a href="code.html" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">person</span>My Profile</a>
+            <a href="../health_track/code.html" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">bedtime</span>Sleep Track</a>
+            <div class="h-[1px] bg-outline-variant/30 my-1"></div>
+            <a href="../index.html" class="px-4 py-2 font-body-sm text-error hover:bg-error/10 flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">logout</span>Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Top App Bar -->
+  <header class="md:hidden bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 flex justify-between items-center w-full px-4 h-16 sticky">
+    <div class="flex items-center gap-3">
+      <a href="../client_dashboard/code.html" class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full flex items-center justify-center" aria-label="Back to Dashboard">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 class="font-headline-md text-headline-lg-mobile font-bold text-primary">My Profile</h1>
+    </div>
+    <a href="../index.html" class="p-2 text-error hover:bg-error/10 rounded-full" aria-label="Logout">
+      <span class="material-symbols-outlined text-[22px]">logout</span>
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl mx-auto w-full px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Profile Hero Card -->
+    <section class="rounded-2xl bg-gradient-to-r from-primary to-primary-container text-white p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="flex items-center gap-4">
+        <div class="relative flex-shrink-0">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-white/60 bg-white/15">
+            <img id="heroAvatar" alt="Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+          </div>
+          <span id="heroPhotoDot" class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center" title="Photo verification status">
+            <span id="heroPhotoDotIcon" class="material-symbols-outlined text-[12px] text-slate-700">person</span>
+          </span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="heroName" class="font-headline-md text-2xl font-bold leading-tight">Client Profile</h2>
+            <span id="heroRoleBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">Client</span>
+          </div>
+          <p id="heroSub" class="text-sm text-white/85 mt-1">Client ID: — &bull; Registered Phone: —</p>
+          <p id="heroJoined" class="text-xs text-white/75 mt-0.5">Member since —</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="editProfileBtn" type="button" class="h-10 px-4 rounded-lg bg-white text-primary hover:bg-blue-50 font-label-md text-sm flex items-center gap-1.5 shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]">edit</span>
+          Edit Personal Details
+        </button>
+      </div>
+    </section>
+
+    <!-- Save Status Toast -->
+    <div id="saveAlert" class="hidden rounded-xl bg-green-50 border-2 border-green-500 px-4 py-3 flex items-center gap-2.5 text-sm text-green-900 font-medium shadow-sm">
+      <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      <span id="saveAlertText">Your personal details have been updated successfully.</span>
+    </div>
+
+    <!-- Section 0: Profile Photo Upload & Automatic Face Visibility Verification -->
+    <section class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 bg-blue-50/50 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">face_retouching_natural</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-lg font-bold text-on-surface">Profile Photo &amp; Face Visibility Check</h3>
+            <p class="text-xs text-on-surface-variant">Front-view, clear face photo required — no mask, sunglasses, scarf, or covering.</p>
+          </div>
+        </div>
+        <span id="photoStatusBadge" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">
+          Default Avatar
+        </span>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="flex flex-col md:flex-row gap-5 items-start md:items-center">
+          <!-- Preview -->
+          <div class="w-24 h-24 rounded-xl overflow-hidden border-2 border-outline-variant/50 bg-slate-100 flex-shrink-0">
+            <img id="photoPreviewImg" alt="Current Profile Photo" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+          </div>
+
+          <!-- Rules & Actions -->
+          <div class="flex-1 space-y-3 min-w-0">
+            <div class="flex flex-wrap gap-2 text-xs text-on-surface-variant">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200"><span class="material-symbols-outlined text-[14px]">check</span>Front-facing view</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200"><span class="material-symbols-outlined text-[14px]">check</span>No mask / face covering</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200"><span class="material-symbols-outlined text-[14px]">check</span>Clear lighting &amp; focus</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200"><span class="material-symbols-outlined text-[14px]">check</span>Single face visible</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label class="h-10 px-4 rounded-lg bg-primary hover:bg-primary-container text-white font-label-md text-sm flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors">
+                <span class="material-symbols-outlined text-[18px]">upload</span>
+                Upload Photo
+                <input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"/>
+              </label>
+              <button id="openCameraBtn" type="button" class="h-10 px-4 rounded-lg border border-primary text-primary hover:bg-primary-fixed/40 font-label-md text-sm flex items-center gap-1.5 transition-colors bg-white">
+                <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                Use Camera
+              </button>
+              <button id="removePhotoBtn" type="button" class="hidden h-10 px-3 rounded-lg border border-red-300 text-red-700 hover:bg-red-50 font-label-sm text-xs flex items-center gap-1 transition-colors bg-white">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+                Remove
+              </button>
+            </div>
+            <p class="text-[11px] text-on-surface-variant">
+              If your face is not clearly visible (blurry, dark, masked, or covered), the image is <strong>automatically removed from your dashboard</strong> and <strong>saved in the database archive</strong> for further reference.
+            </p>
+          </div>
+        </div>
+
+        <!-- Automatic Verification Result Panel -->
+        <div id="photoCheckResult" class="hidden rounded-xl p-4 border-2 space-y-2.5">
+          <div class="flex items-start gap-2.5">
+            <span id="photoCheckIcon" class="material-symbols-outlined text-2xl flex-shrink-0">verified</span>
+            <div class="min-w-0 flex-1">
+              <h4 id="photoCheckTitle" class="font-bold text-sm">--</h4>
+              <p id="photoCheckMessage" class="text-xs mt-0.5">--</p>
+            </div>
+            <span id="photoCheckEngine" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white/80 border border-black/15 whitespace-nowrap">--</span>
+          </div>
+          <div id="photoCheckBreakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Reference Archive Database Log -->
+        <div class="pt-3 border-t border-outline-variant/20">
+          <button id="toggleArchiveBtn" type="button" class="flex items-center justify-between w-full text-left text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">database</span>
+              Saved Photo Verification Archive (Database Reference)
+              <span id="archiveCountBadge" class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">0</span>
+            </span>
+            <span id="archiveChevron" class="material-symbols-outlined text-[18px]">expand_more</span>
+          </button>
+          <div id="archiveListContainer" class="hidden mt-3 space-y-2 max-h-64 overflow-y-auto">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Camera Capture Modal -->
+    <div id="cameraModal" class="fixed inset-0 z-[100] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-outline-variant/20 flex items-center justify-between">
+          <h3 class="font-bold text-on-surface">Capture Front-View Photo</h3>
+          <button id="closeCameraBtn" type="button" class="p-1 rounded-full hover:bg-black/5 text-on-surface-variant" aria-label="Close camera">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3] flex items-center justify-center">
+            <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+            <!-- Center front-face guide oval -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div class="w-40 h-52 rounded-full border-2 border-dashed border-white/80"></div>
+            </div>
+          </div>
+          <p class="text-xs text-center text-on-surface-variant">Center your uncovered face inside the oval guide with good lighting.</p>
+          <button id="capturePhotoBtn" type="button" class="w-full h-11 rounded-lg bg-primary hover:bg-primary-container text-white font-label-md flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">camera</span>
+            Capture &amp; Verify Photo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Confidential & Locked Identity Details (Read-Only) -->
+    <section class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">lock</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-lg font-bold text-slate-900">Confidential Identity Details</h3>
+            <p class="text-xs text-slate-600">Important clinical identity fields are locked and cannot be edited.</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">
+          <span class="material-symbols-outlined text-[14px]">verified_user</span>
+          Read-Only
+        </span>
+      </div>
+
+      <div class="p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedClientId">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Client ID
+            </label>
+            <input id="lockedClientId" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedName">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Full Name
+            </label>
+            <input id="lockedName" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedAge">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Age
+            </label>
+            <input id="lockedAge" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedDob">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Date of Birth
+            </label>
+            <input id="lockedDob" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedGender">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Gender
+            </label>
+            <input id="lockedGender" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedSex">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Biological Sex
+            </label>
+            <input id="lockedSex" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedPhone">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Registered Phone / Login ID
+            </label>
+            <input id="lockedPhone" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedRole">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Account Role
+            </label>
+            <input id="lockedRole" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold capitalize"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="lockedRegDate">
+              <span class="material-symbols-outlined text-[14px]">lock</span>Registration Date
+            </label>
+            <input id="lockedRegDate" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm font-semibold"/>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-lg bg-amber-50 border border-amber-200 px-3.5 py-2.5 flex items-start gap-2 text-xs text-amber-900">
+          <span class="material-symbols-outlined text-amber-700 text-[18px] flex-shrink-0 mt-0.5">info</span>
+          <span>To protect clinical records and assessments, <strong>Name, Age, Date of Birth, Gender, Sex, Client ID, and Registered Phone</strong> cannot be modified directly. Please contact the clinic administrator if any of these require a verified correction.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Editable Personal & Contact Details -->
+    <section class="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-lg font-bold text-on-surface">Personal &amp; Contact Details</h3>
+            <p class="text-xs text-on-surface-variant">You can edit your address, alternative contact number, emergency contacts (min. 2 required), and nearest police station location.</p>
+          </div>
+        </div>
+        <span id="editModeBadge" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">
+          <span class="material-symbols-outlined text-[14px]">visibility</span>
+          View Mode
+        </span>
+      </div>
+
+      <form id="editableProfileForm" class="p-5 space-y-6">
+        <!-- View-only Non-Editable Personal Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-5 border-b border-outline-variant/20">
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="editEmail">
+              <span class="material-symbols-outlined text-[13px]">lock</span>Email Address
+            </label>
+            <input id="editEmail" type="email" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="editOccupation">
+              <span class="material-symbols-outlined text-[13px]">lock</span>Occupation
+            </label>
+            <input id="editOccupation" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm"/>
+          </div>
+          <div>
+            <label class="flex items-center gap-1 text-xs font-semibold text-slate-600 mb-1" for="editLanguage">
+              <span class="material-symbols-outlined text-[13px]">lock</span>Preferred Language
+            </label>
+            <input id="editLanguage" type="text" readonly disabled class="locked-field w-full h-11 px-3 rounded-lg border text-sm"/>
+          </div>
+        </div>
+
+        <!-- Client-Editable Address & Alternative Contact Number -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editAltPhone">Alternative Contact Number</label>
+            <input id="editAltPhone" type="tel" disabled placeholder="+91 XXXXX XXXXX" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+            <p class="text-[11px] text-on-surface-variant mt-1">Optional backup number (must differ from your registered phone).</p>
+          </div>
+          <div class="sm:col-span-2 pt-2 border-t border-outline-variant/20">
+            <h4 class="font-label-md text-sm font-bold text-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-primary text-[18px]">home</span>
+              Residential Address
+            </h4>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editHouseName">House Name / No.</label>
+            <input id="editHouseName" type="text" disabled placeholder="e.g. Green Villa, Flat 4B" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editStreetName">Street Name / Locality</label>
+            <input id="editStreetName" type="text" disabled placeholder="e.g. MG Road, Near Central Park" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editCity">City / Town</label>
+            <input id="editCity" type="text" disabled placeholder="e.g. Kochi" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editPostOffice">Post Office Name</label>
+            <input id="editPostOffice" type="text" disabled placeholder="e.g. Ernakulam College P.O." class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editPinCode">PIN Code</label>
+            <input id="editPinCode" type="text" inputmode="numeric" maxlength="10" disabled placeholder="e.g. 682011" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editDistrict">District</label>
+            <input id="editDistrict" type="text" disabled placeholder="e.g. Ernakulam" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editState">State</label>
+            <input id="editState" type="text" disabled placeholder="e.g. Kerala" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editCountry">Country</label>
+            <input id="editCountry" type="text" disabled placeholder="e.g. India" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+        </div>
+
+        <!-- Emergency Contacts (Minimum 2 Mandatory, Can Add More) -->
+        <div class="pt-5 border-t border-outline-variant/20 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-label-md text-sm font-bold text-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-red-600 text-[18px]">emergency</span>
+                Emergency Contacts
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200">Min. 2 Mandatory</span>
+              </h4>
+              <p class="text-xs text-on-surface-variant mt-0.5">Provide at least 2 trusted emergency contact persons. You can add more contacts below.</p>
+            </div>
+            <button id="addEmergencyContactBtn" type="button" class="hidden h-9 px-3 rounded-lg border border-primary text-primary hover:bg-primary-fixed/40 font-label-sm text-xs flex items-center gap-1 transition-colors bg-white">
+              <span class="material-symbols-outlined text-[16px]">person_add</span>
+              Add Another Contact
+            </button>
+          </div>
+          <div id="emergencyValidationMsg" class="hidden rounded-lg bg-red-50 border border-red-300 px-3 py-2 text-xs text-red-800 font-medium"></div>
+          <div id="emergencyContactsContainer" class="space-y-3">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Nearest Police Station Location -->
+        <div class="pt-5 border-t border-outline-variant/20 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-label-md text-sm font-bold text-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-primary text-[18px]">local_police</span>
+                Nearest Police Station Location
+              </h4>
+              <p class="text-xs text-on-surface-variant mt-0.5">For emergency safety support, add your nearest police station details and location.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="usePoliceGpsBtn" type="button" class="hidden h-9 px-3 rounded-lg border border-primary text-primary hover:bg-primary-fixed/40 font-label-sm text-xs flex items-center gap-1 transition-colors bg-white">
+                <span class="material-symbols-outlined text-[16px]">my_location</span>
+                Use Current GPS
+              </button>
+              <a id="openPoliceMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden h-9 px-3 rounded-lg bg-blue-50 border border-blue-200 text-primary hover:bg-blue-100 font-label-sm text-xs flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">map</span>
+                Open in Maps
+              </a>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editPoliceName">Police Station Name</label>
+              <input id="editPoliceName" type="text" disabled placeholder="e.g. Ernakulam Town North Police Station" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editPolicePhone">Station Phone Number (optional)</label>
+              <input id="editPolicePhone" type="tel" disabled placeholder="e.g. 0484-2394200 / 112" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editPoliceAddress">Station Address / Area / Landmark</label>
+              <input id="editPoliceAddress" type="text" disabled placeholder="Street, area, town, PIN code" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1" for="editPoliceLocation">Location / Google Maps Link or GPS Coordinates</label>
+              <input id="editPoliceLocation" type="text" disabled placeholder="Paste Google Maps URL or coordinates (e.g. 9.9816, 76.2999)" class="editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save / Cancel Bar (only shown while editing) -->
+        <div id="editActionsBar" class="hidden pt-4 border-t border-outline-variant/20 flex flex-wrap items-center justify-end gap-3">
+          <button id="cancelEditBtn" type="button" class="h-11 px-5 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-sm transition-colors">
+            Cancel
+          </button>
+          <button id="saveProfileBtn" type="submit" class="h-11 px-6 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-md text-sm flex items-center gap-1.5 shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_12px_rgba(26,37,48,0.08)] docked full-width bottom-0 z-50 fixed w-full flex justify-around items-center px-4 py-2 border-t border-outline-variant/20">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_dashboard/code.html">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_schedule/code.html">
+      <span class="material-symbols-outlined">calendar_today</span>
+      <span class="font-label-sm text-label-sm mt-1">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+      <span class="material-symbols-outlined">groups</span>
+      <span class="font-label-sm text-label-sm mt-1">Therapists</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../daily_tasks_progress/code.html">
+      <span class="material-symbols-outlined">assignment_turned_in</span>
+      <span class="font-label-sm text-label-sm mt-1">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1.5 active:scale-95 duration-150 ease-in-out" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+      <span class="font-label-md text-label-md mt-1">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const DEFAULT_DEMO_USER_ID = '9876543210';
+
+      function getUsers() {
+        try {
+          return JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveUsers(users) {
+        localStorage.setItem('healingMindUsers', JSON.stringify(users));
+      }
+
+      function calculateAge(dobStr) {
+        if (!dobStr) return null;
+        const dob = new Date(dobStr);
+        if (isNaN(dob.getTime())) return null;
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+        return age >= 0 ? `${age} years` : null;
+      }
+
+      function formatDisplayDate(isoStr) {
+        if (!isoStr) return 'Not specified';
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      // Ensure user record exists (supports demo login 'anu' cleanly)
+      let activeUserId = localStorage.getItem('loggedInUser') || DEFAULT_DEMO_USER_ID;
+      let users = getUsers();
+      if (!users[activeUserId]) {
+        users[activeUserId] = {
+          clientId: '10001',
+          name: 'Anu Nair',
+          role: 'client',
+          dob: '1998-05-14',
+          sex: 'Female',
+          gender: 'Female',
+          email: 'anu.nair@example.com',
+          occupation: 'Designer',
+          address: 'MG Road, Ernakulam',
+          city: 'Kochi',
+          district: 'Ernakulam',
+          state: 'Kerala',
+          preferredLanguage: 'English',
+          bystanderName: 'Meera Nair',
+          bystanderRelationship: 'Parent',
+          bystanderPhone: '+91 98470 00123',
+          registrationDate: '2026-08-09T10:00:00.000Z'
+        };
+      }
+
+      // Keep immutable snapshot of confidential fields so they can never be overwritten
+      function getLockedFields(user) {
+        return {
+          clientId: user.clientId || (user.role === 'client' ? '10001' : 'STAFF'),
+          name: user.name || 'Client',
+          dob: user.dob || '1998-05-14',
+          gender: user.gender || 'Female',
+          sex: user.sex || user.gender || 'Female',
+          role: user.role || 'client',
+          registrationDate: user.registrationDate || '2026-08-09T10:00:00.000Z'
+        };
+      }
+
+      const lockedSnapshot = getLockedFields(users[activeUserId]);
+
+      // DOM elements
+      const desktopProfileImage = document.getElementById('desktopProfileImage');
+      const mobileProfileImage = document.getElementById('mobileProfileImage');
+      const heroAvatar = document.getElementById('heroAvatar');
+      const heroName = document.getElementById('heroName');
+      const heroRoleBadge = document.getElementById('heroRoleBadge');
+      const heroSub = document.getElementById('heroSub');
+      const heroJoined = document.getElementById('heroJoined');
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      const editModeBadge = document.getElementById('editModeBadge');
+      const editActionsBar = document.getElementById('editActionsBar');
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const editableProfileForm = document.getElementById('editableProfileForm');
+      const saveAlert = document.getElementById('saveAlert');
+
+      // Locked fields
+      const lockedClientId = document.getElementById('lockedClientId');
+      const lockedName = document.getElementById('lockedName');
+      const lockedAge = document.getElementById('lockedAge');
+      const lockedDob = document.getElementById('lockedDob');
+      const lockedGender = document.getElementById('lockedGender');
+      const lockedSex = document.getElementById('lockedSex');
+      const lockedPhone = document.getElementById('lockedPhone');
+      const lockedRole = document.getElementById('lockedRole');
+      const lockedRegDate = document.getElementById('lockedRegDate');
+
+      // Locked metadata fields (display-only)
+      const editEmail = document.getElementById('editEmail');
+      const editOccupation = document.getElementById('editOccupation');
+      const editLanguage = document.getElementById('editLanguage');
+
+      // Client-editable fields (Address, Alternative Contact, Police Station)
+      const editAltPhone = document.getElementById('editAltPhone');
+      const editHouseName = document.getElementById('editHouseName');
+      const editStreetName = document.getElementById('editStreetName');
+      const editCity = document.getElementById('editCity');
+      const editPostOffice = document.getElementById('editPostOffice');
+      const editPinCode = document.getElementById('editPinCode');
+      const editDistrict = document.getElementById('editDistrict');
+      const editState = document.getElementById('editState');
+      const editCountry = document.getElementById('editCountry');
+      const editPoliceName = document.getElementById('editPoliceName');
+      const editPolicePhone = document.getElementById('editPolicePhone');
+      const editPoliceAddress = document.getElementById('editPoliceAddress');
+      const editPoliceLocation = document.getElementById('editPoliceLocation');
+      const addEmergencyContactBtn = document.getElementById('addEmergencyContactBtn');
+      const emergencyContactsContainer = document.getElementById('emergencyContactsContainer');
+      const emergencyValidationMsg = document.getElementById('emergencyValidationMsg');
+      const usePoliceGpsBtn = document.getElementById('usePoliceGpsBtn');
+      const openPoliceMapsLink = document.getElementById('openPoliceMapsLink');
+
+      let workingEmergencyContacts = [];
+
+      function getNormalizedEmergencyContacts(user) {
+        if (Array.isArray(user.emergencyContacts) && user.emergencyContacts.length > 0) {
+          const list = user.emergencyContacts.map(c => ({
+            name: c.name || '',
+            relationship: c.relationship || '',
+            phone: c.phone || ''
+          }));
+          while (list.length < 2) list.push({ name: '', relationship: '', phone: '' });
+          return list;
+        }
+        // Migrate legacy single bystander fields into slot #1
+        const first = {
+          name: user.bystanderName || '',
+          relationship: user.bystanderRelationship || '',
+          phone: user.bystanderPhone || ''
+        };
+        return [first, { name: '', relationship: '', phone: '' }];
+      }
+
+      function escapeAttr(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function syncWorkingEmergencyContactsFromDOM() {
+        const rows = emergencyContactsContainer.querySelectorAll('.emergency-row');
+        if (!rows.length) return;
+        workingEmergencyContacts = Array.from(rows).map(row => ({
+          name: row.querySelector('[data-field="name"]').value.trim(),
+          relationship: row.querySelector('[data-field="relationship"]').value.trim(),
+          phone: row.querySelector('[data-field="phone"]').value.trim()
+        }));
+      }
+
+      function renderEmergencyContacts() {
+        while (workingEmergencyContacts.length < 2) {
+          workingEmergencyContacts.push({ name: '', relationship: '', phone: '' });
+        }
+
+        const canRemove = isEditing && workingEmergencyContacts.length > 2;
+
+        emergencyContactsContainer.innerHTML = workingEmergencyContacts.map((c, idx) => {
+          const isMandatory = idx < 2;
+          const fieldClasses = isEditing
+            ? 'editable-input bg-white border-outline w-full h-11 px-3 rounded-lg border text-sm focus:border-primary focus:ring-1 focus:ring-primary'
+            : 'editable-input editable-view w-full h-11 px-3 rounded-lg border text-sm';
+
+          return `
+            <div class="emergency-row rounded-xl border ${isMandatory ? 'border-slate-300 bg-slate-50/60' : 'border-blue-200 bg-blue-50/30'} p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full ${isMandatory ? 'bg-red-600' : 'bg-primary'} text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                  <span class="text-xs font-bold text-on-surface">Emergency Contact #${idx + 1}</span>
+                  ${isMandatory ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-red-100 text-red-800">Required</span>' : '<span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">Optional</span>'}
+                </div>
+                ${canRemove ? `<button type="button" data-remove-emergency="${idx}" class="text-xs font-semibold text-red-700 hover:bg-red-100 px-2 py-1 rounded-md flex items-center gap-1 transition-colors"><span class="material-symbols-outlined text-[15px]">delete</span>Remove</button>` : ''}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">Full Name ${isMandatory ? '<span class="text-red-600">*</span>' : ''}</label>
+                  <input type="text" data-field="name" value="${escapeAttr(c.name)}" ${isEditing ? '' : 'disabled'} placeholder="Contact person's name" class="${fieldClasses}"/>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">Relationship ${isMandatory ? '<span class="text-red-600">*</span>' : ''}</label>
+                  <input type="text" data-field="relationship" value="${escapeAttr(c.relationship)}" ${isEditing ? '' : 'disabled'} placeholder="e.g. Parent, Spouse, Sibling" class="${fieldClasses}"/>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">Phone Number ${isMandatory ? '<span class="text-red-600">*</span>' : ''}</label>
+                  <input type="tel" data-field="phone" value="${escapeAttr(c.phone)}" ${isEditing ? '' : 'disabled'} placeholder="+91 XXXXX XXXXX" class="${fieldClasses}"/>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        emergencyContactsContainer.querySelectorAll('[data-remove-emergency]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            syncWorkingEmergencyContactsFromDOM();
+            const removeIdx = parseInt(btn.dataset.removeEmergency, 10);
+            if (workingEmergencyContacts.length <= 2) return;
+            workingEmergencyContacts.splice(removeIdx, 1);
+            renderEmergencyContacts();
+          });
+        });
+      }
+
+      function updateMapsLink(policeObj) {
+        const loc = (policeObj && policeObj.location ? policeObj.location : '').trim();
+        const fallbackQuery = [policeObj && policeObj.name, policeObj && policeObj.address].filter(Boolean).join(', ');
+        if (loc && /^https?:\/\//i.test(loc)) {
+          openPoliceMapsLink.href = loc;
+          openPoliceMapsLink.classList.remove('hidden');
+        } else if (loc || fallbackQuery) {
+          openPoliceMapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc || fallbackQuery)}`;
+          openPoliceMapsLink.classList.remove('hidden');
+        } else {
+          openPoliceMapsLink.classList.add('hidden');
+        }
+      }
+
+      const editableInputs = document.querySelectorAll('.editable-input');
+
+      let isEditing = false;
+
+      function getDefaultAvatarSrc(user) {
+        const g = (user.gender || user.sex || '').toLowerCase();
+        if (g === 'male' || g === 'm' || g === 'man') return 'https://i.pravatar.cc/150?img=11';
+        if (g === 'female' || g === 'f' || g === 'woman') return 'https://i.pravatar.cc/150?img=5';
+        const firstName = (user.name || 'U').split(' ')[0];
+        return `https://ui-avatars.com/api/?name=${encodeURIComponent(firstName)}&background=0d54a5&color=fff&size=128`;
+      }
+
+      function getAvatarSrc(user) {
+        if (user.profilePhoto && user.profilePhotoStatus === 'approved') {
+          return user.profilePhoto;
+        }
+        return getDefaultAvatarSrc(user);
+      }
+
+      // Photo Reference Archive Database (stores BOTH approved and rejected photos)
+      const PHOTO_ARCHIVE_KEY = 'healingMindPhotoArchive';
+
+      function getPhotoArchive() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(PHOTO_ARCHIVE_KEY));
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function savePhotoArchiveRecord(record) {
+        const archive = getPhotoArchive();
+        archive.unshift(record);
+        // Trim oldest entries safely if localStorage quota is reached
+        while (archive.length > 0) {
+          try {
+            localStorage.setItem(PHOTO_ARCHIVE_KEY, JSON.stringify(archive));
+            return;
+          } catch (e) {
+            if (archive.length === 1) {
+              archive[0].dataUrl = null;
+              try { localStorage.setItem(PHOTO_ARCHIVE_KEY, JSON.stringify(archive)); } catch (_) {}
+              return;
+            }
+            archive.pop();
+          }
+        }
+      }
+
+      // RGB -> YCbCr skin-tone heuristic for occlusion/mask fallback
+      function isLikelySkin(r, g, b) {
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        return r > 55 && g > 30 && b > 20 && cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173;
+      }
+
+      // Resize image onto a canvas & return thumbnail dataUrl
+      function makeThumbnailDataUrl(img, maxSide) {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        return c.toDataURL('image/jpeg', 0.8);
+      }
+
+      // Compute brightness, Laplacian sharpness, and region visibility / occlusion metrics
+      function analyzeImageCanvas(img) {
+        const analysisW = 240;
+        const analysisH = Math.max(180, Math.round((img.height / img.width) * 240));
+        const c = document.createElement('canvas');
+        c.width = analysisW;
+        c.height = analysisH;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, analysisW, analysisH);
+        const { data } = ctx.getImageData(0, 0, analysisW, analysisH);
+
+        const gray = new Float32Array(analysisW * analysisH);
+        let sumLuma = 0;
+
+        for (let i = 0; i < analysisW * analysisH; i++) {
+          const r = data[i * 4];
+          const g = data[i * 4 + 1];
+          const b = data[i * 4 + 2];
+          const y = 0.299 * r + 0.587 * g + 0.114 * b;
+          gray[i] = y;
+          sumLuma += y;
+        }
+        const avgBrightness = sumLuma / (analysisW * analysisH);
+
+        // Laplacian variance (higher = sharper)
+        let lapSum = 0;
+        let lapSqSum = 0;
+        let lapCount = 0;
+        for (let y = 1; y < analysisH - 1; y++) {
+          for (let x = 1; x < analysisW - 1; x++) {
+            const idx = y * analysisW + x;
+            const lap =
+              -gray[idx - analysisW] -
+              gray[idx - 1] +
+              4 * gray[idx] -
+              gray[idx + 1] -
+              gray[idx + analysisW];
+            lapSum += lap;
+            lapSqSum += lap * lap;
+            lapCount++;
+          }
+        }
+        const lapMean = lapSum / Math.max(1, lapCount);
+        const sharpness = (lapSqSum / Math.max(1, lapCount)) - lapMean * lapMean;
+
+        // Analyze central face zone split into upper (eyes/forehead) and lower (nose/mouth/chin)
+        function sampleZone(x0Pct, x1Pct, y0Pct, y1Pct) {
+          const x0 = Math.floor(analysisW * x0Pct);
+          const x1 = Math.floor(analysisW * x1Pct);
+          const y0 = Math.floor(analysisH * y0Pct);
+          const y1 = Math.floor(analysisH * y1Pct);
+          let skinCount = 0;
+          let darkCount = 0;
+          let total = 0;
+          let lumaSum = 0;
+          let lumaSqSum = 0;
+          for (let y = y0; y < y1; y++) {
+            for (let x = x0; x < x1; x++) {
+              const p = (y * analysisW + x) * 4;
+              const r = data[p];
+              const g = data[p + 1];
+              const b = data[p + 2];
+              const lum = gray[y * analysisW + x];
+              lumaSum += lum;
+              lumaSqSum += lum * lum;
+              if (isLikelySkin(r, g, b)) skinCount++;
+              if (lum < 45) darkCount++;
+              total++;
+            }
+          }
+          const mean = lumaSum / Math.max(1, total);
+          const variance = (lumaSqSum / Math.max(1, total)) - mean * mean;
+          return {
+            skinRatio: skinCount / Math.max(1, total),
+            darkRatio: darkCount / Math.max(1, total),
+            stdDev: Math.sqrt(Math.max(0, variance))
+          };
+        }
+
+        const upperFace = sampleZone(0.28, 0.72, 0.22, 0.48);
+        const lowerFace = sampleZone(0.30, 0.70, 0.50, 0.76);
+
+        return { avgBrightness, sharpness, upperFace, lowerFace, canvas: c };
+      }
+
+      async function verifyProfilePhoto(img) {
+        const reasons = [];
+        const checks = {
+          resolution: { label: 'Resolution', pass: false, detail: `${img.naturalWidth || img.width}×${img.naturalHeight || img.height}` },
+          lighting: { label: 'Lighting', pass: false, detail: '' },
+          sharpness: { label: 'Sharpness', pass: false, detail: '' },
+          face: { label: 'Face / No Mask', pass: false, detail: '' }
+        };
+
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        if (w >= 240 && h >= 240) {
+          checks.resolution.pass = true;
+        } else {
+          reasons.push('Image resolution is too low (minimum 240×240 px required).');
+        }
+
+        const stats = analyzeImageCanvas(img);
+
+        if (stats.avgBrightness >= 55 && stats.avgBrightness <= 220) {
+          checks.lighting.pass = true;
+          checks.lighting.detail = `Good (${Math.round(stats.avgBrightness)})`;
+        } else if (stats.avgBrightness < 55) {
+          checks.lighting.detail = `Too dark (${Math.round(stats.avgBrightness)})`;
+          reasons.push('Photo is too dark — ensure clear front lighting on your face.');
+        } else {
+          checks.lighting.detail = `Overexposed (${Math.round(stats.avgBrightness)})`;
+          reasons.push('Photo is too bright/washed out — reduce glare or backlight.');
+        }
+
+        if (stats.sharpness >= 45) {
+          checks.sharpness.pass = true;
+          checks.sharpness.detail = `Clear (${Math.round(stats.sharpness)})`;
+        } else {
+          checks.sharpness.detail = `Blurry (${Math.round(stats.sharpness)})`;
+          reasons.push('Face image is blurry or out of focus.');
+        }
+
+        let engineName = 'Visibility & Occlusion Check';
+
+        // Prefer browser FaceDetector API when available
+        let usedFaceDetector = false;
+        if ('FaceDetector' in window) {
+          try {
+            const detector = new window.FaceDetector({ fastMode: false, maxDetectedFaces: 5 });
+            const faces = await detector.detect(stats.canvas);
+            usedFaceDetector = true;
+            engineName = 'FaceDetector API';
+
+            if (faces.length === 0) {
+              checks.face.detail = 'No face found';
+              reasons.push('No clear front-facing face detected (face may be covered or turned away).');
+            } else if (faces.length > 1) {
+              checks.face.detail = `${faces.length} faces`;
+              reasons.push('Multiple faces detected — upload a solo front-view photo.');
+            } else {
+              const f = faces[0];
+              const box = f.boundingBox;
+              const cx = box.x + box.width / 2;
+              const cy = box.y + box.height / 2;
+              const areaRatio = (box.width * box.height) / (stats.canvas.width * stats.canvas.height);
+              const centered =
+                cx > stats.canvas.width * 0.25 &&
+                cx < stats.canvas.width * 0.75 &&
+                cy > stats.canvas.height * 0.2 &&
+                cy < stats.canvas.height * 0.8;
+
+              if (areaRatio < 0.08) {
+                checks.face.detail = 'Face too far';
+                reasons.push('Face is too small/far away — take a closer front-view photo.');
+              } else if (!centered) {
+                checks.face.detail = 'Not centered';
+                reasons.push('Face is not centered in a clear front-view position.');
+              } else if (stats.lowerFace.skinRatio < 0.22 && stats.upperFace.skinRatio >= 0.22) {
+                checks.face.detail = 'Lower face covered';
+                reasons.push('Lower face appears covered (possible mask, scarf, or hand).');
+              } else if (stats.upperFace.darkRatio > 0.45) {
+                checks.face.detail = 'Eyes obscured';
+                reasons.push('Upper face / eyes appear covered (possible sunglasses or shadow).');
+              } else {
+                checks.face.pass = true;
+                checks.face.detail = '1 clear face';
+              }
+            }
+          } catch (e) {
+            usedFaceDetector = false;
+          }
+        }
+
+        // Fallback heuristic check when FaceDetector is unavailable
+        if (!usedFaceDetector) {
+          if (stats.upperFace.darkRatio > 0.48) {
+            checks.face.detail = 'Upper face dark';
+            reasons.push('Upper face / eyes appear obscured or covered (possible sunglasses/hat/shadow).');
+          } else if (stats.upperFace.skinRatio < 0.16 && stats.lowerFace.skinRatio < 0.16) {
+            checks.face.detail = 'No clear face';
+            reasons.push('No clear uncovered front-view face detected in the center of the photo.');
+          } else if (stats.lowerFace.skinRatio < 0.14 && stats.upperFace.skinRatio >= 0.18) {
+            checks.face.detail = 'Possible mask';
+            reasons.push('Lower face appears covered — masks, scarves, or hands are not accepted.');
+          } else if (stats.lowerFace.stdDev < 12) {
+            checks.face.detail = 'Flat covering';
+            reasons.push('Lower face region looks uniformly covered (possible mask or cloth).');
+          } else {
+            checks.face.pass = true;
+            checks.face.detail = 'Front view clear';
+          }
+        }
+
+        return {
+          approved: reasons.length === 0,
+          reasons,
+          checks,
+          engineName
+        };
+      }
+
+      function populateProfile() {
+        const user = users[activeUserId] || {};
+        const avatarSrc = getAvatarSrc(user);
+        if (desktopProfileImage) desktopProfileImage.src = avatarSrc;
+        if (mobileProfileImage) mobileProfileImage.src = avatarSrc;
+        if (heroAvatar) heroAvatar.src = avatarSrc;
+
+        const previewImg = document.getElementById('photoPreviewImg');
+        const photoStatusBadge = document.getElementById('photoStatusBadge');
+        const removePhotoBtn = document.getElementById('removePhotoBtn');
+        const heroPhotoDot = document.getElementById('heroPhotoDot');
+        const heroPhotoDotIcon = document.getElementById('heroPhotoDotIcon');
+
+        if (previewImg) previewImg.src = avatarSrc;
+
+        if (user.profilePhoto && user.profilePhotoStatus === 'approved') {
+          if (photoStatusBadge) {
+            photoStatusBadge.className = 'inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-green-100 text-green-800';
+            photoStatusBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]">verified</span>Verified Photo';
+          }
+          if (removePhotoBtn) removePhotoBtn.classList.remove('hidden');
+          if (heroPhotoDot) heroPhotoDot.className = 'absolute bottom-0 right-0 w-5 h-5 rounded-full bg-green-500 border-2 border-white flex items-center justify-center';
+          if (heroPhotoDotIcon) {
+            heroPhotoDotIcon.textContent = 'check';
+            heroPhotoDotIcon.className = 'material-symbols-outlined text-[12px] text-white';
+          }
+        } else if (user.profilePhotoStatus === 'rejected') {
+          if (photoStatusBadge) {
+            photoStatusBadge.className = 'inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-100 text-red-800';
+            photoStatusBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]">gpp_bad</span>Last Photo Removed';
+          }
+          if (removePhotoBtn) removePhotoBtn.classList.add('hidden');
+          if (heroPhotoDot) heroPhotoDot.className = 'absolute bottom-0 right-0 w-5 h-5 rounded-full bg-red-500 border-2 border-white flex items-center justify-center';
+          if (heroPhotoDotIcon) {
+            heroPhotoDotIcon.textContent = 'priority_high';
+            heroPhotoDotIcon.className = 'material-symbols-outlined text-[12px] text-white';
+          }
+        } else {
+          if (photoStatusBadge) {
+            photoStatusBadge.className = 'inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+            photoStatusBadge.textContent = 'Default Avatar';
+          }
+          if (removePhotoBtn) removePhotoBtn.classList.add('hidden');
+          if (heroPhotoDot) heroPhotoDot.className = 'absolute bottom-0 right-0 w-5 h-5 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center';
+          if (heroPhotoDotIcon) {
+            heroPhotoDotIcon.textContent = 'person';
+            heroPhotoDotIcon.className = 'material-symbols-outlined text-[12px] text-slate-700';
+          }
+        }
+
+        renderPhotoArchive();
+
+        // Hero summary
+        heroName.textContent = lockedSnapshot.name;
+        heroRoleBadge.textContent = lockedSnapshot.role;
+        heroSub.textContent = `ID: ${lockedSnapshot.clientId} • Registered Login: ${activeUserId}`;
+        heroJoined.textContent = `Registered on ${formatDisplayDate(lockedSnapshot.registrationDate)}`;
+
+        // Keep therapists navigating back to Therapist Dashboard
+        if (String(lockedSnapshot.role).toLowerCase() === 'therapist') {
+          document.querySelectorAll('a[href="../client_dashboard/code.html"]').forEach(a => {
+            a.setAttribute('href', '../therapist_dashboard_home/code.html');
+          });
+        }
+
+        // Populate locked (non-editable) identity fields
+        lockedClientId.value = lockedSnapshot.clientId;
+        lockedName.value = lockedSnapshot.name;
+        lockedAge.value = calculateAge(lockedSnapshot.dob) || 'Not specified';
+        lockedDob.value = formatDisplayDate(lockedSnapshot.dob);
+        lockedGender.value = lockedSnapshot.gender;
+        lockedSex.value = lockedSnapshot.sex;
+        lockedPhone.value = activeUserId;
+        lockedRole.value = lockedSnapshot.role;
+        lockedRegDate.value = formatDisplayDate(lockedSnapshot.registrationDate);
+
+        // Populate view-only personal fields (not editable by client)
+        editEmail.value = user.email || '';
+        editOccupation.value = user.occupation || '';
+        editLanguage.value = user.preferredLanguage || 'English';
+
+        // Populate client-editable fields
+        editAltPhone.value = user.altPhone || '';
+        editHouseName.value = user.houseName || '';
+        editStreetName.value = user.streetName || user.address || '';
+        editCity.value = user.city || '';
+        editPostOffice.value = user.postOffice || '';
+        editPinCode.value = user.pinCode || '';
+        editDistrict.value = user.district || '';
+        editState.value = user.state || '';
+        editCountry.value = user.country || 'India';
+
+        // Populate emergency contacts (min 2 mandatory)
+        workingEmergencyContacts = getNormalizedEmergencyContacts(user);
+        renderEmergencyContacts();
+
+        // Populate nearest police station
+        const police = user.nearestPoliceStation || {};
+        editPoliceName.value = police.name || '';
+        editPolicePhone.value = police.phone || '';
+        editPoliceAddress.value = police.address || '';
+        editPoliceLocation.value = police.location || '';
+        updateMapsLink(police);
+      }
+
+      function setEditMode(enabled) {
+        isEditing = enabled;
+        document.querySelectorAll('.editable-input').forEach(el => {
+          el.disabled = !enabled;
+          el.classList.toggle('editable-view', !enabled);
+          el.classList.toggle('bg-white', enabled);
+          el.classList.toggle('border-outline', enabled);
+        });
+        editActionsBar.classList.toggle('hidden', !enabled);
+        editProfileBtn.classList.toggle('hidden', enabled);
+        addEmergencyContactBtn.classList.toggle('hidden', !enabled);
+        usePoliceGpsBtn.classList.toggle('hidden', !enabled);
+        emergencyValidationMsg.classList.add('hidden');
+        renderEmergencyContacts();
+
+        if (enabled) {
+          editModeBadge.className = 'inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-green-100 text-green-800';
+          editModeBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]">edit</span>Editing Mode';
+          saveAlert.classList.add('hidden');
+          editAltPhone.focus();
+        } else {
+          editModeBadge.className = 'inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-100 text-blue-800';
+          editModeBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]">visibility</span>View Mode';
+        }
+      }
+
+      addEmergencyContactBtn.addEventListener('click', () => {
+        if (!isEditing) return;
+        syncWorkingEmergencyContactsFromDOM();
+        workingEmergencyContacts.push({ name: '', relationship: '', phone: '' });
+        renderEmergencyContacts();
+      });
+
+      usePoliceGpsBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          alert('GPS location is not available in this browser. Please enter the station address or Google Maps link.');
+          return;
+        }
+        usePoliceGpsBtn.disabled = true;
+        usePoliceGpsBtn.textContent = 'Locating...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            editPoliceLocation.value = `https://www.google.com/maps/search/?api=1&query=police+station+near+${lat},${lng}`;
+            usePoliceGpsBtn.disabled = false;
+            usePoliceGpsBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">my_location</span>Use Current GPS';
+            updateMapsLink({ name: editPoliceName.value, address: editPoliceAddress.value, location: editPoliceLocation.value });
+          },
+          () => {
+            alert('Could not fetch GPS location. Please allow location permission or paste a Maps link.');
+            usePoliceGpsBtn.disabled = false;
+            usePoliceGpsBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">my_location</span>Use Current GPS';
+          }
+        );
+      });
+
+      editProfileBtn.addEventListener('click', () => setEditMode(true));
+
+      cancelEditBtn.addEventListener('click', () => {
+        populateProfile();
+        setEditMode(false);
+      });
+
+      editableProfileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isEditing) return;
+
+        emergencyValidationMsg.classList.add('hidden');
+
+        const altPhoneVal = editAltPhone.value.trim();
+        if (altPhoneVal) {
+          const digits = altPhoneVal.replace(/\D/g, '');
+          const primaryDigits = String(activeUserId).replace(/\D/g, '');
+          if (digits.length < 7) {
+            alert('Please enter a valid alternative phone number (at least 7 digits).');
+            editAltPhone.focus();
+            return;
+          }
+          if (primaryDigits && digits === primaryDigits) {
+            alert('Alternative phone number must be different from your registered phone number.');
+            editAltPhone.focus();
+            return;
+          }
+        }
+
+        // Collect & validate emergency contacts: minimum 2 complete contacts MANDATORY
+        syncWorkingEmergencyContactsFromDOM();
+        const validContacts = [];
+        for (let i = 0; i < workingEmergencyContacts.length; i++) {
+          const c = workingEmergencyContacts[i];
+          const hasAny = c.name || c.relationship || c.phone;
+          if (!hasAny) continue;
+          const phoneDigits = c.phone.replace(/\D/g, '');
+          if (!c.name || !c.relationship || phoneDigits.length < 7) {
+            emergencyValidationMsg.textContent = `Emergency Contact #${i + 1} is incomplete. Please enter Full Name, Relationship, and a valid Phone Number (at least 7 digits).`;
+            emergencyValidationMsg.classList.remove('hidden');
+            emergencyValidationMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          validContacts.push(c);
+        }
+
+        if (validContacts.length < 2) {
+          emergencyValidationMsg.textContent = 'At least 2 emergency contact persons are mandatory. Please fill in Name, Relationship, and Phone Number for at least 2 people.';
+          emergencyValidationMsg.classList.remove('hidden');
+          emergencyValidationMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const houseNameVal = editHouseName.value.trim();
+        const streetNameVal = editStreetName.value.trim();
+        const cityVal = editCity.value.trim();
+        const postOfficeVal = editPostOffice.value.trim();
+        const pinCodeVal = editPinCode.value.trim();
+        const districtVal = editDistrict.value.trim();
+        const stateVal = editState.value.trim();
+        const countryVal = editCountry.value.trim();
+
+        if (pinCodeVal && !/^\d{4,10}$/.test(pinCodeVal)) {
+          alert('Please enter a valid numeric PIN code (4 to 10 digits).');
+          editPinCode.focus();
+          return;
+        }
+
+        const formattedAddress = [
+          houseNameVal,
+          streetNameVal,
+          cityVal,
+          postOfficeVal ? `P.O. ${postOfficeVal}` : '',
+          pinCodeVal,
+          districtVal,
+          stateVal,
+          countryVal
+        ].filter(Boolean).join(', ');
+
+        const policeStation = {
+          name: editPoliceName.value.trim(),
+          phone: editPolicePhone.value.trim(),
+          address: editPoliceAddress.value.trim(),
+          location: editPoliceLocation.value.trim()
+        };
+
+        // Reload fresh store and preserve all locked & view-only fields unconditionally
+        const freshUsers = getUsers();
+        const existing = freshUsers[activeUserId] || users[activeUserId] || {};
+
+        freshUsers[activeUserId] = {
+          ...existing,
+          // Strictly enforce immutable confidential fields
+          clientId: lockedSnapshot.clientId,
+          name: lockedSnapshot.name,
+          dob: lockedSnapshot.dob,
+          gender: lockedSnapshot.gender,
+          sex: lockedSnapshot.sex,
+          role: lockedSnapshot.role,
+          registrationDate: lockedSnapshot.registrationDate,
+          // Preserve non-editable metadata
+          email: existing.email || '',
+          occupation: existing.occupation || '',
+          preferredLanguage: existing.preferredLanguage || 'English',
+          // Persist ONLY client-editable fields
+          altPhone: altPhoneVal,
+          houseName: houseNameVal,
+          streetName: streetNameVal,
+          city: cityVal,
+          postOffice: postOfficeVal,
+          pinCode: pinCodeVal,
+          district: districtVal,
+          state: stateVal,
+          country: countryVal,
+          address: formattedAddress,
+          emergencyContacts: validContacts,
+          // Keep legacy bystander fields synced to Contact #1
+          bystanderName: validContacts[0].name,
+          bystanderRelationship: validContacts[0].relationship,
+          bystanderPhone: validContacts[0].phone,
+          nearestPoliceStation: policeStation,
+          lastUpdated: new Date().toISOString()
+        };
+
+        saveUsers(freshUsers);
+        users = freshUsers;
+        populateProfile();
+        setEditMode(false);
+
+        saveAlert.classList.remove('hidden');
+        saveAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Photo Verification Result & Archive rendering
+      function renderPhotoCheckResult(result) {
+        const box = document.getElementById('photoCheckResult');
+        const icon = document.getElementById('photoCheckIcon');
+        const title = document.getElementById('photoCheckTitle');
+        const msg = document.getElementById('photoCheckMessage');
+        const engine = document.getElementById('photoCheckEngine');
+        const breakdown = document.getElementById('photoCheckBreakdown');
+
+        box.classList.remove('hidden', 'bg-green-50', 'border-green-500', 'text-green-950', 'bg-red-50', 'border-red-500', 'text-red-950');
+        if (result.approved) {
+          box.classList.add('bg-green-50', 'border-green-500', 'text-green-950');
+          icon.textContent = 'verified';
+          icon.className = 'material-symbols-outlined text-2xl text-green-600 flex-shrink-0';
+          title.textContent = 'Photo Verified & Updated on Dashboard';
+          msg.textContent = 'Your front-view face is clearly visible with no covering detected. Saved to database and set as your profile avatar.';
+        } else {
+          box.classList.add('bg-red-50', 'border-red-500', 'text-red-950');
+          icon.textContent = 'gpp_bad';
+          icon.className = 'material-symbols-outlined text-2xl text-red-600 flex-shrink-0';
+          title.textContent = 'Photo Not Accepted — Auto-Removed from Dashboard';
+          msg.textContent = `${result.reasons.join(' ')} It has been removed from your dashboard avatar, and saved in the database archive for further reference.`;
+        }
+
+        engine.textContent = result.engineName;
+        breakdown.innerHTML = Object.values(result.checks).map(c => `
+          <div class="rounded-lg px-2.5 py-2 border ${c.pass ? 'bg-white border-green-300 text-green-900' : 'bg-white border-red-300 text-red-900'}">
+            <div class="flex items-center justify-between font-bold text-[11px]">
+              <span>${c.label}</span>
+              <span class="material-symbols-outlined text-[14px]">${c.pass ? 'check_circle' : 'cancel'}</span>
+            </div>
+            <p class="text-[11px] opacity-85 truncate mt-0.5">${c.detail}</p>
+          </div>
+        `).join('');
+      }
+
+      function renderPhotoArchive() {
+        const badge = document.getElementById('archiveCountBadge');
+        const list = document.getElementById('archiveListContainer');
+        const userEntries = getPhotoArchive().filter(r => r.userId === activeUserId);
+        if (badge) badge.textContent = `${userEntries.length}`;
+        if (!list) return;
+
+        if (userEntries.length === 0) {
+          list.innerHTML = '<p class="text-xs text-on-surface-variant py-2">No photo verification records saved yet.</p>';
+          return;
+        }
+
+        list.innerHTML = userEntries.map(r => {
+          const isApproved = r.status === 'approved';
+          const ts = new Date(r.uploadedAt).toLocaleString('en-US', {
+            month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+          const thumbHtml = r.dataUrl
+            ? `<img src="${r.dataUrl}" alt="Archived attempt" class="w-11 h-11 rounded-lg object-cover border ${isApproved ? 'border-green-400' : 'border-red-400 opacity-75'} flex-shrink-0"/>`
+            : `<div class="w-11 h-11 rounded-lg bg-slate-200 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-slate-500 text-[18px]">image</span></div>`;
+
+          return `
+            <div class="rounded-lg border ${isApproved ? 'border-green-200 bg-green-50/60' : 'border-red-200 bg-red-50/60'} p-2.5 flex items-start gap-3">
+              ${thumbHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isApproved ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}">
+                    ${isApproved ? 'Approved • On Dashboard' : 'Auto-Removed • Saved for Reference'}
+                  </span>
+                  <span class="text-[10px] text-on-surface-variant">${ts}</span>
+                </div>
+                <p class="text-xs text-on-surface mt-1">${r.reason}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function handleIncomingPhotoImage(img) {
+        const thumbDataUrl = makeThumbnailDataUrl(img, 320);
+        const result = await verifyProfilePhoto(img);
+
+        // Save EVERY photo (approved or rejected) into database archive for further reference
+        savePhotoArchiveRecord({
+          id: 'photo-' + Date.now(),
+          userId: activeUserId,
+          clientId: lockedSnapshot.clientId,
+          userName: lockedSnapshot.name,
+          status: result.approved ? 'approved' : 'rejected',
+          reason: result.approved
+            ? 'Clear front-view face verified with no covering.'
+            : result.reasons.join(' '),
+          checks: result.checks,
+          engine: result.engineName,
+          dataUrl: thumbDataUrl,
+          displayedOnDashboard: result.approved,
+          uploadedAt: new Date().toISOString()
+        });
+
+        // Update user profile record: auto-delete from dashboard if NOT approved
+        const freshUsers = getUsers();
+        const existing = freshUsers[activeUserId] || users[activeUserId] || {};
+        freshUsers[activeUserId] = {
+          ...existing,
+          clientId: lockedSnapshot.clientId,
+          name: lockedSnapshot.name,
+          dob: lockedSnapshot.dob,
+          gender: lockedSnapshot.gender,
+          sex: lockedSnapshot.sex,
+          role: lockedSnapshot.role,
+          registrationDate: lockedSnapshot.registrationDate,
+          profilePhoto: result.approved ? thumbDataUrl : null,
+          profilePhotoStatus: result.approved ? 'approved' : 'rejected',
+          profilePhotoUpdatedAt: new Date().toISOString()
+        };
+
+        saveUsers(freshUsers);
+        users = freshUsers;
+        populateProfile();
+        renderPhotoCheckResult(result);
+      }
+
+      const profilePhotoInput = document.getElementById('profilePhotoInput');
+      if (profilePhotoInput) {
+        profilePhotoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          profilePhotoInput.value = '';
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            alert('Please select a valid image file (JPG, PNG, or WebP).');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => handleIncomingPhotoImage(img);
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const removePhotoBtn = document.getElementById('removePhotoBtn');
+      if (removePhotoBtn) {
+        removePhotoBtn.addEventListener('click', () => {
+          if (!window.confirm('Remove your profile photo from the dashboard?')) return;
+          const freshUsers = getUsers();
+          if (freshUsers[activeUserId]) {
+            freshUsers[activeUserId].profilePhoto = null;
+            freshUsers[activeUserId].profilePhotoStatus = 'removed';
+            saveUsers(freshUsers);
+            users = freshUsers;
+          }
+          populateProfile();
+          document.getElementById('photoCheckResult').classList.add('hidden');
+        });
+      }
+
+      const toggleArchiveBtn = document.getElementById('toggleArchiveBtn');
+      if (toggleArchiveBtn) {
+        toggleArchiveBtn.addEventListener('click', () => {
+          const container = document.getElementById('archiveListContainer');
+          const chev = document.getElementById('archiveChevron');
+          container.classList.toggle('hidden');
+          chev.textContent = container.classList.contains('hidden') ? 'expand_more' : 'expand_less';
+        });
+      }
+
+      // Live Camera Capture
+      let cameraStream = null;
+      const cameraModal = document.getElementById('cameraModal');
+      const cameraVideo = document.getElementById('cameraVideo');
+      const openCameraBtn = document.getElementById('openCameraBtn');
+      const closeCameraBtn = document.getElementById('closeCameraBtn');
+      const capturePhotoBtn = document.getElementById('capturePhotoBtn');
+
+      function stopCamera() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach(t => t.stop());
+          cameraStream = null;
+        }
+        cameraVideo.srcObject = null;
+      }
+
+      if (openCameraBtn) {
+        openCameraBtn.addEventListener('click', async () => {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            alert('Camera access is not available in this browser. Please use Upload Photo instead.');
+            return;
+          }
+          try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+            cameraVideo.srcObject = cameraStream;
+            cameraModal.classList.remove('hidden');
+          } catch (err) {
+            alert('Could not access camera. Please allow camera permission or use Upload Photo.');
+          }
+        });
+      }
+
+      if (closeCameraBtn) {
+        closeCameraBtn.addEventListener('click', () => {
+          stopCamera();
+          cameraModal.classList.add('hidden');
+        });
+      }
+
+      if (capturePhotoBtn) {
+        capturePhotoBtn.addEventListener('click', () => {
+          if (!cameraVideo.videoWidth) return;
+          const c = document.createElement('canvas');
+          c.width = cameraVideo.videoWidth;
+          c.height = cameraVideo.videoHeight;
+          c.getContext('2d').drawImage(cameraVideo, 0, 0);
+          const img = new Image();
+          img.onload = () => handleIncomingPhotoImage(img);
+          img.src = c.toDataURL('image/jpeg', 0.9);
+          stopCamera();
+          cameraModal.classList.add('hidden');
+        });
+      }
+
+      // Initialize
+      populateProfile();
+      setEditMode(false);
+    })();
+  </script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

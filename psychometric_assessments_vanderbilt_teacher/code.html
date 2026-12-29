@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Vanderbilt ADHD Teacher Rating Scale</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: '#003d7e', 'primary-container': '#0d54a5' }, fontFamily: { sans: ['Public Sans', 'sans-serif'] } } }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; }
+    @media print { header, .no-print, #hmDbSyncPill { display: none !important; } body { background: #fff !important; } }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-16">
+
+  <header class="bg-white border-b border-slate-200 h-16 px-4 md:px-8 flex items-center justify-between sticky top-0 z-40 shadow-sm">
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="window.history.back()" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div>
+        <h1 class="font-bold text-base md:text-lg text-primary leading-tight">Vanderbilt ADHD Teacher Rating Scale</h1>
+        <p class="text-[11px] font-semibold text-slate-500 leading-tight">35 Symptom Items + 8 Performance Items</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 no-print">
+      <span class="text-xs font-bold bg-blue-50 text-primary px-3 py-1 rounded-full border border-blue-200"><span id="answeredCount">0</span> / 35 Symptoms</span>
+      <a href="../psychometric_assessments/code.html" class="h-8 px-3 rounded-lg border border-primary/30 bg-blue-50 hover:bg-blue-100 text-primary text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">apps</span>Tools</a>
+      <button type="button" onclick="window.print()" class="h-8 px-3 rounded-lg border border-slate-300 bg-white text-xs font-bold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">print</span>Print</button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
+
+    <!-- Part Switcher Tabs -->
+    <div class="no-print flex flex-wrap items-center gap-2 bg-white border border-slate-200 rounded-xl p-2 shadow-sm text-xs font-bold">
+      <a href="code.html" aria-current="page" class="px-3.5 py-2 rounded-lg bg-primary text-white">Part 1: Teacher Form (35 + 8)</a>
+      <a href="../psychometric_assessments_vanderbilt_parent/code.html" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Part 2: Parent Form (47 + 8)</a>
+      <a href="#scoringSummaryCard" class="px-3.5 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Part 3: Scoring Summary</a>
+    </div>
+
+    <form id="vtForm" class="bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden">
+      <!-- Header Banner -->
+      <div class="bg-primary text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-blue-200">Primary Care Principles for Child Mental Health</p>
+          <h2 class="text-xl font-bold tracking-wide mt-0.5">Vanderbilt ADHD Teacher Rating Scale</h2>
+        </div>
+        <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full border border-white/25 w-fit">Teacher Form (35 + 8)</span>
+      </div>
+
+      <div class="p-4 md:p-6 space-y-6">
+        <!-- Exact Metadata Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="childName">Child&rsquo;s Name</label>
+            <input id="childName" type="text" required class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="dob">Date of Birth</label>
+            <input id="dob" type="date" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="grade">Grade</label>
+            <input id="grade" type="text" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="todayDate">Today&rsquo;s Date</label>
+            <input id="todayDate" type="date" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="completedBy">Completed by</label>
+            <input id="completedBy" type="text" required class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="subjectTaught">Subject Taught (if applicable)</label>
+            <input id="subjectTaught" type="text" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary focus:ring-primary"/>
+          </div>
+        </div>
+
+        <!-- Exact Instructions -->
+        <p class="text-sm text-slate-800 bg-blue-50/70 border border-blue-200 rounded-xl px-4 py-3 font-medium">
+          Each rating should be considered in the context of what is appropriate for the age of the child. If you have completed a previous assessment, your rating should reflect the child&rsquo;s behavior since you last completed a form.
+        </p>
+
+        <!-- Symptoms Table (1–35 verbatim) -->
+        <div class="overflow-x-auto border border-slate-300 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 border-b-2 border-slate-800 text-xs">
+                <th class="py-3 px-3 font-bold text-slate-900">Symptoms</th>
+                <th class="py-3 px-2 text-center font-bold w-20">Never<br/><span class="font-mono text-[11px] text-slate-500">0</span></th>
+                <th class="py-3 px-2 text-center font-bold w-24">Occasionally<br/><span class="font-mono text-[11px] text-slate-500">1</span></th>
+                <th class="py-3 px-2 text-center font-bold w-20">Often<br/><span class="font-mono text-[11px] text-slate-500">2</span></th>
+                <th class="py-3 px-2 text-center font-bold w-24">Very Often<br/><span class="font-mono text-[11px] text-slate-500">3</span></th>
+              </tr>
+            </thead>
+            <tbody id="symptomsTbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <!-- Performance Table (8 verbatim items) -->
+        <div class="overflow-x-auto border border-slate-300 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 border-b-2 border-slate-800 text-xs">
+                <th class="py-3 px-3 font-bold text-slate-900">Performance</th>
+                <th class="py-3 px-2 text-center font-bold w-28" colspan="2">Above Average<br/><span class="font-mono text-[11px] text-slate-500">1 &nbsp;&nbsp;&nbsp;&nbsp; 2</span></th>
+                <th class="py-3 px-2 text-center font-bold w-20">Average<br/><span class="font-mono text-[11px] text-slate-500">3</span></th>
+                <th class="py-3 px-2 text-center font-bold w-28" colspan="2">Problematic<br/><span class="font-mono text-[11px] text-slate-500">4 &nbsp;&nbsp;&nbsp;&nbsp; 5</span></th>
+              </tr>
+            </thead>
+            <tbody id="performanceTbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <!-- Comments -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-1.5" for="comments">Comments:</label>
+          <textarea id="comments" rows="3" class="w-full rounded-xl border-slate-300 text-sm focus:border-primary focus:ring-primary" placeholder="Optional teacher comments..."></textarea>
+        </div>
+
+        <!-- For Office Use Only (Live Scoring) -->
+        <div id="scoringSummaryCard" class="bg-slate-50 border-2 border-slate-800 rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-2">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-900">For Office Use Only</h3>
+            <span id="perfImpairBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Performance impairment: 0 items (4 or 5)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-2">
+              <span class="font-semibold text-slate-700">Number of questions scored as 2 or 3 in questions 1–9:</span>
+              <span id="cnt1_9" class="font-mono font-extrabold text-sm text-primary">0</span>
+            </div>
+            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-2">
+              <span class="font-semibold text-slate-700">Number of questions scored as 2 or 3 in questions 10–18:</span>
+              <span id="cnt10_18" class="font-mono font-extrabold text-sm text-primary">0</span>
+            </div>
+            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-2">
+              <span class="font-semibold text-slate-700">Total symptom score for questions 1–18:</span>
+              <span id="sum1_18" class="font-mono font-extrabold text-sm text-primary">0</span>
+            </div>
+            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-2">
+              <span class="font-semibold text-slate-700">Number of questions scored as 2 or 3 in questions 19–28:</span>
+              <span id="cnt19_28" class="font-mono font-extrabold text-sm text-primary">0</span>
+            </div>
+            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-2 md:col-span-2">
+              <span class="font-semibold text-slate-700">Number of questions scored as 2 or 3 in questions 29–35:</span>
+              <span id="cnt29_35" class="font-mono font-extrabold text-sm text-primary">0</span>
+            </div>
+          </div>
+
+          <div id="subtypeBadges" class="flex flex-wrap gap-2 pt-1"></div>
+
+          <div class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3 leading-relaxed">
+            <strong>Source PDF Scoring Note:</strong> Page 5 of the attached PDF states: &ldquo;The &lsquo;performance&rsquo; items at the end are felt to be significant if the parent or teacher records either a <strong>1 or 2</strong> on each item,&rdquo; even though the form header itself labels <strong>1–2 = Above Average</strong> and <strong>4–5 = Problematic</strong>. Automated flags above follow standard Vanderbilt clinical convention (<strong>4 or 5 = problematic/impaired</strong>). Verify raw ratings clinically before interpretation.
+          </div>
+
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            <strong>Teacher Version Thresholds:</strong> Predominantly Inattentive: &ge;6 items in 1–9 + performance impairment &bull; Predominantly Hyperactive/Impulsive: &ge;6 items in 10–18 + performance impairment &bull; Combined: &ge;6 in 1–9 AND &ge;6 in 10–18 + performance impairment &bull; ODD &amp; Conduct Disorders: &ge;3 items in 19–28 &bull; Anxiety or Depression: &ge;3 items in 29–35.
+          </p>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            The Vanderbilt rating scale is a screening and information gathering tool which can assist with making an ADHD diagnosis and with monitoring treatment effects over time. The Vanderbilt rating scale results alone do not make a diagnosis of ADHD or diagnose any other disorder &mdash; one must consider information from multiple sources to make a clinical diagnosis. Validation studies were for ages 6&ndash;12.
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div id="saveStatus" class="text-xs font-semibold text-slate-600"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="resetBtn" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50">Clear</button>
+            <button type="button" id="exportCsvBtn" class="px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-xs font-bold text-emerald-800 hover:bg-emerald-100 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">download</span>CSV</button>
+            <button type="button" id="exportJsonBtn" class="px-3.5 py-2 rounded-lg border border-blue-300 bg-blue-50 text-xs font-bold text-primary hover:bg-blue-100 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">data_object</span>JSON</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container inline-flex items-center gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-[16px]">cloud_upload</span>Export to Psychometric Tool
+            </button>
+          </div>
+        </div>
+
+        <footer class="pt-3 border-t border-slate-200 text-[11px] text-slate-500">
+          Vanderbilt ADHD Diagnostic Teacher Rating Scale was developed by Mark L. Wolraich, MD. Reproduced and format adapted by R. Hilt, MD and PAL with permission.
+        </footer>
+      </div>
+    </form>
+
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+      <h3 class="font-bold text-sm text-primary flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">history</span>Saved Teacher Rating Records
+      </h3>
+      <div id="historyList" class="text-xs text-slate-600">No saved records yet.</div>
+    </section>
+
+  </main>
+
+  <script src="../shared/psychometric_permissions.js"></script>
+  <script>
+    const STORAGE_KEY = 'healingMindVanderbiltTeacherResults_v1';
+
+    const SYMPTOMS = [
+      'Does not pay attention to details or makes careless mistakes, such as in homework',
+      'Has difficulty sustaining attention to tasks or activities',
+      'Does not seem to listen when spoken to directly',
+      'Does not follow through on instruction and fails to finish schoolwork (not due to oppositional behavior or failure to understand)',
+      'Has difficulty organizing tasks and activities',
+      'Avoids, dislikes, or is reluctant to engage in tasks that require sustained mental effort',
+      'Loses things necessary for tasks or activities (school assignments, pencils, or books)',
+      'Is easily distracted by extraneous stimuli',
+      'Is forgetful in daily activities',
+      'Fidgets with hands or feet or squirms in seat',
+      'Leaves seat when remaining in seated is expected',
+      'Runs about or climbs excessively when remaining seated is expected',
+      'Has difficulty playing or engaging in leisure activities quietly',
+      'Is \u201con the go\u201d or often acts as if \u201cdriven by a motor\u201d',
+      'Talks too much',
+      'Blurts out answers before questions have been completed',
+      'Has difficulty waiting his or her turn',
+      'Interrupts or intrudes in on others (butts into conversations or games)',
+      'Loses temper',
+      'Actively defies or refuses to comply with adults\u2019 requests or rules',
+      'Is angry or resentful',
+      'Is spiteful and vindictive',
+      'Bullies, threatens, or intimidates others',
+      'Initiates physical fights',
+      'Lies to obtain goods for favors or to avoid obligations (\u201ccons\u201d others)',
+      'Is physically cruel to people',
+      'Has stolen items of nontrivial value',
+      'Deliberately destroys others\u2019 property',
+      'Is fearful, anxious, or worried',
+      'Is self-conscious or easily embarrassed',
+      'Is afraid to try new things for fear of making mistakes',
+      'Feels worthless or inferior',
+      'Blames self for problems, feels guilty',
+      'Feels lonely, unwanted, or unloved; complains that \u201cno one loves him/her\u201d',
+      'Is sad, unhappy, or depressed'
+    ];
+
+    const PERFORMANCE_GROUPS = [
+      { header: 'Academic Performance', items: ['Reading', 'Mathematics', 'Written Expression'] },
+      { header: 'Classroom Behavior', items: ['Relationship with Peers', 'Following Directions/Rules', 'Disrupting Class', 'Assignment Completion', 'Organizational Skills'] }
+    ];
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function readHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    }
+
+    function buildTables() {
+      const sBody = document.getElementById('symptomsTbody');
+      sBody.innerHTML = SYMPTOMS.map((text, idx) => {
+        const n = idx + 1;
+        const cls = n === 10 || n === 19 || n === 29 ? 'border-t-2 border-slate-400' : '';
+        return `
+          <tr class="hover:bg-slate-50 ${cls}">
+            <td class="py-2.5 px-3 text-slate-800"><span class="font-mono font-bold text-slate-500 mr-1.5">${n}.</span>${escapeHtml(text)}</td>
+            ${[0, 1, 2, 3].map(v => `<td class="py-2.5 px-2 text-center"><input type="radio" name="vt_s_${n}" value="${v}" class="h-4 w-4 text-primary focus:ring-primary cursor-pointer" aria-label="Item ${n} value ${v}"/></td>`).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      let pIdx = 0;
+      const pBody = document.getElementById('performanceTbody');
+      pBody.innerHTML = PERFORMANCE_GROUPS.map(grp => {
+        const hdr = `<tr class="bg-blue-50/70"><td colspan="6" class="py-2 px-3 text-xs font-extrabold uppercase tracking-wider text-primary">${escapeHtml(grp.header)}</td></tr>`;
+        const rows = grp.items.map(label => {
+          pIdx += 1;
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2.5 px-3 text-slate-800 font-medium">${escapeHtml(label)}</td>
+              ${[1, 2, 3, 4, 5].map(v => `<td class="py-2.5 px-2 text-center w-14"><input type="radio" name="vt_p_${pIdx}" value="${v}" data-label="${escapeHtml(label)}" class="h-4 w-4 text-primary focus:ring-primary cursor-pointer" aria-label="${escapeHtml(label)} score ${v}"/></td>`).join('')}
+            </tr>
+          `;
+        }).join('');
+        return hdr + rows;
+      }).join('');
+
+      document.querySelectorAll('#vtForm input[type="radio"]').forEach(el => {
+        el.addEventListener('change', recalc);
+      });
+    }
+
+    function getSymptomVal(n) {
+      const checked = document.querySelector(`input[name="vt_s_${n}"]:checked`);
+      return checked ? Number(checked.value) : null;
+    }
+
+    function getPerfVal(n) {
+      const checked = document.querySelector(`input[name="vt_p_${n}"]:checked`);
+      return checked ? Number(checked.value) : null;
+    }
+
+    function countGe2(start, end) {
+      let c = 0;
+      for (let i = start; i <= end; i++) {
+        const v = getSymptomVal(i);
+        if (v !== null && v >= 2) c++;
+      }
+      return c;
+    }
+
+    function computeScoring() {
+      let answered = 0;
+      let sum1_18 = 0;
+      for (let i = 1; i <= 35; i++) {
+        const v = getSymptomVal(i);
+        if (v !== null) {
+          answered++;
+          if (i <= 18) sum1_18 += v;
+        }
+      }
+      const c1_9 = countGe2(1, 9);
+      const c10_18 = countGe2(10, 18);
+      const c19_28 = countGe2(19, 28);
+      const c29_35 = countGe2(29, 35);
+
+      let perfProblematic = 0;
+      for (let p = 1; p <= 8; p++) {
+        const v = getPerfVal(p);
+        if (v !== null && v >= 4) perfProblematic++;
+      }
+      const hasImpairment = perfProblematic >= 1;
+
+      const flags = [];
+      if (c1_9 >= 6 && c10_18 >= 6 && hasImpairment) flags.push({ label: 'ADHD Combined Subtype Screen (+)', tone: 'red' });
+      else if (c1_9 >= 6 && c10_18 >= 6) flags.push({ label: 'Combined Criteria Met (Performance Impairment Not Flagged)', tone: 'amber' });
+      else {
+        if (c1_9 >= 6 && hasImpairment) flags.push({ label: 'Predominantly Inattentive Screen (+)', tone: 'amber' });
+        if (c10_18 >= 6 && hasImpairment) flags.push({ label: 'Predominantly Hyperactive/Impulsive Screen (+)', tone: 'amber' });
+      }
+      if (c19_28 >= 3) flags.push({ label: 'ODD / Conduct Screen (+)', tone: 'red' });
+      if (c29_35 >= 3) flags.push({ label: 'Anxiety / Depression Screen (+)', tone: 'amber' });
+
+      return { answered, c1_9, c10_18, sum1_18, c19_28, c29_35, perfProblematic, hasImpairment, flags };
+    }
+
+    function recalc() {
+      const s = computeScoring();
+      document.getElementById('answeredCount').textContent = String(s.answered);
+      document.getElementById('cnt1_9').textContent = String(s.c1_9);
+      document.getElementById('cnt10_18').textContent = String(s.c10_18);
+      document.getElementById('sum1_18').textContent = String(s.sum1_18);
+      document.getElementById('cnt19_28').textContent = String(s.c19_28);
+      document.getElementById('cnt29_35').textContent = String(s.c29_35);
+      const badge = document.getElementById('perfImpairBadge');
+      badge.textContent = `Performance impairment: ${s.perfProblematic} items (4 or 5)`;
+      badge.className = s.hasImpairment
+        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800'
+        : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+
+      const box = document.getElementById('subtypeBadges');
+      if (!s.flags.length) {
+        box.innerHTML = '<span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">No screening threshold met currently</span>';
+      } else {
+        box.innerHTML = s.flags.map(f => `<span class="text-xs font-bold px-3 py-1 rounded-full ${f.tone === 'red' ? 'bg-red-100 text-red-800 border border-red-300' : 'bg-amber-100 text-amber-900 border border-amber-300'}">${escapeHtml(f.label)}</span>`).join('');
+      }
+    }
+
+    function buildCurrentRecord() {
+      const s = computeScoring();
+      const symptomScores = {};
+      for (let i = 1; i <= 35; i++) symptomScores[i] = getSymptomVal(i);
+      const performanceScores = {};
+      for (let p = 1; p <= 8; p++) performanceScores[p] = getPerfVal(p);
+      return {
+        id: 'VBT-' + Date.now(),
+        tool_id: 'vanderbilt_teacher',
+        savedAt: new Date().toISOString(),
+        childName: document.getElementById('childName').value.trim() || 'Child',
+        dob: document.getElementById('dob').value,
+        grade: document.getElementById('grade').value.trim(),
+        todayDate: document.getElementById('todayDate').value,
+        completedBy: document.getElementById('completedBy').value.trim(),
+        subjectTaught: document.getElementById('subjectTaught').value.trim(),
+        comments: document.getElementById('comments').value.trim(),
+        symptomScores,
+        performanceScores,
+        scoring: s
+      };
+    }
+
+    function downloadBlob(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function recordToCsv(rec) {
+      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const lines = [
+        ['Field', 'Value'].map(q).join(','),
+        ['Tool', 'Vanderbilt ADHD Teacher Rating Scale'].map(q).join(','),
+        ['Record ID', rec.id].map(q).join(','),
+        ['Child Name', rec.childName].map(q).join(','),
+        ['DOB', rec.dob].map(q).join(','),
+        ['Grade', rec.grade].map(q).join(','),
+        ['Today Date', rec.todayDate].map(q).join(','),
+        ['Completed By', rec.completedBy].map(q).join(','),
+        ['Subject Taught', rec.subjectTaught].map(q).join(','),
+        ['Q1-9 (>=2)', rec.scoring.c1_9].map(q).join(','),
+        ['Q10-18 (>=2)', rec.scoring.c10_18].map(q).join(','),
+        ['Sum Q1-18', rec.scoring.sum1_18].map(q).join(','),
+        ['Q19-28 (>=2)', rec.scoring.c19_28].map(q).join(','),
+        ['Q29-35 (>=2)', rec.scoring.c29_35].map(q).join(','),
+        ['Performance Impairment (4 or 5)', rec.scoring.perfProblematic].map(q).join(','),
+        '',
+        ['#', 'Symptom', 'Score (0-3)'].map(q).join(',')
+      ];
+      SYMPTOMS.forEach((txt, i) => lines.push([i + 1, txt, rec.symptomScores[i + 1] ?? ''].map(q).join(',')));
+      return lines.join('\r\n');
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      const rows = readHistory();
+      if (!rows.length) {
+        box.innerHTML = '<p class="text-slate-500">No saved records yet.</p>';
+        return;
+      }
+      const rev = rows.slice().reverse();
+      box.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+        <thead><tr class="border-b border-slate-200 text-slate-600 uppercase"><th class="py-2 pr-3">Date</th><th class="py-2 pr-3">Child</th><th class="py-2 pr-3">Q1–9 (2/3)</th><th class="py-2 pr-3">Q10–18 (2/3)</th><th class="py-2 pr-3">Sum 1–18</th><th class="py-2 pr-3">ODD/CD</th><th class="py-2 pr-3">Anx/Dep</th><th class="py-2 pr-3">Export</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">${rev.map((r, idx) => `
+          <tr>
+            <td class="py-2 pr-3 font-mono">${escapeHtml(r.todayDate || r.savedAt.slice(0,10))}</td>
+            <td class="py-2 pr-3 font-semibold">${escapeHtml(r.childName)}</td>
+            <td class="py-2 pr-3 font-mono">${r.scoring.c1_9}</td>
+            <td class="py-2 pr-3 font-mono">${r.scoring.c10_18}</td>
+            <td class="py-2 pr-3 font-mono font-bold text-primary">${r.scoring.sum1_18}</td>
+            <td class="py-2 pr-3 font-mono">${r.scoring.c19_28}</td>
+            <td class="py-2 pr-3 font-mono">${r.scoring.c29_35}</td>
+            <td class="py-2 pr-3 space-x-1"><button type="button" data-tj="${idx}" class="px-2 py-0.5 rounded border border-blue-300 bg-blue-50 text-primary font-bold">JSON</button><button type="button" data-tc="${idx}" class="px-2 py-0.5 rounded border border-emerald-300 bg-emerald-50 text-emerald-800 font-bold">CSV</button></td>
+          </tr>`).join('')}
+        </tbody></table></div>`;
+      box.querySelectorAll('[data-tj]').forEach(b => b.addEventListener('click', () => {
+        const r = rev[Number(b.dataset.tj)];
+        downloadBlob(`Vanderbilt_Teacher_${r.childName.replace(/[^a-z0-9_-]+/gi, '_')}_${r.todayDate || 'form'}.json`, JSON.stringify(r, null, 2), 'application/json');
+      }));
+      box.querySelectorAll('[data-tc]').forEach(b => b.addEventListener('click', () => {
+        const r = rev[Number(b.dataset.tc)];
+        downloadBlob(`Vanderbilt_Teacher_${r.childName.replace(/[^a-z0-9_-]+/gi, '_')}_${r.todayDate || 'form'}.csv`, recordToCsv(r), 'text/csv;charset=utf-8');
+      }));
+    }
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const r = buildCurrentRecord();
+      downloadBlob(`Vanderbilt_Teacher_${r.childName.replace(/[^a-z0-9_-]+/gi, '_')}_${r.todayDate || 'form'}.json`, JSON.stringify(r, null, 2), 'application/json');
+    });
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const r = buildCurrentRecord();
+      downloadBlob(`Vanderbilt_Teacher_${r.childName.replace(/[^a-z0-9_-]+/gi, '_')}_${r.todayDate || 'form'}.csv`, recordToCsv(r), 'text/csv;charset=utf-8');
+    });
+
+    document.getElementById('todayDate').value = new Date().toISOString().slice(0, 10);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('vtForm').reset();
+      document.getElementById('todayDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('saveStatus').textContent = '';
+      recalc();
+    });
+
+    document.getElementById('vtForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const s = computeScoring();
+      const status = document.getElementById('saveStatus');
+      if (s.answered < 35) {
+        status.textContent = `Please answer all 35 symptom items (${s.answered}/35 completed).`;
+        status.className = 'text-xs font-bold text-red-600';
+        return;
+      }
+      const rec = buildCurrentRecord();
+      const all = readHistory();
+      all.push(rec);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      if (window.HealingMindPsych && typeof window.HealingMindPsych.markClientToolCompleted === 'function') {
+        try { window.HealingMindPsych.markClientToolCompleted('vanderbilt_teacher', s.sum1_18); } catch (err) {}
+      }
+      let dbSynced = false;
+      try {
+        const resp = await fetch('/api/psychometric/results', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: rec.id,
+            tool_id: 'vanderbilt_teacher',
+            client_name: rec.childName,
+            score_summary: `Q1-9: ${s.c1_9}/9 | Q10-18: ${s.c10_18}/9 | Sum: ${s.sum1_18} | ODD/CD: ${s.c19_28} | Anx/Dep: ${s.c29_35}`,
+            scores_json: rec
+          })
+        });
+        if (resp.ok) dbSynced = true;
+      } catch (err) {}
+      status.textContent = dbSynced
+        ? `Exported ${rec.id} to Psychometric Tool Library & SQLite DB (Q1–18 Sum: ${s.sum1_18}).`
+        : `Saved ${rec.id} locally (Q1–18 Sum: ${s.sum1_18}). Start local DB server to sync to SQLite.`;
+      status.className = dbSynced ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-amber-800';
+      renderHistory();
+    });
+
+    if (window.HealingMindPsych && typeof window.HealingMindPsych.guardQuestionnairePage === 'function') {
+      window.HealingMindPsych.guardQuestionnairePage('vanderbilt_teacher');
+    }
+    buildTables();
+    recalc();
+    renderHistory();
+  </script>
+</body>
+</html>

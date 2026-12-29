@@ -1,0 +1,28 @@
+{
+  "name": "Healing Mind — Tele-Psychology Platform",
+  "short_name": "Healing Mind",
+  "description": "Cross-platform tele-psychology, psychometric assessment, daily therapeutic tasks, and clinical practice management for Windows, macOS, Android, and iOS.",
+  "id": "/index.html",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "background_color": "#f4f7fc",
+  "theme_color": "#003d7e",
+  "categories": ["health", "medical", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Client Dashboard", "short_name": "Client", "url": "/client_dashboard/code.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Therapist Portal", "short_name": "Therapist", "url": "/therapist_dashboard_home/code.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Admin Portal", "short_name": "Admin", "url": "/admin_dashboard_overview/code.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Psychometric Tools", "short_name": "Tools", "url": "/psychometric_assessments/code.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

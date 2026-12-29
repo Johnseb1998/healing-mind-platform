@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Runtime SQLite database & uploads (re-created by `npm run db:init`)
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/uploads/*
+!database/uploads/.gitkeep
+
+# Secrets & local TLS certificates
+.env
+.env.*
+*.pem
+*.key
+*.crt
+LOGIN_CREDENTIALS.md
+Healing_Mind_Login_Credentials.doc
+Healing_Mind_Login_Credentials.docx
+scripts/seed_all_credentials.js
+scripts/export_credentials_doc.js
+
+# Duplicate snapshot / scratch / large export bundles
+New folder/
+stitch_healing_mind_platform/
+HEALING_MIND_COMPLETE_REPORT_EXPORT.zip
+www/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.log

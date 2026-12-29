@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Admin Therapist Directory &amp; Performance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#c2c6d3",
+            "on-primary": "#ffffff",
+            "primary-container": "#0d54a5",
+            error: "#ba1a1a",
+            "on-background": "#330043",
+            outline: "#727783",
+            "on-surface": "#330043",
+            background: "#f4f7fc",
+            "surface-container-high": "#e8effa",
+            "surface-container": "#eef3fb",
+            "on-surface-variant": "#424751",
+            surface: "#ffffff",
+            primary: "#003d7e"
+          },
+          fontFamily: { sans: ["Public Sans", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Public Sans', sans-serif; background-color: #f4f7fc; min-height: max(884px, 100dvh); }
+    .perf-dot { transition: r 0.14s ease; cursor: pointer; }
+    .perf-dot:hover { r: 7; }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top Navigation Bar -->
+  <header data-dynamic-header="true" class="bg-white/95 docked full-width top-0 z-40 sticky border-b border-outline-variant/40 shadow-sm">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <a href="../admin_dashboard_overview/code.html" class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/40 flex-shrink-0">
+          <img class="w-full h-full object-cover" alt="Clinical Administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw7qhdH4b6D787ZU6rUqo082DGfctXa3eFUUNKrUhzgPWZmgGEezjScTY_S-rYLp53HYE6OLkP1ml8fO2ShTVCzPXBEb0y6E2KX_4-f1U09TTvxnqVA4z7zwCCy8T7u_i3pm5WGbLS_buNZlOnfQi49vrkJ_nEJNFIA4zTURdupf5BJRnln8UkhyeV7pbzFUG1J0ofW1raCwPhsfuBGZHRhNWGQbUZK5Z2gN3aSjl1fX20xyx7r6Mw"/>
+        </a>
+        <div class="leading-tight">
+          <a href="../admin_dashboard_overview/code.html" class="font-bold text-lg text-primary block">Healing Mind</a>
+          <span class="text-[11px] font-semibold text-on-surface-variant block">Admin Portal</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../admin_dashboard_overview/code.html">
+          <span class="material-symbols-outlined text-[20px]">leaderboard</span>Overview
+        </a>
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">medical_information</span>Therapists
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../client_management/code.html">
+          <span class="material-symbols-outlined text-[20px]">groups</span>Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>Tools List
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../admin_psychometric_permissions/code.html">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>Permissions
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_presence_monitor/code.html">
+          <span class="material-symbols-outlined text-[20px]">record_voice_over</span>Presence
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../clinical_oversight_qa/code.html">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>Clinical QA
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../operations_hr_management/code.html">
+          <span class="material-symbols-outlined text-[20px]">badge</span>HR
+        </a>
+      </nav>
+
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs font-bold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Logout</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Page Title -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary mb-1">
+          <span class="material-symbols-outlined text-[14px]">admin_panel_settings</span>
+          Admin Therapist Management
+        </span>
+        <h1 class="text-2xl md:text-3xl font-bold text-on-surface">Therapist Directory, Performance &amp; Credentials</h1>
+        <p class="text-sm text-on-surface-variant mt-0.5">Select any therapist to inspect booking history, new cases, active hours, benchmark performance graph, leave balance, education, licenses, certificates, and assigned clients.</p>
+      </div>
+      <div id="dirSummaryBadge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-outline-variant/60 text-primary self-start sm:self-center shadow-sm">
+        12 Therapists
+      </div>
+    </div>
+
+    <!-- Master-Detail Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Searchable List of All Therapists -->
+      <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden lg:sticky lg:top-20">
+        <div class="p-4 border-b border-outline-variant/20 space-y-2.5">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input id="thSearchInput" type="text" placeholder="Search therapist or skill..." class="w-full h-9 pl-9 pr-3 rounded-lg border border-outline-variant bg-slate-50 text-xs focus:border-primary focus:ring-1 focus:ring-primary"/>
+          </div>
+          <div class="flex gap-1 text-[10px] font-bold">
+            <button type="button" data-st-filter="all" class="st-filter-btn flex-1 py-1 rounded-md border">All</button>
+            <button type="button" data-st-filter="good" class="st-filter-btn flex-1 py-1 rounded-md border">Good</button>
+            <button type="button" data-st-filter="poor" class="st-filter-btn flex-1 py-1 rounded-md border">Below BM</button>
+          </div>
+        </div>
+        <div id="therapistListEl" class="divide-y divide-slate-100 max-h-[68vh] overflow-y-auto"></div>
+      </aside>
+
+      <!-- Right: Full Selected Therapist Details -->
+      <section id="therapistDetailEl" class="lg:col-span-8 xl:col-span-9 space-y-5">
+        <!-- Populated dynamically -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-white border-t border-outline-variant/40 shadow-md">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../admin_dashboard_overview/code.html">
+      <span class="material-symbols-outlined text-xl">leaderboard</span><span class="text-[10px] mt-0.5">Overview</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-xl px-3 py-1 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">medical_information</span><span class="text-[10px] mt-0.5">Therapists</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../client_management/code.html">
+      <span class="material-symbols-outlined text-xl">groups</span><span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_presence_monitor/code.html">
+      <span class="material-symbols-outlined text-xl">record_voice_over</span><span class="text-[10px] mt-0.5">Presence</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const LEAVES_KEY = 'healingMindTherapistLeaves_v1';
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function toISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+      function addDaysISO(iso, delta) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + delta);
+        return toISO(dt);
+      }
+
+      const todayISO = toISO(new Date());
+
+      // Master Therapist Directory with performance seeds, leave stats, education, contact, licenses & certificates
+      const THERAPISTS = [
+        {
+          id: 'john123', name: 'John Sebastian', title: 'Senior Clinical Psychologist', status: 'In Session',
+          license: 'RCI-A78421', phone: '+91 98470 55120', altPhone: '+91 94460 11890',
+          email: 'john.mathew@healingmind.clinic', address: 'Shanti Villa, 14B, MG Road, Panampilly Nagar, Kochi, Kerala 682036',
+          emergency: 'Mary Mathew (Spouse) — +91 98471 22340',
+          exp: '8+ yrs', expertise: ['CBT', 'REBT', 'Couple Counseling', 'Anxiety', 'Depression', 'JPMR'],
+          education: [
+            { degree: 'M.Phil Clinical Psychology', inst: 'NIMHANS, Bengaluru', year: '2018' },
+            { degree: 'M.Sc. Applied Psychology', inst: 'University of Kerala', year: '2016' }
+          ],
+          certs: [
+            { name: 'RCI Clinical Psychologist License', ref: 'RCI-A78421', status: 'Verified', exp: '2029' },
+            { name: 'CBT & REBT Practitioner Certificate', ref: 'CERT-CBT-881', status: 'Verified', exp: 'Lifetime' },
+            { name: 'Police Clearance & BGV', ref: 'BGV-2024-09', status: 'Verified', exp: '2027' }
+          ],
+          totalLeaves: 24, usedLeaves: 6, pendingLeaves: 1,
+          activeHoursMonth: 148, activeHoursToday: 5.5,
+          dailySeries: [4, 5, 4, 3, 5, 4, 4, 3, 5, 4, 4, 5, 3, 4],
+          newCasesMonth: 14, followUpMonth: 42,
+          clients: [
+            { id: 'PT-1002', name: 'Sarah J.', type: 'Follow-Up', status: 'Completed', date: todayISO, time: '09:00 AM' },
+            { id: 'PT-1004', name: 'Michael R.', type: 'New Case', status: 'In Progress', date: todayISO, time: '11:00 AM' },
+            { id: 'PT-1001', name: 'Anu', type: 'Follow-Up', status: 'Pending', date: todayISO, time: '02:00 PM' },
+            { id: 'PT-1005', name: 'Emma W.', type: 'New Case', status: 'Completed', date: addDaysISO(todayISO, -1), time: '10:00 AM' }
+          ],
+          leaveRequests: [
+            { id: 'LR-101', date: addDaysISO(todayISO, 6), type: 'Casual Leave', reason: 'Family function', status: 'Pending' },
+            { id: 'LR-092', date: addDaysISO(todayISO, -12), type: 'Sick Leave', reason: 'Fever recovery', status: 'Approved' }
+          ]
+        },
+        {
+          id: 'th-goodwin', name: 'Goodwin', title: 'Trauma & Addiction Specialist', status: 'Active',
+          license: 'RCI-A66210', phone: '+91 98472 33104', altPhone: '+91 98951 00412',
+          email: 'goodwin@healingmind.clinic', address: 'Kakkanad InfoPark Rd, Ernakulam, Kerala 682030',
+          emergency: 'Joseph Goodwin (Father) — +91 94470 55110',
+          exp: '8 yrs', expertise: ['Addiction', 'Trauma', 'Grief', 'Anger Management', 'DBT'],
+          education: [{ degree: 'M.Sc. Clinical Psychology', inst: 'Christ University, Bengaluru', year: '2018' }],
+          certs: [
+            { name: 'RCI Registration Certificate', ref: 'RCI-A66210', status: 'Verified', exp: '2028' },
+            { name: 'Trauma-Informed Care Certification', ref: 'TIC-442', status: 'Verified', exp: '2027' }
+          ],
+          totalLeaves: 24, usedLeaves: 9, pendingLeaves: 2,
+          activeHoursMonth: 122, activeHoursToday: 4.5,
+          dailySeries: [3, 2, 4, 3, 2, 3, 4, 2, 3, 3, 2, 4, 3, 3],
+          newCasesMonth: 10, followUpMonth: 28,
+          clients: [
+            { id: 'PT-1003', name: 'Mark D.', type: 'Follow-Up', status: 'Completed', date: todayISO, time: '10:00 AM' },
+            { id: 'PT-1012', name: 'Rohan K.', type: 'New Case', status: 'Pending', date: todayISO, time: '03:00 PM' }
+          ],
+          leaveRequests: [
+            { id: 'LR-104', date: addDaysISO(todayISO, 9), type: 'Annual Leave', reason: 'Personal travel', status: 'Pending' },
+            { id: 'LR-105', date: addDaysISO(todayISO, 10), type: 'Annual Leave', reason: 'Personal travel', status: 'Pending' }
+          ]
+        },
+        {
+          id: 'th-sara', name: 'Sara', title: 'Couples & Family Therapist', status: 'In Session',
+          license: 'RCI-A52198', phone: '+91 98950 11223', altPhone: '+91 94461 88770',
+          email: 'sara@healingmind.clinic', address: 'Vazhuthacaud, Thiruvananthapuram, Kerala 695014',
+          emergency: 'Anoop Nair (Spouse) — +91 94460 33112',
+          exp: '12 yrs', expertise: ['Couples Therapy', 'Family Therapy', 'OCD', 'Child Psychology'],
+          education: [{ degree: 'Ph.D. Psychology', inst: 'University of Kerala', year: '2016' }],
+          certs: [
+            { name: 'RCI Senior License', ref: 'RCI-A52198', status: 'Verified', exp: '2030' },
+            { name: 'Gottman Couples Level 2', ref: 'GCT-219', status: 'Verified', exp: 'Lifetime' }
+          ],
+          totalLeaves: 24, usedLeaves: 4, pendingLeaves: 0,
+          activeHoursMonth: 162, activeHoursToday: 6.0,
+          dailySeries: [5, 4, 5, 5, 4, 4, 5, 5, 4, 5, 4, 5, 5, 4],
+          newCasesMonth: 18, followUpMonth: 49,
+          clients: [
+            { id: 'PT-1007', name: 'Olivia M.', type: 'Follow-Up', status: 'In Progress', date: todayISO, time: '11:00 AM' },
+            { id: 'PT-1015', name: 'Priya & Arjun', type: 'New Case', status: 'Completed', date: todayISO, time: '09:00 AM' }
+          ],
+          leaveRequests: [
+            { id: 'LR-081', date: addDaysISO(todayISO, -20), type: 'Conference Leave', reason: 'National Psychology Summit', status: 'Approved' }
+          ]
+        },
+        {
+          id: 'th-anu', name: 'Anu', title: 'Counseling Psychologist', status: 'Active',
+          license: 'PSY-K10452', phone: '+91 97450 22991', altPhone: '+91 94472 11900',
+          email: 'anu.th@healingmind.clinic', address: 'Edappally Toll, Kochi, Kerala 682024',
+          emergency: 'Lakshmi Menon (Mother) — +91 94472 11901',
+          exp: '3 yrs', expertise: ['Career Counseling', 'Self-Esteem', 'Sleep Issues', 'Mindfulness'],
+          education: [{ degree: 'M.Sc. Counseling Psychology', inst: 'Rajagiri College, Kochi', year: '2023' }],
+          certs: [
+            { name: 'State Counseling License', ref: 'PSY-K10452', status: 'Verified', exp: '2027' },
+            { name: 'Mindfulness & MBSR Training', ref: 'MBSR-109', status: 'Pending Renewal', exp: '2026' }
+          ],
+          totalLeaves: 24, usedLeaves: 8, pendingLeaves: 1,
+          activeHoursMonth: 86, activeHoursToday: 2.5,
+          dailySeries: [2, 1, 2, 2, 1, 3, 2, 1, 2, 2, 1, 2, 2, 1],
+          newCasesMonth: 6, followUpMonth: 16,
+          clients: [
+            { id: 'PT-1019', name: 'Neha S.', type: 'New Case', status: 'Completed', date: todayISO, time: '02:00 PM' }
+          ],
+          leaveRequests: [
+            { id: 'LR-109', date: addDaysISO(todayISO, 4), type: 'Casual Leave', reason: 'Exam preparation', status: 'Pending' }
+          ]
+        },
+        {
+          id: 'th-sneha', name: 'Sneha', title: 'Consultant Clinical Psychologist', status: 'Active',
+          license: 'RCI-A33109', phone: '+91 98470 90876', altPhone: '',
+          email: 'sneha@healingmind.clinic', address: 'Kozhikode Beach Rd, Kerala 673001',
+          emergency: 'Rajesh V. (Brother) — +91 98470 90800',
+          exp: '15 yrs', expertise: ['Bipolar Disorder', 'BPD', 'Severe Depression', 'Chronic Pain'],
+          education: [{ degree: 'M.Phil Clinical Psychology', inst: 'CIP Ranchi', year: '2011' }],
+          certs: [{ name: 'RCI License', ref: 'RCI-A33109', status: 'Verified', exp: '2029' }],
+          totalLeaves: 24, usedLeaves: 5, pendingLeaves: 0,
+          activeHoursMonth: 140, activeHoursToday: 5.0,
+          dailySeries: [4, 3, 4, 4, 5, 3, 4, 4, 3, 4, 4, 5, 4, 4],
+          newCasesMonth: 12, followUpMonth: 40,
+          clients: [{ id: 'PT-1006', name: 'David L.', type: 'Follow-Up', status: 'Completed', date: todayISO, time: '10:00 AM' }],
+          leaveRequests: []
+        },
+        {
+          id: 'th-arun', name: 'Arun', title: 'Identity & Trauma Therapist', status: 'Offline',
+          license: 'PSY-K20114', phone: '+91 99460 55432', altPhone: '',
+          email: 'arun@healingmind.clinic', address: 'Thrissur Round South, Kerala 680001',
+          emergency: 'Devika S. (Sister) — +91 99460 55400',
+          exp: '6 yrs', expertise: ['LGBTQ+ Affirmative', 'Identity', 'Intimacy', 'Trauma'],
+          education: [{ degree: 'M.Sc. Clinical Psychology', inst: 'University of Calicut', year: '2020' }],
+          certs: [{ name: 'Affirmative Therapy Certificate', ref: 'AFF-77', status: 'Verified', exp: '2028' }],
+          totalLeaves: 24, usedLeaves: 12, pendingLeaves: 1,
+          activeHoursMonth: 74, activeHoursToday: 0,
+          dailySeries: [1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          newCasesMonth: 5, followUpMonth: 14,
+          clients: [{ id: 'PT-1022', name: 'Kiran P.', type: 'Follow-Up', status: 'Pending', date: addDaysISO(todayISO, 1), time: '11:00 AM' }],
+          leaveRequests: [{ id: 'LR-111', date: addDaysISO(todayISO, 2), type: 'Sick Leave', reason: 'Dental surgery', status: 'Pending' }]
+        },
+        {
+          id: 'th-abhi', name: 'Abhi', title: 'Behavioral & Stress Specialist', status: 'Active',
+          license: 'RCI-A71904', phone: '+91 94471 88221', altPhone: '',
+          email: 'abhi@healingmind.clinic', address: 'Aluva Town, Ernakulam, Kerala 683101',
+          emergency: 'Meera A. (Spouse) — +91 94471 88220',
+          exp: '10 yrs', expertise: ['Anger Management', 'Career Stress', 'PTSD', 'Substance Abuse'],
+          education: [{ degree: 'M.Phil Clinical Psychology', inst: 'Manipal University', year: '2016' }],
+          certs: [{ name: 'RCI Registration', ref: 'RCI-A71904', status: 'Verified', exp: '2028' }],
+          totalLeaves: 24, usedLeaves: 7, pendingLeaves: 0,
+          activeHoursMonth: 118, activeHoursToday: 4.0,
+          dailySeries: [3, 4, 3, 2, 4, 3, 3, 4, 2, 3, 4, 3, 3, 4],
+          newCasesMonth: 11, followUpMonth: 30,
+          clients: [{ id: 'PT-1025', name: 'Vivek M.', type: 'New Case', status: 'Completed', date: todayISO, time: '12:00 PM' }],
+          leaveRequests: []
+        },
+        {
+          id: 'th-akhil', name: 'Akhil', title: 'Sports & Performance Psychologist', status: 'Active',
+          license: 'PSY-K30982', phone: '+91 98475 66120', altPhone: '',
+          email: 'akhil@healingmind.clinic', address: 'Palarivattom, Kochi, Kerala 682025',
+          emergency: 'Suresh N. (Father) — +91 98475 66100',
+          exp: '4 yrs', expertise: ['Sports Psychology', 'Performance Anxiety', 'Motivation'],
+          education: [{ degree: 'M.Sc. Applied Psychology', inst: 'Pondicherry University', year: '2022' }],
+          certs: [{ name: 'Sports Psych Accreditation', ref: 'SPA-202', status: 'Verified', exp: '2027' }],
+          totalLeaves: 24, usedLeaves: 10, pendingLeaves: 0,
+          activeHoursMonth: 82, activeHoursToday: 2.0,
+          dailySeries: [2, 2, 3, 1, 2, 2, 3, 2, 1, 2, 2, 1, 2, 2],
+          newCasesMonth: 6, followUpMonth: 17,
+          clients: [{ id: 'PT-1030', name: 'Arjun T.', type: 'New Case', status: 'Completed', date: todayISO, time: '04:00 PM' }],
+          leaveRequests: []
+        },
+        {
+          id: 'th-alan', name: 'Alan', title: 'Adolescent & Family Psychologist', status: 'In Session',
+          license: 'RCI-A69012', phone: '+91 98478 44321', altPhone: '',
+          email: 'alan@healingmind.clinic', address: 'Kottayam Town, Kerala 686001',
+          emergency: 'Grace Alan (Mother) — +91 98478 44300',
+          exp: '7 yrs', expertise: ['Adolescent Psychology', 'Academic Stress', 'Family Dynamics'],
+          education: [{ degree: 'M.Phil Clinical Psychology', inst: 'NIMHANS, Bengaluru', year: '2019' }],
+          certs: [{ name: 'RCI License', ref: 'RCI-A69012', status: 'Verified', exp: '2029' }],
+          totalLeaves: 24, usedLeaves: 3, pendingLeaves: 0,
+          activeHoursMonth: 146, activeHoursToday: 5.5,
+          dailySeries: [4, 4, 5, 3, 4, 4, 5, 4, 3, 4, 5, 4, 4, 5],
+          newCasesMonth: 15, followUpMonth: 38,
+          clients: [{ id: 'PT-1033', name: 'Diya R.', type: 'Follow-Up', status: 'In Progress', date: todayISO, time: '11:00 AM' }],
+          leaveRequests: []
+        },
+        {
+          id: 'th-paru', name: 'Paru', title: 'Women\'s Mental Health Specialist', status: 'Active',
+          license: 'RCI-A61229', phone: '+91 94460 77889', altPhone: '',
+          email: 'paru@healingmind.clinic', address: 'Pattom, Thiruvananthapuram, Kerala 695004',
+          emergency: 'Vinod K. (Spouse) — +91 94460 77800',
+          exp: '9 yrs', expertise: ['Postpartum Support', 'Work-Life Balance', 'Anxiety'],
+          education: [{ degree: 'M.Sc. Clinical Psychology', inst: 'Madras University', year: '2017' }],
+          certs: [{ name: 'Perinatal Mental Health Cert.', ref: 'PMH-512', status: 'Verified', exp: '2028' }],
+          totalLeaves: 24, usedLeaves: 6, pendingLeaves: 0,
+          activeHoursMonth: 108, activeHoursToday: 3.5,
+          dailySeries: [3, 3, 2, 4, 3, 3, 2, 3, 4, 3, 2, 3, 3, 3],
+          newCasesMonth: 9, followUpMonth: 25,
+          clients: [{ id: 'PT-1038', name: 'Megha V.', type: 'Follow-Up', status: 'Completed', date: todayISO, time: '09:00 AM' }],
+          leaveRequests: []
+        },
+        {
+          id: 'th-reshma', name: 'Reshma', title: 'Geriatric & Chronic Care Psychologist', status: 'Offline',
+          license: 'PSY-K19022', phone: '+91 98952 44110', altPhone: '',
+          email: 'reshma@healingmind.clinic', address: 'Kannur Civil Station, Kerala 670002',
+          emergency: 'Hari P. (Father) — +91 98952 44100',
+          exp: '11 yrs', expertise: ['Geriatric Psychology', 'Dementia Care', 'Grief'],
+          education: [{ degree: 'M.Sc. Applied Psychology', inst: 'University of Kerala', year: '2015' }],
+          certs: [{ name: 'Geriatric Care Diploma', ref: 'GCD-88', status: 'Pending Renewal', exp: '2026' }],
+          totalLeaves: 24, usedLeaves: 11, pendingLeaves: 0,
+          activeHoursMonth: 70, activeHoursToday: 0,
+          dailySeries: [2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2],
+          newCasesMonth: 4, followUpMonth: 15,
+          clients: [{ id: 'PT-1041', name: 'S. Nair', type: 'Follow-Up', status: 'Pending', date: addDaysISO(todayISO, 2), time: '10:00 AM' }],
+          leaveRequests: []
+        },
+        {
+          id: 'th-akash', name: 'Akash', title: 'Child & Neurodiversity Therapist', status: 'Active',
+          license: 'RCI-A74518', phone: '+91 98476 22334', altPhone: '',
+          email: 'akash@healingmind.clinic', address: 'Kaloor Stadium Rd, Kochi, Kerala 682017',
+          emergency: 'Ramesh K. (Brother) — +91 98476 22300',
+          exp: '5 yrs', expertise: ['ADHD', 'Autism Spectrum', 'Parenting', 'Behavioral Therapy'],
+          education: [{ degree: 'M.Phil Clinical Psychology', inst: 'NIMHANS, Bengaluru', year: '2021' }],
+          certs: [{ name: 'RCI License', ref: 'RCI-A74518', status: 'Verified', exp: '2029' }],
+          totalLeaves: 24, usedLeaves: 4, pendingLeaves: 0,
+          activeHoursMonth: 132, activeHoursToday: 4.5,
+          dailySeries: [4, 3, 4, 4, 3, 4, 5, 3, 4, 4, 3, 4, 4, 4],
+          newCasesMonth: 13, followUpMonth: 34,
+          clients: [{ id: 'PT-1045', name: 'Aarav (Parent)', type: 'New Case', status: 'Completed', date: todayISO, time: '03:00 PM' }],
+          leaveRequests: []
+        }
+      ];
+
+      // Merge live saved therapist leaves from Therapist Settings onto John Sebastian
+      function getEffectiveLeaves(th) {
+        const list = (th.leaveRequests || []).map(x => ({ ...x }));
+        if (th.id === 'john123') {
+          try {
+            const live = JSON.parse(localStorage.getItem(LEAVES_KEY)) || [];
+            live.forEach(l => {
+              if (!list.some(x => x.date === l.date)) {
+                list.unshift({ id: l.id || ('LV-' + l.date), date: l.date, type: l.type || 'Leave', reason: l.reason || 'Requested via Settings', status: 'Pending' });
+              }
+            });
+          } catch (e) {}
+        }
+        return list;
+      }
+
+      // Check URL ?name=... query param
+      const params = new URLSearchParams(window.location.search);
+      const initialName = (params.get('name') || '').toLowerCase();
+      let selectedId = THERAPISTS[0].id;
+      if (initialName) {
+        const match = THERAPISTS.find(t => t.name.toLowerCase().includes(initialName));
+        if (match) selectedId = match.id;
+      }
+      let slotsPerDay = 5; // Default 5 slots/day -> Benchmark = Math.ceil(5/2) = 3
+      let rangeDays = 14;
+      let statusFilter = 'all';
+      let searchQuery = '';
+
+      function getBenchmark(slots) {
+        return Math.ceil((Number(slots) || 5) / 2);
+      }
+
+      function getAvgDaily(th) {
+        const s = th.dailySeries.slice(-rangeDays);
+        return s.reduce((a, b) => a + b, 0) / s.length;
+      }
+
+      function buildBenchmarkLineSVG(values, slots, labels) {
+        const bm = getBenchmark(slots);
+        const W = 680, H = 225, padL = 40, padR = 24, padT = 22, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxY = Math.max(slots, ...values, bm + 1);
+        const stepX = values.length > 1 ? plotW / (values.length - 1) : plotW;
+
+        const xy = values.map((v, i) => ({
+          x: padL + i * stepX,
+          y: padT + plotH - (v / maxY) * plotH,
+          val: v,
+          label: labels[i]
+        }));
+
+        const bmY = padT + plotH - (bm / maxY) * plotH;
+
+        const gridLines = [];
+        for (let tick = 0; tick <= maxY; tick++) {
+          const gy = padT + plotH - (tick / maxY) * plotH;
+          gridLines.push(`<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#e2e8f0" stroke-width="1"/><text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="10" fill="#64748b">${tick}</text>`);
+        }
+
+        // Draw each segment in BLUE if destination >= benchmark, RED if below benchmark
+        const segments = [];
+        for (let i = 0; i < xy.length - 1; i++) {
+          const good = xy[i + 1].val >= bm;
+          const color = good ? '#0d54a5' : '#dc2626';
+          segments.push(`<line x1="${xy[i].x}" y1="${xy[i].y}" x2="${xy[i + 1].x}" y2="${xy[i + 1].y}" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`);
+        }
+
+        const dots = xy.map((pt) => {
+          const good = pt.val >= bm;
+          const color = good ? '#0d54a5' : '#dc2626';
+          const status = good ? 'Good Performance' : 'Poor Performance';
+          const info = `${pt.label}: ${pt.val}/${slots} slots booked (Benchmark: ${bm}) — ${status}`;
+          return `
+            <circle class="perf-dot" cx="${pt.x}" cy="${pt.y}" r="5" fill="${color}" stroke="#ffffff" stroke-width="2" data-pt-info="${escapeHtml(info)}">
+              <title>${escapeHtml(info)}</title>
+            </circle>
+            <text x="${pt.x}" y="${H - 12}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">${escapeHtml(pt.label)}</text>
+          `;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px] h-[225px]">
+            ${gridLines.join('')}
+            <!-- Benchmark dashed line -->
+            <line x1="${padL}" y1="${bmY}" x2="${W - padR}" y2="${bmY}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4"/>
+            <rect x="${W - padR - 118}" y="${bmY - 19}" width="118" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+            <text x="${W - padR - 59}" y="${bmY - 7}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Benchmark: ${bm}/${slots}</text>
+            ${segments.join('')}
+            ${dots}
+          </svg>
+        `;
+      }
+
+      function renderList() {
+        document.querySelectorAll('.st-filter-btn').forEach(b => {
+          const act = b.dataset.stFilter === statusFilter;
+          b.className = act
+            ? 'st-filter-btn flex-1 py-1 rounded-md border bg-primary text-white border-primary'
+            : 'st-filter-btn flex-1 py-1 rounded-md border bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+        });
+
+        const bm = getBenchmark(slotsPerDay);
+        const filtered = THERAPISTS.filter(t => {
+          const avg = getAvgDaily(t);
+          if (statusFilter === 'good' && avg < bm) return false;
+          if (statusFilter === 'poor' && avg >= bm) return false;
+          if (searchQuery) {
+            const hay = `${t.name} ${t.title} ${t.expertise.join(' ')}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('dirSummaryBadge').textContent = `${filtered.length} / ${THERAPISTS.length} Therapists`;
+
+        const el = document.getElementById('therapistListEl');
+        if (!filtered.length) {
+          el.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">No therapists match your filter.</div>';
+          return;
+        }
+        el.innerHTML = filtered.map(t => {
+          const active = t.id === selectedId;
+          const avg = getAvgDaily(t);
+          const isGood = avg >= bm;
+          const dotColor = t.status === 'In Session' ? 'bg-blue-600' : (t.status === 'Active' ? 'bg-green-500' : 'bg-gray-400');
+          return `
+            <button type="button" data-select-th="${t.id}" class="w-full text-left p-3.5 transition-colors flex items-center gap-3 ${active ? 'bg-primary/10 border-l-4 border-l-primary' : 'hover:bg-slate-50'}">
+              <div class="relative w-10 h-10 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center flex-shrink-0">
+                ${escapeHtml(t.name.split(' ').map(p => p[0]).join('').slice(0, 2))}
+                <span class="w-2.5 h-2.5 rounded-full ${dotColor} border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="font-bold text-sm text-on-surface truncate">Dr. ${escapeHtml(t.name)}</p>
+                <p class="text-[11px] text-on-surface-variant truncate">${escapeHtml(t.title)}</p>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${isGood ? 'bg-blue-100 text-blue-900' : 'bg-red-100 text-red-800'}">${avg.toFixed(1)}/d &bull; ${isGood ? 'Good' : 'Poor'}</span>
+                  <span class="text-[10px] text-slate-500">${escapeHtml(t.exp)}</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-select-th]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedId = btn.dataset.selectTh;
+            renderList();
+            renderDetail();
+          });
+        });
+      }
+
+      function renderDetail() {
+        const th = THERAPISTS.find(t => t.id === selectedId) || THERAPISTS[0];
+        const bm = getBenchmark(slotsPerDay);
+        const series = th.dailySeries.slice(-rangeDays).map(v => Math.min(slotsPerDay, v));
+        const labels = series.map((_, i) => {
+          const d = new Date();
+          d.setDate(d.getDate() - (series.length - 1 - i));
+          return `${d.getDate()}/${d.getMonth() + 1}`;
+        });
+        const avg = series.reduce((a, b) => a + b, 0) / series.length;
+        const isGood = avg >= bm;
+        const goodDays = series.filter(v => v >= bm).length;
+        const poorDays = series.length - goodDays;
+
+        const leaves = getEffectiveLeaves(th);
+        const pendingLeaves = leaves.filter(l => l.status === 'Pending').length;
+        const usedLeaves = th.usedLeaves;
+        const remainingLeaves = Math.max(0, th.totalLeaves - usedLeaves);
+
+        const el = document.getElementById('therapistDetailEl');
+        el.innerHTML = `
+          <!-- Therapist Hero Header -->
+          <div class="rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-5 md:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-full bg-white/20 border-2 border-white/70 flex items-center justify-center text-2xl font-bold flex-shrink-0">
+                ${escapeHtml(th.name.split(' ').map(p => p[0]).join('').slice(0, 2))}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20">${escapeHtml(th.license)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${th.status === 'Offline' ? 'bg-slate-400/40' : 'bg-green-400/30'}">${escapeHtml(th.status)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isGood ? 'bg-sky-300 text-blue-950' : 'bg-red-500 text-white'}">${isGood ? 'Good Performance' : 'Poor Performance'}</span>
+                </div>
+                <h2 class="text-xl md:text-2xl font-bold mt-1">Dr. ${escapeHtml(th.name)}</h2>
+                <p class="text-xs text-blue-100">${escapeHtml(th.title)} &bull; ${escapeHtml(th.exp)} experience</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 max-w-xs">
+              ${th.expertise.map(s => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/15">${escapeHtml(s)}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- KPI Cards: Bookings, New Cases, Active Hours, Benchmark -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div class="bg-white rounded-xl border border-outline-variant/40 p-3.5 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Total Bookings</p>
+              <p class="text-2xl font-bold text-primary mt-0.5">${th.newCasesMonth + th.followUpMonth}</p>
+              <p class="text-[10px] text-slate-500">This month</p>
+            </div>
+            <div class="bg-blue-50 rounded-xl border border-blue-200 p-3.5 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-blue-900">New Cases</p>
+              <p class="text-2xl font-bold text-primary mt-0.5">${th.newCasesMonth}</p>
+              <p class="text-[10px] text-blue-800">Initial consults</p>
+            </div>
+            <div class="bg-green-50 rounded-xl border border-green-200 p-3.5 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-green-900">Follow-Ups</p>
+              <p class="text-2xl font-bold text-green-700 mt-0.5">${th.followUpMonth}</p>
+              <p class="text-[10px] text-green-800">Revisits</p>
+            </div>
+            <div class="bg-indigo-50 rounded-xl border border-indigo-200 p-3.5 shadow-sm">
+              <p class="text-[10px] font-bold uppercase text-indigo-900">Active Hours</p>
+              <p class="text-2xl font-bold text-indigo-800 mt-0.5">${th.activeHoursMonth}h</p>
+              <p class="text-[10px] text-indigo-700">${th.activeHoursToday}h today</p>
+            </div>
+            <div class="rounded-xl border-2 p-3.5 shadow-sm col-span-2 sm:col-span-1 ${isGood ? 'bg-blue-50 border-blue-500' : 'bg-red-50 border-red-500'}">
+              <p class="text-[10px] font-bold uppercase ${isGood ? 'text-blue-900' : 'text-red-900'}">Avg / Day vs BM</p>
+              <p class="text-2xl font-bold ${isGood ? 'text-primary' : 'text-red-700'} mt-0.5">${avg.toFixed(1)}<span class="text-sm font-medium"> / ${slotsPerDay}</span></p>
+              <p class="text-[10px] font-bold ${isGood ? 'text-blue-800' : 'text-red-800'}">BM: ${bm} (${isGood ? 'Good' : 'Poor'})</p>
+            </div>
+          </div>
+
+          <!-- Benchmark Performance Line Graph (Blue >= Benchmark, Red < Benchmark) -->
+          <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+              <div>
+                <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary">show_chart</span>
+                  Daily Booking Performance vs Benchmark
+                </h3>
+                <p class="text-xs text-on-surface-variant">Benchmark = half of daily slots rounded up (e.g., 5 slots/day → BM <strong>3</strong>; ≤2 = <span class="text-red-700 font-bold">Poor/Red</span>, ≥3 = <span class="text-primary font-bold">Good/Blue</span>).</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
+                  Slots/Day:
+                  <select id="slotsPerDaySelect" class="h-8 pl-2 pr-7 rounded-lg border border-outline-variant bg-slate-50 font-bold text-primary text-xs">
+                    ${[4, 5, 6, 7, 8].map(n => `<option value="${n}" ${slotsPerDay === n ? 'selected' : ''}>${n} (BM ${Math.ceil(n / 2)})</option>`).join('')}
+                  </select>
+                </label>
+                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                  ${[7, 14].map(d => `<button type="button" data-range-d="${d}" class="px-2.5 py-1 rounded-md text-xs font-bold ${rangeDays === d ? 'bg-primary text-white' : 'text-slate-600'}">${d}d</button>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-bold text-primary"><span class="w-3.5 h-1.5 rounded bg-[#0d54a5]"></span>Good Performance (≥ ${bm}/day) — ${goodDays} day(s)</span>
+                <span class="inline-flex items-center gap-1.5 font-bold text-red-700"><span class="w-3.5 h-1.5 rounded bg-red-600"></span>Poor Performance (&lt; ${bm}/day) — ${poorDays} day(s)</span>
+                <span class="inline-flex items-center gap-1.5 font-bold text-amber-800"><span class="w-4 border-t-2 border-dashed border-amber-500"></span>Benchmark (${bm})</span>
+              </div>
+              <span id="perfHoverText" class="text-[11px] font-semibold text-slate-600">Hover any point for details</span>
+            </div>
+
+            <div class="w-full overflow-x-auto rounded-xl bg-slate-50/70 border border-slate-200 p-2">
+              ${buildBenchmarkLineSVG(series, slotsPerDay, labels)}
+            </div>
+          </div>
+
+          <!-- Leave Summary & Requests -->
+          <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+              <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-red-700">event_busy</span>
+                Leave Details &amp; Pending Requests
+              </h3>
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Total: ${th.totalLeaves}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-800 border border-red-200">Used: ${usedLeaves}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200">Pending: ${pendingLeaves}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-green-50 text-green-800 border border-green-200">Remaining: ${remainingLeaves}</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="text-[10px] uppercase text-slate-500 bg-slate-50 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 px-3 font-bold">Req ID</th>
+                    <th class="py-2 px-3 font-bold">Date</th>
+                    <th class="py-2 px-3 font-bold">Leave Type</th>
+                    <th class="py-2 px-3 font-bold">Reason</th>
+                    <th class="py-2 px-3 font-bold">Status</th>
+                    <th class="py-2 px-3 font-bold text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${leaves.length === 0 ? '<tr><td colspan="6" class="py-4 text-center text-slate-500">No leave requests on record.</td></tr>' : leaves.map(lv => `
+                    <tr>
+                      <td class="py-2 px-3 font-mono font-bold text-primary">${escapeHtml(lv.id)}</td>
+                      <td class="py-2 px-3 font-mono">${escapeHtml(lv.date)}</td>
+                      <td class="py-2 px-3 font-semibold">${escapeHtml(lv.type)}</td>
+                      <td class="py-2 px-3 text-slate-600">${escapeHtml(lv.reason)}</td>
+                      <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${lv.status === 'Approved' ? 'bg-green-100 text-green-800' : (lv.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900')}">${escapeHtml(lv.status)}</span></td>
+                      <td class="py-2 px-3 text-right">
+                        ${lv.status === 'Pending' ? `
+                          <button type="button" data-lv-act="Approved" data-lv-id="${escapeHtml(lv.id)}" class="px-2 py-0.5 rounded bg-green-600 text-white text-[10px] font-bold mr-1">Approve</button>
+                          <button type="button" data-lv-act="Rejected" data-lv-id="${escapeHtml(lv.id)}" class="px-2 py-0.5 rounded bg-red-100 text-red-800 text-[10px] font-bold">Reject</button>
+                        ` : '—'}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Education, Contact Details, Certificates & Licenses -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-base text-on-surface flex items-center gap-2 pb-2 border-b border-outline-variant/20">
+                <span class="material-symbols-outlined text-primary">contact_phone</span>
+                Contact Details &amp; Emergency Info
+              </h3>
+              <dl class="space-y-2 text-xs">
+                <div class="flex justify-between gap-3"><dt class="text-slate-500 font-semibold">Primary Phone</dt><dd class="font-mono font-bold text-on-surface">${escapeHtml(th.phone)}</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-slate-500 font-semibold">Alt Phone</dt><dd class="font-mono text-on-surface">${escapeHtml(th.altPhone || '—')}</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-slate-500 font-semibold">Email</dt><dd class="font-semibold text-primary">${escapeHtml(th.email)}</dd></div>
+                <div><dt class="text-slate-500 font-semibold">Address</dt><dd class="text-on-surface mt-0.5">${escapeHtml(th.address)}</dd></div>
+                <div><dt class="text-slate-500 font-semibold">Emergency Contact</dt><dd class="text-red-800 font-semibold mt-0.5">${escapeHtml(th.emergency)}</dd></div>
+              </dl>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-base text-on-surface flex items-center gap-2 pb-2 border-b border-outline-variant/20">
+                <span class="material-symbols-outlined text-primary">school</span>
+                Education, Certificates &amp; Licenses
+              </h3>
+              <div class="space-y-2">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Educational Qualifications</p>
+                ${th.education.map(ed => `
+                  <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs">
+                    <p class="font-bold text-on-surface">${escapeHtml(ed.degree)}</p>
+                    <p class="text-slate-600">${escapeHtml(ed.inst)} &bull; ${escapeHtml(ed.year)}</p>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="space-y-1.5 pt-2">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Certificates &amp; Licenses</p>
+                ${th.certs.map(c => `
+                  <div class="rounded-lg border border-slate-200 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                      <p class="font-bold text-on-surface truncate">${escapeHtml(c.name)}</p>
+                      <p class="font-mono text-[10px] text-slate-500">${escapeHtml(c.ref)} &bull; Valid: ${escapeHtml(c.exp)}</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${c.status === 'Verified' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-900'}">${escapeHtml(c.status)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking History & Assigned Client Details -->
+          <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant/20">
+              <h3 class="font-bold text-base text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">history</span>
+                Booking History &amp; Relevant Client Details
+              </h3>
+              <a href="../client_management/code.html" class="text-xs font-bold text-primary hover:underline">Open Full Client Directory</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="text-[10px] uppercase text-slate-500 bg-slate-50 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 px-3 font-bold">Client ID</th>
+                    <th class="py-2 px-3 font-bold">Client Name</th>
+                    <th class="py-2 px-3 font-bold">Date &amp; Time</th>
+                    <th class="py-2 px-3 font-bold">Case Type</th>
+                    <th class="py-2 px-3 font-bold">Status</th>
+                    <th class="py-2 px-3 font-bold text-right">Case File</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${th.clients.map(c => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-mono font-bold text-slate-700">${escapeHtml(c.id)}</td>
+                      <td class="py-2.5 px-3 font-bold text-primary">${escapeHtml(c.name)}</td>
+                      <td class="py-2.5 px-3">${escapeHtml(c.date)} &bull; ${escapeHtml(c.time)}</td>
+                      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.type === 'New Case' ? 'bg-blue-100 text-blue-900' : 'bg-green-100 text-green-800'}">${escapeHtml(c.type)}</span></td>
+                      <td class="py-2.5 px-3">${escapeHtml(c.status)}</td>
+                      <td class="py-2.5 px-3 text-right"><a href="../admin_client_case_history_review/code.html?id=${encodeURIComponent(c.id)}" class="font-bold text-primary hover:underline">View</a></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        el.querySelectorAll('.perf-dot').forEach(dot => {
+          dot.addEventListener('mouseenter', () => {
+            document.getElementById('perfHoverText').textContent = dot.dataset.ptInfo;
+          });
+        });
+
+        document.getElementById('slotsPerDaySelect').addEventListener('change', (e) => {
+          slotsPerDay = Number(e.target.value) || 5;
+          renderList();
+          renderDetail();
+        });
+
+        el.querySelectorAll('[data-range-d]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            rangeDays = Number(btn.dataset.rangeD) || 14;
+            renderList();
+            renderDetail();
+          });
+        });
+
+        el.querySelectorAll('[data-lv-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.lvAct;
+            const lid = btn.dataset.lvId;
+            const found = (th.leaveRequests || []).find(x => x.id === lid);
+            if (found) {
+              found.status = act;
+              if (act === 'Approved') th.usedLeaves++;
+              renderDetail();
+            }
+          });
+        });
+      }
+
+      document.getElementById('thSearchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderList();
+      });
+      document.querySelectorAll('.st-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          statusFilter = btn.dataset.stFilter;
+          renderList();
+        });
+      });
+
+      renderList();
+      renderDetail();
+    })();
+  </script>
+  <script src="../shared/therapist_nav.js"></script>
+</body>
+</html>

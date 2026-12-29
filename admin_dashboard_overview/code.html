@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Admin Dashboard Overview</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#c2c6d3",
+            "on-primary": "#ffffff",
+            "primary-container": "#0d54a5",
+            "on-secondary": "#ffffff",
+            error: "#ba1a1a",
+            "secondary-container": "#ff716b",
+            "on-secondary-container": "#70040e",
+            "on-background": "#330043",
+            "secondary-fixed": "#ffdad7",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            outline: "#727783",
+            "on-surface": "#330043",
+            background: "#f4f7fc",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container-high": "#e8effa",
+            "surface-container": "#eef3fb",
+            "primary-fixed": "#d6e3ff",
+            "on-surface-variant": "#424751",
+            surface: "#ffffff",
+            "surface-variant": "#e2e8f0",
+            "on-primary-container": "#dbeafe",
+            "surface-container-low": "#f8faff",
+            tertiary: "#3c3f40",
+            secondary: "#ab3332",
+            primary: "#003d7e"
+          },
+          fontFamily: {
+            sans: ["Public Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #f4f7fc;
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24 md:pb-12">
+
+  <!-- Sticky Dynamic Top Navigation Bar -->
+  <header data-dynamic-header="true" class="bg-white/95 docked full-width top-0 z-40 sticky border-b border-outline-variant/40 shadow-sm">
+    <div class="flex justify-between items-center px-4 md:px-6 h-16 w-full max-w-7xl mx-auto">
+      <div class="flex items-center gap-3">
+        <img class="w-10 h-10 rounded-full object-cover border-2 border-primary/40 flex-shrink-0" alt="Clinical Administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw7qhdH4b6D787ZU6rUqo082DGfctXa3eFUUNKrUhzgPWZmgGEezjScTY_S-rYLp53HYE6OLkP1ml8fO2ShTVCzPXBEb0y6E2KX_4-f1U09TTvxnqVA4z7zwCCy8T7u_i3pm5WGbLS_buNZlOnfQi49vrkJ_nEJNFIA4zTURdupf5BJRnln8UkhyeV7pbzFUG1J0ofW1raCwPhsfuBGZHRhNWGQbUZK5Z2gN3aSjl1fX20xyx7r6Mw"/>
+        <div class="leading-tight">
+          <a href="code.html" class="font-bold text-lg text-primary block">Healing Mind</a>
+          <span class="text-[11px] font-semibold text-on-surface-variant block">Admin Portal</span>
+        </div>
+      </div>
+
+      <!-- Primary Top Tabs (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a class="text-primary font-bold text-sm bg-primary/10 rounded-full px-4 py-2 flex items-center gap-1.5 transition-colors" href="code.html" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+          Overview
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../admin_therapist_directory/code.html">
+          <span class="material-symbols-outlined text-[20px]">medical_information</span>
+          Therapists
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../client_management/code.html">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          Clients
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../admin_psychometric_permissions/code.html">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          Psychometrics
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap" href="../psychometric_assessments/code.html">
+          <span class="material-symbols-outlined text-[20px]">psychology</span>
+          Tools List
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../therapist_presence_monitor/code.html">
+          <span class="material-symbols-outlined text-[20px]">record_voice_over</span>
+          Presence
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../clinical_oversight_qa/code.html">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+          Clinical QA
+        </a>
+        <a class="text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high hover:text-primary transition-colors px-3 py-2 rounded-full flex items-center gap-1.5" href="../operations_hr_management/code.html">
+          <span class="material-symbols-outlined text-[20px]">badge</span>
+          Operations &amp; HR
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="../admin_database_console/code.html" class="hidden sm:inline-flex h-9 px-3 rounded-lg bg-blue-50 border border-blue-200 text-primary hover:bg-blue-100 text-xs font-bold items-center gap-1.5 transition-colors" title="SQLite Database Console">
+          <span class="material-symbols-outlined text-[16px]">database</span>
+          DB
+        </a>
+        <a href="../notification_center/code.html" class="hidden sm:inline-flex h-9 px-3 rounded-lg bg-green-50 border border-green-300 text-green-800 hover:bg-green-100 text-xs font-bold items-center gap-1.5 transition-colors" title="WhatsApp, Email &amp; App Notification Channels">
+          <span class="material-symbols-outlined text-[16px]">hub</span>
+          Alerts
+        </a>
+        <button id="exportAdminReportBtn" type="button" class="hidden sm:inline-flex h-9 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-primary hover:bg-surface-container-high text-xs font-bold items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[16px]">download</span>
+          Export
+        </button>
+        <a href="../index.html" class="inline-flex items-center gap-1 text-xs font-bold text-error hover:bg-error/10 px-3 py-2 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span class="hidden sm:inline">Logout</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Dynamic Scroll-Spy Section Tabs -->
+  <div data-sticky-subbar="true" data-scroll-spy-bar="true" class="bg-white/90 border-b border-outline-variant/30">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <a href="#secWelcome" data-spy-target="secWelcome" class="th-spy-tab th-spy-active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">home</span>Welcome
+      </a>
+      <a href="#secMetrics" data-spy-target="secMetrics" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">analytics</span>KPIs
+      </a>
+      <a href="#secClientAnalytics" data-spy-target="secClientAnalytics" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">groups</span>Client Analytics
+      </a>
+      <a href="#secSlotAnalytics" data-spy-target="secSlotAnalytics" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">event_available</span>Slot Analytics
+      </a>
+      <a href="#secPresence" data-spy-target="secPresence" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">record_voice_over</span>Presence &amp; Actions
+      </a>
+      <a href="#secRequests" data-spy-target="secRequests" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">mark_email_unread</span>Admin Inbox
+      </a>
+      <a href="#secRegistrations" data-spy-target="secRegistrations" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">person_add</span>Registrations
+      </a>
+      <a href="#secTherapists" data-spy-target="secTherapists" class="th-spy-tab px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-primary/10 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">medical_information</span>Therapists
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+
+    <!-- Welcome to Healing Mind Hero Banner with Team Image -->
+    <section id="secWelcome" class="scroll-mt-32 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#003d7e] via-[#0d54a5] to-[#1a6bc2] text-white shadow-xl">
+      <div class="pointer-events-none absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-6 md:p-8 lg:p-10">
+        <!-- Welcome Copy -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm">
+              <span class="material-symbols-outlined text-[15px]">verified</span>
+              Executive Command Center
+            </span>
+            <span id="adminTodayDate" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-blue-50">--</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
+            Welcome to Healing Mind
+          </h1>
+          <p class="text-sm sm:text-base text-blue-100 max-w-2xl leading-relaxed">
+            Empowering our therapists, counselors, and clinical care team to deliver compassionate, evidence-based mental health support. Monitor live practice metrics, review client registrations, and approve staff requests from one calm workspace.
+          </p>
+
+          <!-- Highlight Quick Stats inside Hero -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-bold">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm">
+              <span class="material-symbols-outlined text-[17px] text-green-300">groups</span>
+              12 Clinical Therapists
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm">
+              <span class="material-symbols-outlined text-[17px] text-amber-300">star</span>
+              4.8 / 5 Satisfaction
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+              Live Practice Sync
+            </span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a href="../client_management/code.html" class="h-10 px-5 rounded-xl bg-white text-primary hover:bg-blue-50 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-[18px]">groups</span>
+              Manage Clients
+            </a>
+            <a href="../therapist_presence_monitor/code.html" class="h-10 px-5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">monitoring</span>
+              Presence Monitor
+            </a>
+            <a href="#secRequests" class="h-10 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">mark_email_unread</span>
+              Review Requests
+              <span id="heroInboxCount" class="px-1.5 py-0.5 rounded-full bg-amber-950/15 text-[11px]">0</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Team Image Showcase -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-white/40 shadow-2xl bg-white/10 backdrop-blur-sm aspect-[16/11]">
+            <img
+              id="healingMindTeamImg"
+              src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+              alt="Healing Mind Clinical Team"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); document.getElementById('teamFallbackCollage').classList.remove('hidden');"
+            />
+            <!-- Offline-safe Fallback Team Collage -->
+            <div id="teamFallbackCollage" class="hidden w-full h-full bg-gradient-to-br from-[#0a4b94] to-[#0f766e] p-5 flex flex-col items-center justify-center text-center gap-4">
+              <div class="flex -space-x-4">
+                <img alt="Administrator" class="w-16 h-16 rounded-full object-cover border-[3px] border-white shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw7qhdH4b6D787ZU6rUqo082DGfctXa3eFUUNKrUhzgPWZmgGEezjScTY_S-rYLp53HYE6OLkP1ml8fO2ShTVCzPXBEb0y6E2KX_4-f1U09TTvxnqVA4z7zwCCy8T7u_i3pm5WGbLS_buNZlOnfQi49vrkJ_nEJNFIA4zTURdupf5BJRnln8UkhyeV7pbzFUG1J0ofW1raCwPhsfuBGZHRhNWGQbUZK5Z2gN3aSjl1fX20xyx7r6Mw"/>
+                <img alt="Lead Therapist" class="w-16 h-16 rounded-full object-cover border-[3px] border-white shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsq3IsP46lQUlh4XD_5Aef64MKDd4KdIMsVy79RsnwWS4BbugbY7MCSkULfM5ts_uZdgr9wjn-IIX9JqarODYW9m0NygVbvkp6bKxXYTBzWhTn50d4wQP7Vh59Y0G7-KuetaYTug7yJr90LZ6QDpADsW4HcY22lOI_zBWPehfrgQe7NTMyQqZhznlGXnmeDPIcwbXivga6RVZtRuPI_Yx3i_7B4arDNzgacH_fd9mBkHlKUcSQOrB"/>
+                <img alt="Clinical Specialist" class="w-16 h-16 rounded-full object-cover border-[3px] border-white shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe8YikIxE2JR7B4it9h5ieuUuwmqfV2XOKEQ0huj0XXyK2-xY_Xg_-gz7YWh021cMnpZS5D3ztDFkQXG8LxclSvsxjCY3GciRykj7FstR1y9EJ3vg5F5WgouYluY5IjEVZGkrIn5ibdyXKUXT8h7yqJ6U0wK8OIuRKOY-AxvxC7tGEiblhZuXyOFzFltoyw7mpUVBx_CqDnrC1W9DyKHHadOKz8rCNets4cr1-Pm8AeY1zskYNbjrz"/>
+                <div class="w-16 h-16 rounded-full border-[3px] border-white bg-white/25 flex items-center justify-center font-bold text-sm shadow-lg">+9</div>
+              </div>
+              <div>
+                <p class="font-bold text-base">Healing Mind Care Team</p>
+                <p class="text-xs text-blue-100 mt-0.5">Psychologists &bull; Therapists &bull; Clinical Coordinators</p>
+              </div>
+            </div>
+            <!-- Overlay Caption Bar -->
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent p-4 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-bold text-white leading-tight">Healing Mind Clinical Team</p>
+                <p class="text-[11px] text-blue-100">United in Compassionate Mental Healthcare</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider text-white">Team</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key App Metrics Bento Grid -->
+    <section id="secMetrics" class="scroll-mt-32 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-outline-variant/40 shadow-sm flex flex-col justify-between min-h-[130px]">
+        <div class="flex justify-between items-start gap-2">
+          <span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Total Therapists</span>
+          <div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">psychology</span>
+          </div>
+        </div>
+        <div>
+          <div id="kpiTotalTherapists" class="text-3xl font-bold text-on-surface">12</div>
+          <div class="text-[11px] text-outline mt-0.5">Registered clinicians</div>
+        </div>
+      </div>
+
+      <div class="bg-green-50 rounded-2xl p-4 sm:p-5 border-2 border-green-400 shadow-sm flex flex-col justify-between min-h-[130px]">
+        <div class="flex justify-between items-start gap-2">
+          <span class="text-[11px] font-bold text-green-900 uppercase tracking-wider">Online Therapists</span>
+          <div class="w-9 h-9 rounded-full bg-green-600 text-white flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">wifi</span>
+          </div>
+        </div>
+        <div>
+          <div id="kpiOnlineTherapists" class="text-3xl font-bold text-green-800">10</div>
+          <div class="text-[11px] text-green-800 mt-0.5 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>Active &amp; In Session</div>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 rounded-2xl p-4 sm:p-5 border-2 border-blue-400 shadow-sm flex flex-col justify-between min-h-[130px]">
+        <div class="flex justify-between items-start gap-2">
+          <span class="text-[11px] font-bold text-blue-900 uppercase tracking-wider">Active Sessions</span>
+          <div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">videocam</span>
+          </div>
+        </div>
+        <div>
+          <div id="kpiActiveSessions" class="text-3xl font-bold text-primary">3</div>
+          <div class="text-[11px] text-blue-900 mt-0.5">Live right now</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-outline-variant/40 shadow-sm flex flex-col justify-between min-h-[130px]">
+        <div class="flex justify-between items-start gap-2">
+          <span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Total Clients</span>
+          <div class="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-800 flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">groups</span>
+          </div>
+        </div>
+        <div>
+          <div id="kpiTotalClientsApp" class="text-3xl font-bold text-indigo-900">0</div>
+          <div id="kpiTotalClientsSub" class="text-[11px] text-outline mt-0.5">Registered + follow-ups</div>
+        </div>
+      </div>
+
+      <div class="bg-amber-50/70 rounded-2xl p-4 sm:p-5 border border-amber-300 shadow-sm flex flex-col justify-between min-h-[130px] col-span-2 md:col-span-1">
+        <div class="flex justify-between items-start gap-2">
+          <span class="text-[11px] font-bold text-amber-900 uppercase tracking-wider">Client Satisfaction</span>
+          <div class="w-9 h-9 rounded-full bg-amber-400/30 flex items-center justify-center text-amber-800 flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">sentiment_very_satisfied</span>
+          </div>
+        </div>
+        <div>
+          <div id="adminAvgSatValue" class="text-3xl font-bold text-on-surface">4.8<span class="text-lg text-outline">/5</span></div>
+          <div id="adminAvgSatSub" class="text-[11px] text-outline mt-0.5">Based on 142 surveys</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Analytics: Total, New Registrations & Follow-Up (Filter: Day / Week / Month / Year) -->
+    <section id="secClientAnalytics" class="scroll-mt-32 bg-white border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">group_add</span>
+            Client Analytics: New Registrations &amp; Follow-Ups
+          </h2>
+          <p id="caSubtitle" class="text-xs text-on-surface-variant">Track new client registrations versus follow-up visits across Day, Week, Month, and Year.</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start md:self-center">
+          <button type="button" data-ca-period="day" class="ca-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Day</button>
+          <button type="button" data-ca-period="week" class="ca-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Week</button>
+          <button type="button" data-ca-period="month" class="ca-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Month</button>
+          <button type="button" data-ca-period="year" class="ca-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Year</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Total Clients (Period)</p>
+          <p id="caTotal" class="text-2xl font-bold text-on-surface mt-0.5">0</p>
+        </div>
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-blue-900">New Registrations</p>
+          <p id="caNewReg" class="text-2xl font-bold text-primary mt-0.5">0</p>
+        </div>
+        <div class="rounded-xl bg-green-50 border border-green-200 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-green-900">Follow-Up Clients</p>
+          <p id="caFollowUp" class="text-2xl font-bold text-green-700 mt-0.5">0</p>
+        </div>
+        <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-900">Follow-Up Rate</p>
+          <p id="caFollowRate" class="text-2xl font-bold text-indigo-800 mt-0.5">0%</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-4">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-blue-900"><span class="w-3 h-3 rounded bg-primary"></span>New Registrations</span>
+            <span class="inline-flex items-center gap-1.5 font-semibold text-green-900"><span class="w-3 h-3 rounded bg-green-600"></span>Follow-Up Visits</span>
+          </div>
+          <span id="caHoverInfo" class="text-xs font-semibold text-on-surface-variant">Hover bars to inspect counts</span>
+        </div>
+        <div id="caChartContainer" class="w-full overflow-x-auto rounded-xl bg-slate-50/70 border border-slate-200 p-3"></div>
+      </div>
+    </section>
+
+    <!-- Slot & Booking Analytics (Filter: All / Individual Therapist + Day / Week / Month / Year) -->
+    <section id="secSlotAnalytics" class="scroll-mt-32 bg-white border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">event_available</span>
+            Slot &amp; Booking Analytics
+          </h2>
+          <p class="text-xs text-on-surface-variant">Identify therapists and time slots with major bookings versus empty unbooked slots.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="saTherapistFilter" class="h-9 pl-3 pr-8 rounded-xl border border-outline-variant bg-slate-50 text-xs font-bold text-primary focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="__ALL__">All Therapists</option>
+          </select>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button type="button" data-sa-period="day" class="sa-period-btn px-3 py-1 rounded-lg text-xs font-bold transition-all">Day</button>
+            <button type="button" data-sa-period="week" class="sa-period-btn px-3 py-1 rounded-lg text-xs font-bold transition-all">Week</button>
+            <button type="button" data-sa-period="month" class="sa-period-btn px-3 py-1 rounded-lg text-xs font-bold transition-all">Month</button>
+            <button type="button" data-sa-period="year" class="sa-period-btn px-3 py-1 rounded-lg text-xs font-bold transition-all">Year</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slot Summary KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Total Slots</p>
+          <p id="saTotalSlots" class="text-2xl font-bold text-on-surface mt-0.5">0</p>
+          <p id="saScopeTag" class="text-[11px] text-slate-500 mt-0.5">All Therapists</p>
+        </div>
+        <div class="rounded-xl bg-blue-50 border border-blue-300 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-blue-900">Booked Slots</p>
+          <p id="saBookedSlots" class="text-2xl font-bold text-primary mt-0.5">0</p>
+          <p id="saBookedPct" class="text-[11px] text-blue-800 font-semibold mt-0.5">0% occupied</p>
+        </div>
+        <div class="rounded-xl bg-gray-100 border border-gray-300 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-gray-700">Unbooked / Empty Slots</p>
+          <p id="saEmptySlots" class="text-2xl font-bold text-gray-800 mt-0.5">0</p>
+          <p id="saEmptyPct" class="text-[11px] text-gray-600 font-semibold mt-0.5">0% available</p>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-300 p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-amber-900">Major Booking Spotlight</p>
+          <p id="saMajorTherapist" class="text-sm font-bold text-amber-950 mt-1 truncate">--</p>
+          <p id="saPeakTimeSlot" class="text-[11px] text-amber-900 mt-0.5">Peak slot: --</p>
+        </div>
+      </div>
+
+      <!-- Stacked Utilization Bar -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold">
+          <span class="text-primary">Booked vs Unbooked Slot Share</span>
+          <span id="saUtilLabel" class="text-slate-700">0% Booked / 0% Empty</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-gray-200 overflow-hidden flex">
+          <div id="saBarBooked" class="h-full bg-primary transition-all duration-300" style="width:0%"></div>
+          <div id="saBarEmpty" class="h-full bg-gray-400 transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Time-Slot Demand Bars + Per-Therapist Breakdown Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
+        <div class="lg:col-span-5 rounded-xl bg-slate-50/70 border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-on-surface">Time-Slot Demand (Major vs Empty)</h3>
+            <span class="text-[10px] font-bold uppercase text-slate-500">By Hour</span>
+          </div>
+          <div id="saTimeSlotBars" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-xl border border-slate-200 overflow-hidden">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-on-surface">Per-Therapist Slot Breakdown</h3>
+            <button id="saResetFilterBtn" type="button" class="hidden text-xs font-bold text-primary hover:underline">Show All Therapists</button>
+          </div>
+          <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200 bg-white sticky top-0">
+                <tr>
+                  <th class="py-2.5 px-3 font-bold">Therapist</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Total</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Booked</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Empty</th>
+                  <th class="py-2.5 px-3 font-bold w-32">Occupancy</th>
+                  <th class="py-2.5 px-3 font-bold">Tag</th>
+                </tr>
+              </thead>
+              <tbody id="saTherapistTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presence & Action Items -->
+    <section id="secPresence" class="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 bg-white border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">record_voice_over</span>
+            Therapist Presence
+          </h2>
+          <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>Live
+          </span>
+        </div>
+        <div class="flex flex-col items-center justify-center py-7 bg-surface-container-low rounded-xl border border-dashed border-outline-variant mb-5">
+          <span class="text-4xl font-bold text-primary">12</span>
+          <span class="text-sm text-on-surface-variant">Sessions in Progress</span>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors border border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-primary font-bold text-xs">JS</div>
+              <div>
+                <p class="font-semibold text-sm text-on-surface">Dr. John Sebastian</p>
+                <p class="text-xs text-outline">CBT Session &bull; Started 15m ago</p>
+              </div>
+            </div>
+            <span class="w-3 h-3 rounded-full bg-green-500" title="In Session"></span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors border border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-800 font-bold text-xs">SR</div>
+              <div>
+                <p class="font-semibold text-sm text-on-surface">Dr. Sara</p>
+                <p class="text-xs text-outline">Couples Counseling &bull; Started 5m ago</p>
+              </div>
+            </div>
+            <span class="w-3 h-3 rounded-full bg-green-500" title="In Session"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">fact_check</span>
+          Action Items
+        </h2>
+        <div class="space-y-3">
+          <div class="bg-red-50 border border-red-200 p-4 rounded-xl flex items-start gap-3">
+            <span class="material-symbols-outlined text-red-600 mt-0.5">warning</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-sm font-bold text-red-950">Pending HR Approvals</h3>
+              <p class="text-xs text-red-900 mt-0.5">3 new clinician background checks require review.</p>
+            </div>
+            <a href="../operations_hr_management/code.html" class="h-8 px-3 text-primary text-xs font-bold border border-primary rounded-lg hover:bg-primary/10 inline-flex items-center">Review</a>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary mt-0.5">assignment</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-sm font-bold text-on-surface">Clinical Audits Due</h3>
+              <p class="text-xs text-on-surface-variant mt-0.5">Quarterly chart reviews are due in 5 days.</p>
+            </div>
+            <a href="../clinical_oversight_qa/code.html" class="h-8 px-3 text-primary text-xs font-bold border border-primary rounded-lg hover:bg-primary/10 inline-flex items-center">Start</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Admin Inbox (Profile Update Requests & Messages from Therapists) -->
+    <section id="secRequests" class="scroll-mt-32 bg-white border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/20">
+        <div>
+          <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-600">mark_email_unread</span>
+            Therapist Requests &amp; Messages Inbox
+          </h2>
+          <p class="text-xs text-on-surface-variant">Review profile change requests and direct messages submitted by therapists.</p>
+        </div>
+        <span id="adminInboxBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">0 pending</span>
+      </div>
+      <div id="adminInboxList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- Client Registrations Section -->
+    <section id="secRegistrations" class="scroll-mt-32 bg-white border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">person_add</span>
+          Recent Client Registrations
+        </h2>
+        <a href="../client_management/code.html" class="text-xs font-bold text-primary hover:underline">View All</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-surface-variant text-on-surface-variant text-xs uppercase tracking-wider bg-slate-50">
+              <th class="py-3 px-4 font-bold">ID</th>
+              <th class="py-3 px-4 font-bold">Name</th>
+              <th class="py-3 px-4 font-bold">Age</th>
+              <th class="py-3 px-4 font-bold">Gender</th>
+              <th class="py-3 px-4 font-bold">Booking Status</th>
+              <th class="py-3 px-4 font-bold">Therapist Name</th>
+            </tr>
+          </thead>
+          <tbody id="registrationsTableBody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="6" class="py-6 text-center text-on-surface-variant">No recent registrations found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Therapist Details Directory -->
+    <section id="secTherapists" class="scroll-mt-32 bg-white border border-outline-variant/40 rounded-2xl p-5 md:p-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">medical_information</span>
+          Therapist Details Directory
+        </h2>
+        <a href="../admin_therapist_directory/code.html" class="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1">Open Full Directory &amp; Benchmark <span class="material-symbols-outlined text-[15px]">arrow_forward</span></a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-surface-variant text-on-surface-variant text-xs uppercase tracking-wider bg-slate-50">
+              <th class="py-3 px-4 font-bold">Therapist Name</th>
+              <th class="py-3 px-4 font-bold">Qualification</th>
+              <th class="py-3 px-4 font-bold">Experience</th>
+              <th class="py-3 px-4 font-bold">Expertise Areas</th>
+              <th class="py-3 px-4 font-bold">Status</th>
+            </tr>
+          </thead>
+          <tbody id="therapistsTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom NavBar -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-white border-t border-outline-variant/40 shadow-md">
+    <a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-xl px-3 py-1 font-bold" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+      <span class="text-[10px] mt-0.5">Overview</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../client_management/code.html">
+      <span class="material-symbols-outlined text-xl">groups</span>
+      <span class="text-[10px] mt-0.5">Clients</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../therapist_presence_monitor/code.html">
+      <span class="material-symbols-outlined text-xl">record_voice_over</span>
+      <span class="text-[10px] mt-0.5">Presence</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../clinical_oversight_qa/code.html">
+      <span class="material-symbols-outlined text-xl">fact_check</span>
+      <span class="text-[10px] mt-0.5">QA</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1" href="../operations_hr_management/code.html">
+      <span class="material-symbols-outlined text-xl">badge</span>
+      <span class="text-[10px] mt-0.5">HR</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      document.getElementById('adminTodayDate').textContent = new Date().toLocaleDateString('en-US', {
+        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+      });
+
+      document.getElementById('exportAdminReportBtn').addEventListener('click', () => window.print());
+
+      // Populate live Client Satisfaction KPI from session ratings if available
+      try {
+        const ratings = JSON.parse(localStorage.getItem('healingMindSessionRatings_v1')) || [];
+        if (Array.isArray(ratings) && ratings.length > 0) {
+          const avg = ratings.reduce((sum, r) => sum + (Number(r.average) || 0), 0) / ratings.length;
+          document.getElementById('adminAvgSatValue').innerHTML = `${avg.toFixed(1)}<span class="text-xl text-outline">/5</span>`;
+          document.getElementById('adminAvgSatSub').textContent = `Based on ${ratings.length} live client rating${ratings.length !== 1 ? 's' : ''}`;
+        }
+      } catch (e) {}
+
+      // Populate Recent Client Registrations
+      const tbody = document.getElementById('registrationsTableBody');
+      try {
+        const users = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+        const clients = Object.entries(users)
+          .filter(([, user]) => user && user.role === 'client')
+          .sort((a, b) => new Date(b[1].registrationDate || 0) - new Date(a[1].registrationDate || 0));
+
+        if (clients.length > 0) {
+          tbody.innerHTML = '';
+          clients.forEach(([phoneId, client]) => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-slate-50 transition-colors cursor-pointer';
+            const clientId = client.clientId || '10001';
+            tr.onclick = () => { window.location.href = '../admin_client_case_history_review/code.html?id=' + encodeURIComponent(clientId); };
+
+            let age = 'N/A';
+            if (client.dob) {
+              const dob = new Date(client.dob);
+              age = Math.floor((Date.now() - dob.getTime()) / (1000 * 60 * 60 * 24 * 365.25));
+            }
+            const gender = client.gender || client.sex || 'N/A';
+            let bookingStatus = 'Pending';
+            let therapistName = '--';
+            const upcStr = localStorage.getItem('upcomingAppointment');
+            if (upcStr) {
+              try {
+                const upc = JSON.parse(upcStr);
+                if (upc && upc.therapist) {
+                  bookingStatus = 'Confirmed';
+                  therapistName = upc.therapist;
+                }
+              } catch (e) {}
+            }
+            const color = bookingStatus === 'Confirmed' ? 'bg-green-500' : 'bg-amber-500';
+            tr.innerHTML = `
+              <td class="py-3 px-4 font-mono font-bold text-slate-700">${escapeHtml(clientId)}</td>
+              <td class="py-3 px-4 font-bold text-primary">${escapeHtml(client.name || phoneId)}</td>
+              <td class="py-3 px-4">${escapeHtml(age)}</td>
+              <td class="py-3 px-4 capitalize">${escapeHtml(gender)}</td>
+              <td class="py-3 px-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-xs font-semibold">
+                  <span class="w-2 h-2 rounded-full ${color}"></span>${bookingStatus}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-on-surface-variant">${escapeHtml(therapistName)}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) {
+        console.error('Error loading registrations', e);
+      }
+
+      // Populate Therapist Directory
+      const therapistTbody = document.getElementById('therapistsTableBody');
+      const therapists = [
+        { name: "John Sebastian", exp: "5 years", expertise: "Anxiety, Depression, PTSD, Stress, Relationships", status: "In Session" },
+        { name: "Goodwin", exp: "8 years", expertise: "Addiction, Trauma, Grief, Anger Management, Phobias", status: "Active" },
+        { name: "Sara", exp: "12 years", expertise: "Couples Therapy, Family Therapy, Child Psychology, OCD", status: "In Session" },
+        { name: "Anu", exp: "3 years", expertise: "Career Counseling, Life Transitions, Self-Esteem, Sleep Issues", status: "Active" },
+        { name: "Sneha", exp: "15 years", expertise: "Bipolar Disorder, BPD, Psychosis, Severe Depression, Chronic Pain", status: "Active" },
+        { name: "Arun", exp: "6 years", expertise: "LGBTQ+ Issues, Identity, Sexual Health, Intimacy, Trauma", status: "Offline" },
+        { name: "Abhi", exp: "10 years", expertise: "Men's Issues, Anger Management, Career Stress, PTSD", status: "Active" },
+        { name: "Akhil", exp: "4 years", expertise: "Sports Psychology, Performance Anxiety, Motivation", status: "Active" },
+        { name: "Alan", exp: "7 years", expertise: "Adolescent Psychology, Academic Stress, Family Dynamics", status: "In Session" },
+        { name: "Paru", exp: "9 years", expertise: "Women's Issues, Postpartum, Work-Life Balance", status: "Active" },
+        { name: "Reshma", exp: "11 years", expertise: "Geriatric Psychology, Dementia Care, Grief, Chronic Illness", status: "Offline" },
+        { name: "Akash", exp: "5 years", expertise: "ADHD, Autism Spectrum, Learning Disabilities, Parenting", status: "Active" }
+      ];
+      const statusColors = { Active: 'bg-green-500', 'In Session': 'bg-primary', Offline: 'bg-gray-400' };
+      therapistTbody.innerHTML = therapists.map(t => `
+        <tr onclick="window.location.href='../admin_therapist_directory/code.html?name=' + encodeURIComponent('${escapeHtml(t.name)}')" class="hover:bg-blue-50/70 transition-colors cursor-pointer">
+          <td class="py-3 px-4 font-bold text-primary">Dr. ${escapeHtml(t.name)}</td>
+          <td class="py-3 px-4">M.Phil / M.Sc. Psychology</td>
+          <td class="py-3 px-4">${escapeHtml(t.exp)}</td>
+          <td class="py-3 px-4 text-on-surface-variant text-xs">${escapeHtml(t.expertise)}</td>
+          <td class="py-3 px-4">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full ${statusColors[t.status] || 'bg-gray-400'}"></span>${escapeHtml(t.status)}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+
+      // ---------- Live App KPIs, Client Analytics & Slot Analytics ----------
+      const SLOT_HOURS = ['09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'];
+      const PERIOD_MULT = { day: 1, week: 6, month: 26, year: 300 };
+
+      // Deterministic slot utilization profile per therapist (so filters behave realistically & consistently)
+      const THERAPIST_PROFILES = {
+        'John Sebastian': { baseOcc: 0.86, hourWeights: [0.95, 0.9, 0.95, 0.75, 0.8, 0.85, 0.7] },
+        'Goodwin': { baseOcc: 0.62, hourWeights: [0.7, 0.75, 0.65, 0.45, 0.55, 0.65, 0.5] },
+        'Sara': { baseOcc: 0.91, hourWeights: [0.9, 0.95, 1.0, 0.85, 0.9, 0.9, 0.8] },
+        'Anu': { baseOcc: 0.34, hourWeights: [0.4, 0.45, 0.35, 0.2, 0.3, 0.35, 0.25] },
+        'Sneha': { baseOcc: 0.79, hourWeights: [0.85, 0.9, 0.8, 0.65, 0.75, 0.8, 0.65] },
+        'Arun': { baseOcc: 0.29, hourWeights: [0.35, 0.3, 0.35, 0.15, 0.25, 0.3, 0.2] },
+        'Abhi': { baseOcc: 0.68, hourWeights: [0.75, 0.7, 0.75, 0.5, 0.65, 0.7, 0.55] },
+        'Akhil': { baseOcc: 0.41, hourWeights: [0.45, 0.5, 0.45, 0.25, 0.4, 0.4, 0.3] },
+        'Alan': { baseOcc: 0.82, hourWeights: [0.85, 0.9, 0.85, 0.7, 0.8, 0.85, 0.75] },
+        'Paru': { baseOcc: 0.57, hourWeights: [0.65, 0.6, 0.65, 0.4, 0.55, 0.55, 0.45] },
+        'Reshma': { baseOcc: 0.32, hourWeights: [0.35, 0.4, 0.3, 0.2, 0.3, 0.35, 0.2] },
+        'Akash': { baseOcc: 0.74, hourWeights: [0.8, 0.8, 0.75, 0.6, 0.7, 0.75, 0.65] }
+      };
+
+      // Update top App KPIs
+      const onlineCount = therapists.filter(t => t.status === 'Active' || t.status === 'In Session').length;
+      const inSessionCount = therapists.filter(t => t.status === 'In Session').length;
+      document.getElementById('kpiTotalTherapists').textContent = therapists.length;
+      document.getElementById('kpiOnlineTherapists').textContent = onlineCount;
+      document.getElementById('kpiActiveSessions').textContent = inSessionCount;
+
+      // Read registered clients count from localStorage
+      let registeredClients = [];
+      try {
+        const uMap = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+        registeredClients = Object.values(uMap).filter(u => u && u.role === 'client');
+      } catch (e) {}
+      const totalClientsDisplay = Math.max(registeredClients.length, 0) + 184; // registered + historical clinic base
+      document.getElementById('kpiTotalClientsApp').textContent = totalClientsDisplay;
+      document.getElementById('kpiTotalClientsSub').textContent = `${registeredClients.length} live portal + 184 clinic`;
+
+      // Client Analytics (Day / Week / Month / Year)
+      let caPeriod = 'month';
+      const CA_SERIES = {
+        day: [
+          { label: '9AM', newReg: 1, followUp: 4 },
+          { label: '11AM', newReg: 2, followUp: 6 },
+          { label: '1PM', newReg: 1, followUp: 3 },
+          { label: '3PM', newReg: 2, followUp: 7 },
+          { label: '5PM', newReg: 1, followUp: 5 },
+          { label: '7PM', newReg: 1, followUp: 2 }
+        ],
+        week: [
+          { label: 'Mon', newReg: 5, followUp: 18 },
+          { label: 'Tue', newReg: 7, followUp: 21 },
+          { label: 'Wed', newReg: 6, followUp: 19 },
+          { label: 'Thu', newReg: 8, followUp: 24 },
+          { label: 'Fri', newReg: 9, followUp: 22 },
+          { label: 'Sat', newReg: 6, followUp: 16 },
+          { label: 'Sun', newReg: 1, followUp: 2 }
+        ],
+        month: [
+          { label: 'Wk 1', newReg: 22, followUp: 68 },
+          { label: 'Wk 2', newReg: 28, followUp: 76 },
+          { label: 'Wk 3', newReg: 25, followUp: 72 },
+          { label: 'Wk 4', newReg: 31, followUp: 84 }
+        ],
+        year: [
+          { label: 'Jan', newReg: 64, followUp: 190 }, { label: 'Feb', newReg: 58, followUp: 175 },
+          { label: 'Mar', newReg: 74, followUp: 220 }, { label: 'Apr', newReg: 69, followUp: 210 },
+          { label: 'May', newReg: 81, followUp: 245 }, { label: 'Jun', newReg: 77, followUp: 238 },
+          { label: 'Jul', newReg: 86, followUp: 262 }, { label: 'Aug', newReg: 79, followUp: 250 },
+          { label: 'Sep', newReg: 92, followUp: 284 }, { label: 'Oct', newReg: 88, followUp: 270 },
+          { label: 'Nov', newReg: 95, followUp: 298 }, { label: 'Dec', newReg: 106, followUp: 300 }
+        ]
+      };
+
+      function renderClientAnalytics() {
+        document.querySelectorAll('.ca-period-btn').forEach(b => {
+          const act = b.dataset.caPeriod === caPeriod;
+          b.className = act
+            ? 'ca-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-white shadow-sm transition-all'
+            : 'ca-period-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-primary transition-all';
+        });
+
+        // Clone series and add real registered portal users into latest bucket
+        const base = CA_SERIES[caPeriod].map(item => ({ ...item }));
+        if (base.length && registeredClients.length) {
+          base[base.length - 1].newReg += registeredClients.length;
+        }
+
+        const totalNew = base.reduce((s, d) => s + d.newReg, 0);
+        const totalFu = base.reduce((s, d) => s + d.followUp, 0);
+        const totalAll = totalNew + totalFu;
+        const fuPct = totalAll > 0 ? Math.round((totalFu / totalAll) * 100) : 0;
+
+        document.getElementById('caTotal').textContent = totalAll.toLocaleString();
+        document.getElementById('caNewReg').textContent = totalNew.toLocaleString();
+        document.getElementById('caFollowUp').textContent = totalFu.toLocaleString();
+        document.getElementById('caFollowRate').textContent = `${fuPct}%`;
+        const periodLabels = { day: 'Today (Hourly)', week: 'This Week (Mon–Sun)', month: 'This Month (Weekly)', year: 'This Year (Jan–Dec)' };
+        document.getElementById('caSubtitle').textContent = `Showing ${periodLabels[caPeriod]} — includes ${registeredClients.length} live portal registration(s).`;
+
+        const maxVal = Math.max(1, ...base.flatMap(d => [d.newReg, d.followUp]));
+        const W = Math.max(540, base.length * 64);
+        const H = 200;
+        const padL = 34, padR = 16, padT = 18, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const step = plotW / base.length;
+        const barW = Math.min(20, step * 0.34);
+
+        const barsSvg = base.map((d, i) => {
+          const cx = padL + i * step + step / 2;
+          const hNew = (d.newReg / maxVal) * plotH;
+          const hFu = (d.followUp / maxVal) * plotH;
+          const yNew = padT + plotH - hNew;
+          const yFu = padT + plotH - hFu;
+          const info = `${d.label}: ${d.newReg} New Registrations, ${d.followUp} Follow-Ups`;
+          return `
+            <g class="ca-bar-group cursor-pointer" data-info="${escapeHtml(info)}">
+              <rect x="${cx - barW - 2}" y="${yNew}" width="${barW}" height="${Math.max(2, hNew)}" rx="4" fill="#003d7e"></rect>
+              <rect x="${cx + 2}" y="${yFu}" width="${barW}" height="${Math.max(2, hFu)}" rx="4" fill="#16a34a"></rect>
+              <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${escapeHtml(d.label)}</text>
+            </g>
+          `;
+        }).join('');
+
+        const gridSvg = [0, 0.5, 1].map(frac => {
+          const y = padT + plotH - frac * plotH;
+          const val = Math.round(frac * maxVal);
+          return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/><text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}</text>`;
+        }).join('');
+
+        const box = document.getElementById('caChartContainer');
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-[200px]">${gridSvg}${barsSvg}</svg>`;
+        box.querySelectorAll('.ca-bar-group').forEach(g => {
+          g.addEventListener('mouseenter', () => { document.getElementById('caHoverInfo').textContent = g.dataset.info; });
+        });
+      }
+
+      document.querySelectorAll('.ca-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          caPeriod = btn.dataset.caPeriod;
+          renderClientAnalytics();
+        });
+      });
+
+      // Slot & Booking Analytics (All / Individual Therapist + Day / Week / Month / Year)
+      let saPeriod = 'month';
+      let saTherapist = '__ALL__';
+
+      const saSel = document.getElementById('saTherapistFilter');
+      saSel.innerHTML = `<option value="__ALL__">All Therapists (${therapists.length})</option>` +
+        therapists.map(t => `<option value="${escapeHtml(t.name)}">Dr. ${escapeHtml(t.name)}</option>`).join('');
+
+      function computeTherapistSlots(tName, period) {
+        const prof = THERAPIST_PROFILES[tName] || { baseOcc: 0.55, hourWeights: [0.55, 0.6, 0.6, 0.45, 0.5, 0.55, 0.45] };
+        const days = PERIOD_MULT[period] || 26;
+        const perHour = SLOT_HOURS.map((hr, idx) => {
+          const total = days;
+          const booked = Math.min(total, Math.round(total * prof.hourWeights[idx]));
+          return { hour: hr, total, booked, empty: total - booked };
+        });
+        const total = perHour.reduce((s, x) => s + x.total, 0);
+        const booked = perHour.reduce((s, x) => s + x.booked, 0);
+        const empty = total - booked;
+        const pct = total > 0 ? Math.round((booked / total) * 100) : 0;
+        return { name: tName, total, booked, empty, pct, perHour };
+      }
+
+      function renderSlotAnalytics() {
+        document.querySelectorAll('.sa-period-btn').forEach(b => {
+          const act = b.dataset.saPeriod === saPeriod;
+          b.className = act
+            ? 'sa-period-btn px-3 py-1 rounded-lg text-xs font-bold bg-primary text-white shadow-sm transition-all'
+            : 'sa-period-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-primary transition-all';
+        });
+
+        saSel.value = saTherapist;
+        document.getElementById('saResetFilterBtn').classList.toggle('hidden', saTherapist === '__ALL__');
+
+        const allComputed = therapists.map(t => ({
+          ...computeTherapistSlots(t.name, saPeriod),
+          status: t.status
+        }));
+        const scoped = saTherapist === '__ALL__' ? allComputed : allComputed.filter(x => x.name === saTherapist);
+
+        const totalSlots = scoped.reduce((s, x) => s + x.total, 0);
+        const bookedSlots = scoped.reduce((s, x) => s + x.booked, 0);
+        const emptySlots = totalSlots - bookedSlots;
+        const bookedPct = totalSlots > 0 ? Math.round((bookedSlots / totalSlots) * 100) : 0;
+        const emptyPct = 100 - bookedPct;
+
+        // Aggregate per-hour across scoped therapists
+        const hourAgg = SLOT_HOURS.map((hr, idx) => {
+          const tot = scoped.reduce((s, x) => s + x.perHour[idx].total, 0);
+          const bkd = scoped.reduce((s, x) => s + x.perHour[idx].booked, 0);
+          return { hour: hr, total: tot, booked: bkd, empty: tot - bkd, pct: tot > 0 ? Math.round((bkd / tot) * 100) : 0 };
+        });
+
+        const peakHour = [...hourAgg].sort((a, b) => b.pct - a.pct)[0];
+        const topTh = [...allComputed].sort((a, b) => b.booked - a.booked)[0];
+        const lowTh = [...allComputed].sort((a, b) => a.booked - b.booked)[0];
+
+        document.getElementById('saTotalSlots').textContent = totalSlots.toLocaleString();
+        document.getElementById('saBookedSlots').textContent = bookedSlots.toLocaleString();
+        document.getElementById('saEmptySlots').textContent = emptySlots.toLocaleString();
+        document.getElementById('saBookedPct').textContent = `${bookedPct}% occupied`;
+        document.getElementById('saEmptyPct').textContent = `${emptyPct}% available`;
+        document.getElementById('saScopeTag').textContent = saTherapist === '__ALL__' ? `All Therapists • ${saPeriod.toUpperCase()}` : `Dr. ${saTherapist} • ${saPeriod.toUpperCase()}`;
+        document.getElementById('saMajorTherapist').textContent = saTherapist === '__ALL__' ? `Dr. ${topTh.name} (${topTh.pct}%)` : `Dr. ${saTherapist} (${bookedPct}%)`;
+        document.getElementById('saPeakTimeSlot').textContent = peakHour ? `Peak slot: ${peakHour.hour} (${peakHour.pct}%)` : 'Peak slot: --';
+
+        document.getElementById('saUtilLabel').textContent = `${bookedPct}% Booked / ${emptyPct}% Empty`;
+        document.getElementById('saBarBooked').style.width = `${bookedPct}%`;
+        document.getElementById('saBarEmpty').style.width = `${emptyPct}%`;
+
+        // Render hourly slot bars
+        const lowHour = [...hourAgg].sort((a, b) => a.pct - b.pct)[0];
+        document.getElementById('saTimeSlotBars').innerHTML = hourAgg.map(h => {
+          const isMajor = peakHour && h.hour === peakHour.hour;
+          const isLow = lowHour && h.hour === lowHour.hour;
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-on-surface flex items-center gap-1.5">
+                  ${escapeHtml(h.hour)}
+                  ${isMajor ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-primary text-white">Major</span>' : ''}
+                  ${isLow && !isMajor ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-gray-200 text-gray-700">Most Empty</span>' : ''}
+                </span>
+                <span class="font-mono text-[11px] text-slate-600"><strong>${h.booked}</strong> booked / ${h.empty} empty (${h.pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-gray-200 overflow-hidden">
+                <div class="h-full ${isMajor ? 'bg-primary' : (h.pct >= 65 ? 'bg-blue-500' : 'bg-gray-500')} rounded-full transition-all" style="width:${h.pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Render per-therapist ranking table
+        const sortedAll = [...allComputed].sort((a, b) => b.pct - a.pct);
+        document.getElementById('saTherapistTableBody').innerHTML = sortedAll.map(row => {
+          const isSelected = saTherapist === row.name;
+          const isMajor = topTh && row.name === topTh.name;
+          const isEmpty = lowTh && row.name === lowTh.name;
+          const tagHtml = isMajor
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white whitespace-nowrap">Major Bookings</span>'
+            : row.pct >= 75
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-900 whitespace-nowrap">High Demand</span>'
+            : (isEmpty || row.pct < 40)
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-200 text-gray-800 whitespace-nowrap">Mostly Empty</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-800 whitespace-nowrap">Balanced</span>';
+          return `
+            <tr data-pick-th="${escapeHtml(row.name)}" class="cursor-pointer transition-colors ${isSelected ? 'bg-primary/10 font-semibold' : 'hover:bg-slate-50'}">
+              <td class="py-2.5 px-3 font-bold text-primary whitespace-nowrap">Dr. ${escapeHtml(row.name)}</td>
+              <td class="py-2.5 px-3 text-center">${row.total}</td>
+              <td class="py-2.5 px-3 text-center font-bold text-blue-800">${row.booked}</td>
+              <td class="py-2.5 px-3 text-center text-gray-600">${row.empty}</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-2 rounded-full bg-gray-200 overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:${row.pct}%"></div></div>
+                  <span class="w-8 text-right font-semibold">${row.pct}%</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3">${tagHtml}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-pick-th]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            saTherapist = tr.dataset.pickTh;
+            renderSlotAnalytics();
+          });
+        });
+      }
+
+      saSel.addEventListener('change', () => { saTherapist = saSel.value; renderSlotAnalytics(); });
+      document.getElementById('saResetFilterBtn').addEventListener('click', () => { saTherapist = '__ALL__'; renderSlotAnalytics(); });
+      document.querySelectorAll('.sa-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => { saPeriod = btn.dataset.saPeriod; renderSlotAnalytics(); });
+      });
+
+      renderClientAnalytics();
+      renderSlotAnalytics();
+
+      // Live Admin Inbox (Profile Update Requests + Contact Admin Messages)
+      function renderInbox() {
+        const box = document.getElementById('adminInboxList');
+        let reqs = [], msgs = [];
+        try { reqs = JSON.parse(localStorage.getItem('healingMindProfileChangeRequests_v1')) || []; } catch (e) {}
+        try { msgs = JSON.parse(localStorage.getItem('healingMindAdminMessages_v1')) || []; } catch (e) {}
+
+        const combined = [
+          ...reqs.map(r => ({ kind: 'profile_req', id: r.id, title: r.section, from: r.therapistName || 'Therapist', body: `${r.requestedValue} — Reason: ${r.reason}`, status: r.status || 'Pending Admin Review', date: r.submittedAt })),
+          ...msgs.map(m => ({ kind: 'message', id: m.id, title: m.subject, from: m.senderName || 'Therapist', body: `[${m.category} • ${m.priority}] ${m.message}`, status: m.status || 'Pending Admin Review', date: m.createdAt }))
+        ].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+        const pendingCount = combined.filter(x => (x.status || '').toLowerCase().includes('pending')).length;
+        document.getElementById('adminInboxBadge').textContent = `${pendingCount} pending`;
+        document.getElementById('heroInboxCount').textContent = pendingCount;
+
+        if (!combined.length) {
+          box.innerHTML = '<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">No therapist profile requests or messages yet.</div>';
+          return;
+        }
+
+        box.innerHTML = combined.map(item => {
+          const isPending = (item.status || '').toLowerCase().includes('pending');
+          const stCls = item.status === 'Approved' ? 'bg-green-100 text-green-800' : (item.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900');
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold text-primary">${escapeHtml(item.id)}</span>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-900">${item.kind === 'profile_req' ? 'Profile Update' : 'Message'}</span>
+                  <strong class="text-sm text-on-surface">${escapeHtml(item.title)}</strong>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${stCls}">${escapeHtml(item.status)}</span>
+                </div>
+                <p class="text-xs text-on-surface-variant mt-1">${escapeHtml(item.body)}</p>
+                <p class="text-[11px] text-slate-500 mt-1">From: <strong>${escapeHtml(item.from)}</strong> &bull; ${item.date ? new Date(item.date).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</p>
+              </div>
+              ${isPending ? `
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <button type="button" data-inbox-act="Approved" data-inbox-kind="${item.kind}" data-inbox-id="${escapeHtml(item.id)}" class="h-8 px-3 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold">Approve</button>
+                  <button type="button" data-inbox-act="Rejected" data-inbox-kind="${item.kind}" data-inbox-id="${escapeHtml(item.id)}" class="h-8 px-3 rounded-lg bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold">Reject</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        box.querySelectorAll('[data-inbox-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.inboxAct;
+            const kind = btn.dataset.inboxKind;
+            const id = btn.dataset.inboxId;
+            const key = kind === 'profile_req' ? 'healingMindProfileChangeRequests_v1' : 'healingMindAdminMessages_v1';
+            try {
+              const arr = JSON.parse(localStorage.getItem(key)) || [];
+              const target = arr.find(x => x.id === id);
+              if (target) target.status = act;
+              localStorage.setItem(key, JSON.stringify(arr));
+              renderInbox();
+            } catch (e) {}
+          });
+        });
+      }
+
+      renderInbox();
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'healingMindProfileChangeRequests_v1' || e.key === 'healingMindAdminMessages_v1') renderInbox();
+      });
+    })();
+  </script>
+  <script src="../shared/therapist_nav.js"></script>
+</body>
+</html>

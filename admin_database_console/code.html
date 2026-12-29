@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Healing Mind - Admin Database Console</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: '#003d7e', 'primary-container': '#0d54a5' }, fontFamily: { sans: ['Public Sans', 'sans-serif'] } } }
+    };
+  </script>
+  <style>body { font-family: 'Public Sans', sans-serif; background: #f4f7fc; }</style>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="min-h-screen text-slate-900 pb-16">
+
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../admin_dashboard_overview/code.html" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-bold text-lg text-primary leading-tight">Healing Mind — Database Console</h1>
+          <p class="text-[11px] font-semibold text-slate-500">SQLite Relational Engine (30 Tables) &amp; Sync Bridge</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="dbStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-slate-500"></span>Checking...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 space-y-6">
+
+    <!-- Status Hero & Actions -->
+    <section class="rounded-2xl bg-gradient-to-r from-[#003d7e] via-[#0d54a5] to-[#1e64b7] text-white p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">
+          <span class="material-symbols-outlined text-[14px]">database</span>Centralized Data Storage
+        </span>
+        <h2 class="text-2xl font-bold">Healing Mind SQLite Database</h2>
+        <p id="dbPathLabel" class="text-xs text-blue-100 font-mono">Run <code>npm start</code> to connect to <code>database/healing_mind.db</code></p>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5 lg:min-w-[300px] text-center">
+        <div class="rounded-xl bg-white/15 px-3 py-2.5"><span id="kpiTables" class="block text-2xl font-bold">--</span><span class="text-[10px] uppercase text-blue-100">Tables</span></div>
+        <div class="rounded-xl bg-white/15 px-3 py-2.5"><span id="kpiRows" class="block text-2xl font-bold">--</span><span class="text-[10px] uppercase text-blue-100">Total Rows</span></div>
+        <div class="rounded-xl bg-white/15 px-3 py-2.5"><span id="kpiSize" class="block text-2xl font-bold">--</span><span class="text-[10px] uppercase text-blue-100">DB Size</span></div>
+      </div>
+    </section>
+
+    <!-- Offline Hint -->
+    <div id="offlineBanner" class="hidden rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 text-xs text-amber-950 space-y-1">
+      <p class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-amber-700">cloud_off</span>Database Server Not Reachable</p>
+      <p>Start the local database &amp; API server with <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">npm start</code>, then open <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">http://localhost:8080/admin_database_console/code.html</code>.</p>
+    </div>
+
+    <!-- Sync & Backup Action Buttons -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2">
+        <button id="btnRefreshStats" type="button" class="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-white text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">refresh</span>Refresh Tables</button>
+        <button id="btnPushLocal" type="button" class="h-9 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">cloud_upload</span>Push Browser Data → DB</button>
+        <button id="btnPullDB" type="button" class="h-9 px-4 rounded-lg bg-white border border-primary/40 text-primary hover:bg-blue-50 text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">cloud_download</span>Pull DB → Browser</button>
+      </div>
+      <button id="btnExportJson" type="button" class="h-9 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">download</span>Export Full JSON Backup</button>
+    </section>
+
+    <div id="dbMsg" class="hidden rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 px-4 py-2.5 text-xs font-bold"></div>
+
+    <!-- Split Layout: Tables List | Row Viewer -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 font-bold text-xs uppercase tracking-wider text-slate-600">Database Tables</div>
+        <div id="tablesList" class="divide-y divide-slate-100 max-h-[580px] overflow-y-auto text-xs"></div>
+      </aside>
+
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+          <span id="selectedTableTitle" class="font-bold text-sm text-primary">Select a table to inspect rows</span>
+          <span id="selectedTableCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-primary">0 rows</span>
+        </div>
+        <div id="tableRowsWrap" class="p-4 overflow-x-auto text-xs flex-1">
+          <p class="text-slate-500">Click any table on the left to view live SQLite records.</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../shared/db_client.js"></script>
+  <script>
+    (function () {
+      const DB = window.HealingMindDB;
+      let activeTable = 'users';
+
+      function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function showMsg(txt) {
+        const el = document.getElementById('dbMsg');
+        el.textContent = txt;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 3500);
+      }
+
+      async function loadStats() {
+        const badge = document.getElementById('dbStatusBadge');
+        const offline = document.getElementById('offlineBanner');
+        try {
+          const st = await DB.getStats();
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 inline-flex items-center gap-1.5';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>SQLite Connected';
+          offline.classList.add('hidden');
+          document.getElementById('dbPathLabel').textContent = `${st.engine} • ${st.dbPath}`;
+          document.getElementById('kpiTables').textContent = st.tableCount;
+          document.getElementById('kpiRows').textContent = st.totalRows;
+          document.getElementById('kpiSize').textContent = `${(st.sizeBytes / 1024).toFixed(1)} KB`;
+
+          const list = document.getElementById('tablesList');
+          list.innerHTML = Object.entries(st.tables).map(([name, cnt]) => `
+            <button type="button" data-tbl="${esc(name)}" class="w-full px-4 py-2.5 flex items-center justify-between hover:bg-blue-50 transition-colors text-left ${name === activeTable ? 'bg-blue-50 font-bold text-primary' : 'text-slate-800'}">
+              <span class="font-mono truncate">${esc(name)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cnt > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">${cnt}</span>
+            </button>
+          `).join('');
+          list.querySelectorAll('[data-tbl]').forEach(btn => {
+            btn.addEventListener('click', () => { activeTable = btn.dataset.tbl; loadTableRows(activeTable); loadStats(); });
+          });
+          await loadTableRows(activeTable);
+        } catch (e) {
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 inline-flex items-center gap-1.5';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-600"></span>Offline (Local Mode)';
+          offline.classList.remove('hidden');
+        }
+      }
+
+      async function loadTableRows(name) {
+        const title = document.getElementById('selectedTableTitle');
+        const cnt = document.getElementById('selectedTableCount');
+        const wrap = document.getElementById('tableRowsWrap');
+        title.textContent = name;
+        const res = await DB.getTable(name, 100);
+        cnt.textContent = `${res.count} row${res.count === 1 ? '' : 's'}`;
+        if (!res.rows.length) {
+          wrap.innerHTML = '<p class="text-slate-500 py-6 text-center">Table is currently empty (0 rows).</p>';
+          return;
+        }
+        const cols = Object.keys(res.rows[0]);
+        wrap.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-100 border-b border-slate-200 text-[10px] uppercase text-slate-600">
+              <tr>${cols.map(c => `<th class="py-2 px-3 whitespace-nowrap">${esc(c)}</th>`).join('')}</tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${res.rows.map(r => `<tr class="hover:bg-slate-50">${cols.map(c => `<td class="py-2 px-3 font-mono text-[11px] max-w-[240px] truncate" title="${esc(r[c])}">${esc(r[c] === null ? 'NULL' : String(r[c]))}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      document.getElementById('btnRefreshStats').addEventListener('click', loadStats);
+      document.getElementById('btnPushLocal').addEventListener('click', async () => {
+        const r = await DB.pushAllLocal();
+        showMsg(`Pushed ${r.saved} browser key(s) into SQLite kv_sync_store!`);
+        loadStats();
+      });
+      document.getElementById('btnPullDB').addEventListener('click', async () => {
+        const r = await DB.pullAll();
+        showMsg(`Pulled ${r.count} synced key(s) from SQLite into browser!`);
+      });
+      document.getElementById('btnExportJson').addEventListener('click', async () => {
+        const snap = await DB.exportBackup();
+        const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `healing_mind_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showMsg('Full JSON backup downloaded!');
+      });
+
+      loadStats();
+    })();
+  </script>
+</body>
+</html>

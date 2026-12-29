@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>Daily Task Center - Healing Mind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "on-primary": "#ffffff",
+            secondary: "#ab3332",
+            "on-primary-fixed-variant": "#00458d",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-fixed": "#410004",
+            "on-tertiary-fixed-variant": "#454748",
+            "inverse-primary": "#aac7ff",
+            "surface-tint": "#1f5daf",
+            "on-surface": "#330043",
+            "on-error-container": "#93000a",
+            error: "#ba1a1a",
+            "secondary-fixed": "#ffdad7",
+            "on-tertiary-fixed": "#191c1d",
+            "tertiary-container": "#535657",
+            "on-secondary-fixed-variant": "#8a1a1e",
+            "error-container": "#ffdad6",
+            background: "#fff7fb",
+            "surface-container-high": "#fddfff",
+            "on-secondary": "#ffffff",
+            "on-background": "#330043",
+            "primary-container": "#0d54a5",
+            tertiary: "#3c3f40",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff7fb",
+            "surface-container-low": "#ffeffd",
+            "secondary-container": "#ff716b",
+            "on-primary-container": "#b1cbff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#fbd7ff",
+            "surface-container": "#ffe6ff",
+            "tertiary-fixed": "#e1e3e4",
+            "inverse-on-surface": "#ffebfe",
+            "surface-variant": "#fbd7ff",
+            outline: "#727783",
+            "inverse-surface": "#54006c",
+            "on-primary-fixed": "#001b3e",
+            "on-secondary-container": "#70040e",
+            "primary-fixed-dim": "#aac7ff",
+            "on-tertiary-container": "#cacbcc",
+            surface: "#fff7fb",
+            primary: "#003d7e",
+            "surface-dim": "#f8cbff",
+            "outline-variant": "#c2c6d3",
+            "secondary-fixed-dim": "#ffb3ae",
+            "tertiary-fixed-dim": "#c5c7c8"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            xl: "48px",
+            base: "8px",
+            gutter: "24px",
+            sm: "8px",
+            "margin-desktop": "40px",
+            xs: "4px",
+            lg: "24px",
+            "margin-mobile": "16px",
+            md: "16px"
+          },
+          fontFamily: {
+            "label-sm": ["Public Sans"],
+            "headline-lg": ["Public Sans"],
+            "display-lg": ["Public Sans"],
+            "headline-md": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "headline-lg-mobile": ["Public Sans"],
+            "body-sm": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "body-lg": ["Public Sans"],
+            headline: ["Public Sans"],
+            display: ["Public Sans"],
+            body: ["Public Sans"],
+            label: ["Public Sans"]
+          },
+          fontSize: {
+            "label-sm": ["12px", { lineHeight: "14px", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "label-md": ["14px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    .task-card {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .task-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(26, 37, 48, 0.08);
+    }
+    @keyframes calmPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.78; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .breathing-orb {
+      animation: calmPulse 6s ease-in-out infinite;
+    }
+    .breathing-orb.paused {
+      animation-play-state: paused;
+    }
+  </style>
+  <script src="../shared/db_client.js"></script>
+  <!-- HM-PWA-START -->
+  <meta name="theme-color" content="#003d7e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Healing Mind"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="../shared/responsive.css"/>
+  <script src="../shared/pwa.js" defer></script>
+  <!-- HM-PWA-END -->
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- Desktop Top App Bar -->
+  <header class="bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 justify-between items-center w-full px-4 h-16 sticky hidden md:flex">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 cursor-pointer border border-outline-variant/30" onclick="window.location.href='../client_dashboard/code.html'">
+        <img id="desktopProfileImage" alt="Client Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+      </div>
+      <a href="../client_dashboard/code.html" class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Healing Mind</a>
+    </div>
+    <nav class="hidden md:flex gap-6 items-center">
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_dashboard/code.html">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_schedule/code.html">
+        <span class="material-symbols-outlined">calendar_today</span>
+        Schedule
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+        <span class="material-symbols-outlined">groups</span>
+        Therapists
+      </a>
+      <a class="text-primary font-label-md text-label-md flex flex-col items-center gap-1 border-b-2 border-primary pb-1 px-2" href="code.html" aria-current="page">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
+        Tasks
+      </a>
+      <a class="text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg" href="../client_profile/code.html">
+        <span class="material-symbols-outlined">person</span>
+        Profile
+      </a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <div class="relative group">
+        <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-opacity text-on-surface-variant" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="absolute right-0 top-full mt-1 w-48 bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-lg hidden group-hover:block z-50 overflow-hidden">
+          <div class="py-2 flex flex-col">
+            <a href="#" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">settings</span>Settings</a>
+            <a href="#" class="px-4 py-2 font-body-sm text-on-surface hover:bg-surface-container-low flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">help</span>Help</a>
+            <div class="h-[1px] bg-outline-variant/30 my-1"></div>
+            <a href="../index.html" class="px-4 py-2 font-body-sm text-error hover:bg-error/10 flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">logout</span>Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Top App Bar -->
+  <header class="md:hidden bg-surface dark:bg-surface-dim border-b border-outline-variant/20 docked full-width top-0 z-50 flex justify-between items-center w-full px-4 h-16 sticky">
+    <div class="flex items-center gap-3">
+      <a href="../client_dashboard/code.html" class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full flex items-center justify-center" aria-label="Back to Dashboard">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 class="font-headline-md text-headline-lg-mobile font-bold text-primary">Daily Tasks</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-outline-variant/30">
+        <img id="mobileProfileImage" alt="Client Profile Avatar" class="w-full h-full object-cover" src="https://ui-avatars.com/api/?name=U&amp;background=0d54a5&amp;color=fff&amp;size=128"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 md:px-6 py-6 md:py-8">
+
+    <!-- Page Heading & Day Selector -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Daily Task Center</h2>
+        <p id="selectedDateSubtitle" class="font-body-md text-on-surface-variant mt-1">Assigned tasks per day — JPMR is set by default as your daily morning task.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="prevDayBtn" type="button" class="w-10 h-10 rounded-lg border border-outline-variant/60 bg-white flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors" aria-label="Previous Day">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <input id="datePicker" type="date" class="h-10 px-3 rounded-lg border border-outline-variant/60 bg-white text-body-sm font-semibold text-on-surface focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer"/>
+        <button id="nextDayBtn" type="button" class="w-10 h-10 rounded-lg border border-outline-variant/60 bg-white flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors" aria-label="Next Day">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+        <button id="todayBtn" type="button" class="h-10 px-4 rounded-lg border border-primary bg-white text-primary font-label-md hover:bg-primary-fixed/40 transition-colors">
+          Today
+        </button>
+        <button id="toggleAddTaskBtn" type="button" class="hidden h-10 px-4 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          Assign Task
+        </button>
+        <span id="readOnlyRoleBadge" class="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold">
+          <span class="material-symbols-outlined text-[16px]">lock</span>
+          Assigned by Therapist
+        </span>
+      </div>
+    </div>
+
+    <!-- Collapsible Add / Assign Task Form -->
+    <section id="addTaskSection" class="hidden mb-6 bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-headline-md text-lg font-bold text-on-surface">Assign a Daily Task</h3>
+        <button id="closeAddTaskBtn" type="button" class="p-1 text-on-surface-variant hover:bg-surface-container-low rounded-full" aria-label="Close form">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="addTaskForm" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-4">
+          <label class="block text-label-sm font-semibold text-on-surface-variant mb-1" for="taskTitleInput">Task Name</label>
+          <input id="taskTitleInput" type="text" required placeholder="e.g. Guided Body Scan Audio" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div class="md:col-span-4">
+          <label class="block text-label-sm font-semibold text-on-surface-variant mb-1" for="taskDescInput">Description / Instructions</label>
+          <input id="taskDescInput" type="text" placeholder="e.g. Listen without pause until timer completes" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-label-sm font-semibold text-on-surface-variant mb-1" for="taskPeriodInput">Time of Day</label>
+          <select id="taskPeriodInput" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-body-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-label-sm font-semibold text-on-surface-variant mb-1" for="taskDueInput">Due Time</label>
+          <input id="taskDueInput" type="time" value="22:00" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+
+        <!-- Completion Rule / Type -->
+        <div class="md:col-span-3">
+          <label class="block text-label-sm font-semibold text-on-surface-variant mb-1" for="taskMediaTypeInput">Task Completion Type</label>
+          <select id="taskMediaTypeInput" class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-white text-body-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="audio">Audio (Play Without Break)</option>
+            <option value="video">Video (Play Without Break)</option>
+            <option value="homework">Homework (Upload Image/DOC/PDF)</option>
+            <option value="daily_check">Exercise / Walking / Daily Food</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-label-sm font-semibold text-on-surface-variant mb-1" for="taskDurationInput">Required Time (min)</label>
+          <input id="taskDurationInput" type="number" min="0.1" max="120" step="0.1" value="5" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div class="md:col-span-5">
+          <label class="block text-label-sm font-semibold text-on-surface-variant mb-1" for="taskMediaUrlInput">Audio / Video URL (optional)</label>
+          <input id="taskMediaUrlInput" type="url" placeholder="https://... (leave blank for built-in guided player)" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-white text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"/>
+        </div>
+        <div class="md:col-span-2 flex items-end">
+          <button type="submit" class="w-full h-10 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-md text-sm transition-colors">Add Task</button>
+        </div>
+        <div class="md:col-span-12 flex items-center gap-2 pt-1">
+          <input id="taskRecurringInput" type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary h-4 w-4"/>
+          <label for="taskRecurringInput" class="text-body-sm text-on-surface-variant cursor-pointer">Repeat every day (uncheck to assign only for the selected date)</label>
+        </div>
+      </form>
+    </section>
+
+    <!-- Summary Metrics Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 shadow-sm">
+        <p class="font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Total Assigned</p>
+        <p id="statTotal" class="font-display-lg text-3xl font-bold text-on-surface mt-1">0</p>
+        <p id="statDateTag" class="text-xs text-on-surface-variant mt-0.5">Today</p>
+      </div>
+      <div class="bg-green-50 border-2 border-green-500 rounded-xl p-4 shadow-sm">
+        <p class="font-label-sm text-green-800 uppercase tracking-wider font-semibold">Pending</p>
+        <p id="statPending" class="font-display-lg text-3xl font-bold text-green-700 mt-1">0</p>
+        <p class="text-xs text-green-800 mt-0.5">To do now</p>
+      </div>
+      <div class="bg-gray-100 border-2 border-gray-400 rounded-xl p-4 shadow-sm">
+        <p class="font-label-sm text-gray-700 uppercase tracking-wider font-semibold">Completed</p>
+        <p id="statCompleted" class="font-display-lg text-3xl font-bold text-gray-700 mt-1">0</p>
+        <p class="text-xs text-gray-600 mt-0.5">Done for the day</p>
+      </div>
+      <div class="bg-red-50 border-2 border-red-500 rounded-xl p-4 shadow-sm">
+        <p class="font-label-sm text-red-800 uppercase tracking-wider font-semibold">Expired / Missed</p>
+        <p id="statExpired" class="font-display-lg text-3xl font-bold text-red-700 mt-1">0</p>
+        <p class="text-xs text-red-800 mt-0.5">Not completed in time</p>
+      </div>
+    </div>
+
+    <!-- Progress Bar + Color Status Legend + Filter Pills -->
+    <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 mb-6 shadow-sm space-y-4">
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-on-surface-variant mb-1.5">
+          <span>Daily Completion Breakdown</span>
+          <span id="completionPercentLabel">0% Completed</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-gray-200 overflow-hidden flex">
+          <div id="barCompleted" class="bg-gray-500 h-full transition-all duration-300" style="width: 0%" title="Completed (Gray)"></div>
+          <div id="barPending" class="bg-green-500 h-full transition-all duration-300" style="width: 0%" title="Pending (Green)"></div>
+          <div id="barExpired" class="bg-red-500 h-full transition-all duration-300" style="width: 0%" title="Expired / Not Completed (Red)"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-outline-variant/20">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm">
+          <span class="font-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Status Color:</span>
+          <span class="inline-flex items-center gap-2 font-medium text-green-900">
+            <span class="w-4 h-4 rounded bg-green-100 border-2 border-green-600"></span>Pending
+          </span>
+          <span class="inline-flex items-center gap-2 font-medium text-gray-800">
+            <span class="w-4 h-4 rounded bg-gray-200 border-2 border-gray-500"></span>Completed
+          </span>
+          <span class="inline-flex items-center gap-2 font-medium text-red-900">
+            <span class="w-4 h-4 rounded bg-red-100 border-2 border-red-600"></span>Expired / Not Completed
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors">All</button>
+          <button type="button" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors">Pending</button>
+          <button type="button" data-filter="completed" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors">Completed</button>
+          <button type="button" data-filter="expired" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors">Expired</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Default Daily Morning JPMR Highlight Strip -->
+    <div id="jpmrCallout" class="mb-6 rounded-xl bg-green-50 border-2 border-green-500 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-start sm:items-center gap-3">
+        <div id="jpmrCalloutIcon" class="w-11 h-11 rounded-full bg-green-600 text-white flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined">self_improvement</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-green-600 text-white">Default Daily Morning Task</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-black/15 text-on-surface-variant">15 min Audio &bull; No Break</span>
+          </div>
+          <h3 class="font-bold text-base text-green-950 mt-0.5">JPMR — Jacobson's Progressive Muscle Relaxation</h3>
+          <p class="text-xs text-green-900 mt-0.5">Play the full 15-minute guided audio continuously without pausing or leaving the tab to mark it completed.</p>
+        </div>
+      </div>
+      <button id="jpmrQuickActionBtn" type="button" class="px-4 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-sm whitespace-nowrap transition-colors flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-[18px]">play_circle</span>
+        Play JPMR (15:00)
+      </button>
+    </div>
+
+    <!-- Auto-Complete Rules Notice -->
+    <div class="mb-5 rounded-lg bg-blue-50 border border-blue-200 px-4 py-3 flex items-start gap-2.5 text-xs text-blue-950">
+      <span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0 mt-0.5">verified</span>
+      <div class="space-y-1">
+        <p><strong>How Tasks Are Marked Completed (Gray):</strong></p>
+        <ul class="list-disc pl-4 space-y-0.5 text-blue-900">
+          <li><strong>Audio / Video:</strong> Auto-completes only after playing for the full required time <em>without any pause, break, seek, or tab switch</em> (any break resets to <code>00:00</code>).</li>
+          <li><strong>Homework:</strong> Auto-completes after uploading your file (<strong>Image, DOC/DOCX, or PDF</strong>).</li>
+          <li><strong>Exercise / Walking / Daily Food:</strong> Can be marked completed directly using the <strong>Mark Complete</strong> button.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Hidden Homework File Picker -->
+    <input id="homeworkFileInput" type="file" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden"/>
+
+    <!-- Daily Tasks List (Grouped by Time of Day) -->
+    <section id="tasksContainer" class="space-y-6">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+  </main>
+
+  <!-- Uninterrupted Audio / Video Player Modal -->
+  <div id="mediaModal" class="fixed inset-0 z-[100] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-outline-variant/40">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-outline-variant/20 flex items-start justify-between gap-3 bg-surface-container-low/40">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalMediaTypeBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary text-white">Audio Session</span>
+            <span id="modalDurationBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">Required: 15:00 (no break)</span>
+          </div>
+          <h3 id="modalTaskTitle" class="font-headline-md text-lg font-bold text-on-surface truncate">Task Title</h3>
+          <p id="modalTaskDesc" class="text-xs text-on-surface-variant mt-0.5">--</p>
+        </div>
+        <button id="modalCloseBtn" type="button" class="p-1.5 rounded-full hover:bg-black/5 text-on-surface-variant flex-shrink-0" aria-label="Close player">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-4">
+        <!-- Interruption Warning -->
+        <div id="modalBreakAlert" class="hidden rounded-lg bg-red-50 border border-red-300 px-3.5 py-2.5 flex items-start gap-2 text-xs text-red-900">
+          <span class="material-symbols-outlined text-red-600 text-[18px] flex-shrink-0 mt-0.5">warning</span>
+          <span id="modalBreakAlertText">Playback was interrupted before completion. Timer reset to 00:00.</span>
+        </div>
+
+        <!-- Completion Success Banner -->
+        <div id="modalCompleteAlert" class="hidden rounded-xl bg-gray-100 border-2 border-gray-500 p-4 text-center">
+          <span class="material-symbols-outlined text-4xl text-gray-700 mb-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          <h4 class="font-bold text-gray-900 text-base">Session Completed Without Break!</h4>
+          <p class="text-xs text-gray-600 mt-1">You completed the full required time uninterrupted. This task is now marked as <strong>Completed (Gray)</strong>.</p>
+        </div>
+
+        <!-- Built-in Guided Player Stage (shown when no external/local media file is loaded) -->
+        <div id="guidedStage" class="rounded-xl bg-gradient-to-br from-[#003d7e] via-[#0d54a5] to-[#1b4d89] text-white p-6 flex flex-col items-center justify-center text-center min-h-[210px] relative overflow-hidden">
+          <div id="guidedOrb" class="breathing-orb paused w-28 h-28 rounded-full bg-white/15 border-2 border-white/40 flex flex-col items-center justify-center mb-4">
+            <span id="guidedStageIcon" class="material-symbols-outlined text-4xl">graphic_eq</span>
+            <span id="guidedPhaseLabel" class="text-[10px] font-bold uppercase tracking-wider mt-1">Ready</span>
+          </div>
+          <p id="guidedCueText" class="text-sm font-medium text-white/95 max-w-sm">Press Start to begin the uninterrupted guided session.</p>
+          <p id="guidedAudioNote" class="text-[11px] text-white/70 mt-1.5">Calming ambient audio tone plays automatically during the session.</p>
+        </div>
+
+        <!-- Native Audio / Video Element (used when URL or local file is chosen) -->
+        <div id="nativeMediaStage" class="hidden rounded-xl bg-slate-900 overflow-hidden p-3 flex flex-col items-center justify-center">
+          <video id="nativeVideo" class="hidden w-full max-h-[240px] rounded-lg bg-black" playsinline controlsList="nodownload noplaybackrate"></video>
+          <audio id="nativeAudio" class="hidden w-full" controlsList="nodownload noplaybackrate"></audio>
+          <p class="text-[11px] text-slate-300 mt-2">Seeking forward, pausing, or leaving the tab resets the continuous timer.</p>
+        </div>
+
+        <!-- Continuous Playback Timer & Progress -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span id="modalStatusLabel" class="text-on-surface-variant">Waiting to start</span>
+            <span class="font-mono text-sm text-on-surface"><span id="modalElapsedText">00:00</span> / <span id="modalRequiredText">00:00</span></span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-gray-200 overflow-hidden">
+            <div id="modalProgressBar" class="h-full bg-green-600 transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Optional Local File Selector -->
+        <div id="localFileRow" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/20 text-xs">
+          <label class="inline-flex items-center gap-1.5 text-primary font-semibold cursor-pointer hover:underline">
+            <span class="material-symbols-outlined text-[16px]">upload_file</span>
+            <span>Use your own audio/video file (optional)</span>
+            <input id="localMediaInput" type="file" accept="audio/*,video/*" class="hidden"/>
+          </label>
+          <button id="muteBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container-low">
+            <span id="muteIcon" class="material-symbols-outlined text-[16px]">volume_up</span>
+            <span id="muteText">Sound On</span>
+          </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-3 pt-1">
+          <button id="modalStartBtn" type="button" class="flex-1 h-12 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-md flex items-center justify-center gap-2 transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+            Start Uninterrupted Session
+          </button>
+          <button id="modalStopBtn" type="button" class="hidden flex-1 h-12 rounded-lg bg-red-600 hover:bg-red-700 text-white font-label-md flex items-center justify-center gap-2 transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">stop</span>
+            Stop (Resets Timer)
+          </button>
+          <button id="modalDoneCloseBtn" type="button" class="hidden flex-1 h-12 rounded-lg bg-primary hover:bg-primary-container text-white font-label-md flex items-center justify-center gap-2 transition-colors shadow-sm">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden bg-surface-container-lowest dark:bg-surface-dim shadow-[0px_-4px_12px_rgba(26,37,48,0.08)] docked full-width bottom-0 z-50 fixed w-full flex justify-around items-center px-4 py-2 border-t border-outline-variant/20">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_dashboard/code.html">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_schedule/code.html">
+      <span class="material-symbols-outlined">calendar_today</span>
+      <span class="font-label-sm text-label-sm mt-1">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../book_an_appointment_therapist_select/code.html">
+      <span class="material-symbols-outlined">groups</span>
+      <span class="font-label-sm text-label-sm mt-1">Therapists</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1.5 active:scale-95 duration-150 ease-in-out" href="code.html" aria-current="page">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
+      <span class="font-label-md text-label-md mt-1">Tasks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="../client_profile/code.html">
+      <span class="material-symbols-outlined">person</span>
+      <span class="font-label-sm text-label-sm mt-1">Profile</span>
+    </a>
+  </nav>
+
+  <script src="../shared/files_db.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'healingMindDailyTasks_v2';
+      const PERIOD_ORDER = ['Morning', 'Afternoon', 'Evening', 'Night'];
+      const PERIOD_ICONS = {
+        Morning: 'wb_sunny',
+        Afternoon: 'light_mode',
+        Evening: 'wb_twilight',
+        Night: 'bedtime'
+      };
+
+      const JPMR_GUIDED_CUES = [
+        'Close your eyes and take 3 slow, deep breaths.',
+        'Tense your right hand into a gentle fist... Hold... Now release completely.',
+        'Tense your left hand into a fist... Hold... Let go and notice the warmth.',
+        'Raise your shoulders gently toward your ears... Hold... Drop and relax.',
+        'Tighten your forehead and squeeze your eyes shut... Hold... Soften your face.',
+        'Gently press your feet into the floor... Hold... Release all tension.',
+        'Scan your whole body from head to toe. Breathe slowly and stay relaxed.'
+      ];
+
+      // Default assigned daily tasks (JPMR is the default daily morning task)
+      const DEFAULT_TASKS = [
+        {
+          id: 'default-jpmr',
+          title: "JPMR (Jacobson's Progressive Muscle Relaxation)",
+          description: 'Tense and relax each muscle group sequentially for 15 minutes after waking up.',
+          period: 'Morning',
+          dueTime: '23:59',
+          recommendedLabel: '7:00 AM',
+          recurring: true,
+          isDefaultJpmr: true,
+          icon: 'self_improvement',
+          assignedBy: 'Default Daily Morning Plan',
+          completionType: 'media',
+          mediaType: 'audio',
+          requiredSeconds: 900,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-walk',
+          title: 'Daily Walking / Morning Exercise',
+          description: 'Complete 20–30 minutes of brisk walking, yoga, or light stretching.',
+          period: 'Morning',
+          dueTime: '23:59',
+          recommendedLabel: '7:45 AM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'directions_walk',
+          assignedBy: 'Daily Wellness Routine',
+          completionType: 'daily_check',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-breakfast',
+          title: 'Healthy Breakfast (Daily Food)',
+          description: 'Have a balanced morning meal with protein and stay hydrated.',
+          period: 'Morning',
+          dueTime: '11:00',
+          recommendedLabel: '8:30 AM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'restaurant',
+          assignedBy: 'Daily Wellness Routine',
+          completionType: 'daily_check',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-cbt',
+          title: 'CBT Thought Record (Homework)',
+          description: 'Upload your completed worksheet or photo (Image, DOC, or PDF) to mark completed.',
+          period: 'Afternoon',
+          dueTime: '22:00',
+          recommendedLabel: '2:00 PM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'upload_file',
+          assignedBy: 'Therapist Assigned',
+          completionType: 'homework',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-breath',
+          title: '5-Minute Mindful Breathing',
+          description: 'Play the 5-minute box breathing audio (4-4-4-4) without pause to reset focus.',
+          period: 'Afternoon',
+          dueTime: '20:00',
+          recommendedLabel: '4:00 PM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'air',
+          assignedBy: 'Therapist Assigned',
+          completionType: 'media',
+          mediaType: 'audio',
+          requiredSeconds: 300,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-mood',
+          title: 'Evening Mood Journal (Homework)',
+          description: 'Write your mood log (1–10) & triggers and upload the file (Image, DOC, or PDF).',
+          period: 'Evening',
+          dueTime: '23:59',
+          recommendedLabel: '7:30 PM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'description',
+          assignedBy: 'Therapist Assigned',
+          completionType: 'homework',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-dinner',
+          title: 'Balanced Dinner (Daily Food)',
+          description: 'Eat a nutritious evening meal at least 2 hours before sleep.',
+          period: 'Evening',
+          dueTime: '23:00',
+          recommendedLabel: '8:00 PM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'lunch_dining',
+          assignedBy: 'Daily Wellness Routine',
+          completionType: 'daily_check',
+          mediaType: 'none',
+          requiredSeconds: 0,
+          mediaUrl: ''
+        },
+        {
+          id: 'default-gratitude',
+          title: 'Gratitude & Sleep Reflection',
+          description: 'Watch the 3-minute wind-down video without break before bed.',
+          period: 'Night',
+          dueTime: '23:59',
+          recommendedLabel: '9:30 PM',
+          recurring: true,
+          isDefaultJpmr: false,
+          icon: 'bedtime',
+          assignedBy: 'Therapist Assigned',
+          completionType: 'media',
+          mediaType: 'video',
+          requiredSeconds: 180,
+          mediaUrl: ''
+        }
+      ];
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function formatMMSS(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return `${pad(mins)}:${pad(secs)}`;
+      }
+
+      function toISO(dateObj) {
+        return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+      }
+
+      function parseISO(isoStr) {
+        const [y, m, d] = isoStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function addDays(isoStr, delta) {
+        const d = parseISO(isoStr);
+        d.setDate(d.getDate() + delta);
+        return toISO(d);
+      }
+
+      function formatTime12(hhmm) {
+        if (!hhmm) return '';
+        const [hStr, mStr] = hhmm.split(':');
+        let h = parseInt(hStr, 10);
+        const m = mStr || '00';
+        const suffix = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${m} ${suffix}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const now = new Date();
+      const todayISO = toISO(now);
+      const yesterdayISO = addDays(todayISO, -1);
+
+      let selectedDateISO = todayISO;
+      let activeFilter = 'all';
+
+      // Load or seed persistent store
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.tasks) && parsed.completions) {
+              if (!parsed.tasks.some(t => t.id === 'default-jpmr')) {
+                parsed.tasks.unshift(DEFAULT_TASKS[0]);
+              }
+              parsed.tasks = parsed.tasks.map(t => ({
+                ...t,
+                mediaType: t.mediaType || 'none',
+                requiredSeconds: Number(t.requiredSeconds) || 0,
+                mediaUrl: t.mediaUrl || '',
+                completionType: t.completionType || ((t.mediaType === 'audio' || t.mediaType === 'video') ? 'media' : 'daily_check')
+              }));
+              return parsed;
+            }
+          }
+        } catch (e) {}
+
+        const seed = {
+          tasks: DEFAULT_TASKS,
+          completions: {
+            [todayISO]: {
+              'default-breath': 'media'
+            },
+            [yesterdayISO]: {
+              'default-jpmr': 'media',
+              'default-walk': 'daily_check',
+              'default-cbt': { type: 'homework', fileName: 'thought-record.pdf', fileTypeLabel: 'PDF', fileSize: '142 KB' },
+              'default-breath': 'media'
+            }
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+
+      function saveStore(s) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      }
+
+      let store = loadStore();
+
+      // Role-Based Access Control: ONLY therapists can assign or remove tasks
+      function getCurrentUserInfo() {
+        const userId = localStorage.getItem('loggedInUser');
+        const users = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+        const user = userId ? users[userId] : null;
+        const role = ((user && user.role) || localStorage.getItem('userRole') || 'client').toLowerCase();
+        const name = (user && user.name) ? user.name : 'Therapist';
+        return { userId, role, name, isTherapist: role === 'therapist' };
+      }
+
+      const currentUserInfo = getCurrentUserInfo();
+
+      function applyRoleAccess() {
+        const readOnlyBadge = document.getElementById('readOnlyRoleBadge');
+        if (currentUserInfo.isTherapist) {
+          toggleAddTaskBtn.classList.remove('hidden');
+          if (readOnlyBadge) {
+            readOnlyBadge.className = 'inline-flex items-center gap-1.5 h-10 px-3 rounded-lg bg-primary/10 border border-primary/30 text-primary text-xs font-semibold';
+            readOnlyBadge.innerHTML = `<span class="material-symbols-outlined text-[16px]">verified_user</span>Therapist Mode (${escapeHtml(currentUserInfo.name)})`;
+          }
+          // Keep therapists navigating back to Therapist Dashboard
+          document.querySelectorAll('a[href="../client_dashboard/code.html"]').forEach(a => {
+            a.setAttribute('href', '../therapist_dashboard_home/code.html');
+          });
+        } else {
+          toggleAddTaskBtn.classList.add('hidden');
+          addTaskSection.classList.add('hidden');
+          if (readOnlyBadge) readOnlyBadge.classList.remove('hidden');
+        }
+      }
+
+      // DOM elements
+      const selectedDateSubtitle = document.getElementById('selectedDateSubtitle');
+      const prevDayBtn = document.getElementById('prevDayBtn');
+      const nextDayBtn = document.getElementById('nextDayBtn');
+      const datePicker = document.getElementById('datePicker');
+      const todayBtn = document.getElementById('todayBtn');
+      const toggleAddTaskBtn = document.getElementById('toggleAddTaskBtn');
+      const closeAddTaskBtn = document.getElementById('closeAddTaskBtn');
+      const addTaskSection = document.getElementById('addTaskSection');
+      const addTaskForm = document.getElementById('addTaskForm');
+      const taskMediaTypeInput = document.getElementById('taskMediaTypeInput');
+      const taskDurationInput = document.getElementById('taskDurationInput');
+      const taskMediaUrlInput = document.getElementById('taskMediaUrlInput');
+      const statTotal = document.getElementById('statTotal');
+      const statPending = document.getElementById('statPending');
+      const statCompleted = document.getElementById('statCompleted');
+      const statExpired = document.getElementById('statExpired');
+      const statDateTag = document.getElementById('statDateTag');
+      const completionPercentLabel = document.getElementById('completionPercentLabel');
+      const barCompleted = document.getElementById('barCompleted');
+      const barPending = document.getElementById('barPending');
+      const barExpired = document.getElementById('barExpired');
+      const jpmrCallout = document.getElementById('jpmrCallout');
+      const jpmrCalloutIcon = document.getElementById('jpmrCalloutIcon');
+      const jpmrQuickActionBtn = document.getElementById('jpmrQuickActionBtn');
+      const tasksContainer = document.getElementById('tasksContainer');
+
+      // Media modal elements
+      const mediaModal = document.getElementById('mediaModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalMediaTypeBadge = document.getElementById('modalMediaTypeBadge');
+      const modalDurationBadge = document.getElementById('modalDurationBadge');
+      const modalTaskTitle = document.getElementById('modalTaskTitle');
+      const modalTaskDesc = document.getElementById('modalTaskDesc');
+      const modalBreakAlert = document.getElementById('modalBreakAlert');
+      const modalBreakAlertText = document.getElementById('modalBreakAlertText');
+      const modalCompleteAlert = document.getElementById('modalCompleteAlert');
+      const guidedStage = document.getElementById('guidedStage');
+      const guidedOrb = document.getElementById('guidedOrb');
+      const guidedStageIcon = document.getElementById('guidedStageIcon');
+      const guidedPhaseLabel = document.getElementById('guidedPhaseLabel');
+      const guidedCueText = document.getElementById('guidedCueText');
+      const guidedAudioNote = document.getElementById('guidedAudioNote');
+      const nativeMediaStage = document.getElementById('nativeMediaStage');
+      const nativeVideo = document.getElementById('nativeVideo');
+      const nativeAudio = document.getElementById('nativeAudio');
+      const modalStatusLabel = document.getElementById('modalStatusLabel');
+      const modalElapsedText = document.getElementById('modalElapsedText');
+      const modalRequiredText = document.getElementById('modalRequiredText');
+      const modalProgressBar = document.getElementById('modalProgressBar');
+      const localMediaInput = document.getElementById('localMediaInput');
+      const muteBtn = document.getElementById('muteBtn');
+      const muteIcon = document.getElementById('muteIcon');
+      const muteText = document.getElementById('muteText');
+      const modalStartBtn = document.getElementById('modalStartBtn');
+      const modalStopBtn = document.getElementById('modalStopBtn');
+      const modalDoneCloseBtn = document.getElementById('modalDoneCloseBtn');
+
+      const homeworkFileInput = document.getElementById('homeworkFileInput');
+      let pendingHomeworkTaskId = null;
+
+      function formatFileSize(bytes) {
+        if (!bytes) return '';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function classifyHomeworkFile(file) {
+        const name = (file.name || '').toLowerCase();
+        const type = (file.type || '').toLowerCase();
+        if (type.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp)$/.test(name)) return 'Image';
+        if (type === 'application/pdf' || /\.pdf$/.test(name)) return 'PDF';
+        if (
+          type === 'application/msword' ||
+          type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+          /\.(doc|docx)$/.test(name)
+        ) {
+          return 'DOC';
+        }
+        return null;
+      }
+
+      homeworkFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const taskId = pendingHomeworkTaskId;
+        pendingHomeworkTaskId = null;
+        homeworkFileInput.value = '';
+        if (!file || !taskId) return;
+
+        const fileTypeLabel = classifyHomeworkFile(file);
+        if (!fileTypeLabel) {
+          alert('Invalid file type. Please upload an Image (JPG/PNG), DOC/DOCX, or PDF file.');
+          return;
+        }
+
+        let fileId = null;
+        if (window.HealingMindFilesDB && typeof window.HealingMindFilesDB.saveFile === 'function') {
+          try {
+            const meta = await window.HealingMindFilesDB.saveFile({
+              blob: file,
+              name: file.name,
+              type: file.type,
+              size: file.size,
+              category: 'homework_submission',
+              taskId,
+              clientName: currentUserInfo.name || 'Client',
+              dateISO: selectedDateISO,
+              uploadedBy: currentUserInfo.name || 'Client'
+            });
+            fileId = meta.id;
+          } catch (err) {
+            console.warn('Could not persist homework file blob:', err);
+          }
+        }
+
+        markTaskCompleted(taskId, selectedDateISO, {
+          type: 'homework',
+          fileId,
+          fileName: file.name,
+          fileTypeLabel,
+          fileSize: formatFileSize(file.size),
+          uploadedAt: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+        });
+      });
+
+      // Enable/disable media form fields only for audio/video
+      taskMediaTypeInput.addEventListener('change', () => {
+        const needsMedia = taskMediaTypeInput.value === 'audio' || taskMediaTypeInput.value === 'video';
+        taskDurationInput.disabled = !needsMedia;
+        taskMediaUrlInput.disabled = !needsMedia;
+        taskDurationInput.classList.toggle('bg-gray-100', !needsMedia);
+        taskDurationInput.classList.toggle('bg-white', needsMedia);
+        taskMediaUrlInput.classList.toggle('bg-gray-100', !needsMedia);
+        taskMediaUrlInput.classList.toggle('bg-white', needsMedia);
+      });
+
+      function loadUserAvatar() {
+        const loggedInUserId = localStorage.getItem('loggedInUser');
+        const users = JSON.parse(localStorage.getItem('healingMindUsers')) || {};
+        const currentUser = users[loggedInUserId];
+        const desktopImg = document.getElementById('desktopProfileImage');
+        const mobileImg = document.getElementById('mobileProfileImage');
+        if (!currentUser) return;
+        const gender = (currentUser.gender || currentUser.sex || '').toLowerCase();
+        let src = '';
+        if (currentUser.profilePhoto && currentUser.profilePhotoStatus === 'approved') {
+          src = currentUser.profilePhoto;
+        } else if (gender === 'male' || gender === 'm' || gender === 'man') {
+          src = 'https://i.pravatar.cc/150?img=11';
+        } else if (gender === 'female' || gender === 'f' || gender === 'woman') {
+          src = 'https://i.pravatar.cc/150?img=5';
+        } else {
+          const firstName = currentUser.name ? currentUser.name.split(' ')[0] : 'U';
+          src = `https://ui-avatars.com/api/?name=${encodeURIComponent(firstName)}&background=0d54a5&color=fff&size=128`;
+        }
+        if (desktopImg) desktopImg.src = src;
+        if (mobileImg) mobileImg.src = src;
+      }
+
+      // Compute status: 'completed' (Gray) | 'expired' (Red) | 'pending' (Green)
+      function getTaskStatus(task, dateISO) {
+        const dayMap = store.completions[dateISO] || {};
+        if (dayMap[task.id]) return 'completed';
+        const currentTime = new Date();
+        const currentISO = toISO(currentTime);
+        if (dateISO < currentISO) return 'expired';
+        if (dateISO > currentISO) return 'pending';
+        if (task.dueTime) {
+          const [dueH, dueM] = task.dueTime.split(':').map(Number);
+          const dueMinutes = dueH * 60 + dueM;
+          const nowMinutes = currentTime.getHours() * 60 + currentTime.getMinutes();
+          if (nowMinutes > dueMinutes) return 'expired';
+        }
+        return 'pending';
+      }
+
+      function getTasksForDate(dateISO) {
+        return store.tasks.filter(t => {
+          if (t.recurring) return true;
+          const primaryDate = t.dateISO || t.dueDate;
+          if (primaryDate === dateISO) return true;
+          if (t.notifyDate && t.dueDate && dateISO >= t.notifyDate && dateISO <= t.dueDate) return true;
+          return false;
+        });
+      }
+
+      function markTaskCompleted(taskId, dateISO, methodLabel) {
+        if (!store.completions[dateISO]) store.completions[dateISO] = {};
+        store.completions[dateISO][taskId] = methodLabel || true;
+        saveStore(store);
+        renderAll();
+      }
+
+      function deleteCustomTask(taskId) {
+        if (!currentUserInfo.isTherapist) {
+          alert('Only therapists can remove or modify assigned tasks.');
+          return;
+        }
+        if (!window.confirm('Remove this task?')) return;
+        store.tasks = store.tasks.filter(t => t.id !== taskId);
+        Object.keys(store.completions).forEach(d => {
+          if (store.completions[d]) delete store.completions[d][taskId];
+        });
+        saveStore(store);
+        renderAll();
+      }
+
+      function formatFriendlyDateLabel(isoStr) {
+        if (isoStr === todayISO) return 'Today';
+        if (isoStr === yesterdayISO) return 'Yesterday';
+        if (isoStr === addDays(todayISO, 1)) return 'Tomorrow';
+        return parseISO(isoStr).toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function renderFilterButtons() {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          const f = btn.dataset.filter;
+          const active = f === activeFilter;
+          btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ';
+          if (f === 'pending') {
+            btn.className += active ? 'bg-green-600 text-white border-green-700' : 'bg-green-50 text-green-800 border-green-300 hover:bg-green-100';
+          } else if (f === 'completed') {
+            btn.className += active ? 'bg-gray-600 text-white border-gray-700' : 'bg-gray-100 text-gray-800 border-gray-300 hover:bg-gray-200';
+          } else if (f === 'expired') {
+            btn.className += active ? 'bg-red-600 text-white border-red-700' : 'bg-red-50 text-red-800 border-red-300 hover:bg-red-100';
+          } else {
+            btn.className += active ? 'bg-primary text-white border-primary' : 'bg-white text-on-surface border-outline-variant hover:bg-surface-container-low';
+          }
+        });
+      }
+
+      function renderAll() {
+        datePicker.value = selectedDateISO;
+        const readableDate = parseISO(selectedDateISO).toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        });
+        selectedDateSubtitle.textContent = `${formatFriendlyDateLabel(selectedDateISO)} — ${readableDate}. JPMR is set by default as your daily morning task.`;
+        statDateTag.textContent = formatFriendlyDateLabel(selectedDateISO);
+
+        const dayTasks = getTasksForDate(selectedDateISO).map(t => ({
+          ...t,
+          status: getTaskStatus(t, selectedDateISO)
+        }));
+
+        const total = dayTasks.length;
+        const pendingCount = dayTasks.filter(t => t.status === 'pending').length;
+        const completedCount = dayTasks.filter(t => t.status === 'completed').length;
+        const expiredCount = dayTasks.filter(t => t.status === 'expired').length;
+
+        statTotal.textContent = total;
+        statPending.textContent = pendingCount;
+        statCompleted.textContent = completedCount;
+        statExpired.textContent = expiredCount;
+
+        const pctDone = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+        completionPercentLabel.textContent = `${pctDone}% Completed (${completedCount}/${total})`;
+        barCompleted.style.width = total > 0 ? `${(completedCount / total) * 100}%` : '0%';
+        barPending.style.width = total > 0 ? `${(pendingCount / total) * 100}%` : '0%';
+        barExpired.style.width = total > 0 ? `${(expiredCount / total) * 100}%` : '0%';
+
+        // Update JPMR callout strip (no manual mark done / undo button)
+        const jpmrTask = dayTasks.find(t => t.id === 'default-jpmr');
+        if (jpmrTask) {
+          jpmrCallout.classList.remove('hidden', 'bg-green-50', 'border-green-500', 'bg-gray-100', 'border-gray-400', 'bg-red-50', 'border-red-500');
+          if (jpmrTask.status === 'completed') {
+            jpmrCallout.classList.add('bg-gray-100', 'border-gray-400');
+            jpmrCalloutIcon.className = 'w-11 h-11 rounded-full bg-gray-500 text-white flex items-center justify-center flex-shrink-0';
+            jpmrQuickActionBtn.disabled = true;
+            jpmrQuickActionBtn.className = 'px-4 py-2.5 rounded-lg bg-gray-500 text-white font-label-sm whitespace-nowrap flex items-center justify-center gap-1.5 cursor-default';
+            jpmrQuickActionBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span>Completed';
+          } else if (jpmrTask.status === 'expired') {
+            jpmrCallout.classList.add('bg-red-50', 'border-red-500');
+            jpmrCalloutIcon.className = 'w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center flex-shrink-0';
+            jpmrQuickActionBtn.disabled = false;
+            jpmrQuickActionBtn.className = 'px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-label-sm whitespace-nowrap transition-colors flex items-center justify-center gap-1.5';
+            jpmrQuickActionBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">play_circle</span>Play JPMR (' + formatMMSS(jpmrTask.requiredSeconds || 900) + ')';
+          } else {
+            jpmrCallout.classList.add('bg-green-50', 'border-green-500');
+            jpmrCalloutIcon.className = 'w-11 h-11 rounded-full bg-green-600 text-white flex items-center justify-center flex-shrink-0';
+            jpmrQuickActionBtn.disabled = false;
+            jpmrQuickActionBtn.className = 'px-4 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-sm whitespace-nowrap transition-colors flex items-center justify-center gap-1.5';
+            jpmrQuickActionBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">play_circle</span>Play JPMR (' + formatMMSS(jpmrTask.requiredSeconds || 900) + ')';
+          }
+        } else {
+          jpmrCallout.classList.add('hidden');
+        }
+
+        renderFilterButtons();
+
+        const visibleTasks = dayTasks.filter(t => activeFilter === 'all' || t.status === activeFilter);
+        if (visibleTasks.length === 0) {
+          tasksContainer.innerHTML = `
+            <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-10 text-center">
+              <span class="material-symbols-outlined text-4xl text-outline mb-2">task_alt</span>
+              <h3 class="font-headline-md text-lg font-semibold text-on-surface">No ${activeFilter === 'all' ? '' : activeFilter + ' '}tasks for ${formatFriendlyDateLabel(selectedDateISO)}</h3>
+              <p class="font-body-sm text-on-surface-variant mt-1">Switch filter or assign a new task above.</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        PERIOD_ORDER.forEach(period => {
+          const group = visibleTasks.filter(t => t.period === period);
+          if (group.length === 0) return;
+
+          html += `
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="material-symbols-outlined text-primary text-[20px]">${PERIOD_ICONS[period] || 'schedule'}</span>
+                <h3 class="font-label-md text-sm font-bold uppercase tracking-wider text-on-surface">${period} Tasks</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant">${group.length}</span>
+              </div>
+              <div class="space-y-3">
+                ${group.map(task => {
+                  const hasMedia = (task.mediaType === 'audio' || task.mediaType === 'video') && task.requiredSeconds > 0;
+                  const isHomework = task.completionType === 'homework';
+                  const isDailyCheck = task.completionType === 'daily_check';
+                  const mediaLabel = task.mediaType === 'video' ? 'Video' : 'Audio';
+                  const mediaIcon = task.mediaType === 'video' ? 'smart_display' : 'headphones';
+                  const completedRecord = (store.completions[selectedDateISO] || {})[task.id];
+
+                  let cardClasses = '';
+                  let iconWrapClasses = '';
+                  let titleClasses = 'font-body-lg font-bold ';
+                  let badgeHtml = '';
+                  let actionBtnHtml = '';
+                  let iconName = task.icon || 'task';
+
+                  if (task.status === 'pending') {
+                    // Pending = GREEN
+                    cardClasses = 'bg-green-50 border-2 border-green-500 border-l-[6px] border-l-green-600';
+                    iconWrapClasses = 'bg-green-600 text-white';
+                    titleClasses += 'text-green-950';
+                    badgeHtml = `<span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-green-600 text-white"><span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>Pending</span>`;
+                    if (hasMedia) {
+                      actionBtnHtml = `<button type="button" data-play="${task.id}" class="h-10 px-4 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">play_circle</span>Play ${mediaLabel} (${formatMMSS(task.requiredSeconds)})</button>`;
+                    } else if (isHomework) {
+                      actionBtnHtml = `<button type="button" data-upload="${task.id}" class="h-10 px-4 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">upload_file</span>Upload File</button>`;
+                    } else if (isDailyCheck) {
+                      actionBtnHtml = `<button type="button" data-daily-complete="${task.id}" class="h-10 px-4 rounded-lg bg-green-600 hover:bg-green-700 text-white font-label-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">check</span>Mark Complete</button>`;
+                    }
+                  } else if (task.status === 'completed') {
+                    // Completed = GRAY
+                    cardClasses = 'bg-gray-100 border-2 border-gray-400 border-l-[6px] border-l-gray-500 opacity-90';
+                    iconWrapClasses = 'bg-gray-500 text-white';
+                    titleClasses += 'text-gray-600 line-through';
+                    iconName = 'check_circle';
+                    badgeHtml = `<span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-gray-500 text-white"><span class="material-symbols-outlined text-[14px]">done</span>Completed</span>`;
+                    actionBtnHtml = '';
+                  } else {
+                    // Expired / Not Completed = RED
+                    cardClasses = 'bg-red-50 border-2 border-red-500 border-l-[6px] border-l-red-600';
+                    iconWrapClasses = 'bg-red-600 text-white';
+                    titleClasses += 'text-red-950';
+                    badgeHtml = `<span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-red-600 text-white"><span class="material-symbols-outlined text-[14px]">error</span>Expired / Missed</span>`;
+                    if (hasMedia) {
+                      actionBtnHtml = `<button type="button" data-play="${task.id}" class="h-10 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white font-label-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">play_circle</span>Play ${mediaLabel} (${formatMMSS(task.requiredSeconds)})</button>`;
+                    } else if (isHomework) {
+                      actionBtnHtml = `<button type="button" data-upload="${task.id}" class="h-10 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white font-label-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">upload_file</span>Upload File</button>`;
+                    } else if (isDailyCheck) {
+                      actionBtnHtml = `<button type="button" data-daily-complete="${task.id}" class="h-10 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white font-label-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">check</span>Mark Complete</button>`;
+                    }
+                  }
+
+                  const dueLabel = task.dueTime === '23:59'
+                    ? 'Due by end of day'
+                    : `Due by ${formatTime12(task.dueTime)}`;
+
+                  let ruleBadge = '';
+                  if (hasMedia) {
+                    ruleBadge = `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-900 border border-blue-200"><span class="material-symbols-outlined text-[12px]">${mediaIcon}</span>${mediaLabel} &bull; ${formatMMSS(task.requiredSeconds)} no break</span>`;
+                  } else if (isHomework) {
+                    ruleBadge = `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-200"><span class="material-symbols-outlined text-[12px]">attach_file</span>Homework &bull; Image/DOC/PDF</span>`;
+                  } else if (isDailyCheck) {
+                    ruleBadge = `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200"><span class="material-symbols-outlined text-[12px]">directions_run</span>Exercise / Food Check</span>`;
+                  }
+
+                  let completionNote = '';
+                  if (task.status === 'completed') {
+                    if (completedRecord === 'media') {
+                      completionNote = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600"><span class="material-symbols-outlined text-[13px]">verified</span>Played without break</span>`;
+                    } else if (completedRecord && typeof completedRecord === 'object' && completedRecord.type === 'homework') {
+                      const dlBtn = completedRecord.fileId
+                        ? `<button type="button" data-download-file="${escapeHtml(completedRecord.fileId)}" class="ml-1 text-primary hover:underline font-bold">Download</button>`
+                        : '';
+                      completionNote = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 bg-white px-2 py-0.5 rounded border border-gray-300"><span class="material-symbols-outlined text-[13px]">description</span>Uploaded (${escapeHtml(completedRecord.fileTypeLabel)}): ${escapeHtml(completedRecord.fileName)}${completedRecord.fileSize ? ` (${escapeHtml(completedRecord.fileSize)})` : ''}${dlBtn}</span>`;
+                    }
+                  }
+
+                  const notifyBadge = (task.notifyDate || task.notifyTime)
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-900 bg-blue-100/80 border border-blue-200 px-2 py-0.5 rounded"><span class="material-symbols-outlined text-[13px]">notifications_active</span>Notify: ${escapeHtml(task.notifyDate || selectedDateISO)}${task.notifyTime ? ' at ' + formatTime12(task.notifyTime) : ''}</span>`
+                    : '';
+
+                  const therapistRefBtn = task.referenceFileId
+                    ? `<button type="button" data-download-file="${escapeHtml(task.referenceFileId)}" class="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 px-2.5 py-1 rounded-lg transition-colors"><span class="material-symbols-outlined text-[14px]">attach_file</span>${escapeHtml(task.referenceFileName || 'Reference File')}</button>`
+                    : '';
+
+                  const therapistAudioBtn = task.audioNoteId
+                    ? `<button type="button" data-load-audio="${escapeHtml(task.audioNoteId)}" data-audio-target="client-audio-${escapeHtml(task.id)}" class="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-white hover:bg-primary/10 border border-primary/40 px-2.5 py-1 rounded-lg transition-colors"><span class="material-symbols-outlined text-[14px]">headphones</span>Play Therapist Audio Note</button>`
+                    : '';
+
+                  const deleteBtn = (task.isDefaultJpmr || !currentUserInfo.isTherapist)
+                    ? ''
+                    : `<button type="button" data-delete="${task.id}" class="p-2 text-on-surface-variant/70 hover:text-red-700 hover:bg-red-100 rounded-lg transition-colors" title="Remove task" aria-label="Remove task"><span class="material-symbols-outlined text-[18px]">delete</span></button>`;
+
+                  return `
+                    <article class="task-card rounded-xl p-4 flex flex-col gap-3 shadow-sm ${cardClasses}">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3.5 min-w-0">
+                          <div class="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 ${iconWrapClasses}">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' ${task.status === 'completed' ? 1 : 0};">${iconName}</span>
+                          </div>
+                          <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                              <h4 class="${titleClasses}">${escapeHtml(task.title)}</h4>
+                              ${task.isDefaultJpmr ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-primary text-white tracking-wider">Default Daily</span>' : ''}
+                              ${task.recurring && !task.isDefaultJpmr ? '<span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-white/80 border border-black/15 text-on-surface-variant">Daily</span>' : ''}
+                              ${ruleBadge}
+                              ${notifyBadge}
+                            </div>
+                            <p class="font-body-sm ${task.status === 'completed' ? 'text-gray-500' : 'text-on-surface-variant'}">${escapeHtml(task.description)}</p>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-xs ${task.status === 'completed' ? 'text-gray-500' : 'text-on-surface-variant'}">
+                              ${task.recommendedLabel ? `<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Recommended: ${escapeHtml(task.recommendedLabel)}</span>` : ''}
+                              <span class="inline-flex items-center gap-1 font-semibold"><span class="material-symbols-outlined text-[14px]">timer</span>${dueLabel}</span>
+                              <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">person</span>${escapeHtml(task.assignedBy || 'Assigned')}</span>
+                              ${completionNote}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 flex-shrink-0 pl-14 sm:pl-0">
+                          ${badgeHtml}
+                          ${actionBtnHtml}
+                          ${deleteBtn}
+                        </div>
+                      </div>
+                      ${(therapistRefBtn || therapistAudioBtn) ? `<div class="flex flex-wrap items-center gap-2 pl-14">${therapistAudioBtn}${therapistRefBtn}</div>` : ''}
+                      <div id="client-audio-${escapeHtml(task.id)}" class="hidden pl-14"></div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+        tasksContainer.innerHTML = html;
+
+        tasksContainer.querySelectorAll('[data-play]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openMediaPlayer(btn.dataset.play, selectedDateISO);
+          });
+        });
+
+        tasksContainer.querySelectorAll('[data-upload]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pendingHomeworkTaskId = btn.dataset.upload;
+            homeworkFileInput.click();
+          });
+        });
+
+        tasksContainer.querySelectorAll('[data-daily-complete]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            markTaskCompleted(btn.dataset.dailyComplete, selectedDateISO, 'daily_check');
+          });
+        });
+
+        tasksContainer.querySelectorAll('[data-delete]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            deleteCustomTask(btn.dataset.delete);
+          });
+        });
+
+        tasksContainer.querySelectorAll('[data-download-file]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (window.HealingMindFilesDB && typeof window.HealingMindFilesDB.openOrDownloadFile === 'function') {
+              window.HealingMindFilesDB.openOrDownloadFile(btn.dataset.downloadFile);
+            }
+          });
+        });
+
+        tasksContainer.querySelectorAll('[data-load-audio]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const slot = document.getElementById(btn.dataset.audioTarget);
+            if (!slot) return;
+            if (!slot.classList.contains('hidden')) {
+              slot.classList.add('hidden');
+              return;
+            }
+            if (!window.HealingMindFilesDB || typeof window.HealingMindFilesDB.getFile !== 'function') return;
+            const rec = await window.HealingMindFilesDB.getFile(btn.dataset.loadAudio);
+            if (!rec || !rec.blob) {
+              alert('Audio note binary is not available in IndexedDB.');
+              return;
+            }
+            const url = URL.createObjectURL(rec.blob);
+            slot.innerHTML = `<div class="flex flex-wrap items-center gap-2 bg-white border border-slate-200 rounded-lg p-2"><span class="text-[11px] font-semibold text-slate-600 truncate max-w-[180px]">${escapeHtml(rec.name || 'Therapist Audio Note')}</span><audio controls src="${url}" class="h-8 flex-1 min-w-[180px]"></audio></div>`;
+            slot.classList.remove('hidden');
+          });
+        });
+      }
+
+      // ============================================================
+      // UNINTERRUPTED AUDIO / VIDEO PLAYER CONTROLLER
+      // ============================================================
+      let activeMediaTask = null;
+      let activeMediaDateISO = null;
+      let activeObjectUrl = null;
+      let usingNativeMedia = false;
+      let activeNativeMediaType = 'audio';
+      let isPlaying = false;
+      let isMuted = false;
+      let elapsedSec = 0;
+      let timerHandle = null;
+      let startTimestamp = 0;
+      let audioCtx = null;
+      let ambientGain = null;
+      let ambientOscs = [];
+      let allowNativePauseReset = true;
+      let lastNativeTime = 0;
+
+      function startAmbientTone() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          stopAmbientTone();
+          ambientGain = audioCtx.createGain();
+          ambientGain.gain.setValueAtTime(isMuted ? 0 : 0.035, audioCtx.currentTime);
+          ambientGain.connect(audioCtx.destination);
+          // Warm calming harmonic chord (174 Hz + 261.6 Hz)
+          [174, 261.63].forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            osc.connect(ambientGain);
+            osc.start();
+            ambientOscs.push(osc);
+          });
+        } catch (e) {}
+      }
+
+      function stopAmbientTone() {
+        ambientOscs.forEach(osc => {
+          try { osc.stop(); osc.disconnect(); } catch (e) {}
+        });
+        ambientOscs = [];
+        if (ambientGain) {
+          try { ambientGain.disconnect(); } catch (e) {}
+          ambientGain = null;
+        }
+      }
+
+      function playCompletionChime() {
+        try {
+          if (isMuted || !audioCtx) return;
+          const nowT = audioCtx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, nowT + i * 0.14);
+            g.gain.setValueAtTime(0.06, nowT + i * 0.14);
+            g.gain.exponentialRampToValueAtTime(0.0001, nowT + i * 0.14 + 0.65);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(nowT + i * 0.14);
+            osc.stop(nowT + i * 0.14 + 0.7);
+          });
+        } catch (e) {}
+      }
+
+      function getActiveNativeEl() {
+        if (!activeMediaTask) return null;
+        return activeNativeMediaType === 'video' ? nativeVideo : nativeAudio;
+      }
+
+      function updateProgressUI() {
+        if (!activeMediaTask) return;
+        const req = activeMediaTask.requiredSeconds;
+        const pct = Math.min(100, (elapsedSec / req) * 100);
+        modalElapsedText.textContent = formatMMSS(elapsedSec);
+        modalRequiredText.textContent = formatMMSS(req);
+        modalProgressBar.style.width = `${pct}%`;
+
+        if (!usingNativeMedia) {
+          const cueList = activeMediaTask.isDefaultJpmr
+            ? JPMR_GUIDED_CUES
+            : [
+                'Settle into a comfortable position and soften your gaze.',
+                'Breathe in slowly through your nose for 4 seconds...',
+                'Hold gently... keep your shoulders relaxed.',
+                'Exhale slowly and evenly through your mouth...',
+                'Stay present without interruption until the session completes.'
+              ];
+          const cueIdx = Math.floor(elapsedSec / 15) % cueList.length;
+          if (isPlaying) {
+            guidedCueText.textContent = cueList[cueIdx];
+            const phase = Math.floor(elapsedSec) % 6 < 3 ? 'Inhale' : 'Exhale';
+            guidedPhaseLabel.textContent = phase;
+          }
+        }
+      }
+
+      function stopAllMedia(keepAlert) {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+        isPlaying = false;
+        stopAmbientTone();
+        guidedOrb.classList.add('paused');
+        allowNativePauseReset = false;
+        try {
+          nativeVideo.pause();
+          nativeAudio.pause();
+        } catch (e) {}
+        allowNativePauseReset = true;
+        if (!keepAlert) {
+          modalStartBtn.classList.remove('hidden');
+          modalStopBtn.classList.add('hidden');
+        }
+      }
+
+      function resetWithBreak(reasonText) {
+        stopAllMedia(false);
+        elapsedSec = 0;
+        lastNativeTime = 0;
+        if (usingNativeMedia) {
+          const el = getActiveNativeEl();
+          if (el) {
+            try { el.currentTime = 0; } catch (e) {}
+          }
+        }
+        modalProgressBar.style.width = '0%';
+        modalElapsedText.textContent = '00:00';
+        modalStatusLabel.textContent = 'Interrupted — Timer Reset';
+        modalStatusLabel.className = 'text-red-700 font-bold';
+        modalBreakAlertText.textContent = reasonText;
+        modalBreakAlert.classList.remove('hidden');
+        guidedPhaseLabel.textContent = 'Reset';
+        guidedCueText.textContent = 'Press Start to restart the full uninterrupted session.';
+      }
+
+      function finishSessionCompleted() {
+        stopAllMedia(true);
+        elapsedSec = activeMediaTask.requiredSeconds;
+        updateProgressUI();
+        modalProgressBar.classList.remove('bg-green-600');
+        modalProgressBar.classList.add('bg-gray-600');
+        modalStatusLabel.textContent = 'Completed without break!';
+        modalStatusLabel.className = 'text-gray-800 font-bold';
+        modalBreakAlert.classList.add('hidden');
+        modalCompleteAlert.classList.remove('hidden');
+        modalStartBtn.classList.add('hidden');
+        modalStopBtn.classList.add('hidden');
+        modalDoneCloseBtn.classList.remove('hidden');
+        guidedPhaseLabel.textContent = 'Done';
+        guidedCueText.textContent = 'Well done! You completed this task uninterrupted.';
+        playCompletionChime();
+        markTaskCompleted(activeMediaTask.id, activeMediaDateISO, 'media');
+      }
+
+      function startSession() {
+        if (!activeMediaTask || isPlaying) return;
+        modalBreakAlert.classList.add('hidden');
+        modalCompleteAlert.classList.add('hidden');
+        modalDoneCloseBtn.classList.add('hidden');
+        modalProgressBar.classList.remove('bg-gray-600');
+        modalProgressBar.classList.add('bg-green-600');
+
+        elapsedSec = 0;
+        lastNativeTime = 0;
+        isPlaying = true;
+        startTimestamp = Date.now();
+
+        modalStartBtn.classList.add('hidden');
+        modalStopBtn.classList.remove('hidden');
+        modalStatusLabel.textContent = 'Playing continuously — do not pause or leave tab';
+        modalStatusLabel.className = 'text-green-700 font-semibold';
+
+        if (usingNativeMedia) {
+          const el = getActiveNativeEl();
+          if (el) {
+            el.playbackRate = 1;
+            el.muted = isMuted;
+            try { el.currentTime = 0; } catch (e) {}
+            const playPromise = el.play();
+            if (playPromise && playPromise.catch) {
+              playPromise.catch(() => {
+                resetWithBreak('Could not play the selected media file. Try another file or use the built-in guided player.');
+              });
+            }
+          }
+        } else {
+          guidedOrb.classList.remove('paused');
+          startAmbientTone();
+        }
+
+        timerHandle = setInterval(() => {
+          if (!isPlaying) return;
+          elapsedSec = (Date.now() - startTimestamp) / 1000;
+          if (elapsedSec >= activeMediaTask.requiredSeconds) {
+            finishSessionCompleted();
+          } else {
+            updateProgressUI();
+          }
+        }, 250);
+      }
+
+      function configureNativeMedia(url, mediaType) {
+        usingNativeMedia = true;
+        activeNativeMediaType = mediaType;
+        guidedStage.classList.add('hidden');
+        nativeMediaStage.classList.remove('hidden');
+        if (mediaType === 'video') {
+          nativeVideo.classList.remove('hidden');
+          nativeAudio.classList.add('hidden');
+          nativeVideo.src = url;
+          nativeVideo.controls = false;
+        } else {
+          nativeAudio.classList.remove('hidden');
+          nativeVideo.classList.add('hidden');
+          nativeAudio.src = url;
+          nativeAudio.controls = false;
+        }
+      }
+
+      function configureGuidedStage(mediaType) {
+        usingNativeMedia = false;
+        nativeMediaStage.classList.add('hidden');
+        guidedStage.classList.remove('hidden');
+        nativeVideo.removeAttribute('src');
+        nativeAudio.removeAttribute('src');
+        guidedStageIcon.textContent = mediaType === 'video' ? 'smart_display' : 'graphic_eq';
+        guidedPhaseLabel.textContent = 'Ready';
+        guidedCueText.textContent = 'Press Start to begin the uninterrupted guided session.';
+        guidedAudioNote.textContent = mediaType === 'video'
+          ? 'Guided visual breathing/relaxation animation with calming tone.'
+          : 'Calming ambient audio tone plays automatically during the session.';
+      }
+
+      function openMediaPlayer(taskId, dateISO) {
+        const task = store.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        activeMediaTask = task;
+        activeMediaDateISO = dateISO;
+        localMediaInput.value = '';
+        elapsedSec = 0;
+        lastNativeTime = 0;
+
+        const isVideo = task.mediaType === 'video';
+        modalMediaTypeBadge.textContent = isVideo ? 'Video Session' : 'Audio Session';
+        modalDurationBadge.textContent = `Required: ${formatMMSS(task.requiredSeconds)} (no break)`;
+        modalTaskTitle.textContent = task.title;
+        modalTaskDesc.textContent = task.description;
+        modalBreakAlert.classList.add('hidden');
+        modalCompleteAlert.classList.add('hidden');
+        modalDoneCloseBtn.classList.add('hidden');
+        modalStartBtn.classList.remove('hidden');
+        modalStopBtn.classList.add('hidden');
+        modalStatusLabel.textContent = 'Ready to start uninterrupted playback';
+        modalStatusLabel.className = 'text-on-surface-variant';
+        modalProgressBar.style.width = '0%';
+        modalProgressBar.classList.remove('bg-gray-600');
+        modalProgressBar.classList.add('bg-green-600');
+        modalElapsedText.textContent = '00:00';
+        modalRequiredText.textContent = formatMMSS(task.requiredSeconds);
+
+        if (task.mediaUrl) {
+          configureNativeMedia(task.mediaUrl, task.mediaType);
+        } else {
+          configureGuidedStage(task.mediaType);
+        }
+
+        mediaModal.classList.remove('hidden');
+      }
+
+      function closeMediaPlayer() {
+        if (isPlaying) {
+          const confirmLeave = window.confirm('Stopping now breaks the uninterrupted session and resets the timer to 00:00. Close anyway?');
+          if (!confirmLeave) return;
+        }
+        stopAllMedia(false);
+        if (activeObjectUrl) {
+          URL.revokeObjectURL(activeObjectUrl);
+          activeObjectUrl = null;
+        }
+        activeMediaTask = null;
+        mediaModal.classList.add('hidden');
+      }
+
+      // Guard against leaving tab or minimizing while playing
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && isPlaying) {
+          resetWithBreak('Session interrupted because you left or minimized this tab before finishing. Timer reset to 00:00.');
+        }
+      });
+
+      // Guard native audio/video against pause, seek, or speed changes
+      [nativeAudio, nativeVideo].forEach(el => {
+        el.addEventListener('timeupdate', () => {
+          if (isPlaying) lastNativeTime = el.currentTime;
+        });
+        el.addEventListener('pause', () => {
+          if (isPlaying && allowNativePauseReset && elapsedSec < (activeMediaTask ? activeMediaTask.requiredSeconds : Infinity)) {
+            resetWithBreak('Playback was paused before the required duration. Timer reset to 00:00.');
+          }
+        });
+        el.addEventListener('seeking', () => {
+          if (isPlaying && Math.abs(el.currentTime - lastNativeTime) > 1.5) {
+            resetWithBreak('Skipping ahead is not allowed for uninterrupted completion. Timer reset to 00:00.');
+          }
+        });
+        el.addEventListener('ratechange', () => {
+          if (isPlaying && el.playbackRate !== 1) {
+            el.playbackRate = 1;
+          }
+        });
+        // Loop short uploaded/linked media seamlessly until full requiredSeconds elapses
+        el.addEventListener('ended', () => {
+          if (isPlaying && activeMediaTask && elapsedSec < activeMediaTask.requiredSeconds) {
+            el.currentTime = 0;
+            el.play().catch(() => {});
+          }
+        });
+      });
+
+      // Local file picker inside modal
+      localMediaInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !activeMediaTask) return;
+        if (isPlaying) stopAllMedia(false);
+        if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+        activeObjectUrl = URL.createObjectURL(file);
+        const type = file.type.startsWith('video/') ? 'video' : 'audio';
+        configureNativeMedia(activeObjectUrl, type);
+        modalBreakAlert.classList.add('hidden');
+        modalStatusLabel.textContent = `Loaded: ${file.name} — ready to start`;
+        modalStatusLabel.className = 'text-primary font-semibold';
+      });
+
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        muteIcon.textContent = isMuted ? 'volume_off' : 'volume_up';
+        muteText.textContent = isMuted ? 'Muted' : 'Sound On';
+        if (ambientGain && audioCtx) {
+          ambientGain.gain.setValueAtTime(isMuted ? 0 : 0.035, audioCtx.currentTime);
+        }
+        nativeAudio.muted = isMuted;
+        nativeVideo.muted = isMuted;
+      });
+
+      modalStartBtn.addEventListener('click', startSession);
+      modalStopBtn.addEventListener('click', () => {
+        resetWithBreak('You stopped the session before reaching the required time. Timer reset to 00:00.');
+      });
+      modalCloseBtn.addEventListener('click', closeMediaPlayer);
+      modalDoneCloseBtn.addEventListener('click', closeMediaPlayer);
+
+      // Page navigation / form controls
+      prevDayBtn.addEventListener('click', () => {
+        selectedDateISO = addDays(selectedDateISO, -1);
+        renderAll();
+      });
+
+      nextDayBtn.addEventListener('click', () => {
+        selectedDateISO = addDays(selectedDateISO, 1);
+        renderAll();
+      });
+
+      datePicker.addEventListener('change', (e) => {
+        if (e.target.value) {
+          selectedDateISO = e.target.value;
+          renderAll();
+        }
+      });
+
+      todayBtn.addEventListener('click', () => {
+        selectedDateISO = todayISO;
+        renderAll();
+      });
+
+      toggleAddTaskBtn.addEventListener('click', () => {
+        if (!currentUserInfo.isTherapist) {
+          alert('Only therapists can assign tasks.');
+          return;
+        }
+        addTaskSection.classList.toggle('hidden');
+      });
+
+      closeAddTaskBtn.addEventListener('click', () => {
+        addTaskSection.classList.add('hidden');
+      });
+
+      addTaskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUserInfo.isTherapist) {
+          alert('Only therapists can assign tasks.');
+          return;
+        }
+        const title = document.getElementById('taskTitleInput').value.trim();
+        if (!title) return;
+        const description = document.getElementById('taskDescInput').value.trim() || 'Daily assigned wellness task.';
+        const period = document.getElementById('taskPeriodInput').value;
+        const dueTime = document.getElementById('taskDueInput').value || '23:59';
+        const recurring = document.getElementById('taskRecurringInput').checked;
+        const selectedType = taskMediaTypeInput.value;
+        const isMedia = selectedType === 'audio' || selectedType === 'video';
+        const completionType = isMedia ? 'media' : selectedType;
+        const mediaType = isMedia ? selectedType : 'none';
+        const durationMin = Math.max(0.1, parseFloat(taskDurationInput.value) || 5);
+        const mediaUrl = taskMediaUrlInput.value.trim();
+
+        let taskIcon = PERIOD_ICONS[period] || 'task';
+        if (selectedType === 'video') taskIcon = 'smart_display';
+        else if (selectedType === 'audio') taskIcon = 'headphones';
+        else if (selectedType === 'homework') taskIcon = 'upload_file';
+        else if (selectedType === 'daily_check') taskIcon = 'directions_walk';
+
+        store.tasks.push({
+          id: 'custom-' + Date.now(),
+          title,
+          description,
+          period,
+          dueTime,
+          recommendedLabel: formatTime12(dueTime),
+          recurring,
+          dateISO: recurring ? null : selectedDateISO,
+          isDefaultJpmr: false,
+          icon: taskIcon,
+          assignedBy: `Therapist: ${currentUserInfo.name}`,
+          completionType,
+          mediaType,
+          requiredSeconds: isMedia ? Math.round(durationMin * 60) : 0,
+          mediaUrl: isMedia ? mediaUrl : ''
+        });
+
+        saveStore(store);
+        if (typeof window.pushTherapistNotification === 'function') {
+          window.pushTherapistNotification(
+            currentUserInfo.name,
+            `New Task Assigned: ${title}`,
+            `${period} task (${recurring ? 'Daily' : 'For ' + selectedDateISO}). ${description}`
+          );
+        }
+        addTaskForm.reset();
+        taskMediaTypeInput.value = 'audio';
+        taskDurationInput.value = '5';
+        taskDurationInput.disabled = false;
+        taskMediaUrlInput.disabled = false;
+        taskDurationInput.classList.remove('bg-gray-100');
+        taskMediaUrlInput.classList.remove('bg-gray-100');
+        taskDurationInput.classList.add('bg-white');
+        taskMediaUrlInput.classList.add('bg-white');
+        document.getElementById('taskDueInput').value = '22:00';
+        document.getElementById('taskRecurringInput').checked = true;
+        addTaskSection.classList.add('hidden');
+        renderAll();
+      });
+
+      jpmrQuickActionBtn.addEventListener('click', () => {
+        const jpmrTask = store.tasks.find(t => t.id === 'default-jpmr');
+        if (!jpmrTask) return;
+        const status = getTaskStatus(jpmrTask, selectedDateISO);
+        if (status !== 'completed') {
+          openMediaPlayer('default-jpmr', selectedDateISO);
+        }
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+
+      // Initialize
+      applyRoleAccess();
+      loadUserAvatar();
+      renderAll();
+    })();
+  </script>
+  <script src="../shared/reminders_engine.js"></script>
+  <script src="../shared/notifications.js"></script>
+</body>
+</html>

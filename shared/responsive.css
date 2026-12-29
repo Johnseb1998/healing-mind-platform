@@ -1,0 +1,176 @@
+/* Healing Mind Platform — Universal Responsive & Cross-OS Polish
+ * Ensures clean layout & native-feeling interaction on:
+ *   - Windows PC (Chrome, Edge, Firefox)
+ *   - macOS (Safari, Chrome, Edge)
+ *   - Android smartphones & tablets (Chrome, Edge, Samsung Internet)
+ *   - iOS / iPadOS (Safari, Chrome — with notch & home-indicator safe areas)
+ */
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Safe-area padding for notched iPhones / Android gesture bars */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+header {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Crisp mobile touch feedback & tap targets */
+a, button, summary, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0, 61, 126, 0.12);
+}
+
+/* Keep scrollable horizontal tables and tab strips smooth on iOS & Android */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* Prevent iOS Safari auto-zoom when tapping text inputs / selects / textareas */
+@media (max-width: 767px) {
+  html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Keep fixed bottom navigation bars clear of iPhone Home Indicator & swipeable on narrow phones */
+  nav.fixed.bottom-0 {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom)) !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Make sure floating DB pill stays compact and clear of mobile bottom nav */
+  #hmDbSyncPill {
+    left: 8px !important;
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px)) !important;
+    font-size: 9px !important;
+    padding: 4px 8px !important;
+    opacity: 0.92;
+  }
+
+  /* Give main containers clean side spacing on narrow phones */
+  main {
+    min-width: 0;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  /* Ensure cards and flex items never overflow past viewport */
+  img, video, svg, canvas {
+    max-width: 100%;
+  }
+
+  table {
+    max-width: 100%;
+  }
+}
+
+/* Standalone PWA Install Bar (Desktop & Mobile) */
+#hmInstallBanner {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 8px 10px 8px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #003d7e 0%, #0d54a5 100%);
+  color: #ffffff;
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 38, 84, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 767px) {
+  #hmInstallBanner {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    bottom: max(112px, calc(env(safe-area-inset-bottom) + 104px));
+    font-size: 11px;
+  }
+}
+
+#hmInstallBanner button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 9px;
+}
+
+#hmInstallBtn {
+  background: #ffffff;
+  color: #003d7e;
+  padding: 6px 12px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+#hmInstallDismiss {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Offline toast badge */
+#hmOfflineToast {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  background: #92400e;
+  color: #fef3c7;
+  border: 1px solid #f59e0b;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Public Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Hide floating PWA chrome when printing clinical forms / reports */
+@media print {
+  #hmInstallBanner,
+  #hmOfflineToast,
+  #hmDbSyncPill {
+    display: none !important;
+  }
+}
