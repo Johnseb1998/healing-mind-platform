@@ -114,21 +114,78 @@
 </div>
 </div>
 <script>
-    // Initialize database in localStorage
-    const defaultUsers = {
-        '9876543210': { name: 'anu', role: 'client', password: 'qwerty54321' },
-        'john123': { name: 'john', role: 'therapist', password: 'asdfgh1234' },
-        'admin': { name: 'admin', role: 'admin', password: 'zxcvb1234', passkey: '123456' }
+    // Salted SHA-256 static/offline directory (no plaintext passwords stored in source).
+    // Mirrors all 19 SQLite accounts (1 admin, 12 therapists, 6 clients) for GitHub Pages / offline mode.
+    const STATIC_AUTH_USERS = {
+        'admin': { name: 'Clinic Administrator', role: 'admin', email: 'admin@healingmind.local', phone: '+91 484-220-1122', salt: 'a98febc4dab5a635dc08606e97ad1222', pwHash: 'dcdeb133ad9f80c382b92aa2fa0cec1cc5b84a63a9b949730d6068f3eed40d25', pkSalt: 'acaa0fa2bd54b510529eeacfff00a023', pkHash: '2024738a11310a42636415f6765fc62843728ad26102a9dbbe1307998861bad4' },
+        'john123': { name: 'Dr. John Sebastian', role: 'therapist', email: 'john@healingmind.local', phone: '+91 98470 11223', salt: 'b1f17ca24a2ff92e0e4e6168c1a53fc4', pwHash: '41c8c1a75cd5c106e4b9dbe5da3ac07cc233c82db9e9ab983557a271a28c25c6' },
+        'goodwin': { name: 'Dr. Goodwin', role: 'therapist', email: 'goodwin@healingmind.local', phone: '+91 98470 22334', salt: 'bac5f3d9fef35036c72589c84a36c715', pwHash: '2273c9af394a4bbcdbb1758eb22417b398dc3e73a9564a94505f76c261070101' },
+        'sara': { name: 'Dr. Sara', role: 'therapist', email: 'sara@healingmind.local', phone: '+91 98470 33445', salt: '826a4087a11f118e4e4948303cf34027', pwHash: 'dd29d98f811f6b1326ed4364e04978e7ca4872d6aec40de1be085e0ba4c078a0' },
+        'anu_th': { name: 'Dr. Anu', role: 'therapist', email: 'dr.anu@healingmind.local', phone: '+91 98470 44004', salt: 'd3ac50cfd56b612ac5a6517cd970a63c', pwHash: 'ae6758d1d6a7ede1b16e00cfe4a362d53d76f0ab3ad433a4f73b45bf8b21f1db' },
+        'sneha': { name: 'Dr. Sneha', role: 'therapist', email: 'sneha@healingmind.local', phone: '+91 98470 44556', salt: 'c5420a8a73bb7e87acf721e688340e5b', pwHash: '2698d4335bd039ed9d0ba3808358714f08bc4f931b5d7cc8a31bd1b83552522c' },
+        'arun': { name: 'Dr. Arun', role: 'therapist', email: 'arun@healingmind.local', phone: '+91 98470 44006', salt: '9d58bbb4625290144194bbd32e0f029f', pwHash: '0278f8342ddad2d68bfc4c1a129d043494e465442f0416635ca5199b859e0688' },
+        'abhi': { name: 'Dr. Abhi', role: 'therapist', email: 'abhi@healingmind.local', phone: '+91 98470 44007', salt: '107e29e284c1a5b7fb66156171e7bea3', pwHash: '42639414a1d73fd21cf988fd4209f7ad0808e6bcc34190400012c4ad7d861ca8' },
+        'akhil': { name: 'Dr. Akhil', role: 'therapist', email: 'akhil@healingmind.local', phone: '+91 98470 44008', salt: '58df3e8020974e18334621ac0850c088', pwHash: '2cc0f3a94e5909ffd69f4b77ecafee510368d8bd8a33d6e72bc409be28b39c3b' },
+        'alan': { name: 'Dr. Alan', role: 'therapist', email: 'alan@healingmind.local', phone: '+91 98470 44009', salt: 'a2d463c2ebda1b6c829cafac536d12a8', pwHash: 'dacd6d4e98683bebe28ffa76e41aa1ce934ecd842fa1b0b9c3e5728472b52cc3' },
+        'paru': { name: 'Dr. Paru', role: 'therapist', email: 'paru@healingmind.local', phone: '+91 98470 44010', salt: '4cc2b2e713eaee087b76aeff5f6bcfdb', pwHash: '5d658f686b5bf8ff793964139e73fd37a2e7f46e1f49dda2e8b6e411cde985dd' },
+        'reshma': { name: 'Dr. Reshma', role: 'therapist', email: 'reshma@healingmind.local', phone: '+91 98470 44011', salt: 'd68c4574d186d3392391c029a099689e', pwHash: '1b83a041506c3e59413b66a94a13f92cffa582c6490a74afa444067f29a9be56' },
+        'akash': { name: 'Dr. Akash', role: 'therapist', email: 'akash@healingmind.local', phone: '+91 98470 44012', salt: '4c1e8899f902d6cce3e0342a8f5767ac', pwHash: '9ed276a40778cf7865aa695f26b6d463bd8c22364da0ee2796f467219960722e' },
+        '9876543210': { name: 'Anu', role: 'client', email: 'anu@example.com', phone: '9876543210', salt: '15351bf29f4ed886a2220c9c1457ef53', pwHash: 'f88b4915e1b03fd248be12638d5206c126c7fc3648b973084f61fca15b5b9506', clientCode: 'PT-1001', assignedTherapistId: 'john123' },
+        '9895022311': { name: 'Sarah J.', role: 'client', email: 'sarah.j@example.com', phone: '+91 98950 22311', salt: '1b0d1a1e409370ca572346c5c3b19334', pwHash: '12a675702bedb0b1f3c47d2f2ede734a915c889fccc558731283789387d21dd9', clientCode: 'PT-1002', assignedTherapistId: 'john123' },
+        '9847044312': { name: 'Michael R.', role: 'client', email: 'michael.r@example.com', phone: '+91 98470 44312', salt: 'b0ab4eb0959e5159a0da129b4afbe78a', pwHash: 'efd232bdfa74715b337252e1a22b50ae165266fd3e1cfee9beaf3772ebfbb378', clientCode: 'PT-1004', assignedTherapistId: 'john123' },
+        '9745088771': { name: 'Mark D.', role: 'client', email: 'mark.d@example.com', phone: '+91 97450 88771', salt: '89fcb94754edd16eed034a50dc67ea58', pwHash: '9357b6dd33919d40ec5a6acdfc62a506cc6b7af762db6699c0bc893a02820588', clientCode: 'PT-1003', assignedTherapistId: 'goodwin' },
+        '9895266109': { name: 'Olivia M.', role: 'client', email: 'olivia.m@example.com', phone: '+91 98952 66109', salt: '1cdeb4c196f01dce79f7957dac71e109', pwHash: '106bc9fef08c1a56b18b3c2e5fefc8a65ee94371c5b3d4b4f7c0a181c2d6efbe', clientCode: 'PT-1007', assignedTherapistId: 'sara' },
+        '9447055321': { name: 'David L.', role: 'client', email: 'david.l@example.com', phone: '+91 94470 55321', salt: '41250abdcdbc009e35434c6be2e4dbea', pwHash: '6598e90bae85ecb763ce83dfcc324dbb9917fb041f3d3a460547341b61a28ce6', clientCode: 'PT-1009', assignedTherapistId: 'sneha' }
     };
 
-    // Only set default if database doesn't exist so we can save new members later
-    if (!localStorage.getItem('healingMindUsers')) {
-        localStorage.setItem('healingMindUsers', JSON.stringify(defaultUsers));
+    function getUsers() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem('healingMindUsers'));
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+            return {};
+        }
     }
 
-    // Helper to get users
-    function getUsers() {
-        return JSON.parse(localStorage.getItem('healingMindUsers'));
+    // Seed non-secret user profile metadata so dashboards & therapist scoping know all accounts
+    (function syncDirectoryProfiles() {
+        const users = getUsers();
+        let changed = false;
+        Object.entries(STATIC_AUTH_USERS).forEach(([id, u]) => {
+            if (!users[id]) {
+                users[id] = {
+                    name: u.name,
+                    role: u.role,
+                    email: u.email,
+                    phone: u.phone,
+                    ...(u.clientCode ? { clientCode: u.clientCode } : {}),
+                    ...(u.assignedTherapistId ? { assignedTherapistId: u.assignedTherapistId } : {})
+                };
+                changed = true;
+            }
+        });
+        if (changed) localStorage.setItem('healingMindUsers', JSON.stringify(users));
+    })();
+
+    async function sha256Salted(salt, secret) {
+        const enc = new TextEncoder().encode(salt + ':' + secret);
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function findStaticAccount(identifier) {
+        const raw = String(identifier || '').trim();
+        const low = raw.toLowerCase();
+        const digits = raw.replace(/\D/g, '');
+        for (const [id, u] of Object.entries(STATIC_AUTH_USERS)) {
+            if (id.toLowerCase() === low) return { id, user: u };
+            if (u.email && u.email.toLowerCase() === low) return { id, user: u };
+            if (digits && u.phone) {
+                const uDigits = u.phone.replace(/\D/g, '');
+                if (uDigits === digits || (digits.length === 10 && uDigits.endsWith(digits))) return { id, user: u };
+            }
+        }
+        return null;
     }
 
     // Helper to register new users (can be called from a registration page)
@@ -143,8 +200,8 @@
     let loggedInUserId = null;
 
     document.getElementById('loginForm').addEventListener('submit', async function(e) {
-        e.preventDefault(); // Prevent the default form submission which reloads the page
-        
+        e.preventDefault();
+
         if (currentStep === 1) {
             const userId = document.getElementById('userId').value.trim();
             const password = document.getElementById('password').value;
@@ -164,34 +221,62 @@
                         body: JSON.stringify({ id: userId, password })
                     });
                     if (resp.ok) {
-                        const data = await resp.json();
-                        if (data && data.ok && data.user) {
-                            authOk = true;
-                            matchedId = data.user.id;
-                            matchedRole = data.user.role;
-                            matchedName = data.user.name;
-                            users[matchedId] = {
-                                ...(users[matchedId] || {}),
-                                name: matchedName,
-                                role: matchedRole,
-                                email: data.user.email,
-                                phone: data.user.phone,
-                                passkey: matchedRole === 'admin' ? ((users[matchedId] && users[matchedId].passkey) || '123456') : null
-                            };
-                            localStorage.setItem('healingMindUsers', JSON.stringify(users));
+                        const ct = (resp.headers.get('content-type') || '').toLowerCase();
+                        if (ct.includes('application/json')) {
+                            const data = await resp.json();
+                            if (data && data.ok && data.user) {
+                                authOk = true;
+                                matchedId = data.user.id;
+                                matchedRole = data.user.role;
+                                matchedName = data.user.name;
+                                users[matchedId] = {
+                                    ...(users[matchedId] || {}),
+                                    name: matchedName,
+                                    role: matchedRole,
+                                    email: data.user.email,
+                                    phone: data.user.phone
+                                };
+                                localStorage.setItem('healingMindUsers', JSON.stringify(users));
+                            }
                         }
                     } else if (resp.status === 401) {
                         alert('Invalid Login ID/Email or Password.');
                         return;
                     }
                 } catch (err) {
-                    // Server unreachable — fall back to offline localStorage below
+                    // Server unreachable — fall back to static/offline auth below
                 }
             }
 
-            // 2. Offline fallback: localStorage users
+            // 2. Static / GitHub Pages fallback: salted SHA-256 directory (all 19 accounts)
             if (!authOk) {
-                if (!users[userId]) {
+                const hit = findStaticAccount(userId);
+                if (hit && window.crypto && crypto.subtle) {
+                    const digest = await sha256Salted(hit.user.salt, password);
+                    if (digest !== hit.user.pwHash) {
+                        alert('Incorrect password.');
+                        return;
+                    }
+                    authOk = true;
+                    matchedId = hit.id;
+                    matchedRole = hit.user.role;
+                    matchedName = hit.user.name;
+                    users[matchedId] = {
+                        ...(users[matchedId] || {}),
+                        name: matchedName,
+                        role: matchedRole,
+                        email: hit.user.email,
+                        phone: hit.user.phone,
+                        ...(hit.user.clientCode ? { clientCode: hit.user.clientCode } : {}),
+                        ...(hit.user.assignedTherapistId ? { assignedTherapistId: hit.user.assignedTherapistId } : {})
+                    };
+                    localStorage.setItem('healingMindUsers', JSON.stringify(users));
+                }
+            }
+
+            // 3. Offline newly registered localStorage user fallback
+            if (!authOk) {
+                if (!users[userId] || !users[userId].password) {
                     alert('User not found. Please check your Login ID, Email, or Phone Number.');
                     return;
                 }
@@ -207,16 +292,16 @@
             loggedInUserId = matchedId;
             detectedRole = matchedRole;
             localStorage.setItem('userRole', detectedRole);
-            
+
             // Move to Step 2 (OTP)
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
             document.getElementById('submitBtn').textContent = 'Verify OTP';
             currentStep = 2;
-        } 
+        }
         else if (currentStep === 2) {
-            const otp = document.getElementById('otp').value;
-            
+            const otp = document.getElementById('otp').value.trim();
+
             // Validate OTP
             if (otp !== '123456') {
                 alert('Invalid OTP. (Demo OTP is 123456)');
@@ -240,11 +325,19 @@
             }
         }
         else if (currentStep === 3) {
-            const passkey = document.getElementById('passkey').value;
+            const passkey = document.getElementById('passkey').value.trim();
             const users = getUsers();
-            
-            // Validate Passkey for Admin
-            if (users[loggedInUserId].passkey !== passkey) {
+            const staticAdmin = STATIC_AUTH_USERS[loggedInUserId];
+            let passkeyOk = false;
+
+            if (staticAdmin && staticAdmin.pkHash && window.crypto && crypto.subtle) {
+                const digest = await sha256Salted(staticAdmin.pkSalt, passkey);
+                passkeyOk = (digest === staticAdmin.pkHash);
+            } else if (users[loggedInUserId] && users[loggedInUserId].passkey) {
+                passkeyOk = (users[loggedInUserId].passkey === passkey);
+            }
+
+            if (!passkeyOk) {
                 alert('Invalid Passkey.');
                 return;
             }
